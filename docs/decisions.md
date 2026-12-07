@@ -35,3 +35,9 @@ David chose both ads and affiliate links. This replaces C2 "No ads" and the home
 ## D-007. Donations (Dec 7, 2026, David)
 Successapedia accepts donations from people who want to support the work. Gifts are never called tax deductible (C2). Release 1 includes a "Support Successapedia" page, linked from the footer and the home page, next to the public cost page. Payment runs through a hosted checkout link so no card data touches SiteGround. The payment provider is a third-party service with fees, so David picks it before the button goes live. Until then the page shows the wording and no button.
 - Dec 7, 2026: David chose a PayPal donate button. Set `donateUrl` to the hosted link PayPal gives, in the form `https://www.paypal.com/donate/?hosted_button_id=...`.
+
+## D-008. Ad network, affiliate program, book status (Dec 7, 2026, David)
+- Ads: Google AdSense. Needs, before ads go live: an approved AdSense account (Google reviews a live site with real content), `ads.txt` at the site root, a Google-certified consent banner for visitors from the EEA, UK and Switzerland, and a privacy page that names Google advertising cookies. Ads stay off staging and off reading pages until David approves placement.
+- Affiliates: Amazon Associates, for books on learning lists. Each page with an Amazon link carries the required disclosure: "As an Amazon Associate I earn from qualifying purchases." Links are added by the site, never by contributors.
+- The book is finished. Content import (Phase 9 work) can start once David supplies the final manuscript.
+- Items 7 (PBC), 8 (trademark) and 9 (counsel) stay deferred.
