@@ -1,4 +1,4 @@
-# Successapedia
+# Owolol
 
 The free companion wiki to the book *Outwork, Outlearn, Outlast*.
 

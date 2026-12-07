@@ -1,7 +1,7 @@
 {
-  "name": "successapedia",
+  "name": "owolol",
   "private": true,
-  "description": "Static site build for successapedia.com. Runs at build time only, never on the server.",
+  "description": "Static site build for owolol.com. Runs at build time only, never on the server.",
   "license": "UNLICENSED",
   "type": "module",
   "engines": { "node": ">=22" },

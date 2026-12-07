@@ -1,4 +1,4 @@
-/* Successapedia look-and-feel shell. Palette from the Dec 7 design references (graphics/03, 15).
+/* Owolol look-and-feel shell. Palette from the Dec 7 design references (graphics/03, 15).
    Every text/background pair is checked for WCAG AA by deploy/check-build.mjs. */
 :root {
   --pacific: #123E51;   /* deep Pacific blue */

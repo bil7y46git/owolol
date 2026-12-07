@@ -41,3 +41,6 @@ Successapedia accepts donations from people who want to support the work. Gifts 
 - Affiliates: Amazon Associates, for books on learning lists. Each page with an Amazon link carries the required disclosure: "As an Amazon Associate I earn from qualifying purchases." Links are added by the site, never by contributors.
 - The book is finished. Content import (Phase 9 work) can start once David supplies the final manuscript.
 - Items 7 (PBC), 8 (trademark) and 9 (counsel) stay deferred.
+
+## D-009. Rename to Owolol (Dec 7, 2026, David)
+The site is renamed from Successapedia to Owolol. The name plays on OWO (Outwork, Outlearn, Outlast) and LOL. The mascot is an owl that winks, a nod to OWO. The header now uses a placeholder winking-owl mark until the mascot is designed. Earlier entries keep the old name as the record of what was decided then. Assumed domain: owolol.com with staging at staging.owolol.com, to confirm with David. The "no humor in page copy" rule still applies to reading pages; the playful tone belongs to the brand, mascot and game areas unless David says otherwise. The GitHub repository keeps the name `successapedia` for now.

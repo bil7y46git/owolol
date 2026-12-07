@@ -1,7 +1,7 @@
-# Successapedia: rules for every session
+# Owolol: rules for every session
 
 ## What this is
-Successapedia is a free, community-improved wiki that turns the book Outwork, Outlearn, Outlast into a practical toolkit. The book is a snapshot in time; the wiki is where the toolkit lives and improves. The product is a gym for life skills: help people discover, learn, apply, reflect and share, not merely read. Each year the book is updated from approved wiki changes.
+Owolol is a free, community-improved wiki that turns the book Outwork, Outlearn, Outlast into a practical toolkit. The book is a snapshot in time; the wiki is where the toolkit lives and improves. The product is a gym for life skills: help people discover, learn, apply, reflect and share, not merely read. Each year the book is updated from approved wiki changes.
 
 ## Hard constraints
 - Hosting: SiteGround StartUp shared hosting, its own account. PHP 8 and MySQL on the server. No Node.js, no long-running processes, no Docker on the server.
