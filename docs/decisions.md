@@ -1,0 +1,33 @@
+# Decisions log
+
+Newest last. Each entry: date, decision, who decided, why, and what it changes.
+
+## D-001. Open items in Part 0 (Dec 7, 2026, David)
+- 1 Launch scope: Release 1 complete on staging by Jan 1, 2027. Public launch on the book's release day (C1). Primary metric as proposed, no numeric targets.
+- 2 Successor steward: Haile Wells.
+- 3 "Not financial advice" note on money pages: yes.
+- 4 Learning lists at launch: the book's lists only.
+- 5 Content license: CC BY-SA 4.0 for original wiki text.
+- 6 SiteGround: account is set up.
+- 7 PBC, 8 trademark search, 9 counsel review: skipped for now by David.
+- 10, 11, 12: wait for the final book. SAMPLE content until then.
+- 13 Mockups: David approves real pages on staging instead of static mockups.
+- 14 Releases 2 and 3 each need separate approval after launch.
+- 15 No reader accounts. No tracking by Successapedia itself (see D-006 for ads).
+- 16 Evidence rules accepted as drafted. Review again at content import.
+- 17 Moderation: manual review, at most 20 open cases, no promised turnaround.
+
+## D-002. Static site generator: Eleventy 3.1.8 (Dec 7, 2026, Claude)
+Runs only in GitHub Actions at build time, never on SiteGround (C3). Pinned to an exact version. Chosen for plain HTML output, no client framework, and Markdown with front matter.
+
+## D-003. Workflow location (Dec 7, 2026, Claude)
+GitHub requires workflows in `.github/workflows/`, not `deploy/` as C3 proposed. Deploy helper scripts and build checks live in `deploy/`.
+
+## D-004. Deploy by rsync over SSH (Dec 7, 2026, Claude)
+The workflow uploads `_site/` to the staging folder with rsync over SSH using a deploy key stored as a GitHub secret. The deploy is skipped, not failed, until the secrets exist.
+
+## D-005. Fonts (Dec 7, 2026, Claude)
+Phase 1 uses system fonts only. A self-hosted open-license condensed display font (for example one under the SIL Open Font License) can be added after David approves it. No third-party font services.
+
+## D-006. Ads and affiliate links (Dec 7, 2026, David)
+David chose both ads and affiliate links. This replaces C2 "No ads" and the home page line "Free. No ads." (now "Free. No reader account required."). Still to decide before any ad goes live: which ad network (a third-party service, so David approves), cookie consent, privacy page changes and affiliate disclosure wording. Contributors still may not add their own affiliate or self-promotion links. Phase 1 reserves an ad slot that renders nothing while `adsEnabled` is false in `site/_data/site.js`.

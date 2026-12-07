@@ -1,0 +1,16 @@
+{
+  "name": "successapedia",
+  "private": true,
+  "description": "Static site build for successapedia.com. Runs at build time only, never on the server.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "check": "node deploy/check-build.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

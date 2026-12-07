@@ -1,0 +1,36 @@
+# Runbook
+
+How Successapedia is built, deployed and handed over. Keep this current every phase.
+
+## People
+- Owner: David Wells.
+- Successor steward: Haile Wells. Credentials are in LastPass with Emergency Access for Haile (C15).
+
+## Build
+- Node 22 and `npm ci`, then `npm run build` (writes `_site/`) and `npm run check` (contrast, em dash, noindex on staging).
+- Local preview: `npm run serve`, then open http://localhost:8080.
+
+## Deploy
+Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, then rsync to the SiteGround staging folder. Pull requests build and check but do not deploy.
+
+### One-time setup: SiteGround SSH key and GitHub secrets
+1. In SiteGround Site Tools for the Successapedia site, open Devs > SSH Keys Manager. Create a new key (name it `github-deploy`) with a passphrase left empty, or import one you made. Note the host name, username and port (SiteGround uses port 18765).
+2. Create the staging folder. Suggested: add the subdomain `staging.successapedia.com` in Domain > Subdomains. Its folder is usually `www/staging.successapedia.com/public_html`.
+3. In GitHub, open the repository's Settings > Environments, create an environment named `staging`, and add these secrets:
+   - `SG_HOST`: the SSH host name from step 1
+   - `SG_PORT`: `18765`
+   - `SG_USER`: the SSH username
+   - `SG_SSH_KEY`: the private key from step 1 (the whole text, including the BEGIN and END lines)
+   - `SG_STAGING_PATH`: the folder from step 2, for example `www/staging.successapedia.com/public_html`
+   - `SG_KNOWN_HOSTS` (optional at first): after the first deploy, copy the host key line printed in the deploy log and save it here.
+4. Re-run the latest workflow from the Actions tab. The deploy step should upload the site.
+
+### If a deploy fails
+- Read the failed step in the Actions tab. "Permission denied (publickey)" means the key or username is wrong. "Host key verification failed" means SG_KNOWN_HOSTS no longer matches; check with SiteGround before replacing it.
+
+## Staging rules
+- Every staging page carries a noindex tag, an orange "Staging site" banner, and robots.txt blocks all crawlers. `SITE_ENV=production` removes these at launch only.
+
+## Not set up yet
+- PHP API, database, backups and cron jobs (Phase 3).
+- Ads (see docs/decisions.md D-006).

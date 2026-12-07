@@ -1,0 +1,77 @@
+/* Successapedia look-and-feel shell. Palette from the Dec 7 design references (graphics/03, 15).
+   Every text/background pair is checked for WCAG AA by deploy/check-build.mjs. */
+:root {
+  --pacific: #123E51;   /* deep Pacific blue */
+  --ink: #142D36;       /* near-black type */
+  --muted: #4A5F66;
+  --seafoam: #197B80;
+  --seafoam-tint: #E3F0ED;
+  --sand: #F5EFE2;
+  --sunset: #E9A44C;
+  --coral: #B84E2F;
+  --line: #D4DEDC;
+  --surface: #FFFFFF;
+  --bg: var(--sand);
+  --text: var(--ink);
+  --link: #146A6E;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", Arial, sans-serif;
+  --font-display: "Arial Narrow", "Roboto Condensed", "DejaVu Sans Condensed", system-ui, sans-serif;
+  --font-label: "Courier New", Courier, monospace;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0D1F27; --surface: #15303B; --text: #EEF3F2; --muted: #B5C6C9; --line: #2C4A55; --seafoam-tint: #18383F; --link: #7FD3D1; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0D1F27; --surface: #15303B; --text: #EEF3F2; --muted: #B5C6C9; --line: #2C4A55; --seafoam-tint: #18383F; --link: #7FD3D1; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 112.5%; } /* 18px base for older eyes */
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.15; letter-spacing: 0.01em; }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 1rem; }
+.env-banner { background: var(--sunset); color: var(--ink); text-align: center; font-weight: 700; padding: 0.35rem; font-size: 0.85rem; }
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); }
+.logo-mark { width: 2.2rem; height: 2.2rem; }
+.logo-text { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.06em; }
+.nav-list { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+.theme-toggle { font: inherit; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
+
+main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 0.8rem 1.4rem; cursor: pointer; min-height: 48px; }
+.btn-primary { background: var(--coral); color: #FFFFFF; }
+
+/* Retro zone: home page, Five-O, The Big 5-O, case board */
+.hero { position: relative; overflow: hidden; background: var(--pacific); color: #FFFFFF; border-radius: var(--radius); padding: 2rem 1.5rem 2.5rem; }
+.hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin: 0.2rem 0 1.2rem; max-width: 18ch; position: relative; z-index: 1; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; font-size: 0.8rem; margin: 0; }
+.hero .eyebrow { color: #B9DCD9; }
+.hero-art { position: absolute; right: 0; bottom: 0; width: min(60%, 420px); height: auto; opacity: 0.9; }
+.hero-search { display: flex; gap: 0.6rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.hero-search input { flex: 1 1 14rem; font: inherit; padding: 0.8rem 1rem; border-radius: 10px; border: 0; min-height: 48px; color: var(--ink); background: #FFFFFF; }
+
+.entry-grid { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .entry-grid { grid-template-columns: 1fr 1fr; } }
+.entry a { display: block; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--seafoam); border-radius: var(--radius); padding: 1rem 1.25rem; text-decoration: none; color: var(--text); min-height: 48px; }
+.entry-coral a { border-left-color: var(--coral); }
+.entry strong { display: block; font-family: var(--font-display); font-size: 1.3rem; }
+.entry span { color: var(--muted); }
+.today-tool { background: var(--seafoam-tint); border-radius: var(--radius); padding: 1rem 1.25rem; display: grid; gap: 0.2rem; }
+.today-tool .eyebrow { color: var(--link); }
+.today-title { font-weight: 800; font-size: 1.2rem; margin: 0; }
+.promise { color: var(--muted); text-align: center; margin-top: 2rem; }
+.sample-tag { display: inline-block; font-family: var(--font-label); font-weight: 700; background: var(--sunset); color: var(--ink); padding: 0 0.4rem; border-radius: 4px; font-size: 0.8rem; letter-spacing: 0.05em; }
+.ad-slot { margin: 1.5rem 0; min-height: 100px; border: 1px dashed var(--line); border-radius: var(--radius); display: grid; place-items: center; }
+.ad-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; background: var(--surface); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

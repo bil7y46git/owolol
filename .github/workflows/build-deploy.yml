@@ -1,0 +1,85 @@
+# Builds the static site on every push to main and uploads it to the SiteGround staging folder.
+# The deploy step is skipped until the SiteGround secrets exist (see docs/runbook.md).
+name: Build and deploy to staging
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_ENV: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      SG_HOST: ${{ secrets.SG_HOST }}
+      SG_PORT: ${{ secrets.SG_PORT }}
+      SG_USER: ${{ secrets.SG_USER }}
+      SG_STAGING_PATH: ${{ secrets.SG_STAGING_PATH }}
+    steps:
+      - name: Check deploy secrets
+        id: secrets
+        run: |
+          if [ -z "$SG_HOST" ] || [ -z "$SG_USER" ] || [ -z "$SG_STAGING_PATH" ]; then
+            echo "SiteGround secrets are not set yet. Skipping deploy. See docs/runbook.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          name: site
+          path: _site
+      - name: Set up SSH key
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_KNOWN_HOSTS: ${{ secrets.SG_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SG_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SG_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::SG_KNOWN_HOSTS is not set. Trusting the host key seen now. Save the line below as SG_KNOWN_HOSTS."
+            ssh-keyscan -p "${SG_PORT:-18765}" "$SG_HOST" > ~/.ssh/known_hosts 2>/dev/null
+            cat ~/.ssh/known_hosts
+          fi
+      - name: Upload to staging
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          rsync -rlvz --delete --checksum \
+            -e "ssh -p ${SG_PORT:-18765} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            _site/ "${SG_USER}@${SG_HOST}:${SG_STAGING_PATH%/}/"
