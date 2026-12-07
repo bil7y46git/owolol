@@ -34,3 +34,4 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 ## Not set up yet
 - PHP API, database, backups and cron jobs (Phase 3).
 - Ads (see docs/decisions.md D-006).
+- Donation button: set `donateUrl` in `site/_data/site.js` to the provider's hosted checkout link (D-007).

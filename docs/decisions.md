@@ -31,3 +31,6 @@ Phase 1 uses system fonts only. A self-hosted open-license condensed display fon
 
 ## D-006. Ads and affiliate links (Dec 7, 2026, David)
 David chose both ads and affiliate links. This replaces C2 "No ads" and the home page line "Free. No ads." (now "Free. No reader account required."). Still to decide before any ad goes live: which ad network (a third-party service, so David approves), cookie consent, privacy page changes and affiliate disclosure wording. Contributors still may not add their own affiliate or self-promotion links. Phase 1 reserves an ad slot that renders nothing while `adsEnabled` is false in `site/_data/site.js`.
+
+## D-007. Donations (Dec 7, 2026, David)
+Successapedia accepts donations from people who want to support the work. Gifts are never called tax deductible (C2). Release 1 includes a "Support Successapedia" page, linked from the footer and the home page, next to the public cost page. Payment runs through a hosted checkout link so no card data touches SiteGround. The payment provider is a third-party service with fees, so David picks it before the button goes live. Until then the page shows the wording and no button.
