@@ -7,7 +7,7 @@ export default {
   // Ads and affiliate links were approved in principle on Dec 7, 2026.
   // The ad network is not chosen yet, so slots render nothing until this is true.
   adsEnabled: false,
-  // Hosted checkout link for donations (D-007). Empty until David picks a provider.
+  // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),
 };
