@@ -14,17 +14,18 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = [
-  // Light theme (Reading Room)
-  ["#1F2A2E", "#F7F1E3", "ink on paper"], ["#1F2A2E", "#FFFDF7", "ink on card"],
-  ["#55606A", "#F7F1E3", "muted on paper"], ["#55606A", "#FFFDF7", "muted on card"],
-  ["#1E4D45", "#F7F1E3", "link on paper"], ["#1E4D45", "#FFFDF7", "link on card"],
-  ["#7A2E2A", "#F7F1E3", "kicker on paper"], ["#FFFFFF", "#1E4D45", "button text on green"],
-  ["#142D36", "#E9A44C", "ink on sunset"],
+  // Light theme (Card Catalog, ocean)
+  ["#16242B", "#E6ECEE", "ink on mist"], ["#16242B", "#F8FAFA", "ink on card"], ["#16242B", "#D7E2E5", "ink on drawer"],
+  ["#4B5B63", "#E6ECEE", "muted on mist"], ["#4B5B63", "#F8FAFA", "muted on card"],
+  ["#136B6E", "#E6ECEE", "link on mist"], ["#136B6E", "#F8FAFA", "link on card"],
+  ["#1D5A7A", "#F8FAFA", "call number on card"], ["#FFFFFF", "#136B6E", "button text on teal"],
+  ["#E6EEF0", "#0F2E3D", "header text on navy"], ["#142D36", "#E9A44C", "ink on sunset"],
   // Dark theme
-  ["#EFE8D8", "#141C1B", "dark text"], ["#EFE8D8", "#1C2624", "dark text on card"],
-  ["#B8B1A3", "#141C1B", "dark muted"], ["#B8B1A3", "#1C2624", "dark muted on card"],
-  ["#9AD0BE", "#141C1B", "dark link"], ["#9AD0BE", "#1C2624", "dark link on card"],
-  ["#E8A497", "#141C1B", "dark kicker"], ["#141C1B", "#9AD0BE", "dark button text"],
+  ["#E6EEF0", "#0C1A21", "dark text"], ["#E6EEF0", "#13262F", "dark text on card"], ["#E6EEF0", "#22404D", "dark text on drawer"],
+  ["#A9BCC3", "#0C1A21", "dark muted"], ["#A9BCC3", "#13262F", "dark muted on card"],
+  ["#86CFCB", "#0C1A21", "dark link"], ["#86CFCB", "#13262F", "dark link on card"],
+  ["#8FC3E0", "#13262F", "dark call number"], ["#0C1A21", "#86CFCB", "dark button text"],
+  ["#E6EEF0", "#08141A", "dark header text"],
 ];
 for (const [fg, bg, name] of pairs) {
   const r = ratio(fg, bg);

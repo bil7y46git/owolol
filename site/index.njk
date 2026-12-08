@@ -4,27 +4,29 @@ zone: retro
 description: What do you want to get better at today? Free tools for a successful and happy life.
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <svg class="hero-owl" aria-hidden="true" focusable="false"><use href="#owl"/></svg>
-  <p class="kicker">Outwork · Outlearn · Outlast</p>
-  <h1 id="hero-title">What do you want to get better at today?</h1>
-  <form class="hero-search" action="/search/" method="get" role="search">
-    <label for="q" class="visually-hidden">What are you struggling with?</label>
-    <input id="q" name="q" type="search" placeholder="I'm struggling with..." autocomplete="off">
-    <button type="submit" class="btn btn-primary">Find my tools</button>
-  </form>
+  <div class="plate"><svg class="hero-owl" aria-hidden="true" focusable="false"><use href="#owl"/></svg></div>
+  <div>
+    <p class="call">OWO 001 · Outwork. Outlearn. Outlast.</p>
+    <h1 id="hero-title">What do you want to get better at today?</h1>
+    <form class="hero-search" action="/search/" method="get" role="search">
+      <label for="q" class="visually-hidden">What are you struggling with?</label>
+      <input id="q" name="q" type="search" placeholder="I'm struggling with..." autocomplete="off">
+      <button type="submit" class="btn btn-primary">Find my tools</button>
+    </form>
+  </div>
 </section>
 
-<h2 class="section-label">Four ways in</h2>
-<ul class="shelf">
-  <li><a class="spine-1" href="/problems/"><span class="no">I</span><strong>Solve a problem</strong><span class="sub">Find the right tool</span></a></li>
-  <li><a class="spine-2" href="/five-o/"><span class="no">II</span><strong>Train your brain</strong><span class="sub">Play today's Five-O</span></a></li>
-  <li><a class="spine-3" href="/toolbox/"><span class="no">III</span><strong>Build your toolbox</strong><span class="sub">Learn. Try. Practice.</span></a></li>
-  <li><a class="spine-4" href="/explore/"><span class="no">IV</span><strong>Explore and learn</strong><span class="sub">Ideas, chapters and teachers</span></a></li>
+<h2 class="visually-hidden">Four ways in</h2>
+<ul class="drawers">
+  <li><a href="/problems/"><span class="label">A to F · Problems</span><strong>Solve a problem</strong><span class="sub">Find the right tool</span><span class="pull" aria-hidden="true"></span></a></li>
+  <li><a href="/five-o/"><span class="label">G to L · Five-O</span><strong>Train your brain</strong><span class="sub">Play today's Five-O</span><span class="pull" aria-hidden="true"></span></a></li>
+  <li><a href="/toolbox/"><span class="label">M to R · Tools</span><strong>Build your toolbox</strong><span class="sub">Learn. Try. Practice.</span><span class="pull" aria-hidden="true"></span></a></li>
+  <li><a href="/explore/"><span class="label">S to Z · Ideas</span><strong>Explore and learn</strong><span class="sub">Ideas, chapters and teachers</span><span class="pull" aria-hidden="true"></span></a></li>
 </ul>
 
 <section class="today-tool" aria-labelledby="today-label">
-  <div><p class="kicker" id="today-label">Today's tool</p><span class="sample-tag">SAMPLE</span></div>
-  <div><p class="today-title">Sample tool name</p><a href="/explore/">Open the tool</a></div>
+  <span class="call" id="today-label">TODAY'S TOOL</span><span class="sample-tag">SAMPLE</span>
+  <p class="today-title">Sample tool name</p><a href="/explore/">Open the tool</a>
 </section>
 
 {% include "ad-slot.njk" %}
