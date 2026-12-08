@@ -51,6 +51,12 @@ jobs:
       - name: Check deploy secrets
         id: secrets
         run: |
+          # Trim stray spaces or newlines pasted into the secrets.
+          for n in SG_HOST SG_PORT SG_USER SG_STAGING_PATH; do
+            v="$(printf '%s' "${!n}" | tr -d '[:space:]')"
+            printf -v "$n" '%s' "$v"
+            echo "$n=$v" >> "$GITHUB_ENV"
+          done
           missing=""
           for n in SG_HOST SG_USER SG_STAGING_PATH; do
             [ -z "${!n}" ] && missing="$missing $n"
