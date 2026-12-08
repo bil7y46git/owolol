@@ -55,7 +55,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 /* Header */
 .header-row { padding-top: 0.9rem; padding-bottom: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--heading); font: 800 1.5rem var(--font-head); letter-spacing: -0.02em; }
-.logo-mark { width: 2.6rem; height: 2.6rem; }
+.logo-mark { width: 2.8rem; height: 2.75rem; }
 .nav-list { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
 .nav-list a { font: 500 0.92rem var(--font-body); color: var(--text); text-decoration: none; padding: 0.4rem 0; }
 .nav-list a:hover { color: var(--link); }
@@ -86,10 +86,10 @@ main.page-wrap { padding-top: 2.2rem; }
 .hero-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 1rem var(--font-body); padding: 0.7rem 1.2rem; color: #12324F; min-height: 48px; }
 .hero-search input::placeholder { color: #5B7389; opacity: 1; }
 .owl-stage { position: relative; z-index: 1; justify-self: center; }
-.hero-owl { display: block; width: 17rem; height: 17rem; filter: drop-shadow(0 24px 30px rgba(4, 30, 80, .35)); }
+.hero-owl { display: block; width: 14.5rem; height: 17.65rem; filter: drop-shadow(0 24px 30px rgba(4, 30, 80, .35)); }
 .chip { position: absolute; display: flex; align-items: center; gap: 0.4rem; font: 700 0.8rem var(--font-head); color: #0A2540; background: #FFFFFF; padding: 0.4rem 0.85rem; border-radius: 999px; box-shadow: 0 10px 24px -8px rgba(4, 30, 80, .45); }
 .chip::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--dot); }
-.chip-1 { top: 0.6rem; left: -2.6rem; --dot: #0B5ED7; } .chip-2 { top: 5.6rem; right: -3rem; --dot: #12C4C8; } .chip-3 { bottom: 2.4rem; left: -3.4rem; --dot: #18C29A; }
+.chip-1 { top: 1.6rem; left: -4rem; --dot: #0B5ED7; } .chip-2 { top: 7.5rem; right: -4.2rem; --dot: #12C4C8; } .chip-3 { bottom: 4rem; left: -4.6rem; --dot: #18C29A; }
 
 /* Home: four ways in */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 3.2rem 0 1.2rem; }
@@ -141,7 +141,7 @@ main.page-wrap { padding-top: 2.2rem; }
   .hero { grid-template-columns: 1fr; padding: 2rem 1.4rem 4.6rem; border-radius: 1.6rem; gap: 1.2rem;
     background: radial-gradient(22rem 14rem at 100% 0%, #22D3B4 0%, transparent 60%), linear-gradient(165deg, #0946B5 0%, #0A5CCB 55%, #0A74C2 100%); }
   .owl-stage { order: -1; justify-self: start; }
-  .hero-owl { width: 7.5rem; height: 7.5rem; }
+  .hero-owl { width: 6.5rem; height: 7.9rem; }
   .chip { display: none; }
   .hero-search { flex-direction: column; border-radius: 1.4rem; }
   .hero-search .btn { width: 100%; }
