@@ -75,8 +75,14 @@ jobs:
           SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          # Normalize pasted key text: drop carriage returns and stray spaces at line ends.
+          printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | sed '/./,$!d' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          # Safe diagnostics: shape of the key only, never its content.
+          echo "Key lines: $(wc -l < ~/.ssh/deploy_key)"
+          echo "First line: $(head -1 ~/.ssh/deploy_key)"
+          echo "Last line: $(tail -1 ~/.ssh/deploy_key)"
+          grep -E '^(Proc-Type|DEK-Info):' ~/.ssh/deploy_key | cut -d, -f1 || true
           # SiteGround requires a passphrase on its keys. Remove it on this
           # short-lived runner so rsync can use the key without prompting.
           if [ -n "$SG_SSH_PASSPHRASE" ]; then
