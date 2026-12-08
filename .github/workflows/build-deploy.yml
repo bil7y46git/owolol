@@ -87,6 +87,20 @@ jobs:
           # Safe diagnostics: shape of the key only, never its content.
           echo "Key lines: $(wc -l < ~/.ssh/deploy_key)"
           awk '{ t="data"; if ($0 ~ /^-----BEGIN/) t="BEGIN " $3 " " $4; else if ($0 ~ /^-----END/) t="END"; else if ($0 ~ /^Proc-Type/) t="Proc-Type"; else if ($0 ~ /^DEK-Info/) t="DEK-Info " substr($2,1,index($2,",")-1); else if ($0 == "") t="blank"; print "  line " NR ": " length($0) " chars, " t }' ~/.ssh/deploy_key | sed 's/-----//g'
+          # Safe diagnostics: OpenSSH key header fields (cipher, KDF, key type), not key material.
+          python3 - <<'PY' || true
+          import base64, struct, os
+          lines = open(os.path.expanduser("~/.ssh/deploy_key")).read().splitlines()
+          raw = base64.b64decode("".join(l for l in lines if not l.startswith("-----")) + "==")
+          print("decoded bytes:", len(raw), "magic ok:", raw.startswith(b"openssh-key-v1\0"))
+          i = 15
+          def s():
+              global i
+              n = struct.unpack(">I", raw[i:i+4])[0]; v = raw[i+4:i+4+n]; i += 4 + n; return v
+          cipher = s(); kdf = s(); kdfopts = s(); nkeys = struct.unpack(">I", raw[i:i+4])[0]; i += 4
+          pub = s()
+          print("cipher:", cipher.decode(), "kdf:", kdf.decode(), "keys:", nkeys, "type:", pub[4:4+struct.unpack(">I", pub[:4])[0]].decode())
+          PY
           # SiteGround requires a passphrase on its keys. Remove it on this
           # short-lived runner so rsync can use the key without prompting.
           if [ -n "$SG_SSH_PASSPHRASE" ]; then
