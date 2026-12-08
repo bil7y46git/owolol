@@ -13,7 +13,7 @@ Newest last. Each entry: date, decision, who decided, why, and what it changes.
 - 10, 11, 12: wait for the final book. SAMPLE content until then.
 - 13 Mockups: David approves real pages on staging instead of static mockups.
 - 14 Releases 2 and 3 each need separate approval after launch.
-- 15 No reader accounts. No tracking by Successapedia itself (see D-006 for ads).
+- 15 No reader accounts. No tracking by the site itself (see D-006 for ads).
 - 16 Evidence rules accepted as drafted. Review again at content import.
 - 17 Moderation: manual review, at most 20 open cases, no promised turnaround.
 
@@ -33,7 +33,7 @@ Phase 1 uses system fonts only. A self-hosted open-license condensed display fon
 David chose both ads and affiliate links. This replaces C2 "No ads" and the home page line "Free. No ads." (now "Free. No reader account required."). Still to decide before any ad goes live: which ad network (a third-party service, so David approves), cookie consent, privacy page changes and affiliate disclosure wording. Contributors still may not add their own affiliate or self-promotion links. Phase 1 reserves an ad slot that renders nothing while `adsEnabled` is false in `site/_data/site.js`.
 
 ## D-007. Donations (Dec 7, 2026, David)
-Successapedia accepts donations from people who want to support the work. Gifts are never called tax deductible (C2). Release 1 includes a "Support Successapedia" page, linked from the footer and the home page, next to the public cost page. Payment runs through a hosted checkout link so no card data touches SiteGround. The payment provider is a third-party service with fees, so David picks it before the button goes live. Until then the page shows the wording and no button.
+The site accepts donations from people who want to support the work. Gifts are never called tax deductible (C2). Release 1 includes a "Support" page, linked from the footer and the home page, next to the public cost page. Payment runs through a hosted checkout link so no card data touches SiteGround. The payment provider is a third-party service with fees, so David picks it before the button goes live. Until then the page shows the wording and no button.
 - Dec 7, 2026: David chose a PayPal donate button. Set `donateUrl` to the hosted link PayPal gives, in the form `https://www.paypal.com/donate/?hosted_button_id=...`.
 
 ## D-008. Ad network, affiliate program, book status (Dec 7, 2026, David)
@@ -43,7 +43,7 @@ Successapedia accepts donations from people who want to support the work. Gifts 
 - Items 7 (PBC), 8 (trademark) and 9 (counsel) stay deferred.
 
 ## D-009. Rename to Owolol (Dec 7, 2026, David)
-The site is renamed from Successapedia to Owolol. The name plays on OWO (Outwork, Outlearn, Outlast) and LOL. The mascot is an owl whose face is the OwO emoticon: two round O eyes and a w-shaped beak (David, Dec 7: no wink). The header uses a placeholder owl in that style until the mascot is designed. Earlier entries keep the old name as the record of what was decided then. Assumed domain: owolol.com with staging at staging.owolol.com, to confirm with David. The "no humor in page copy" rule still applies to reading pages; the playful tone belongs to the brand, mascot and game areas unless David says otherwise. The GitHub repository keeps the name `successapedia` for now.
+The site is renamed from its first working name to Owolol. The name plays on OWO (Outwork, Outlearn, Outlast) and LOL. The mascot is an owl whose face is the OwO emoticon: two round O eyes and a w-shaped beak (David, Dec 7: no wink). The header uses a placeholder owl in that style until the mascot is designed. On Dec 8 the old name was removed from earlier entries (D-013). Assumed domain: owolol.com with staging at staging.owolol.com, to confirm with David. The "no humor in page copy" rule still applies to reading pages; the playful tone belongs to the brand, mascot and game areas unless David says otherwise. The GitHub repository was renamed `owolol` on Dec 8.
 
 ## D-010. Look and feel: "Card Catalog" in ocean colors (Dec 8, 2026, David)
 David found the first staging design weak and chose a warm, bookish "modern library" direction. From three home page mockups (A Reading Room, B Card Catalog, C Bookplate; files in the project's design folder) he picked B, Card Catalog, recolored in ocean colors. After a first darker pass, David asked for light blue and sea green, then for some darker blues back (Dec 8). It uses a deep ocean-blue header, darkest-blue footer and headings, a pale aqua page, a ruled index-card hero with the owl on a teal plate, the four ways in as catalog drawers in a sea-green cabinet, and sea-green links and buttons. Type uses serif and mono fonts already on readers' devices (no web font, no cost, no third-party request). Dark mode uses the same layout on deep blue-black. All text pairs are checked for WCAG AA in the build. The owl is the curved-wing variant (lol-abstract variant 1) as one SVG symbol in the base layout, so swapping it is a one-place change if David picks another.
@@ -58,3 +58,10 @@ David found Card Catalog (D-010) still boring and drab. He asked for a polished,
 ## D-012. Three-O replaces Five-O; home page trims (Dec 8, 2026, David)
 - David is dropping the Five-O tie-in entirely. The daily game is now **Three-O** in name and in function (three questions a day instead of five). The page moves to `/three-o/` and the home page card says "Play today's Three-O". This replaces the Five-O name and the Five-O homage rules in spec C10 and C13. Open item 8 (trademark search on "Five-O") no longer applies to the game name. David's answers (Dec 8): one question per O each day (an Outwork question, an Outlearn question and an Outlast question); the cop-show theme is out, so the game uses plain words (no "today's case", "case closed", "cracks a clue" or "quote detective"); the yearly tournament is renamed The Big Three-O (planned as three rounds of three harder questions, to confirm when the game is built). Each O question can use any of the spec's question formats (quote, law, tool, luck or skill, spectrum). Which chapters feed which O is set when the puzzle bank is planned.
 - Home page: the "Welcome to Owolol" pill is removed, the hero banner and the logo bar are shorter, and the search prompt reads "Help me with..." instead of "I'm struggling with...".
+
+## D-013. Name, writing-process and purpose rules (Dec 8, 2026, David)
+- The name is owolol, always lowercase, including at the start of a sentence and in headings. The old name is retired everywhere, including file names and dated logs. Lowercase applies to current and public files; dated log entries and old mockups keep the spelling they had (the mockups get a design review later).
+- No reference to how the book or the wiki content was written may appear in the book or in any public wiki content. AI as a subject the book teaches (Ch 17, the "afraid AI will change my job" problem and the like) stays. The optional Claude features in spec C8 stay. Private working records stay internal.
+- The wiki exists to institutionalize the book's lessons and improve them through community contributions.
+- The master build guide is "owolol - Instructions", kept in the project folder and in `docs/` here, in sync.
+- The page plan question on an About page AI disclosure is answered: no disclosure on the wiki.
