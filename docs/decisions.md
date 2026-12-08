@@ -65,3 +65,15 @@ David found Card Catalog (D-010) still boring and drab. He asked for a polished,
 - The wiki exists to institutionalize the book's lessons and improve them through community contributions.
 - The master build guide is "owolol - Instructions", kept in the project folder and in `docs/` here, in sync.
 - The page plan question on an About page AI disclosure is answered: no disclosure on the wiki.
+
+## D-014. Ad placement (Dec 8, 2026, David)
+Ads show only in boxes the site places, each labeled "Advertisement". Google's Auto ads stay off. The first boxes go on the home page and browse pages (Problems, Explore, Toolbox). No ads on tool, quote or law pages, on Three-O, on Support, or on staging. Any new placement needs David's approval. This settles the placement question left open in D-008.
+
+## D-015. Content calls from the book (Dec 8, 2026, David)
+- Ch 3 faith: left off the wiki.
+- Ch 16 Atlas Shrugged: kept as "support the builders", with the book on the learning list.
+- Politics-adjacent examples (the Hanoi rat bounty, the debit card fee cap, the invisible hand and free markets): kept, written neutrally.
+- The Anthropic IPO and Warren Buffett's death: both confirmed true, so they stay.
+- Quotes from the author's father: credited "Steve Wells", with no mention that he is the author's father.
+- About page shop name: Redwood Water Sports.
+- How the book or the wiki was written is not mentioned on the wiki (see D-013).
