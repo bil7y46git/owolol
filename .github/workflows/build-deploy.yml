@@ -46,12 +46,18 @@ jobs:
       SG_PORT: ${{ secrets.SG_PORT }}
       SG_USER: ${{ secrets.SG_USER }}
       SG_STAGING_PATH: ${{ secrets.SG_STAGING_PATH }}
+      SG_SSH_KEY_SET: ${{ secrets.SG_SSH_KEY && 'yes' || '' }}
     steps:
       - name: Check deploy secrets
         id: secrets
         run: |
-          if [ -z "$SG_HOST" ] || [ -z "$SG_USER" ] || [ -z "$SG_STAGING_PATH" ]; then
-            echo "SiteGround secrets are not set yet. Skipping deploy. See docs/runbook.md."
+          missing=""
+          for n in SG_HOST SG_USER SG_STAGING_PATH; do
+            [ -z "${!n}" ] && missing="$missing $n"
+          done
+          [ -z "$SG_SSH_KEY_SET" ] && missing="$missing SG_SSH_KEY"
+          if [ -n "$missing" ]; then
+            echo "::warning::Skipping deploy. These secrets are not visible to the staging environment:$missing. See docs/runbook.md."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
