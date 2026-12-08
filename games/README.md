@@ -1,3 +1,3 @@
 # games/
 
-Five-O puzzle bank data and Collect the toolbox checks. Built in Phase 6.
+Three-O puzzle bank data and Collect the toolbox checks. Built in Phase 6.

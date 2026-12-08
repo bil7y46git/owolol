@@ -53,9 +53,9 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 .env-banner { background: var(--sun); color: #3A2600; text-align: center; font: 700 0.78rem var(--font-body); padding: 0.3rem; }
 
 /* Header */
-.header-row { padding-top: 0.9rem; padding-bottom: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; }
+.header-row { padding-top: 0.55rem; padding-bottom: 0.55rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--heading); font: 800 1.5rem var(--font-head); letter-spacing: -0.02em; }
-.logo-mark { width: 2.8rem; height: 2.75rem; }
+.logo-mark { width: 2.4rem; height: 2.35rem; }
 .nav-list { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
 .nav-list a { font: 500 0.92rem var(--font-body); color: var(--text); text-decoration: none; padding: 0.4rem 0; }
 .nav-list a:hover { color: var(--link); }
@@ -70,27 +70,25 @@ main.page-wrap { padding-top: 2.2rem; }
 .btn-dark { background: #0A2540; color: #FFFFFF; }
 
 /* Home: hero. The gradient keeps white text at 4.5:1 or better across the text column. */
-.hero { position: relative; overflow: hidden; border-radius: 2rem; color: #FFFFFF; padding: 4rem 3.5rem 5.4rem;
+.hero { position: relative; overflow: hidden; border-radius: 2rem; color: #FFFFFF; padding: 2.5rem 3.5rem 3.8rem;
   background: radial-gradient(60rem 30rem at 95% 0%, #22D3B4 0%, transparent 55%), linear-gradient(120deg, #0946B5 0%, #0A5CCB 40%, #0A74C2 66%, #0FAFA8 100%);
   box-shadow: 0 30px 60px -30px rgba(11, 94, 215, .55);
   --focus: #FFFFFF; }
 .hero > div { min-width: 0; position: relative; z-index: 2; }
-.hero-waves { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 9rem; }
+.hero-waves { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 5.5rem; }
 .hero-waves .w1 { fill: #FFFFFF; fill-opacity: .14; } .hero-waves .w2 { fill: #FFFFFF; fill-opacity: .2; } .hero-waves .w3 { fill: var(--bg); }
-.welcome { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font: 600 0.82rem var(--font-body); letter-spacing: 0.04em; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .4); padding: 0.4rem 0.9rem; border-radius: 999px; }
-.welcome::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--sun); }
-.motto { margin: 1.1rem 0 0; font: 800 clamp(2.2rem, 5.4vw, 3.9rem)/1.04 var(--font-head); letter-spacing: -0.035em; color: #FFFFFF; }
+.motto { margin: 0; font: 800 clamp(2.2rem, 5.4vw, 3.9rem)/1.04 var(--font-head); letter-spacing: -0.035em; color: #FFFFFF; }
 .motto span { white-space: nowrap; }
 .motto i { font-style: normal; color: var(--sun); }
 .hero h1 { color: #FFFFFF; font-weight: 600; font-size: clamp(1.35rem, 2.8vw, 1.9rem); line-height: 1.2; letter-spacing: -0.015em; margin: 0.9rem 0 0.4rem; }
-.lede { font-size: 1.05rem; margin: 0 0 1.8rem; color: #FFFFFF; max-width: 26rem; }
+.lede { font-size: 1.05rem; margin: 0 0 1.4rem; color: #FFFFFF; max-width: 26rem; }
 .hero-search { position: relative; z-index: 2; display: flex; background: #FFFFFF; border-radius: 999px; padding: 0.4rem; max-width: 33rem; box-shadow: 0 18px 40px -12px rgba(6, 40, 90, .5); }
 .hero-search:focus-within { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 .hero-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 1rem var(--font-body); padding: 0.7rem 1.2rem; color: #12324F; min-height: 48px; }
 .hero-search input::placeholder { color: #5B7389; opacity: 1; }
 .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); right: -9rem; top: -9rem; width: 30rem; height: 30rem; }
 .hero::after { right: -15rem; top: -15rem; width: 44rem; height: 44rem; border-color: rgba(255, 255, 255, .13); }
-.hero-owl { position: absolute; z-index: 1; right: 4rem; bottom: 4.6rem; width: 5.2rem; height: 6.3rem; filter: drop-shadow(0 12px 14px rgba(4, 30, 80, .3)); }
+.hero-owl { position: absolute; z-index: 1; right: 4rem; bottom: 2.6rem; width: 5.2rem; height: 6.3rem; filter: drop-shadow(0 12px 14px rgba(4, 30, 80, .3)); }
 
 /* Home: four ways in */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 3.2rem 0 1.2rem; }
@@ -139,10 +137,10 @@ main.page-wrap { padding-top: 2.2rem; }
 
 @media (max-width: 52rem) {
   .nav-list { gap: 1.1rem; }
-  .hero { padding: 2rem 1.4rem 4.6rem; border-radius: 1.6rem;
+  .hero { padding: 1.6rem 1.4rem 3.2rem; border-radius: 1.6rem;
     background: radial-gradient(22rem 14rem at 100% 0%, #22D3B4 0%, transparent 60%), linear-gradient(165deg, #0946B5 0%, #0A5CCB 55%, #0A74C2 100%); }
   .motto span { display: block; }
-  .hero-owl { right: 1.2rem; top: 1.3rem; bottom: auto; width: 3rem; height: 3.65rem; }
+  .hero-owl { right: 1.2rem; top: 1rem; bottom: auto; width: 3rem; height: 3.65rem; }
   .hero-search { flex-direction: column; border-radius: 1.4rem; }
   .hero-search .btn { width: 100%; }
   .section-head { margin-top: 2.4rem; }
