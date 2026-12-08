@@ -19,7 +19,8 @@ const pairs = [
   ["#4A626B", "#EAF6F8", "muted on aqua"], ["#4A626B", "#FFFFFF", "muted on card"], ["#4A626B", "#F2FBFA", "muted on drawer"],
   ["#1F7A6C", "#EAF6F8", "link on aqua"], ["#1F7A6C", "#FFFFFF", "link on card"],
   ["#1D6A8F", "#FFFFFF", "call number on card"], ["#FFFFFF", "#1F7A6C", "button text on sea green"],
-  ["#12384A", "#CFEAF4", "header text on sky"], ["#142D36", "#E9A44C", "ink on sunset"],
+  ["#FFFFFF", "#1D5A7A", "header text on deep blue"], ["#123E51", "#FFFFFF", "heading on card"], ["#123E51", "#EAF6F8", "heading on aqua"], ["#123E51", "#F2FBFA", "heading on drawer"],
+  ["#E6F2F6", "#123E51", "footer text"], ["#9FD8E8", "#123E51", "footer link"], ["#B9D3DC", "#123E51", "footer muted"], ["#142D36", "#E9A44C", "ink on sunset"],
   // Dark theme
   ["#E6EEF0", "#0C1A21", "dark text"], ["#E6EEF0", "#13262F", "dark text on card"], ["#E6EEF0", "#22404D", "dark text on drawer"],
   ["#A9BCC3", "#0C1A21", "dark muted"], ["#A9BCC3", "#13262F", "dark muted on card"],
