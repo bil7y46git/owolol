@@ -36,3 +36,9 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 - PHP API, database, backups and cron jobs (Phase 3).
 - Ads (see docs/decisions.md D-006).
 - Donation button: set `donateUrl` in `site/_data/site.js` to the provider's hosted checkout link (D-007).
+
+## Caching on staging
+- Pages (.html) are sent with `Cache-Control: no-cache`, so the SiteGround page cache and browsers fetch the new copy after each deploy (`site/.htaccess`).
+- CSS and JS links carry a content hash (`site.css?v=...`), so a changed file always gets a new URL.
+- After each upload the deploy clears the SiteGround cache and checks that staging serves the new build. The footer shows the build time, so you can compare it with the deploy time.
+- If the deploy log warns that staging is stale: in Site Tools, open Speed, then Caching, and flush the Dynamic Cache. If it is still stale, check SG_STAGING_PATH.

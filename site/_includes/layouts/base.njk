@@ -10,12 +10,12 @@
   <link rel="icon" href="/assets/img/owl.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ site.assetVersion.css }}">
   <script>
     // Theme choice is kept only in this browser. No tracking.
     try { var t = localStorage.getItem("sp-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v={{ site.assetVersion.js }}" defer></script>
 </head>
 <body class="zone-{{ zone or 'reading' }}">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>

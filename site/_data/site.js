@@ -1,3 +1,9 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+// Short content hash for an asset, added to its URL so browsers and caches fetch the new file after each change.
+const hashOf = (f) => createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 10);
+
 // SITE_ENV is "staging" unless the deploy sets it to "production".
 // Staging is never indexed by search engines.
 export default {
@@ -10,4 +16,5 @@ export default {
   // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),
+  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js") },
 };
