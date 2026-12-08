@@ -1,7 +1,7 @@
-# Owolol: rules for every session
+# owolol: rules for every session
 
 ## What this is
-Owolol is a free, community-improved wiki that turns the book Outwork, Outlearn, Outlast into a practical toolkit. The book is a snapshot in time; the wiki is where the toolkit lives and improves. The product is a gym for life skills: help people discover, learn, apply, reflect and share, not merely read. Each year the book is updated from approved wiki changes.
+owolol is a free, community-improved wiki that turns the book Outwork, Outlearn, Outlast into a practical toolkit. The book is a snapshot in time; the wiki is where the toolkit lives and improves. The product is a gym for life skills: help people discover, learn, apply, reflect and share, not merely read. Each year the book is updated from approved wiki changes.
 
 ## Hard constraints
 - Hosting: SiteGround StartUp shared hosting, its own account. PHP 8 and MySQL on the server. No Node.js, no long-running processes, no Docker on the server.
@@ -16,6 +16,8 @@ Owolol is a free, community-improved wiki that turns the book Outwork, Outlearn,
 - Content in Git is the permanent public record. Every approved change is a commit with attribution.
 
 ## Content rules
+- The name is owolol, always lowercase, even at the start of a sentence and in headings. Never use the site's old name.
+- Never say how the book or the wiki content was written, in page copy, templates, about pages, contributor guides or governance text. AI as a topic the book teaches is fine.
 - The book is the center. Sources, in order: the book; the teacher's own books and talks; peer-reviewed research; established quote-verification sources. Podcasts and blogs are pointers, not proof.
 - No personal stories from the book appear on the wiki. Tool pages use plain, general examples.
 - Wiki voice: practical, fact-based, plain, short sentences, second person. No humor in page copy. No flowery language.
@@ -35,6 +37,7 @@ Owolol is a free, community-improved wiki that turns the book Outwork, Outlearn,
 - CSRF protection on every form, rate limits on every public write, prepared statements for every query.
 
 ## Working style
+- The master build guide is docs/owolol - Instructions.md. Follow it.
 - Build in phases and stop for David's approval after each.
 - Log decisions in docs/decisions.md and keep docs/runbook.md current.
 - Ask before adding dependencies, services or costs.

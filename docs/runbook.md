@@ -1,6 +1,6 @@
 # Runbook
 
-How Owolol is built, deployed and handed over. Keep this current every phase.
+How owolol is built, deployed and handed over. Keep this current every phase.
 
 ## People
 - Owner: David Wells.
@@ -14,7 +14,7 @@ How Owolol is built, deployed and handed over. Keep this current every phase.
 Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, then rsync to the SiteGround staging folder. Pull requests build and check but do not deploy.
 
 ### One-time setup: SiteGround SSH key and GitHub secrets
-1. In SiteGround Site Tools for the Owolol site, open Devs > SSH Keys Manager. Create a new key named `github-deploy`. SiteGround requires a password on it; save that password as SG_SSH_PASSPHRASE. Note the host name, username and port (SiteGround uses port 18765).
+1. In SiteGround Site Tools for the owolol site, open Devs > SSH Keys Manager. Create a new key named `github-deploy`. SiteGround requires a password on it; save that password as SG_SSH_PASSPHRASE. Note the host name, username and port (SiteGround uses port 18765).
 2. Create the staging folder. Suggested: add the subdomain `staging.owolol.com` in Domain > Subdomains. Its folder is usually `www/staging.owolol.com/public_html`.
 3. In GitHub, open the repository's Settings > Environments, create an environment named `staging`, and add these secrets:
    - `SG_HOST`: the SSH host name from step 1

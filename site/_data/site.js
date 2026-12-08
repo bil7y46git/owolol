@@ -1,7 +1,7 @@
 // SITE_ENV is "staging" unless the deploy sets it to "production".
 // Staging is never indexed by search engines.
 export default {
-  name: "Owolol",
+  name: "owolol",
   tagline: "Outwork. Outlearn. Outlast.",
   env: process.env.SITE_ENV || "staging",
   // Ads and affiliate links were approved in principle on Dec 7, 2026.

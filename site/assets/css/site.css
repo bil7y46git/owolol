@@ -1,4 +1,4 @@
-/* Owolol look and feel: "Lagoon", chosen by David on Dec 8 2026 (D-011).
+/* owolol look and feel: "Lagoon", chosen by David on Dec 8 2026 (D-011).
    Bright page, vivid ocean gradient, rounded cards. Fonts are stored on this site, no outside font service.
    Every text/background pair is checked for WCAG AA by deploy/check-build.mjs. */
 @font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }

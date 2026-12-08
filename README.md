@@ -1,4 +1,4 @@
-# Owolol
+# owolol
 
 The free companion wiki to the book *Outwork, Outlearn, Outlast*.
 
