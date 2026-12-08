@@ -14,19 +14,19 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = [
-  // Light theme (Card Catalog, light ocean)
-  ["#16313A", "#EAF6F8", "ink on aqua"], ["#16313A", "#FFFFFF", "ink on card"], ["#16313A", "#F2FBFA", "ink on drawer"],
-  ["#4A626B", "#EAF6F8", "muted on aqua"], ["#4A626B", "#FFFFFF", "muted on card"], ["#4A626B", "#F2FBFA", "muted on drawer"],
-  ["#1F7A6C", "#EAF6F8", "link on aqua"], ["#1F7A6C", "#FFFFFF", "link on card"],
-  ["#1D6A8F", "#FFFFFF", "call number on card"], ["#FFFFFF", "#1F7A6C", "button text on sea green"],
-  ["#FFFFFF", "#1D5A7A", "header text on deep blue"], ["#123E51", "#FFFFFF", "heading on card"], ["#123E51", "#EAF6F8", "heading on aqua"], ["#123E51", "#F2FBFA", "heading on drawer"],
-  ["#E6F2F6", "#123E51", "footer text"], ["#9FD8E8", "#123E51", "footer link"], ["#B9D3DC", "#123E51", "footer muted"], ["#142D36", "#E9A44C", "ink on sunset"],
+  // Light theme (Lagoon, D-011)
+  ["#12324F", "#FFFFFF", "text on page"], ["#4D6680", "#FFFFFF", "muted on page"], ["#4D6680", "#F3F9FE", "muted on footer"], ["#4D6680", "#EAF4FF", "muted on top wash"],
+  ["#0A2540", "#FFFFFF", "heading on page"], ["#0A2540", "#E6F3FF", "heading on today's tool"], ["#12324F", "#EAF4FF", "nav text on top wash"],
+  ["#0B5ED7", "#FFFFFF", "link on page"], ["#0B5ED7", "#F3F9FE", "link on footer"], ["#FFFFFF", "#0B5ED7", "button text on blue"], ["#FFFFFF", "#0A2540", "button text on navy"],
+  ["#075E96", "#E6F3FF", "eyebrow on today's tool"], ["#075E96", "#DFF8F3", "eyebrow on today's tool, green end"],
+  ["#076FB0", "#FFFFFF", "card link 2"], ["#087A83", "#FFFFFF", "card link 3"], ["#0A7D5E", "#FFFFFF", "card link 4"],
+  ["#FFFFFF", "#0946B5", "hero text, gradient start"], ["#FFFFFF", "#0A5CCB", "hero text, gradient middle"], ["#FFFFFF", "#0A74C2", "hero text, gradient end of text column"],
+  ["#5B7389", "#FFFFFF", "search placeholder"], ["#3A2600", "#FFB53D", "ink on sun"],
   // Dark theme
-  ["#E6EEF0", "#0C1A21", "dark text"], ["#E6EEF0", "#13262F", "dark text on card"], ["#E6EEF0", "#22404D", "dark text on drawer"],
-  ["#A9BCC3", "#0C1A21", "dark muted"], ["#A9BCC3", "#13262F", "dark muted on card"],
-  ["#86CFCB", "#0C1A21", "dark link"], ["#86CFCB", "#13262F", "dark link on card"],
-  ["#8FC3E0", "#13262F", "dark call number"], ["#0C1A21", "#86CFCB", "dark button text"],
-  ["#E6EEF0", "#08141A", "dark header text"],
+  ["#E8F2FA", "#071A2E", "dark text"], ["#E8F2FA", "#0E2740", "dark text on card"], ["#E8F2FA", "#12304D", "dark text on today's tool"],
+  ["#A9C0D3", "#071A2E", "dark muted"], ["#A9C0D3", "#0E2740", "dark muted on card"], ["#A9C0D3", "#0A2138", "dark muted on footer"],
+  ["#7CC4FF", "#071A2E", "dark link"], ["#7CC4FF", "#0E2740", "dark link on card"], ["#7CC4FF", "#12304D", "dark eyebrow on today's tool"], ["#7CC4FF", "#0A2138", "dark link on footer"],
+  ["#06223D", "#7CC4FF", "dark button text"], ["#5FD4F5", "#0E2740", "dark card link 2"], ["#4FDCD6", "#0E2740", "dark card link 3"], ["#4FE0B4", "#0E2740", "dark card link 4"],
 ];
 for (const [fg, bg, name] of pairs) {
   const r = ratio(fg, bg);

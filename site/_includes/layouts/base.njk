@@ -7,6 +7,9 @@
   <meta name="description" content="{{ description or 'Free tools for a successful and happy life.' }}">
   {% if site.env != "production" %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/img/owl.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script>
     // Theme choice is kept only in this browser. No tracking.
@@ -16,11 +19,17 @@
 </head>
 <body class="zone-{{ zone or 'reading' }}">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-    <symbol id="owl" viewBox="0 0 400 500">
-      <path d="M45 30 L135 100 H265 L355 30 Q385 200 355 330 Q330 470 200 470 Q70 470 45 330 Q15 200 45 30 Z" fill="var(--owl)" stroke="var(--owl)" stroke-width="16" stroke-linejoin="round"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="182" r="52" stroke="var(--owl-face)" stroke-width="24"/><circle cx="260" cy="182" r="52" stroke="var(--owl-face)" stroke-width="24"/><path d="M178 257 L189 280 L200 264 L211 280 L222 257" stroke="#E9A44C" stroke-width="15"/></g>
-      <g fill="none" stroke="var(--owl-face)" stroke-width="24" stroke-linecap="round"><path d="M112 310 Q85 380 125 440"/><circle cx="200" cy="385" r="50"/><path d="M288 310 Q315 380 275 440"/></g>
-      <path d="M150 470 v22 M170 470 v22 M230 470 v22 M250 470 v22" stroke="#E9A44C" stroke-width="12" stroke-linecap="round"/>
+    <linearGradient id="owl-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C6BE0"/><stop offset="1" stop-color="#0B3A8F"/></linearGradient>
+    <linearGradient id="owl-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BD9C2"/><stop offset="1" stop-color="#17A9C9"/></linearGradient>
+    <symbol id="owl" viewBox="0 0 200 200">
+      <path d="M34 24 C54 44 76 52 100 52 C124 52 146 44 166 24 C174 54 178 84 176 112 C173 158 142 188 100 188 C58 188 27 158 24 112 C22 84 26 54 34 24Z" fill="url(#owl-body)"/>
+      <path d="M100 188 C72 188 54 172 54 150 C54 134 72 126 100 126 C128 126 146 134 146 150 C146 172 128 188 100 188Z" fill="url(#owl-belly)"/>
+      <circle cx="69" cy="98" r="28" fill="#fff"/><circle cx="131" cy="98" r="28" fill="#fff"/>
+      <circle cx="69" cy="98" r="17" fill="none" stroke="#17B5C9" stroke-width="5"/><circle cx="131" cy="98" r="17" fill="none" stroke="#17B5C9" stroke-width="5"/>
+      <circle cx="69" cy="98" r="10" fill="#0A2540"/><circle cx="131" cy="98" r="10" fill="#0A2540"/>
+      <circle cx="72.500" cy="94.500" r="3" fill="#fff"/><circle cx="134.500" cy="94.500" r="3" fill="#fff"/>
+      <path fill="#0A2540" d="M34 24 C54 44 76 52 100 52 C124 52 146 44 166 24 C168.500 34 170.500 44 172 54 C146 58 118 62 100 78 C82 62 54 58 28 54 C29.500 44 31.500 34 34 24Z"/>
+      <path d="M92 106 Q100 102 108 106 L101.600 122 Q100 124.500 98.400 122Z" fill="#FFB53D"/>
     </symbol></defs></svg>
   <a class="skip-link" href="#main">Skip to content</a>
   {% if site.env != "production" %}<div class="env-banner" role="note">Staging site. SAMPLE content only. Not public.</div>{% endif %}

@@ -4,29 +4,45 @@ zone: retro
 description: What do you want to get better at today? Free tools for a successful and happy life.
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="plate"><svg class="hero-owl" aria-hidden="true" focusable="false"><use href="#owl"/></svg></div>
   <div>
-    <p class="call">OWO 001 · Outwork. Outlearn. Outlast.</p>
+    <p class="welcome">Welcome to Owolol</p>
     <h1 id="hero-title">What do you want to get better at today?</h1>
+    <p class="lede">Free tools for a successful and happy life. Outwork. Outlearn. Outlast.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
       <label for="q" class="visually-hidden">What are you struggling with?</label>
       <input id="q" name="q" type="search" placeholder="I'm struggling with..." autocomplete="off">
-      <button type="submit" class="btn btn-primary">Find my tools</button>
+      <button type="submit" class="btn btn-dark">Find my tools</button>
     </form>
   </div>
+  <div class="owl-stage" aria-hidden="true">
+    <svg class="hero-owl" focusable="false"><use href="#owl"/></svg>
+    <span class="chip chip-1">Outwork</span>
+    <span class="chip chip-2">Outlearn</span>
+    <span class="chip chip-3">Outlast</span>
+  </div>
+  <svg class="hero-waves" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="w1" d="M0 80 C200 20 380 130 600 80 C820 30 1000 120 1200 60 V160 H0Z"/>
+    <path class="w2" d="M0 110 C220 60 420 150 640 105 C860 60 1020 140 1200 100 V160 H0Z"/>
+    <path class="w3" d="M0 140 C240 105 440 165 660 135 C880 105 1040 160 1200 132 V160 H0Z"/>
+  </svg>
 </section>
 
-<h2 class="visually-hidden">Four ways in</h2>
-<ul class="drawers">
-  <li><a href="/problems/"><span class="label">A to F · Problems</span><strong>Solve a problem</strong><span class="sub">Find the right tool</span><span class="pull" aria-hidden="true"></span></a></li>
-  <li><a href="/five-o/"><span class="label">G to L · Five-O</span><strong>Train your brain</strong><span class="sub">Play today's Five-O</span><span class="pull" aria-hidden="true"></span></a></li>
-  <li><a href="/toolbox/"><span class="label">M to R · Tools</span><strong>Build your toolbox</strong><span class="sub">Learn. Try. Practice.</span><span class="pull" aria-hidden="true"></span></a></li>
-  <li><a href="/explore/"><span class="label">S to Z · Ideas</span><strong>Explore and learn</strong><span class="sub">Ideas, chapters and teachers</span><span class="pull" aria-hidden="true"></span></a></li>
+<div class="section-head">
+  <h2>Four ways in</h2>
+  <p>Pick the one that fits today.</p>
+</div>
+<ul class="ways">
+  <li><a class="way-1" href="/problems/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.900M14.500 14.500l3.900 3.900M18.400 5.600l-3.900 3.900M9.500 14.500l-3.900 3.900"/></svg></span><strong>Solve a problem</strong><span class="sub">Find the right tool</span><span class="go">Start here</span></a></li>
+  <li><a class="way-2" href="/five-o/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2L4.500 13.500H11L10 22l8.500-11.500H12.500z"/></svg></span><strong>Train your brain</strong><span class="sub">Play today's Five-O</span><span class="go">Play</span></a></li>
+  <li><a class="way-3" href="/toolbox/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.500"/><path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18M10.500 13v2h3v-2"/></svg></span><strong>Build your toolbox</strong><span class="sub">Learn. Try. Practice.</span><span class="go">Open</span></a></li>
+  <li><a class="way-4" href="/explore/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></span><strong>Explore and learn</strong><span class="sub">Ideas, chapters and teachers</span><span class="go">Explore</span></a></li>
 </ul>
 
 <section class="today-tool" aria-labelledby="today-label">
-  <span class="call" id="today-label">TODAY'S TOOL</span><span class="sample-tag">SAMPLE</span>
-  <p class="today-title">Sample tool name</p><a href="/explore/">Open the tool</a>
+  <span class="today-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/><circle cx="12" cy="12" r="4"/></svg></span>
+  <div><span class="eyebrow" id="today-label">Today's tool</span><span class="sample-tag">SAMPLE</span>
+  <p class="today-title">Sample tool name</p></div>
+  <a class="btn btn-primary" href="/explore/">Open the tool</a>
 </section>
 
 {% include "ad-slot.njk" %}
