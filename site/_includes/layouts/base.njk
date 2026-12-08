@@ -15,13 +15,20 @@
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body class="zone-{{ zone or 'reading' }}">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <symbol id="owl" viewBox="0 0 400 500">
+      <path d="M45 30 L135 100 H265 L355 30 Q385 200 355 330 Q330 470 200 470 Q70 470 45 330 Q15 200 45 30 Z" fill="var(--owl)" stroke="var(--owl)" stroke-width="16" stroke-linejoin="round"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="182" r="52" stroke="var(--owl-face)" stroke-width="24"/><circle cx="260" cy="182" r="52" stroke="var(--owl-face)" stroke-width="24"/><path d="M178 257 L189 280 L200 264 L211 280 L222 257" stroke="#E9A44C" stroke-width="15"/></g>
+      <g fill="none" stroke="var(--owl-face)" stroke-width="24" stroke-linecap="round"><path d="M112 310 Q85 380 125 440"/><circle cx="200" cy="385" r="50"/><path d="M288 310 Q315 380 275 440"/></g>
+      <path d="M150 470 v22 M170 470 v22 M230 470 v22 M250 470 v22" stroke="#E9A44C" stroke-width="12" stroke-linecap="round"/>
+    </symbol></defs></svg>
   <a class="skip-link" href="#main">Skip to content</a>
   {% if site.env != "production" %}<div class="env-banner" role="note">Staging site. SAMPLE content only. Not public.</div>{% endif %}
   <header class="site-header">
     <div class="wrap header-row">
       <a class="logo" href="/" aria-label="Owolol home">
-        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M7 9l6 5h14l6-5v19a13 13 0 0 1-26 0z" fill="var(--pacific)"/><circle cx="13.5" cy="21" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="26.5" cy="21" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><path d="M15.5 29.5l2.2 2.5 2.3-2.5 2.3 2.5 2.2-2.5" stroke="var(--sunset)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="logo-text">OWOLOL</span>
+        <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#owl"/></svg>
+        <span class="logo-text">Owolol</span>
       </a>
       <nav aria-label="Main">
         <ul class="nav-list">
@@ -33,7 +40,7 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap{% if zone != 'retro' %} page-wrap{% endif %}">
     {{ content | safe }}
   </main>
   <footer class="site-footer">

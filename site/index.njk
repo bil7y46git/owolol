@@ -4,27 +4,27 @@ zone: retro
 description: What do you want to get better at today? Free tools for a successful and happy life.
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <p class="eyebrow">Outwork. Outlearn. Outlast.</p>
+  <svg class="hero-owl" aria-hidden="true" focusable="false"><use href="#owl"/></svg>
+  <p class="kicker">Outwork · Outlearn · Outlast</p>
   <h1 id="hero-title">What do you want to get better at today?</h1>
   <form class="hero-search" action="/search/" method="get" role="search">
     <label for="q" class="visually-hidden">What are you struggling with?</label>
     <input id="q" name="q" type="search" placeholder="I'm struggling with..." autocomplete="off">
     <button type="submit" class="btn btn-primary">Find my tools</button>
   </form>
-  <svg class="hero-art" viewBox="0 0 400 200" aria-hidden="true" focusable="false"><circle cx="300" cy="60" r="34" fill="var(--sunset)"/><path d="M0 200V150c60-50 120-50 170-20s110 20 230-80v150z" fill="var(--seafoam)"/></svg>
 </section>
 
-<ul class="entry-grid">
-  <li class="entry entry-teal"><a href="/problems/"><strong>Solve a problem</strong><span>Find the right tool</span></a></li>
-  <li class="entry entry-coral"><a href="/five-o/"><strong>Train your brain</strong><span>Play today's Five-O</span></a></li>
-  <li class="entry entry-teal"><a href="/toolbox/"><strong>Build your toolbox</strong><span>Learn. Try. Practice.</span></a></li>
-  <li class="entry entry-coral"><a href="/explore/"><strong>Explore and learn</strong><span>Ideas, chapters and teachers</span></a></li>
+<h2 class="section-label">Four ways in</h2>
+<ul class="shelf">
+  <li><a class="spine-1" href="/problems/"><span class="no">I</span><strong>Solve a problem</strong><span class="sub">Find the right tool</span></a></li>
+  <li><a class="spine-2" href="/five-o/"><span class="no">II</span><strong>Train your brain</strong><span class="sub">Play today's Five-O</span></a></li>
+  <li><a class="spine-3" href="/toolbox/"><span class="no">III</span><strong>Build your toolbox</strong><span class="sub">Learn. Try. Practice.</span></a></li>
+  <li><a class="spine-4" href="/explore/"><span class="no">IV</span><strong>Explore and learn</strong><span class="sub">Ideas, chapters and teachers</span></a></li>
 </ul>
 
-<section class="today-tool">
-  <p class="eyebrow">Today's tool <span class="sample-tag">SAMPLE</span></p>
-  <p class="today-title">Sample tool name</p>
-  <a href="/explore/">Explore</a>
+<section class="today-tool" aria-labelledby="today-label">
+  <div><p class="kicker" id="today-label">Today's tool</p><span class="sample-tag">SAMPLE</span></div>
+  <div><p class="today-title">Sample tool name</p><a href="/explore/">Open the tool</a></div>
 </section>
 
 {% include "ad-slot.njk" %}

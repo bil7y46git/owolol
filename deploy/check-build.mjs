@@ -14,13 +14,17 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = [
-  ["#142D36", "#F5EFE2", "ink on sand"], ["#142D36", "#FFFFFF", "ink on white"],
-  ["#4A5F66", "#FFFFFF", "muted on white"], ["#4A5F66", "#F5EFE2", "muted on sand"],
-  ["#FFFFFF", "#123E51", "white on pacific"], ["#B9DCD9", "#123E51", "eyebrow on pacific"],
-  ["#FFFFFF", "#B84E2F", "white on coral button"], ["#146A6E", "#FFFFFF", "link on white"],
-  ["#146A6E", "#F5EFE2", "link on sand"], ["#146A6E", "#E3F0ED", "link on seafoam tint"],
-  ["#142D36", "#E9A44C", "ink on sunset"], ["#EEF3F2", "#0D1F27", "dark text"],
-  ["#B5C6C9", "#15303B", "dark muted"], ["#7FD3D1", "#15303B", "dark link"],
+  // Light theme (Reading Room)
+  ["#1F2A2E", "#F7F1E3", "ink on paper"], ["#1F2A2E", "#FFFDF7", "ink on card"],
+  ["#55606A", "#F7F1E3", "muted on paper"], ["#55606A", "#FFFDF7", "muted on card"],
+  ["#1E4D45", "#F7F1E3", "link on paper"], ["#1E4D45", "#FFFDF7", "link on card"],
+  ["#7A2E2A", "#F7F1E3", "kicker on paper"], ["#FFFFFF", "#1E4D45", "button text on green"],
+  ["#142D36", "#E9A44C", "ink on sunset"],
+  // Dark theme
+  ["#EFE8D8", "#141C1B", "dark text"], ["#EFE8D8", "#1C2624", "dark text on card"],
+  ["#B8B1A3", "#141C1B", "dark muted"], ["#B8B1A3", "#1C2624", "dark muted on card"],
+  ["#9AD0BE", "#141C1B", "dark link"], ["#9AD0BE", "#1C2624", "dark link on card"],
+  ["#E8A497", "#141C1B", "dark kicker"], ["#141C1B", "#9AD0BE", "dark button text"],
 ];
 for (const [fg, bg, name] of pairs) {
   const r = ratio(fg, bg);
