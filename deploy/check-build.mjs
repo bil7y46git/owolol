@@ -14,12 +14,12 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = [
-  // Light theme (Card Catalog, ocean)
-  ["#16242B", "#E6ECEE", "ink on mist"], ["#16242B", "#F8FAFA", "ink on card"], ["#16242B", "#D7E2E5", "ink on drawer"],
-  ["#4B5B63", "#E6ECEE", "muted on mist"], ["#4B5B63", "#F8FAFA", "muted on card"],
-  ["#136B6E", "#E6ECEE", "link on mist"], ["#136B6E", "#F8FAFA", "link on card"],
-  ["#1D5A7A", "#F8FAFA", "call number on card"], ["#FFFFFF", "#136B6E", "button text on teal"],
-  ["#E6EEF0", "#0F2E3D", "header text on navy"], ["#142D36", "#E9A44C", "ink on sunset"],
+  // Light theme (Card Catalog, light ocean)
+  ["#16313A", "#EAF6F8", "ink on aqua"], ["#16313A", "#FFFFFF", "ink on card"], ["#16313A", "#F2FBFA", "ink on drawer"],
+  ["#4A626B", "#EAF6F8", "muted on aqua"], ["#4A626B", "#FFFFFF", "muted on card"], ["#4A626B", "#F2FBFA", "muted on drawer"],
+  ["#1F7A6C", "#EAF6F8", "link on aqua"], ["#1F7A6C", "#FFFFFF", "link on card"],
+  ["#1D6A8F", "#FFFFFF", "call number on card"], ["#FFFFFF", "#1F7A6C", "button text on sea green"],
+  ["#12384A", "#CFEAF4", "header text on sky"], ["#142D36", "#E9A44C", "ink on sunset"],
   // Dark theme
   ["#E6EEF0", "#0C1A21", "dark text"], ["#E6EEF0", "#13262F", "dark text on card"], ["#E6EEF0", "#22404D", "dark text on drawer"],
   ["#A9BCC3", "#0C1A21", "dark muted"], ["#A9BCC3", "#13262F", "dark muted on card"],

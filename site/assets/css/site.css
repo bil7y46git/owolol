@@ -1,19 +1,19 @@
 /* Owolol look and feel: "Card Catalog" in ocean colors, chosen by David on Dec 8 2026 (D-010).
    Every text/background pair is checked for WCAG AA by deploy/check-build.mjs. */
 :root {
-  --mist: #E6ECEE;       /* page background, sea-fog grey */
-  --card: #F8FAFA;       /* index cards and inputs */
-  --ink: #16242B;
-  --muted: #4B5B63;
-  --navy: #0F2E3D;       /* header, deep water */
-  --teal: #136B6E;       /* links, buttons */
-  --ocean: #1D5A7A;      /* call numbers */
-  --slate: #3E5560;      /* catalog cabinet */
-  --drawer: #D7E2E5;     /* drawer fronts */
-  --pull: #2B4450;
+  --mist: #EAF6F8;       /* page background, pale aqua */
+  --card: #FFFFFF;       /* index cards and inputs */
+  --ink: #16313A;
+  --muted: #4A626B;
+  --sky: #CFEAF4;        /* header, light sky blue */
+  --teal: #1F7A6C;       /* sea green: links, buttons */
+  --ocean: #1D6A8F;      /* call numbers */
+  --slate: #8FD0C3;      /* catalog cabinet, sea green */
+  --drawer: #F2FBFA;     /* drawer fronts */
+  --pull: #1F7A6C;
   --sunset: #E9A44C;     /* staging banner, SAMPLE tag, owl beak */
-  --rule: #C9D5D9;
-  --ruled: #DDE7EC;      /* index card lines */
+  --rule: #BFDDE4;
+  --ruled: #E3F2F6;      /* index card lines */
   --margin: #8CC3C0;     /* index card margin line */
   --bg: var(--mist);
   --surface: var(--card);
@@ -22,19 +22,22 @@
   --kicker: var(--ocean);
   --btn-bg: var(--teal);
   --btn-text: #FFFFFF;
-  --header-bg: var(--navy);
-  --header-text: #E6EEF0;
-  --owl: #0F2E3D;
-  --owl-face: #F8FAFA;
+  --header-bg: var(--sky);
+  --header-text: #12384A;
+  --header-owl: #1D6A8F;
+  --header-owl-face: #FFFFFF;
+  --toggle-border: #8AB8C8;
+  --owl: #12384A;
+  --owl-face: #FFFFFF;
   --font-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Palatino Linotype", Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-label: "Courier New", Courier, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0C1A21; --surface: #13262F; --text: #E6EEF0; --muted: #A9BCC3; --rule: #2A4350; --ruled: #1B3340; --margin: #2E6B6E; --link: #86CFCB; --kicker: #8FC3E0; --btn-bg: #86CFCB; --btn-text: #0C1A21; --header-bg: #08141A; --slate: #1C3440; --drawer: #22404D; --pull: #86CFCB; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #0C1A21; --surface: #13262F; --text: #E6EEF0; --muted: #A9BCC3; --rule: #2A4350; --ruled: #1B3340; --margin: #2E6B6E; --link: #86CFCB; --kicker: #8FC3E0; --btn-bg: #86CFCB; --btn-text: #0C1A21; --header-bg: #08141A; --header-text: #E6EEF0; --header-owl: #E6EEF0; --header-owl-face: #08141A; --toggle-border: #5C7783; --slate: #1C3440; --drawer: #22404D; --pull: #86CFCB; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #0C1A21; --surface: #13262F; --text: #E6EEF0; --muted: #A9BCC3; --rule: #2A4350; --ruled: #1B3340; --margin: #2E6B6E; --link: #86CFCB; --kicker: #8FC3E0; --btn-bg: #86CFCB; --btn-text: #0C1A21; --header-bg: #08141A; --slate: #1C3440; --drawer: #22404D; --pull: #86CFCB; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #0C1A21; --surface: #13262F; --text: #E6EEF0; --muted: #A9BCC3; --rule: #2A4350; --ruled: #1B3340; --margin: #2E6B6E; --link: #86CFCB; --kicker: #8FC3E0; --btn-bg: #86CFCB; --btn-text: #0C1A21; --header-bg: #08141A; --header-text: #E6EEF0; --header-owl: #E6EEF0; --header-owl-face: #08141A; --toggle-border: #5C7783; --slate: #1C3440; --drawer: #22404D; --pull: #86CFCB; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 112.5%; } /* 18px base for older eyes */
@@ -52,7 +55,7 @@ h2 { font-weight: 600; font-size: 1.5rem; }
 .env-banner { background: var(--sunset); color: #142D36; text-align: center; font: 700 0.8rem var(--font-sans); padding: 0.35rem; }
 
 /* Header */
-.site-header { background: var(--header-bg); color: var(--header-text); --owl: #E6EEF0; --owl-face: #0F2E3D; }
+.site-header { background: var(--header-bg); color: var(--header-text); border-bottom: 1px solid var(--rule); --owl: var(--header-owl); --owl-face: var(--header-owl-face); }
 .header-row { padding-top: 0.5rem; padding-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.2rem; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--header-text); }
 .logo-mark { width: 2rem; height: 2.5rem; }
@@ -60,7 +63,7 @@ h2 { font-weight: 600; font-size: 1.5rem; }
 .nav-list { display: flex; gap: 1.3rem; list-style: none; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
 .nav-list a { font: 500 0.9rem var(--font-sans); color: var(--header-text); text-decoration: none; }
 .nav-list a:hover { text-decoration: underline; }
-.theme-toggle { font: 500 0.85rem var(--font-sans); background: none; border: 1px solid #5C7783; color: var(--header-text); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; min-height: 2.2rem; }
+.theme-toggle { font: 500 0.85rem var(--font-sans); background: none; border: 1px solid var(--toggle-border); color: var(--header-text); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; min-height: 2.2rem; }
 
 main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
 .kicker, .eyebrow { font: 600 0.78rem var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--kicker); margin: 0; }
@@ -71,7 +74,7 @@ main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
 .hero { display: grid; grid-template-columns: auto 1fr; gap: 2.2rem; align-items: center; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 2px 0 var(--rule); padding: 2.2rem 2.4rem; background-image: repeating-linear-gradient(transparent 0 1.95rem, var(--ruled) 1.95rem 2rem); position: relative; margin-top: 0.5rem; }
 .hero::before { content: ""; position: absolute; left: 5.5rem; top: 0; bottom: 0; width: 2px; background: var(--margin); }
 .hero > div { min-width: 0; }
-.plate { background: linear-gradient(#7FBDB8, #2E7F86); padding: 1rem; border-radius: 6px; box-shadow: inset 0 0 0 2px #1F5F66; position: relative; z-index: 1; --owl: #0F2E3D; --owl-face: #F8FAFA; }
+.plate { background: linear-gradient(#BFE6F2, #7CCBB8); padding: 1rem; border-radius: 6px; box-shadow: inset 0 0 0 2px #5FB3A1; position: relative; z-index: 1; --owl: #1D6A8F; --owl-face: #FFFFFF; }
 .hero-owl { width: 5rem; height: 6.25rem; display: block; }
 .call { font: 0.85rem var(--font-label); color: var(--kicker); margin: 0; }
 .hero h1 { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.1; margin: 0.3rem 0 1.2rem; max-width: 17ch; }
@@ -83,7 +86,7 @@ main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
 .drawers { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; background: var(--slate); padding: 1rem; border-radius: 6px; }
 .drawers a { display: block; height: 100%; background: var(--drawer); border-radius: 4px; padding: 1rem; text-decoration: none; color: var(--text); text-align: center; box-shadow: inset 0 -4px 0 var(--rule); }
 .drawers a:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
-.label { display: block; background: var(--surface); border: 2px solid #6E8A94; font: 0.75rem var(--font-label); padding: 0.2rem; margin: 0 auto 0.6rem; max-width: 9rem; color: var(--muted); }
+.label { display: block; background: var(--surface); border: 2px solid #7CB8C9; font: 0.75rem var(--font-label); padding: 0.2rem; margin: 0 auto 0.6rem; max-width: 9rem; color: var(--muted); }
 .drawers strong { display: block; font: 700 1.15rem var(--font-serif); }
 .drawers .sub { font: 0.95rem var(--font-sans); }
 .drawers .pull { display: block; width: 2.6rem; height: 0.55rem; border-radius: 0 0 1rem 1rem; background: var(--pull); margin: 0.7rem auto 0; }
