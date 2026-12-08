@@ -66,10 +66,16 @@ jobs:
         env:
           SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
           SG_KNOWN_HOSTS: ${{ secrets.SG_KNOWN_HOSTS }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          # SiteGround requires a passphrase on its keys. Remove it on this
+          # short-lived runner so rsync can use the key without prompting.
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -q -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key
+          fi
           if [ -n "$SG_KNOWN_HOSTS" ]; then
             printf '%s\n' "$SG_KNOWN_HOSTS" > ~/.ssh/known_hosts
           else
