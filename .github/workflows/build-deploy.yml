@@ -125,14 +125,13 @@ jobs:
           rsync -rlvz --delete --checksum \
             -e "ssh -p ${SG_PORT:-18765} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             _site/ "${SG_USER}@${SG_HOST}:${SG_STAGING_PATH%/}/"
-      - name: Clear the SiteGround cache and check staging is live
+      - name: Check staging serves this build
         if: steps.secrets.outputs.ready == 'true'
         env:
           STAGING_URL: https://staging.owolol.com
         run: |
-          ssh -p "${SG_PORT:-18765}" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${SG_USER}@${SG_HOST}" \
-            "for u in 'http://127.0.0.1/(.*)' 'http://127.0.0.1/' 'https://127.0.0.1/(.*)'; do curl -sk -o /dev/null -w \"purge \$u: %{http_code}\n\" -X PURGE -H 'Host: staging.owolol.com' \"\$u\"; done; curl -s -o /dev/null -w 'purge public URL: %{http_code}\n' -X PURGE '${STAGING_URL}/(.*)'" || echo "Purge on server did not run."
-          curl -s -o /dev/null -w "purge from runner: %{http_code}\n" -X PURGE "${STAGING_URL}/(.*)" || true
+          # SiteGround refuses cache purge requests from here (403), so a stuck page has to be
+          # flushed once in Site Tools. Pages now send no-cache, so new copies are not cached.
           want="$(grep -o 'Build 20[0-9TZ:.-]*' _site/index.html | head -1)"
           echo "Built: $want"
           for i in 1 2 3 4 5 6; do

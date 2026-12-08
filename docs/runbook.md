@@ -40,5 +40,5 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 ## Caching on staging
 - Pages (.html) are sent with `Cache-Control: no-cache`, so the SiteGround page cache and browsers fetch the new copy after each deploy (`site/.htaccess`).
 - CSS and JS links carry a content hash (`site.css?v=...`), so a changed file always gets a new URL.
-- After each upload the deploy clears the SiteGround cache and checks that staging serves the new build. The footer shows the build time, so you can compare it with the deploy time.
+- After each upload the deploy checks that staging serves the new build. SiteGround refuses purge requests from the deploy, so it cannot clear the cache itself. The footer shows the build time, so you can compare it with the deploy time.
 - If the deploy log warns that staging is stale: in Site Tools, open Speed, then Caching, and flush the Dynamic Cache. If it is still stale, check SG_STAGING_PATH.
