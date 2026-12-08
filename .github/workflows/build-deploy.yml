@@ -131,7 +131,7 @@ jobs:
           STAGING_URL: https://staging.owolol.com
         run: |
           ssh -p "${SG_PORT:-18765}" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${SG_USER}@${SG_HOST}" \
-            "curl -s -o /dev/null -w 'purge on server: %{http_code}\n' -X PURGE '${STAGING_URL}/(.*)'" || echo "Purge on server did not run."
+            "for u in 'http://127.0.0.1/(.*)' 'http://127.0.0.1/' 'https://127.0.0.1/(.*)'; do curl -sk -o /dev/null -w \"purge \$u: %{http_code}\n\" -X PURGE -H 'Host: staging.owolol.com' \"\$u\"; done; curl -s -o /dev/null -w 'purge public URL: %{http_code}\n' -X PURGE '${STAGING_URL}/(.*)'" || echo "Purge on server did not run."
           curl -s -o /dev/null -w "purge from runner: %{http_code}\n" -X PURGE "${STAGING_URL}/(.*)" || true
           want="$(grep -o 'Build 20[0-9TZ:.-]*' _site/index.html | head -1)"
           echo "Built: $want"
