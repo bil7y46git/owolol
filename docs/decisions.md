@@ -77,3 +77,6 @@ Ads show only in boxes the site places, each labeled "Advertisement". Google's A
 - Quotes from the author's father: credited "Steve Wells", with no mention that he is the author's father.
 - About page shop name: Redwood Water Sports.
 - How the book or the wiki was written is not mentioned on the wiki (see D-013).
+
+## D-016. Owl mark: "Shield" icon (Dec 12, 2026, David)
+David dropped the cartoon tawny owl from D-011 and asked for an icon. The letters of the name draw the owl: the two O's are the eyes, the w is the beak, and the l, o, l are two wings around a belly. From three mockups (1 Shield, 2 Letters only, 3 App tile; files in the project's branding/icon-owl folder) he picked Shield: white letter strokes on an ocean-blue owl body with ear tufts. The artwork lives in the base layout as two SVG groups, the blue one for the header logo and a white one for the home page panel, plus `site/assets/img/owl.svg` for the browser tab icon. This replaces the owl in D-011.

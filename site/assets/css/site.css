@@ -55,7 +55,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 /* Header */
 .header-row { padding-top: 0.55rem; padding-bottom: 0.55rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--heading); font: 800 1.5rem var(--font-head); letter-spacing: -0.02em; }
-.logo-mark { width: 2.4rem; height: 2.35rem; }
+.logo-mark { width: 2.2rem; height: 2.44rem; }
 .nav-list { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
 .nav-list a { font: 500 0.92rem var(--font-body); color: var(--text); text-decoration: none; padding: 0.4rem 0; }
 .nav-list a:hover { color: var(--link); }
@@ -88,7 +88,7 @@ main.page-wrap { padding-top: 2.2rem; }
 .hero-search input::placeholder { color: #5B7389; opacity: 1; }
 .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); right: -9rem; top: -9rem; width: 30rem; height: 30rem; }
 .hero::after { right: -15rem; top: -15rem; width: 44rem; height: 44rem; border-color: rgba(255, 255, 255, .13); }
-.hero-owl { position: absolute; z-index: 1; right: 4rem; bottom: 2.6rem; width: 5.2rem; height: 6.3rem; filter: drop-shadow(0 12px 14px rgba(4, 30, 80, .3)); }
+.hero-owl { position: absolute; z-index: 1; right: 4rem; bottom: 2.6rem; width: 5rem; height: 5.55rem; filter: drop-shadow(0 12px 14px rgba(4, 30, 80, .3)); }
 
 /* Home: four ways in */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 3.2rem 0 1.2rem; }
@@ -140,7 +140,7 @@ main.page-wrap { padding-top: 2.2rem; }
   .hero { padding: 1.6rem 1.4rem 3.2rem; border-radius: 1.6rem;
     background: radial-gradient(22rem 14rem at 100% 0%, #22D3B4 0%, transparent 60%), linear-gradient(165deg, #0946B5 0%, #0A5CCB 55%, #0A74C2 100%); }
   .motto span { display: block; }
-  .hero-owl { right: 1.2rem; top: 1rem; bottom: auto; width: 3rem; height: 3.65rem; }
+  .hero-owl { right: 1.2rem; top: 1rem; bottom: auto; width: 2.9rem; height: 3.2rem; }
   .hero-search { flex-direction: column; border-radius: 1.4rem; }
   .hero-search .btn { width: 100%; }
   .section-head { margin-top: 2.4rem; }
