@@ -11,8 +11,10 @@ export default function (eleventyConfig) {
   const MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
   const italics = (s) => String(s ?? "").replace(MATH, (m, idiom) => (idiom ? m : `<i>${m}</i>`));
   eleventyConfig.addFilter("math", italics);
-  // Address of a book drawing, with a short hash so browsers fetch the new file when a drawing changes.
-  eleventyConfig.addFilter("drawing", (name) => `/assets/img/book/${name}.webp?v=${createHash("sha1").update(readFileSync(`site/assets/img/book/${name}.webp`)).digest("hex").slice(0, 10)}`);
+  // Address of a book drawing or a badge picture, with a short hash so browsers fetch the new file when it changes.
+  const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
+  eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
+  eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
   // Finds a tool by its slug or its name.
   eleventyConfig.addFilter("toolBy", (tools, key) => {
     const tool = tools.find((t) => t.slug === key || t.name.toLowerCase() === String(key).toLowerCase());

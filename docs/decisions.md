@@ -117,3 +117,4 @@ David decided all 18 ideas and asked for one build. He likes the site simple.
 - GREEAATT is the book's short version, with credit to Rick Segel and Matthew Hudson. The full version waits for their permission.
 - The free pieces show their sections. The text goes in with the final manuscript.
 - Search runs in the browser over `/search.json`. Nothing typed is sent anywhere. No new dependencies.
+- David asked for the forward roll drawing and The Unlearner badge in the Japanese style (Dec 24). The windsurfer now matches the wing foiler, with Mount Fuji behind.
