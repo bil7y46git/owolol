@@ -49,6 +49,7 @@ export default function (eleventyConfig) {
       return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
     })),
   }));
+  eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));
   // JSON that is safe inside a script tag.
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 

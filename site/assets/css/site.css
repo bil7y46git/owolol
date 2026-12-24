@@ -82,7 +82,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* Home: four ways in */
-.ways-in { padding-top: 3.4rem; padding-bottom: 3.6rem; }
+.ways-in { padding-top: 3.4rem; padding-bottom: 2.4rem; }
 .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.4rem; border-top: 2px solid var(--text); }
 .ways li + li { border-left: 1px solid var(--line); }
 .ways a { display: block; height: 100%; padding: 1.2rem 1.2rem 1.4rem; color: var(--text); text-decoration: none; }
@@ -199,7 +199,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .page-top h1, .page-top p { max-width: none; }
 }
 /* Too narrow for one row: the menu drops below, and the fisherman stands on the line above it. */
-@media (max-width: 54rem) {
+@media (max-width: 64rem) {
   .header-row { position: relative; flex-wrap: wrap; gap: 0 1rem; }
   .header-row nav { width: 100%; border-top: 1px solid var(--line); }
   .nav-list { justify-content: space-between; flex-wrap: nowrap; }
@@ -216,7 +216,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cover-line { font-size: 0.72rem; letter-spacing: 0.16em; }
   .hero-search .btn { padding: 0.8rem 0.8rem; }
 }
-@media (max-width: 23.5rem) { .fisher { --h: 3.4rem; } .header-row { padding-top: 1.2rem; } .nav-list { gap: 0 0.5rem; } }
+@media (max-width: 23.5rem) { .fisher { --h: 3.4rem; } .header-row { padding-top: 1.2rem; } .nav-list { gap: 0 0.4rem; } .nav-list a { font-size: 0.84rem; } }
 @media (max-width: 21rem) { .hero-search { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -229,7 +229,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page .from, .page .credit { font-size: 0.92rem; color: var(--muted); }
 .part .count { font-size: 0.85rem; white-space: nowrap; margin-left: 0.3rem; }
 .part .links li { display: block; }
-.practice .more { margin: 1.2rem 0 0; }
 .drawing { width: 100%; border-radius: 4px; margin: 1.6rem 0; }
 .page > .drawing { max-width: 52rem; }
 .contents { counter-reset: part; }
@@ -356,3 +355,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .plain:is(.cols-3, .cols-4) td { border: 0; padding: 0.1rem 0; }
   .plain:is(.cols-3, .cols-4) td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+
+/* Clear ways to the game and the badges */
+.play { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; padding-bottom: 3.6rem; }
+.play-card { background: #CFE5E8; color: var(--navy); border-radius: 6px; padding: 1.5rem 1.6rem 1.6rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+.play-card h2 { color: inherit; }
+.play-card > p:last-child { margin-top: auto; padding-top: 0.5rem; }
+.play-card .btn { background: #14284C; color: #F8ECD2; }
+.play-card.patches { background: var(--sand); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 0.7rem 1.4rem; }
+.patch-row { display: flex; grid-area: 1 / 2 / 4 / 3; align-items: center; }
+.patch-row .patch { width: 7rem; height: auto; }
+.patch-row .patch + .patch { margin-left: -1.6rem; }
+.steps { counter-reset: step; margin: 0 0 1.4rem; }
+.page .steps li { counter-increment: step; position: relative; padding: 0.25rem 0 0.25rem 2.3rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.3rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #14284C; color: #F8ECD2; font-weight: 700; font-size: 0.9rem; display: grid; place-items: center; }
+.badge .state:empty { display: none; }
+.badge .see { border: 1px solid var(--text); border-radius: 4px; padding: 0.3rem 0.8rem; font-size: 0.9rem; font-weight: 600; }
+.badge summary:hover .see { background: var(--text); color: var(--bg); }
+.badge[open] .see { display: none; }
+@media (max-width: 48rem) { .play { grid-template-columns: 1fr; } }
+@media (max-width: 36rem) { .play-card.patches { display: flex; } .patch-row .patch { width: 5.4rem; } .patch-row .patch + .patch { margin-left: -1.8rem; } .nav-support { display: none; } }

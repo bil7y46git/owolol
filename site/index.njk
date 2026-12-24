@@ -29,6 +29,20 @@ description: What do you want to get better at today? Free tools for a successfu
   </ul>
 </section>
 
+<section class="wrap play" aria-label="Play and earn">
+  <div class="play-card">
+    <h2>Play today's Three-O</h2>
+    <p>Three quick questions. One for Outwork, one for Outlearn, one for Outlast.</p>
+    <p><a class="btn" href="/three-o/">Play now</a></p>
+  </div>
+  <div class="play-card patches">
+    <h2>Earn a merit badge</h2>
+    <p>Pick one, do the task for real, write down what you did and print the patch.</p>
+    <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["grinder", "smart-quitter", "unlearner"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
+    <p><a class="btn" href="/badges/">Pick a badge</a></p>
+  </div>
+</section>
+
 <section class="spectrum" aria-labelledby="spectrum-title">
   <div class="wrap">
     <h2 id="spectrum-title">Good advice has two ends</h2>
@@ -52,7 +66,6 @@ description: What do you want to get better at today? Free tools for a successfu
     <a href="/weekly/"><span>Every week</span><strong>Read one, use one, teach one</strong><span>Three picks. No streaks.</span></a>
     <a href="/check-in/"><span>Every quarter</span><strong>Life check-in</strong><span>Ten questions. No total, just where to look next.</span></a>
   </div>
-  <p class="more">Did one of these for real? Write it down and <a href="/badges/">earn a merit badge</a>.</p>
 </section>
 
 <section class="wrap book" aria-labelledby="book-title">

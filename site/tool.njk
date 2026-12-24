@@ -18,6 +18,7 @@
   {% if tool.breaks %}<h2>Breaks down when</h2>
   <p>{{ tool.breaks | capFirst | math | safe }}</p>{% endif %}
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
+  {% set earns = badges.list | badgesWith(tool.slug) %}{% if earns.length %}<p class="earns">This tool helps you earn a merit badge: {% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   <h2>Related tools</h2>
   <ul class="links">{% for r in tool.related %}{% set t = tools | toolBy(r) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
   <p class="from">In the book: {% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}; {% endif %}{% endfor %}. <a href="/toolbox/">All tools</a></p>

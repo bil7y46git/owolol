@@ -35,7 +35,7 @@
     cards.forEach(function (c) {
       var b = state.badges[c.id], done = !!(b && b.done), started = b && b.notes.some(function (x) { return x.trim(); });
       c.classList.toggle("earned", done);
-      c.querySelector(".state").textContent = done ? "Earned" : started ? "Started" : "Not started";
+      c.querySelector(".state").textContent = done ? "Earned" : started ? "Started" : "";
       c.querySelector(".print").hidden = !done;
       c.querySelector("[type=submit]").hidden = done;
     });
@@ -114,4 +114,12 @@
 
   try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   fill();
+
+  // A link such as /badges/#grinder opens that badge.
+  function openLinked() {
+    var c = cards.filter(function (x) { return "#" + x.id === location.hash; })[0];
+    if (c) { c.open = true; c.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openLinked);
+  openLinked();
 })();

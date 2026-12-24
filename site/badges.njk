@@ -5,6 +5,11 @@ lead: Do it for real. Write down what you did. Print the patch.
 permalink: /badges/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<ol class="steps">
+  <li><b>Pick a badge.</b> Click a patch below to see its task.</li>
+  <li><b>Do the task.</b> Take as long as you need.</li>
+  <li><b>Write down what you did.</b> Then print your patch.</li>
+</ol>
 <p>Nobody checks your work, so this only means something if you did it. Everything on owolol is open to you with or without a badge.</p>
 <p>Three badges make you <b>{{ badges.titles[0].name }}</b>. All nine make you <b>{{ badges.titles[1].name }}</b>.</p>
 <p id="badge-count" class="badge-count" role="status"></p>
@@ -12,7 +17,7 @@ permalink: /badges/
 <div class="badges">
 {% for b in badges.list %}
   <details class="badge" id="{{ b.id }}" data-name="{{ b.name }}">
-    <summary>{% include "patch.njk" %}<h2>{{ b.name }}</h2><span class="state">Not started</span></summary>
+    <summary>{% include "patch.njk" %}<h2>{{ b.name }}</h2><span class="state"></span><span class="see">See the task</span></summary>
     <div class="badge-body">
       <p>{{ b.task | math | safe }}</p>
       <p class="from">Tools that help: {% for s in b.tools %}{% set t = tools | toolBy(s) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
