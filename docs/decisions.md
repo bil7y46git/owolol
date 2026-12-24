@@ -7,7 +7,7 @@ Newest last. Each entry: date, decision, who decided, why, and what it changes.
 - 2 Successor steward: Haile Wells.
 - 3 "Not financial advice" note on money pages: yes.
 - 4 Learning lists at launch: the book's lists only.
-- 5 Content license: CC BY-SA 4.0 for original wiki text.
+- 5 Content license: CC BY-NC-SA 4.0 for original wiki text (was CC BY-SA 4.0, changed Dec 24, 2026, D-030).
 - 6 SiteGround: account is set up.
 - 7 PBC, 8 trademark search, 9 counsel review: skipped for now by David.
 - 10, 11, 12: wait for the final book. SAMPLE content until then.
@@ -136,7 +136,7 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Play in the menu opens a page with all four games.
 - Tool pages: David approved the six-section layout, then an outside review of the toolbox asked for tools that do something. He chose to start with two, Count your no's (calculator) and Prepare for objections (worksheet), and try them before any others are built. Other tools keep the short page. No tracker and no Logbook.
 - Working parts are shared: `work-rate.njk` and `work-list.njk` with `worktool.js`, chosen by `turn.type` in `site/_data/deep.js`. Nothing typed is saved or sent.
-- A plain-language terms page, asked for by David. It is a draft until a lawyer has reviewed it. Site text is CC BY-SA 4.0; the book, the name, the logo and the drawings are not.
+- A plain-language terms page, asked for by David. It is a draft until a lawyer has reviewed it. Site text is CC BY-NC-SA 4.0 (changed the same day, D-030); the book, the name, the logo and the drawings are not.
 
 ## D-023. Every tool page rewritten (Dec 24, 2026, David: "Rewrite the 240 tools.")
 - All 241 tools now use the fuller page: steps, a general example, "Your turn" and Go deeper. The short page is gone. The right dose appears only where it fits, so small tools stay shorter.
@@ -148,7 +148,7 @@ An outside review of staging came in, written before the D-020 build. David chos
 
 ## D-024. The site keeps the book's promises (Dec 24, 2026, David: "Fix the promises statement")
 - The book says more problems live on owolol.com, so Solve a problem has ten more, 26 in all. The first 16 match the book. The wording of the ten is a proposal until David has read it.
-- owolol.com/1 to owolol.com/21 open that chapter's tools. They are redirects in `site/.htaccess`, not pages. The book is set to print these and owolol.com/problems, so they must keep working.
+- owolol.com/1 to owolol.com/21 open that chapter's page (its tools, before D-029). They are redirects in `site/.htaccess`. The book is set to print these and owolol.com/problems, so they must keep working.
 - The build checks all 22 addresses, and each deploy tries three on the server. A full check there set off SiteGround's robot check.
 
 ## D-025. Find a nugget and reading paths (Dec 24, 2026, David chose "Everything, with three symbols")
@@ -168,3 +168,16 @@ An outside review of staging came in, written before the D-020 build. David chos
 - David accepted the open cards in How to Read This Book, so the three free pieces were loaded again from the working documents.
 - The book's three symbols (Go deeper, The waterman, Mine) show inside the free pieces, because those show the book's own pages. They are nowhere else on the site (D-020).
 - The book now names Find a nugget, the page where ideas travel, and owolol.com/8 as an example. Keep those names and addresses.
+
+## D-029. Chapter pages, Stack the Odds and symbols (Dec 24, 2026, David)
+- David reopened three calls from D-020 and said yes to all three.
+- Every chapter has a page at /chapters/N/, and the printed addresses open it. His condition: it can't be a back door to getting the book free. So the page points at the book: tools first, one question, one thing to teach, a game and links. Never a summary, section names, stories, quotes or drawings from the chapter. The build stops if a page's own words go over 60.
+- Before a deploy that adds words, run the back door check (runbook).
+- Stack the Odds is the fifth game. David may take it out later. The runbook has the steps.
+- The book's three symbols now work on the site too: Mine and The waterman on the tools that carry them, Go deeper at the bottom of tool pages, and a key on the Toolbox. Not on the home page, the menu, the games or the badges.
+
+## D-030. No resale of the site's free text (Dec 24, 2026, David chose "Yes, no resale")
+- The site's text moves from CC BY-SA 4.0 to CC BY-NC-SA 4.0. People may share and adapt it with credit, and may not sell it. A lawyer still reads this with the rest of the terms.
+
+## D-031. "Use next" always leads to another chapter (Dec 24, 2026, David: "lets finish it for the rest")
+- All 723 links between tools go to a tool from a different chapter. The build stops if one doesn't. "More tools from Chapter N" covers the chapter itself.

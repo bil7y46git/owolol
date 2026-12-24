@@ -19,7 +19,13 @@ for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entr
 // What the tool gives you to work with, most distinctive first.
 const KINDS = [["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["pick", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
 
-const tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8")).map((t) => t.slug);
+const shelf = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
+const tools = shelf.map((t) => t.slug);
+// "Use next" always leads to another chapter.
+for (const t of shelf) for (const r of t.related) {
+  const to = shelf.find((x) => x.slug === r);
+  if (!to || to.ch.some((n) => t.ch.includes(n))) throw new Error(`Use next: ${t.slug} can't lead to ${r}`);
+}
 for (const slug of Object.keys(all)) if (!tools.includes(slug)) throw new Error(`Tool pages: no tool called ${slug}`);
 for (const slug of tools) {
   const t = all[slug], bad = (m) => { throw new Error(`Tool pages: ${slug} ${m}`); };

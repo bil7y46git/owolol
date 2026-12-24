@@ -46,6 +46,14 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 ## Updating the free pieces
 The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
 
+## The back door check
+The site must never give the book away. `backdoor.py` (kept with the project files, in website/source) counts how much of each chapter this repo repeats word for word. Run it before a deploy that adds words, with this repo's path and a folder of the chapters. Never put the chapters in this repo, because it is public.
+
+## Taking out Stack the Odds
+1. Delete `site/stack-the-odds.njk`, `site/_data/stackodds.js` and `site/assets/js/stack-the-odds.js`, and the `odds:` entry in `site/_data/site.js`.
+2. In `site/_data/chapters.js`, remove `odds` from GAMES and give Chapter 2 another game.
+3. Remove its card in `site/play.njk`, its line in `site/help.njk`, its search entry in `eleventy.config.js`, and change five games to four in `site/index.njk` and `site/explore.njk`.
+
 ## Reading paths
 The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Change both together. The build stops if a chapter is on no path.
 

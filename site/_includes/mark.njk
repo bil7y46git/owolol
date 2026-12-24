@@ -1,0 +1,2 @@
+{# The symbol a tool carries, with its words. #}
+{% macro mark(m) %}{% if m %}<p class="mark"><img src="{{ ("mark-" + m.id) | drawing }}" alt="" width="96" height="96"><span><b>{{ m.name }}.</b> {{ m.says }}</span></p>{% endif %}{% endmacro %}

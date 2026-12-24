@@ -1,0 +1,41 @@
+---js
+{
+  layout: "layouts/page.njk",
+  pagination: { data: "chapters", size: 1, alias: "c" },
+  permalink: "/chapters/{{ c.n }}/",
+  eleventyComputed: { title: (d) => d.c?.title, lead: (d) => d.c?.ask, description: (d) => d.c?.ask }
+}
+---
+{% from "mark.njk" import mark %}
+<div class="chapter">
+  <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+  <p class="where"><b>Chapter {{ c.n }}</b> Part {{ c.part.n }}, {{ c.part.title }}</p>
+  <section class="start"><h2>Start here</h2>
+    <h3><a href="/tools/{{ c.first.slug }}/">{{ c.first.name }}</a></h3>
+    <p>{{ c.first.idea | math | safe }}</p>
+    {{ mark(marks.of[c.first.slug]) }}
+    <p><a class="btn" href="/tools/{{ c.first.slug }}/">Use it now</a></p>
+  </section>
+  <section><h2>Then try</h2>
+    <ul class="links">{% for t in c.more %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span>{{ mark(marks.of[t.slug]) }}</li>{% endfor %}</ul>
+    <p><a href="/toolbox/#chapter-{{ c.n }}">All {{ (tools | inChapter(c.n)).length }} tools from this chapter</a></p>
+  </section>
+  <div class="pair">
+    <section><h2>Reflect</h2><p>{{ c.reflect | math | safe }}</p></section>
+    <section><h2>Teach</h2><p>{{ c.teach | math | safe }}</p></section>
+  </div>
+  <section><h2>Keep going</h2>
+    <dl class="further">
+      <div><dt>Play</dt><dd><a href="{{ c.game[0] }}">{{ c.game[1] }}</a></dd></div>
+      {% if c.badges.length %}<div><dt>Earn</dt><dd>{% for b in c.badges %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+      {% if c.ideas.length %}<div><dt>Follow the idea</dt><dd>{% for x in c.ideas %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+      {% for f in free %}{% if f.chapter == c.n %}<div><dt>Read free</dt><dd><a href="/read/{{ f.slug }}/">The whole chapter</a></dd></div>{% endif %}{% endfor %}
+    </dl>
+  </section>
+  <p>The stories and the why are in the book.</p>
+  {% if c.note %}<p class="note">{{ c.note }}</p>{% endif %}
+  <nav class="next-read" aria-label="Chapters">
+    {% if pagination.nextPageHref.length %}<a class="btn" href="{{ pagination.nextPageHref }}">Next: Chapter {{ pagination.page.next.n }}</a>{% endif %}
+    <a href="/explore/">All chapters</a>
+  </nav>
+</div>

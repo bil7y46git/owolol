@@ -32,7 +32,7 @@
   "how": "Give yourself a 1 to 10 on each. If success is an 8 and happiness is a 4, you know where your next hour of effort should go.",
   "related": [
    "check-your-heading",
-   "the-four-part-happiness-check",
+   "weigh-both-sides",
    "find-your-daily-ikigai"
   ]
  },
@@ -172,8 +172,8 @@
   "how": "Put time with friends and family on the calendar like a meeting you won't cancel. Join something where people show up for each other.",
   "related": [
    "ask-now",
-   "say-tell-me-more",
-   "be-present"
+   "find-your-surfskis",
+   "protect-the-play"
   ]
  },
  {
@@ -191,7 +191,7 @@
   "how": "Run your week past the four parts: perceived control, perceived progress, connectedness, and vision or meaning. Pick the weakest one and do one thing this week to move it.",
   "related": [
    "check-your-heading",
-   "score-yourself-on-a-spectrum",
+   "write-your-why-in-one-sentence",
    "take-the-journey-test"
   ],
   "credit": "Tony Hsieh"
@@ -211,8 +211,8 @@
   "how": "Count your shots, not just your hits. If you want more luck, give randomness more chances to find you.",
   "related": [
    "stay-rigged",
-   "flyer-or-cover",
-   "pay-attention"
+   "count-your-nos",
+   "show-up"
   ],
   "img": {
    "file": "stack-the-odds",
@@ -234,8 +234,8 @@
   "how": "Listen like you'll be the one leading, because one day you will be. If something isn't clear, ask. When the leader takes a wrong turn, be the one who knows where the right one is.",
   "related": [
    "stay-rigged",
-   "get-more-at-bats",
-   "run-a-luck-or-skill-review"
+   "be-present",
+   "know-their-domain-before-you-direct-it"
   ]
  },
  {
@@ -253,8 +253,8 @@
   "how": "After a big win or a big loss, ask two questions. What did you decide? What did the dice decide? Keep the good decisions even when the dice go against you. Don't take credit for the dice when they go your way.",
   "related": [
    "stay-rigged",
-   "get-more-at-bats",
-   "pay-attention"
+   "review-every-result",
+   "play-the-hand-youre-dealt"
   ]
  },
  {
@@ -273,7 +273,7 @@
   "idea": "The right amount of risk depends on your position. Behind, you need it. Ahead, you protect against it.",
   "how": "When you're behind, following the leader can't win, so take a calculated risk. When you're ahead, protect the lead and match the rival who makes a move. When two rivals move at once, use what you know to pick the real threat.",
   "related": [
-   "pour-gasoline-on-it",
+   "the-burn-the-ships-test",
    "dip-or-dead-end",
    "name-the-trap"
   ]
@@ -509,7 +509,7 @@
   "related": [
    "run-a-balance-check",
    "check-the-gauges-every-week",
-   "set-your-mix"
+   "respect-the-pain-wall"
   ],
   "img": {
    "file": "right-dose",
@@ -532,7 +532,7 @@
   "related": [
    "police-the-campground",
    "take-the-scorekeeping-test",
-   "make-one-deposit-a-day"
+   "pay-it-forward"
   ]
  },
  {
@@ -569,9 +569,9 @@
   "idea": "A stranger isn't attached to the old story. You can borrow their eyes.",
   "how": "Imagine you were let go this morning and a smart stranger was hired to replace you. What would they do on day one? Then walk out the door, come back in, and do it yourself.",
   "related": [
-   "take-the-kodak-test",
-   "judge-the-new-tool-at-its-best",
-   "ask-the-hummingbird-question"
+   "get-an-outside-view",
+   "face-one-brutal-fact",
+   "run-an-unlearning-audit"
   ],
   "credit": "Andy Grove"
  },
@@ -785,7 +785,7 @@
   "how": "When you see something a person needs to know, tell them privately, kindly and soon. If you stay silent to spare their feelings, you're sparing yours.",
   "breaks": "it's about your taste, not their need.",
   "related": [
-   "five-minutes-early-voice-down-first",
+   "have-the-conversation",
    "make-one-deposit-a-day",
    "choose-to-belong-anyway"
   ],
@@ -828,7 +828,7 @@
   "related": [
    "the-mail-it-back-test",
    "make-one-deposit-a-day",
-   "the-spinach-rule"
+   "eat-last"
   ],
   "credit": "Bill Swanson"
  },
@@ -848,7 +848,7 @@
   "how": "Two small habits that tell people they matter before you say a word. On time is late, and a lower voice takes the heat out of any argument.",
   "related": [
    "know-your-sponsors-and-be-one",
-   "the-spinach-rule",
+   "one-breath-before-you-speak",
    "get-an-outside-view"
   ]
  },
@@ -922,8 +922,8 @@
   "idea": "The alarm goes off in the body, so go in through the body to turn it down.",
   "how": "When the alarm goes off, don't try to think your way out. Go in through the body first. Run the flight-response kit. Breathe, wiggle your toes, yawn, grimace, before you say a word. Calm the body and the mind follows.",
   "related": [
-   "learn-to-breathe",
-   "find-your-water",
+   "name-it-to-tame-it",
+   "one-breath-before-you-speak",
    "practice-mental-hygiene"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -942,7 +942,7 @@
   "idea": "What you notice at the end of the day shapes how you remember it.",
   "how": "End the day with a few lines in a journal or a quick thought dump on what went right.",
   "related": [
-   "turn-down-the-inputs",
+   "find-the-bite",
    "run-the-no-upside-test",
    "the-quick-check"
   ]
@@ -980,8 +980,8 @@
   "how": "Pick the activity that puts your attention in one place, and do it often.",
   "breaks": "the water becomes the place you hide.",
   "related": [
-   "redirect-the-autopilot",
-   "learn-to-breathe",
+   "come-out-and-play",
+   "quiet-the-teller",
    "practice-mental-hygiene"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -1000,8 +1000,8 @@
   "idea": "A long, slow exhale tells your body the danger has passed.",
   "how": "Breathe in through the nose and out through the mouth, with the exhale about three times longer. Do it for five minutes a day, and any time the alarm goes off.",
   "related": [
-   "redirect-the-autopilot",
-   "find-your-water",
+   "one-breath-before-you-speak",
+   "brace",
    "keep-the-hobby-a-hobby"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -1078,7 +1078,7 @@
   "idea": "What you take in sets your mood.",
   "how": "Pick the feed, channel or app that leaves you anxious and ungrateful. Cut it back this week and see how you feel.",
   "related": [
-   "water-your-own-grass",
+   "label-reframe-picture-replace",
    "brace",
    "change-the-input"
   ]
@@ -1174,7 +1174,7 @@
   "related": [
    "weigh-the-detour-against-the-distance",
    "write-a-learning-plan",
-   "grow-it-before-you-judge-it"
+   "design-the-practice"
   ],
   "credit": "Scott Adams"
  },
@@ -1250,7 +1250,7 @@
   "related": [
    "do-a-one-rig-audit",
    "first-things-first-and-the-end-in-mind",
-   "good-or-great"
+   "draw-your-system"
   ]
  },
  {
@@ -1269,7 +1269,7 @@
   "related": [
    "first-things-first-and-the-end-in-mind",
    "do-a-one-rig-audit",
-   "tight-deadlines"
+   "redirect-the-hamster"
   ]
  },
  {
@@ -1288,7 +1288,7 @@
   "related": [
    "do-a-one-rig-audit",
    "first-things-first-and-the-end-in-mind",
-   "the-think-pause"
+   "find-your-on-base-percentage"
   ],
   "credit": "Vilfredo Pareto"
  },
@@ -1306,8 +1306,8 @@
   "how": "Decide before you start whether a job needs to be good and done or truly great. Most jobs are the first kind.",
   "related": [
    "do-a-one-rig-audit",
-   "three-priorities",
-   "find-your-20"
+   "keep-it-to-two-pizzas",
+   "hire-slow"
   ]
  },
  {
@@ -1327,7 +1327,7 @@
   "how": "Test the idea cheaply. When something works, go all in. Most ideas won't work, so keep the first test small. The rare one that takes off deserves everything you've got.",
   "breaks": "one lucky win looks like a trend.",
   "related": [
-   "flyer-or-cover",
+   "test-it-like-a-scientist",
    "dip-or-dead-end",
    "hire-your-20-consultant"
   ]
@@ -1345,7 +1345,7 @@
   "idea": "Work swells to fill the time you give it.",
   "how": "Give the work less time than feels comfortable.",
   "related": [
-   "good-or-great",
+   "keep-it-to-two-pizzas",
    "first-things-first-and-the-end-in-mind",
    "do-a-one-rig-audit"
   ],
@@ -1508,7 +1508,7 @@
   "idea": "Steady progress inside a floor and a ceiling beats bursts of effort.",
   "how": "Pick a floor you can hit on your worst day and a ceiling you won't pass on your best. Write both down.",
   "related": [
-   "tie-yourself-to-the-mast",
+   "master-your-gas-tank",
    "stack-your-1s",
    "count-your-show-ups"
   ],
@@ -1529,7 +1529,7 @@
   "related": [
    "stack-your-1s",
    "count-your-show-ups",
-   "piggybacking"
+   "turn-down-the-inputs"
   ]
  },
  {
@@ -1549,7 +1549,7 @@
   "related": [
    "three-priorities",
    "tight-deadlines",
-   "set-your-20-mile-march"
+   "good-or-great"
   ],
   "credit": "Stephen Covey"
  },
@@ -1629,8 +1629,8 @@
   "how": "Pair the thing you should do with something you want. The good audiobook only plays at the gym.",
   "related": [
    "stack-your-1s",
-   "charge-a-toll",
-   "nudges"
+   "double-time",
+   "disguise-the-hard-work"
   ],
   "credit": "Katy Milkman"
  },
@@ -1647,9 +1647,9 @@
   "idea": "A habit you already have is a ready-made reminder.",
   "how": "Hang the new habit on one you already do.",
   "related": [
-   "label-reframe-picture-replace",
-   "keep-a-scorecard",
-   "five-minutes-every-day"
+   "double-time",
+   "stack-your-1s",
+   "practice-mental-hygiene"
   ]
  },
  {
@@ -1667,7 +1667,7 @@
   "related": [
    "count-your-show-ups",
    "stack-your-1s",
-   "change-the-setting"
+   "earn-the-sundae"
   ]
  },
  {
@@ -1683,9 +1683,9 @@
   "idea": "You tend to do what's easy, so make the right thing easy.",
   "how": "Set up your surroundings so the right choice is the easy one.",
   "related": [
-   "bundle-it",
-   "piggybacking",
-   "charge-a-toll"
+   "turn-down-the-inputs",
+   "food-first",
+   "pay-yourself-first"
   ]
  },
  {
@@ -1702,9 +1702,9 @@
   "idea": "Decide now, while you're strong, and close the exits.",
   "how": "Make a commitment now that future you can't easily wiggle out of. Pay for the class up front, or tell a friend who will ask how it went.",
   "related": [
-   "set-your-20-mile-march",
-   "write-it-down",
-   "nudges"
+   "set-your-quit-point-before-you-start",
+   "let-the-house-work-for-you",
+   "the-burn-the-ships-test"
   ]
  },
  {
@@ -1720,9 +1720,9 @@
   "idea": "A bad habit gives you something. Find out what, then get it another way.",
   "how": "For a bad habit, name it, find what it gets you, picture the new way and how it feels, and distract yourself when the urge hits.",
   "related": [
-   "tie-yourself-to-the-mast",
-   "keep-a-scorecard",
-   "five-minutes-every-day"
+   "name-the-trap",
+   "turn-down-the-inputs",
+   "name-it-to-tame-it"
   ]
  },
  {
@@ -1740,7 +1740,7 @@
   "how": "A check mark every day you hit your floor. Don't break the streak.",
   "breaks": "the streak matters more than the work.",
   "related": [
-   "label-reframe-picture-replace",
+   "check-the-gauges-every-week",
    "count-your-show-ups",
    "stack-your-1s"
   ]
@@ -1760,8 +1760,8 @@
   "breaks": "five minutes never grows.",
   "related": [
    "tune-up-your-other-autopilots",
-   "change-the-setting",
-   "bundle-it"
+   "stack-your-1s",
+   "start-the-clock"
   ]
  },
  {
@@ -1779,7 +1779,7 @@
   "how": "Pick the few numbers that tell you whether you're improving at the thing you care about. Write them down every time. When you're stuck, show the notebook to someone who can help.",
   "breaks": "the number becomes the goal.",
   "related": [
-   "inspect-dont-expect",
+   "check-the-gauges-every-week",
    "have-i-done-the-work",
    "be-a-pro-at-whats-in-front-of-you"
   ]
@@ -1800,7 +1800,7 @@
   "related": [
    "nothing-new-on-race-day",
    "be-a-pro-at-whats-in-front-of-you",
-   "ask-three-questions-of-any-number"
+   "find-your-20"
   ]
  },
  {
@@ -1817,9 +1817,9 @@
   "idea": "A goal you never check is a wish.",
   "how": "Once a week, look at your numbers. A goal you never check is a wish.",
   "related": [
-   "keep-a-numbers-notebook",
+   "make-a-rasci-card-then-walk-around",
    "have-i-done-the-work",
-   "review-every-result"
+   "find-your-brown-m-m"
   ]
  },
  {
@@ -1857,7 +1857,7 @@
   "idea": "You can't measure what you never attempt.",
   "how": "Enter the race, apply for the job, pitch the client. You don't have to lead it. The field is usually friendlier than you think, and most good work gets done by people who simply came.",
   "related": [
-   "give-your-skill",
+   "count-your-show-ups",
    "be-a-pro-at-whats-in-front-of-you",
    "nothing-new-on-race-day"
   ]
@@ -1877,9 +1877,9 @@
   "how": "Find someone a little better than you and use them as your measuring stick. Don't avoid them. Chase them.",
   "breaks": "the chase turns into envy.",
   "related": [
-   "ask-three-questions-of-any-number",
+   "find-your-surfskis",
    "design-the-practice",
-   "review-every-result"
+   "play-tit-for-tat"
   ]
  },
  {
@@ -1916,9 +1916,9 @@
   "idea": "Numbers can mislead without lying.",
   "how": "What's on top, and what's on the bottom? How many, and who? What else could explain it?",
   "related": [
-   "pick-a-rival",
+   "change-the-input",
    "design-the-practice",
-   "do-the-homework"
+   "check-the-fee"
   ]
  },
  {
@@ -2049,7 +2049,7 @@
   "idea": "A small amount every day compounds.",
   "how": "Pages, minutes or chapters. Make it small enough to do every day. Knowledge compounds.",
   "related": [
-   "disguise-the-hard-work",
+   "five-minutes-every-day",
    "design-the-practice",
    "double-time"
   ]
@@ -2069,7 +2069,7 @@
   "how": "Find the hard thing you need and build it into something you already love to do. Keep score, build a streak and find a rival. Make one goal public, and give one person visible credit for something they did well. Let the fun carry the work.",
   "breaks": "the fun crowds out the hard part.",
   "related": [
-   "pick-a-daily-number",
+   "come-out-and-play",
    "design-the-practice",
    "learn-one-new-thing-every-month"
   ],
@@ -2107,9 +2107,9 @@
   "idea": "Your body can work out a lot when your head stops giving orders.",
   "how": "Pick one thing to notice and let your body work out the rest. Judge less, watch more.",
   "related": [
-   "teach-it",
-   "find-your-surfskis",
-   "hunt-for-the-case-against"
+   "learn-to-breathe",
+   "find-your-water",
+   "nothing-new-on-race-day"
   ],
   "credit": "Tim Gallwey"
  },
@@ -2127,7 +2127,7 @@
   "idea": "Explaining it out loud shows you where you don't.",
   "how": "Explain what you're learning to someone else. The gaps show up fast.",
   "related": [
-   "find-your-surfskis",
+   "build-a-business-in-a-box",
    "learn-one-new-thing-every-month",
    "keep-growing"
   ]
@@ -2147,7 +2147,7 @@
   "how": "Train, work or study with people who are faster than you. Let the gap pull you along.",
   "breaks": "the gap is so wide you quit.",
   "related": [
-   "teach-it",
+   "pick-a-rival",
    "grow-it-before-you-judge-it",
    "double-time"
   ]
@@ -2166,7 +2166,7 @@
   "idea": "Someone has already made the mistake you're about to make.",
   "how": "Before you start something big, find someone who's done it and ask what they'd do differently. Their scars are your shortcut.",
   "related": [
-   "hunt-for-the-case-against",
+   "run-the-rhyme-check",
    "ask-what-you-failed-at-this-week",
    "diagnose-the-fall"
   ]
@@ -2185,7 +2185,7 @@
   "idea": "We notice what agrees with us and miss what doesn't.",
   "how": "Before a big decision, find the best case against it. Write down anything that cuts against you the moment you see it. Then attack your own plan the way a competitor would.",
   "related": [
-   "borrow-a-mistake",
+   "check-the-story",
    "ask-what-you-failed-at-this-week",
    "diagnose-the-fall"
   ]
@@ -2205,7 +2205,7 @@
   "how": "Treat a strong belief as a hypothesis. Test it, and go with what the results say.",
   "related": [
    "keep-growing",
-   "run-an-unlearning-audit",
+   "judge-the-new-tool-at-its-best",
    "find-the-reason"
   ]
  },
@@ -2224,7 +2224,7 @@
   "idea": "Some of what you know has expired.",
   "how": "Once a year, list the beliefs your work and life run on, and ask when you last checked each one. Anything that's past its date goes back on the bench.",
   "related": [
-   "test-it-like-a-scientist",
+   "take-the-new-ceo-test",
    "steer-it",
    "give-it-your-rules-and-verify-everything"
   ]
@@ -2283,7 +2283,7 @@
   "idea": "Different failures need different fixes.",
   "how": "Was it ignorance, unintended ignorance, luck or ineptitude? Then use the fix that matches. Learn, prepare, stay the course or practice.",
   "related": [
-   "check-the-tube",
+   "blame-the-system-first",
    "review-every-result",
    "tune-it"
   ]
@@ -2340,7 +2340,7 @@
   "idea": "Over time, people tend to regret what they didn't do.",
   "how": "Ask which you'll regret more in ten years, trying and failing or never trying.",
   "related": [
-   "set-your-quit-point-before-you-start",
+   "ask-now",
    "take-the-journey-test",
    "weigh-the-detour-against-the-distance"
   ],
@@ -2361,9 +2361,9 @@
   "how": "Decide ahead of time what would make you stop, whether it's a date, a budget or a number. Decide it while you're calm, not in the middle of the dip.",
   "breaks": "you move the line every time you reach it.",
   "related": [
-   "do-the-regret-math",
+   "know-your-walk-away",
    "take-the-journey-test",
-   "flub-or-knievel"
+   "tie-yourself-to-the-mast"
   ]
  },
  {
@@ -2442,7 +2442,7 @@
   "idea": "A small nick, ignored, is where the break happens when the load comes.",
   "how": "A nick can kill you. Look for the small nick you've been ignoring, in your health, your money, your work or a relationship. Fix it while the water is flat, before the big wind comes.",
   "related": [
-   "diagnose-the-fall",
+   "face-one-brutal-fact",
    "tune-it",
    "the-dose-check"
   ],
@@ -2492,7 +2492,7 @@
   "idea": "You'll keep doing what you enjoy.",
   "how": "Pick an activity you'd do even if it burned zero calories. Ask a friend to join you, the way they used to knock on your door.",
   "related": [
-   "be-your-own-advocate",
+   "find-your-water",
    "take-stress-in-doses",
    "tune-up-your-other-autopilots"
   ],
@@ -2514,7 +2514,7 @@
   "related": [
    "take-stress-in-doses",
    "tune-up-your-other-autopilots",
-   "earn-the-sundae"
+   "know-your-style"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2532,9 +2532,9 @@
   "idea": "Fitness stands on three legs: engine, frame and fuel.",
   "how": "Engine, frame and fuel. If your week has cardio but no strength, balance or stretching, add the missing piece. Stay limber.",
   "related": [
-   "keep-the-ledger",
+   "draw-your-system",
    "run-a-balance-check",
-   "come-out-and-play"
+   "set-your-mix"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2551,9 +2551,9 @@
   "idea": "Fatigue and injury feel different, and they call for different answers.",
   "how": "Push through ordinary fatigue. Stop for sharp pain, joint pain, chest pain or dizziness, and get medical help for chest pain. Rest days are part of the plan, and when more starts to hurt, back off.",
   "related": [
-   "master-your-gas-tank",
-   "eat-the-rainbow",
-   "check-the-gauge"
+   "take-stress-in-doses",
+   "the-dose-check",
+   "dip-or-dead-end"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2571,8 +2571,8 @@
   "idea": "Pace is a decision you make from the distance.",
   "how": "Know the distance, then set the intensity. Start hard to get to the front, settle into a grind you can hold, then spend everything you have left so the tank reads zero at the line.",
   "related": [
-   "respect-the-pain-wall",
-   "food-first",
+   "set-your-20-mile-march",
+   "the-quick-check",
    "take-stress-in-doses"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -2591,9 +2591,9 @@
   "idea": "What you take in and what you burn both count.",
   "how": "Calories are the score. Know roughly what you take in and what you burn.",
   "related": [
-   "check-all-three-legs",
+   "keep-a-numbers-notebook",
    "run-a-balance-check",
-   "come-out-and-play"
+   "draw-your-line"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2610,9 +2610,9 @@
   "idea": "Variety and whole foods cover more of what your body needs.",
   "how": "Whole foods, lots of colors, all three fuels in balance. Mix it up through the week, and swap the juice and the soda for the whole fruit and water.",
   "related": [
-   "respect-the-pain-wall",
-   "master-your-gas-tank",
-   "check-the-gauge"
+   "build-a-passive-core",
+   "nudges",
+   "tune-up-your-other-autopilots"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2631,7 +2631,7 @@
   "how": "Plan your treats as rewards for effort, and keep them small enough that they don't undo the work. Life is to be enjoyed, so celebrate with what you love, then balance the ledger.",
   "breaks": "every day is a reward day.",
   "related": [
-   "run-a-sleep-audit",
+   "charge-a-toll",
    "tune-up-your-other-autopilots",
    "take-stress-in-doses"
   ],
@@ -2650,9 +2650,9 @@
   "idea": "Color is an easy way to see whether you're drinking enough.",
   "how": "Pale yellow is the target. Drink on purpose on travel days, and don't overdo it.",
   "related": [
-   "eat-the-rainbow",
-   "food-first",
-   "be-your-own-advocate"
+   "check-the-gauges-every-week",
+   "keep-a-scorecard",
+   "tune-up-your-other-autopilots"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2670,8 +2670,8 @@
   "idea": "Good sleep comes from a routine more than from luck.",
   "how": "Same time every day, a dark and cool room, screens off, a wind-down routine and morning light.",
   "related": [
-   "build-your-plan",
-   "earn-the-sundae",
+   "nudges",
+   "change-the-setting",
    "tune-up-your-other-autopilots"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -2709,9 +2709,9 @@
   "idea": "Food usually gives you more than a pill can.",
   "how": "Get what you can from food before you reach for a supplement. Read the label, and talk to your doctor before you take anything.",
   "related": [
-   "come-out-and-play",
-   "check-all-three-legs",
-   "respect-the-pain-wall"
+   "nudges",
+   "find-the-reason",
+   "the-dose-check"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2729,9 +2729,9 @@
   "idea": "You know your body and your life. Your doctor needs to hear both.",
   "how": "Bring a list. Ask what happens if you wait, what the risks are both ways, and whether there's something simpler to try first.",
   "related": [
-   "come-out-and-play",
+   "say-it-back-and-get-a-yes",
    "be-approachable",
-   "master-your-gas-tank"
+   "ask-why"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2788,7 +2788,7 @@
   "idea": "People open up to someone who wants to know.",
   "how": "Before your next conversation, set one goal. Learn something about the other person you didn't know.",
   "related": [
-   "invest-in-your-crew",
+   "research-before-you-show",
    "choose-to-belong-anyway",
    "stay-and-talk"
   ]
@@ -2807,9 +2807,9 @@
   "idea": "Your questions show how much you've thought about the other person.",
   "how": "Before a job interview, a first date or a sales call, decide what you want to know. Your questions are the tell.",
   "related": [
-   "build-your-story",
-   "one-reason-then-stop",
-   "mirror-with-care"
+   "build-a-visualization-question",
+   "do-the-homework",
+   "research-before-you-show"
   ]
  },
  {
@@ -2826,8 +2826,8 @@
   "idea": "Three words keep the focus on them.",
   "how": "Use it at least twice before you tell a story of your own.",
   "related": [
-   "invest-in-your-crew",
-   "be-present",
+   "ask-why",
+   "wait-for-the-window",
    "expect-more"
   ]
  },
@@ -2845,8 +2845,8 @@
   "idea": "People can tell when you're somewhere else.",
   "how": "Phone away, eyes up. Listen to the answer, not to your next question.",
   "related": [
-   "invest-in-your-crew",
-   "say-tell-me-more",
+   "protect-the-play",
+   "find-the-bite",
    "wait-for-the-window"
   ]
  },
@@ -2884,9 +2884,9 @@
   "how": "Match their pace, name the emotion you see, or repeat their last few words as a question. Only when you mean it.",
   "breaks": "it turns into a trick. People can tell.",
   "related": [
-   "have-your-questions-ready",
-   "build-your-story",
-   "one-reason-then-stop"
+   "greeaatt",
+   "the-face-check",
+   "be-approachable"
   ]
  },
  {
@@ -2903,7 +2903,7 @@
   "idea": "\"We\" puts you on the same side of the table.",
   "how": "\"I\" becomes \"we.\" \"You\" becomes \"our.\"",
   "related": [
-   "define-your-terms",
+   "a-reputation-to-live-up-to",
    "disagree-then-commit",
    "thank-the-messenger"
   ]
@@ -2922,7 +2922,7 @@
   "idea": "Clear words let everyone take part.",
   "how": "Spell out the acronym. Ask when someone else doesn't. Say \"I don't know\" when you don't. The room is usually full of people who don't know either.",
   "related": [
-   "swap-the-pronouns",
+   "write-your-own-definitions",
    "the-hallway-check",
    "a-reputation-to-live-up-to"
   ]
@@ -2979,9 +2979,9 @@
   "idea": "A story carries a point further than a list of facts.",
   "how": "Normal, explosion, new normal. Real people, real emotion, a specific moment, specific details.",
   "related": [
-   "have-your-questions-ready",
-   "mirror-with-care",
-   "one-reason-then-stop"
+   "have-your-four-stories-ready",
+   "start-with-why",
+   "teach-it"
   ]
  },
  {
@@ -2997,9 +2997,9 @@
   "idea": "If you can't write it in a paragraph, you're not ready to say it.",
   "how": "One paragraph before any big conversation. What do I want, what do they want, what's the one thing they need to understand?",
   "related": [
-   "yes-and",
-   "have-the-conversation",
-   "weigh-both-sides"
+   "write-it-down",
+   "the-think-pause",
+   "teach-it"
   ]
  },
  {
@@ -3016,7 +3016,7 @@
   "idea": "Your weakest reason is the one they'll argue with.",
   "how": "Lead with the answer or the ask. Give your one best reason. Then let them ask for more.",
   "related": [
-   "build-your-story",
+   "educate-then-stop",
    "research-before-you-show",
    "build-a-visualization-question"
   ]
@@ -3034,7 +3034,7 @@
   "idea": "The talk you put off rarely gets easier.",
   "how": "Pick the one you've been avoiding. Start with the facts and what you really want.",
   "related": [
-   "write-it-down-first",
+   "ask-now",
    "choose-to-belong-anyway",
    "the-spinach-rule"
   ],
@@ -3076,7 +3076,7 @@
   "related": [
    "five-minutes-early-voice-down-first",
    "get-an-outside-view",
-   "go-in-curious"
+   "know-your-value"
   ]
  },
  {
@@ -3093,7 +3093,7 @@
   "idea": "Naming what the help made possible is what makes a thank-you land.",
   "how": "Out loud, and say what their help made possible.",
   "related": [
-   "invest-in-your-crew",
+   "give-while-you-live",
    "shorten-the-distance",
    "ask-now"
   ]
@@ -3113,8 +3113,8 @@
   "how": "Before your next pitch or interview, write one sentence on why you do what you do. Lead with it.",
   "related": [
    "trojan-horse-marketing",
-   "educate-then-stop",
-   "offer-good-better-best"
+   "purpose-then-model",
+   "build-your-story"
   ],
   "credit": "Simon Sinek"
  },
@@ -3132,9 +3132,9 @@
   "idea": "You can't match a solution to a need you haven't heard.",
   "how": "Open with a welcome and a real question, not \"Can I help you?\" Don't pitch until you understand the need. If you're selling yourself, do your homework on the company and the person.",
   "related": [
-   "persuade-without-pushing",
-   "tether-and-thank",
-   "ask-why"
+   "go-in-curious",
+   "have-your-questions-ready",
+   "do-the-homework"
   ]
  },
  {
@@ -3151,9 +3151,9 @@
   "idea": "A good question helps people picture the outcome.",
   "how": "Write one question that helps someone picture the outcome. Where will you store it? How will you get it around? What does success look like a year from now?",
   "related": [
-   "play-tit-for-tat",
-   "have-your-four-stories-ready",
-   "research-before-you-show"
+   "have-your-questions-ready",
+   "make-a-vision-board",
+   "say-tell-me-more"
   ]
  },
  {
@@ -3170,9 +3170,9 @@
   "idea": "Too much information confuses people. Teach enough to help them choose.",
   "how": "Match the explanation to the need, then stop. If you don't know, say \"I don't know, but I can find out.\"",
   "related": [
-   "build-a-visualization-question",
-   "persuade-without-pushing",
-   "tether-and-thank"
+   "one-reason-then-stop",
+   "design-for-the-newest-person",
+   "define-your-terms"
   ]
  },
  {
@@ -3189,8 +3189,8 @@
   "how": "Show two or three options, never ten. Then ask what they think.",
   "related": [
    "trojan-horse-marketing",
-   "start-with-why",
-   "know-your-value"
+   "design-for-the-newest-person",
+   "set-your-mix"
   ]
  },
  {
@@ -3207,9 +3207,9 @@
   "idea": "Many people do all the work and never ask.",
   "how": "Not the hard close. The next step, and when it happens.",
   "related": [
-   "prepare-for-objections",
+   "get-more-at-bats",
    "count-your-nos",
-   "reverse-the-risk"
+   "have-the-conversation"
   ]
  },
  {
@@ -3226,9 +3226,9 @@
   "idea": "Winning the argument can lose you the person.",
   "how": "Listen for \"but\" in your own sentences and swap in \"and.\" Give the honest drawback along with the good stuff. Read the style, director, socializer, relater or thinker, and adjust to them, not to you. Use feel, felt, found. Mirror their pace and their last few words.",
   "related": [
-   "educate-then-stop",
-   "ask-why",
-   "play-tit-for-tat"
+   "change-yourself-first",
+   "weigh-both-sides",
+   "wait-for-the-window"
   ],
   "credit": "Tony Alessandra"
  },
@@ -3246,8 +3246,8 @@
   "idea": "If you can't say what you bring, the talk will be about what you cost.",
   "how": "Write down what you bring before you talk price, yours or your product's. Talk in dollars, not percentages.",
   "related": [
-   "know-your-walk-away",
-   "greeaatt",
+   "run-the-three-circle-check",
+   "give-your-skill",
    "trojan-horse-marketing"
   ]
  },
@@ -3268,7 +3268,7 @@
   "related": [
    "trojan-horse-marketing",
    "own-your-list",
-   "start-with-why"
+   "flub-or-knievel"
   ],
   "credit": "Jay Abraham"
  },
@@ -3286,9 +3286,9 @@
   "idea": "The relationship starts when the deal ends.",
   "how": "Follow up, stay in touch and be stoked for the people who say yes.",
   "related": [
-   "have-your-four-stories-ready",
-   "research-before-you-show",
-   "build-a-visualization-question"
+   "the-specific-thank-you",
+   "make-one-deposit-a-day",
+   "back-a-builder"
   ]
  },
  {
@@ -3305,9 +3305,9 @@
   "idea": "You can only say no if you know what happens when you do.",
   "how": "Before any negotiation that matters, write down what you'll do if there's no deal. Then don't take less. And be the last to speak.",
   "related": [
-   "offer-good-better-best",
-   "ask-for-the-next-step",
-   "know-your-value"
+   "set-your-quit-point-before-you-start",
+   "run-the-worst-case-drill",
+   "draw-your-line"
   ]
  },
  {
@@ -3325,9 +3325,9 @@
   "how": "At the table, keep asking until you find the interest behind the position.",
   "breaks": "it starts to sound like an interrogation.",
   "related": [
-   "educate-then-stop",
-   "persuade-without-pushing",
-   "tether-and-thank"
+   "say-tell-me-more",
+   "check-the-story",
+   "be-your-own-advocate"
   ],
   "credit": "Roger Fisher and William Ury"
  },
@@ -3345,9 +3345,9 @@
   "idea": "Being fair first, firm second and quick to forgive works over the long run.",
   "how": "Cooperate first, push back when pushed, forgive fast and be clear.",
   "related": [
-   "ask-why",
-   "have-your-four-stories-ready",
-   "research-before-you-show"
+   "the-karma-ledger",
+   "once-a-mistake-twice-a-talk-three-times-a-pattern",
+   "the-five-cs-audit"
   ],
   "credit": "Anatol Rapoport and Robert Axelrod"
  },
@@ -3366,9 +3366,9 @@
   "how": "List the objections you hear most. Write your answer to each one and practice it out loud. When a new one catches you flat, add it to the list.",
   "breaks": "the answer turns into a script and you stop listening.",
   "related": [
-   "ask-for-the-next-step",
+   "run-the-worst-case-drill",
    "count-your-nos",
-   "reverse-the-risk"
+   "hunt-for-the-case-against"
   ]
  },
  {
@@ -3385,9 +3385,9 @@
   "idea": "Four short stories cover most of what a customer wants to know.",
   "how": "Write a short value, founder, purpose and customer story. Give each one a normal, an explosion and a new normal.",
   "related": [
-   "play-tit-for-tat",
-   "build-a-visualization-question",
-   "educate-then-stop"
+   "build-your-story",
+   "back-a-builder",
+   "give-the-lecture"
   ]
  },
  {
@@ -3403,9 +3403,9 @@
   "idea": "Selling goes better as a series of steps, each one about the other person.",
   "how": "Greeting, Research, Educate, Explore, Ask, Add-ons, Tether, Thank. Take them in order, and offer one add-on at a time.",
   "related": [
-   "know-your-walk-away",
-   "start-with-why",
-   "offer-good-better-best"
+   "say-it-back-and-get-a-yes",
+   "mirror-with-care",
+   "be-approachable"
   ],
   "credit": "Rick Segel and Matthew Hudson"
  },
@@ -3423,8 +3423,8 @@
   "how": "One page. Where does the money come in, where does it go out, who does the work, and what does the customer get? If you can't draw it, you don't understand it yet.",
   "related": [
    "write-your-job-down",
-   "purpose-then-model",
-   "find-your-brown-m-m"
+   "write-your-why-in-one-sentence",
+   "the-think-pause"
   ]
  },
  {
@@ -3461,8 +3461,8 @@
   "idea": "A few numbers, checked often, warn you early.",
   "how": "Sales, expenses, cash in the bank, and what it costs to win a customer. Same day, same numbers, every week.",
   "related": [
-   "face-one-brutal-fact",
-   "find-your-brown-m-m",
+   "keep-a-numbers-notebook",
+   "check-the-gauge",
    "ask-and-then-what"
   ]
  },
@@ -3481,9 +3481,9 @@
   "idea": "A problem you won't name can't be fixed.",
   "how": "Once a month, write down the thing you've been avoiding. Then decide what you'll do about it.",
   "related": [
-   "find-your-brown-m-m",
+   "the-stockdale-check",
    "ask-and-then-what",
-   "blame-the-system-first"
+   "check-the-tube"
   ]
  },
  {
@@ -3559,8 +3559,8 @@
   "how": "This leads to that, which leads back to the start. If the loop doesn't close, keep working on it.",
   "related": [
    "write-your-job-down",
-   "build-a-business-in-a-box",
-   "design-for-the-newest-person"
+   "find-your-20",
+   "defer-the-tax"
   ],
   "credit": "Jim Collins",
   "img": {
@@ -3583,8 +3583,8 @@
   "how": "Write your purpose in one sentence. Then make sure the business model pays for it.",
   "related": [
    "write-your-job-down",
-   "draw-your-system",
-   "check-the-gauges-every-week"
+   "write-your-why-in-one-sentence",
+   "offer-good-better-best"
   ]
  },
  {
@@ -3603,7 +3603,7 @@
   "related": [
    "reverse-the-risk",
    "trojan-horse-marketing",
-   "hire-your-20-consultant"
+   "tether-and-thank"
   ]
  },
  {
@@ -3621,9 +3621,9 @@
   "idea": "One small detail can tell you whether the rest was done right.",
   "how": "Pick one small, easy check that tells you whether the system is being followed.",
   "related": [
-   "face-one-brutal-fact",
+   "check-the-tube",
    "ask-and-then-what",
-   "blame-the-system-first"
+   "inspect-dont-expect"
   ]
  },
  {
@@ -3639,9 +3639,9 @@
   "idea": "If someone else can run it from your notes, you have a system.",
   "how": "Could you hand someone a box with every process, procedure and tool, and have them run it? If not, start packing.",
   "related": [
-   "draw-your-flywheel",
-   "purpose-then-model",
-   "own-your-list"
+   "write-your-job-down",
+   "write-it-down-first",
+   "make-a-rasci-card-then-walk-around"
   ]
  },
  {
@@ -3658,8 +3658,8 @@
   "idea": "A simple process works for everyone. A clever one works for its author.",
   "how": "Make every process simple enough for your least experienced person to follow. Then hire great people anyway.",
   "related": [
-   "face-one-brutal-fact",
-   "find-your-brown-m-m",
+   "nudges",
+   "define-your-terms",
    "hire-slow"
   ]
  },
@@ -3699,8 +3699,8 @@
   "idea": "Shortcuts are loans. Sooner or later you pay them back.",
   "how": "Explain the why before the what, start small, and keep a list of the shortcuts and put-off decisions you owe. Pay a little down every month, and say no to the opportunity that would bury you.",
   "related": [
-   "who-before-what",
-   "keep-it-to-two-pizzas",
+   "kill-the-expensive-debt-first",
+   "steer-it",
    "hire-slow"
   ]
  },
@@ -3718,9 +3718,9 @@
   "idea": "New technology tends to follow old patterns.",
   "how": "When something new shows up, ask what the last revolution looked like at this same stage. What did people get wrong, and who won?",
   "related": [
-   "judge-the-new-tool-at-its-best",
-   "find-the-reason",
-   "steer-it"
+   "borrow-a-mistake",
+   "read-the-wave",
+   "change-the-input"
   ]
  },
  {
@@ -3737,9 +3737,9 @@
   "idea": "If you won't compete with your own product, someone else will.",
   "how": "What is your film? Name the thing you'd protect even if it cost you the future, and ask who will eat that lunch if you don't.",
   "related": [
-   "ask-the-hummingbird-question",
+   "run-an-unlearning-audit",
    "lead-the-change-and-keep-a-debt-ledger",
-   "take-the-new-ceo-test"
+   "write-your-job-down"
   ]
  },
  {
@@ -3756,9 +3756,9 @@
   "idea": "New tools start out weak. Their best use usually comes later.",
   "how": "It will do the old job first. Look past that to the jobs nobody planned for.",
   "related": [
-   "run-the-rhyme-check",
-   "give-it-your-rules-and-verify-everything",
-   "find-the-reason"
+   "grow-it-before-you-judge-it",
+   "hire-your-20-consultant",
+   "test-it-like-a-scientist"
   ]
  },
  {
@@ -3775,7 +3775,7 @@
   "idea": "Changes spill over into places nobody planned.",
   "how": "What will this change do to the jobs and businesses next to yours?",
   "related": [
-   "take-the-kodak-test",
+   "ask-and-then-what",
    "hire-your-20-consultant",
    "lead-the-change-and-keep-a-debt-ledger"
   ],
@@ -3796,9 +3796,9 @@
   "how": "When the easy solution isn't in place, dig until you know why before you build.",
   "breaks": "\"why\" becomes a reason never to build.",
   "related": [
-   "run-the-rhyme-check",
-   "judge-the-new-tool-at-its-best",
-   "steer-it"
+   "ask-why",
+   "the-think-pause",
+   "blame-the-system-first"
   ]
  },
  {
@@ -3815,9 +3815,9 @@
   "idea": "You can't stop a wave of change, but you can choose how you use it.",
   "how": "Pick one way to put AI to good use in your work or your community this month.",
   "related": [
-   "give-it-your-rules-and-verify-everything",
-   "run-the-rhyme-check",
-   "judge-the-new-tool-at-its-best"
+   "brace",
+   "hire-your-20-consultant",
+   "check-your-heading"
   ]
  },
  {
@@ -3834,8 +3834,8 @@
   "idea": "AI can be wrong and sound sure. The understanding has to stay with you.",
   "how": "Feed it your own material, check what comes back, and never delegate the understanding.",
   "related": [
-   "find-the-reason",
-   "steer-it",
+   "inspect-dont-expect",
+   "hire-your-20-consultant",
    "test-it-like-a-scientist"
   ]
  },
@@ -3873,9 +3873,9 @@
   "idea": "People grow toward what you tell them you see.",
   "how": "Name the specific strength you want more of, out loud, and make sure it's true.",
   "related": [
-   "call-your-team-a-team",
-   "disagree-then-commit",
-   "thank-the-messenger"
+   "be-a-pro-at-whats-in-front-of-you",
+   "the-specific-thank-you",
+   "the-window-and-the-mirror"
   ]
  },
  {
@@ -3892,7 +3892,7 @@
   "idea": "You don't need to be the expert, but you need to follow the conversation.",
   "how": "Learn enough of each person's work to follow the conversation and respect the expert.",
   "related": [
-   "say-i-dont-know",
+   "do-the-homework",
    "keep-a-list-of-what-you-cant-count",
    "give-the-credit-away"
   ]
@@ -3930,9 +3930,9 @@
   "idea": "People follow leaders who take care of them first.",
   "how": "Let the team go first. When there's a cut to make, start with your own. When there's credit to hand out, take yours last.",
   "related": [
-   "know-their-domain-before-you-direct-it",
-   "the-face-check",
-   "the-burn-the-ships-test"
+   "the-waiter-test",
+   "mask-first",
+   "take-the-eisenhower-test-at-home"
   ]
  },
  {
@@ -3949,9 +3949,9 @@
   "idea": "Full commitment is powerful, and it only makes sense when you can survive being wrong.",
   "how": "Is the mission right? Is the bet survivable? Two yeses, strike the match.",
   "related": [
-   "eat-last",
-   "once-a-mistake-twice-a-talk-three-times-a-pattern",
-   "redirect-the-hamster"
+   "run-the-worst-case-drill",
+   "flyer-or-cover",
+   "tie-yourself-to-the-mast"
   ]
  },
  {
@@ -3969,9 +3969,9 @@
   "how": "Argue hard before the decision. Back it with everything after, especially when it wasn't yours.",
   "breaks": "the call crosses an ethical line.",
   "related": [
-   "the-hallway-check",
-   "a-reputation-to-live-up-to",
-   "thank-the-messenger"
+   "weigh-both-sides",
+   "yes-and",
+   "run-the-90-10-check"
   ]
  },
  {
@@ -3988,9 +3988,9 @@
   "idea": "Punish bad news once and you'll stop hearing it.",
   "how": "Out loud, in front of others, especially when the news is bad.",
   "related": [
-   "disagree-then-commit",
-   "the-hallway-check",
-   "a-reputation-to-live-up-to"
+   "be-approachable",
+   "face-one-brutal-fact",
+   "review-every-result"
   ]
  },
  {
@@ -4007,8 +4007,8 @@
   "idea": "People say the truth where it feels safe.",
   "how": "If there's more truth in the hallway than in the meeting, fix the meeting.",
   "related": [
-   "disagree-then-commit",
-   "thank-the-messenger",
+   "be-approachable",
+   "say-it-back-and-get-a-yes",
    "swap-the-pronouns"
   ]
  },
@@ -4086,7 +4086,7 @@
   "related": [
    "keep-a-list-of-what-you-cant-count",
    "lead-the-change-and-keep-a-debt-ledger",
-   "the-after-he-makes-it-huddle"
+   "three-priorities"
   ]
  },
  {
@@ -4123,7 +4123,7 @@
   "idea": "When the leader admits it, everyone else can.",
   "how": "Go first, and ask for advice.",
   "related": [
-   "know-their-domain-before-you-direct-it",
+   "hire-help-when-the-numbers-get-big",
    "the-window-and-the-mirror",
    "give-the-credit-away"
   ]
@@ -4142,9 +4142,9 @@
   "idea": "The biggest lever in investing is time.",
   "how": "The biggest lever in investing is time. Start now, even small. The last ten years of compounding do most of the work, and you only get them if you start early and stay in.",
   "related": [
-   "pay-yourself-first",
-   "draw-your-line",
-   "kill-the-expensive-debt-first"
+   "stack-your-1s",
+   "five-minutes-every-day",
+   "pick-a-daily-number"
   ],
   "note": "This is not financial advice."
  },
@@ -4163,9 +4163,9 @@
   "how": "Set up an automatic transfer to savings or investments on payday, before you can spend it.",
   "breaks": "it leaves you living on a credit card.",
   "related": [
-   "start-the-clock",
-   "defer-the-tax",
-   "build-a-passive-core"
+   "tie-yourself-to-the-mast",
+   "nudges",
+   "mask-first"
   ],
   "note": "This is not financial advice."
  },
@@ -4183,9 +4183,9 @@
   "idea": "Without a line, wants turn into needs.",
   "how": "Decide where necessity ends and the extras begin. Write down what enough looks like, so the target stops moving.",
   "related": [
-   "check-the-fee",
-   "know-your-style",
-   "let-the-house-work-for-you"
+   "write-your-own-definitions",
+   "check-your-comparison",
+   "keep-the-ledger"
   ],
   "note": "This is not financial advice."
  },
@@ -4202,9 +4202,9 @@
   "idea": "Paying off high-rate debt saves you more than most investments will earn.",
   "how": "Pay off high-rate debt before you invest. Pay more than the minimum, then keep it paid off.",
   "related": [
-   "cover-the-people-who-count-on-you",
-   "hire-help-when-the-numbers-get-big",
-   "the-dose-check"
+   "find-your-20",
+   "cut-one-negative-first",
+   "lead-the-change-and-keep-a-debt-ledger"
   ],
   "note": "This is not financial advice."
  },
@@ -4221,9 +4221,9 @@
   "idea": "Tax you haven't paid yet can keep compounding for you.",
   "how": "Use the retirement accounts the law allows, and let the tax you haven't paid yet keep compounding for you. Ask a tax professional which ones fit you.",
   "related": [
-   "start-the-clock",
-   "pay-yourself-first",
-   "the-dose-check"
+   "stack-your-1s",
+   "set-your-20-mile-march",
+   "ask-three-questions-of-any-number"
   ],
   "note": "This is not financial advice."
  },
@@ -4240,9 +4240,9 @@
   "idea": "Owning a little of everything at low cost does the heavy lifting.",
   "how": "Put most of your long-term money in low-cost, diversified index funds. Tinker at the edges with money you can afford to learn on.",
   "related": [
-   "draw-your-line",
-   "kill-the-expensive-debt-first",
-   "defer-the-tax"
+   "read-the-trend-line-not-the-day",
+   "do-a-one-rig-audit",
+   "set-your-20-mile-march"
   ],
   "img": {
    "file": "core-and-edges",
@@ -4263,9 +4263,9 @@
   "idea": "A small yearly fee adds up to a large cost over a lifetime.",
   "how": "Before you buy anything, find out what it costs every year. A 1 percent difference can cost you six figures over a lifetime.",
   "related": [
-   "build-a-passive-core",
-   "know-your-style",
-   "set-your-mix"
+   "stack-your-1s",
+   "ask-three-questions-of-any-number",
+   "run-the-incentive-check"
   ],
   "note": "This is not financial advice."
  },
@@ -4282,9 +4282,9 @@
   "idea": "A plan you can stick with beats one you abandon.",
   "how": "Decide whether you're more value or more growth, and pick the one you can stick with through a bad stretch.",
   "related": [
-   "check-the-fee",
-   "let-the-house-work-for-you",
-   "cover-the-people-who-count-on-you"
+   "set-your-20-mile-march",
+   "brace",
+   "take-the-journey-test"
   ],
   "note": "This is not financial advice."
  },
@@ -4302,9 +4302,9 @@
   "idea": "Your mix should match when you need the money and how much swing you can take.",
   "how": "Choose your split between stocks, bonds, real estate and alternatives on purpose, based on when you need the money and how much swing you can stomach. Check it once a year, not every time the news gets loud.",
   "related": [
-   "the-dose-check",
+   "eat-the-rainbow",
    "check-the-gauges-every-week",
-   "hire-help-when-the-numbers-get-big"
+   "flyer-or-cover"
   ],
   "note": "This is not financial advice."
  },
@@ -4323,9 +4323,9 @@
   "how": "If you buy a home, buy one you can comfortably carry, and let the mortgage be your forced savings.",
   "breaks": "the payment squeezes everything else.",
   "related": [
-   "cover-the-people-who-count-on-you",
-   "the-dose-check",
-   "ask-whats-priced-in"
+   "tie-yourself-to-the-mast",
+   "weigh-the-detour-against-the-distance",
+   "run-the-worst-case-drill"
   ],
   "note": "This is not financial advice."
  },
@@ -4343,8 +4343,8 @@
   "idea": "Insurance is for the people who would be stuck without you.",
   "how": "If anyone depends on your paycheck, buy term life insurance. In the early years, keep insurance and investing separate, and read the fees before you buy anything that bolts the two together.",
   "related": [
-   "let-the-house-work-for-you",
-   "the-dose-check",
+   "run-the-worst-case-drill",
+   "mask-first",
    "invest-in-your-crew"
   ],
   "note": "This is not financial advice."
@@ -4362,8 +4362,8 @@
   "idea": "Good advice should be worth more than it costs.",
   "how": "Early on, index funds, a tax-deferred account and a budget will carry you. Once you have real money to manage, or tax, estate and family questions, find a fiduciary. The test is simple. The advice should be worth more than it costs.",
   "related": [
-   "start-the-clock",
-   "the-dose-check",
+   "run-the-incentive-check",
+   "get-an-outside-view",
    "run-the-merit-badge-test"
   ],
   "note": "This is not financial advice."
@@ -4383,7 +4383,7 @@
   "how": "Before you buy, ask what the price already assumes. Good news you expected isn't news.",
   "related": [
    "run-the-merit-badge-test",
-   "pay-yourself-first",
+   "run-a-luck-or-skill-review",
    "keep-growing"
   ],
   "note": "This is not financial advice."
@@ -4402,9 +4402,9 @@
   "idea": "You don't pick the cards. You only play them.",
   "how": "Stop taking all the credit and all the blame. Play your hand well, and give other parents the same grace.",
   "related": [
-   "take-the-eisenhower-test-at-home",
-   "change-yourself-first",
-   "run-the-90-10-check"
+   "run-a-luck-or-skill-review",
+   "run-the-maybe-test",
+   "check-your-comparison"
   ]
  },
  {
@@ -4423,8 +4423,8 @@
   "breaks": "the fall can't be undone, like safety or health.",
   "related": [
    "ask-what-you-failed-at-this-week",
-   "play-the-hand-youre-dealt",
-   "protect-the-play"
+   "take-stress-in-doses",
+   "the-fear-stairway"
   ],
   "img": {
    "file": "parenting",
@@ -4446,8 +4446,8 @@
   "how": "Treat your kids as who they're capable of becoming, not just who they are today. Then step back and let them get there.",
   "breaks": "it turns into pressure to be someone they're not.",
   "related": [
-   "wait-for-the-window",
-   "run-the-90-10-check",
+   "know-your-sponsors-and-be-one",
+   "be-a-pro-at-whats-in-front-of-you",
    "ask-now"
   ]
  },
@@ -4465,9 +4465,9 @@
   "idea": "Leading means they want to do it.",
   "how": "Are they doing it because they want to, or only because you said so? If it's only because you said so, you're commanding, not leading.",
   "related": [
-   "a-reputation-to-live-up-to",
-   "play-the-hand-youre-dealt",
-   "let-them-fall"
+   "persuade-without-pushing",
+   "start-with-why",
+   "disguise-the-hard-work"
   ]
  },
  {
@@ -4484,8 +4484,8 @@
   "idea": "Advice only works when someone is ready for it.",
   "how": "Advice offered before someone is ready bounces off. Back their interests, stay close, and be there when they come looking.",
   "related": [
-   "expect-more",
-   "run-the-90-10-check",
+   "be-present",
+   "research-before-you-show",
    "ask-now"
   ]
  },
@@ -4503,9 +4503,9 @@
   "idea": "The one person you can change is you.",
   "how": "If you're trying to change your partner, look in the mirror. Accept them as they are, and see what changes in you.",
   "related": [
-   "take-the-eisenhower-test-at-home",
-   "protect-the-play",
-   "play-the-hand-youre-dealt"
+   "the-window-and-the-mirror",
+   "check-the-story",
+   "run-an-unlearning-audit"
   ]
  },
  {
@@ -4522,8 +4522,8 @@
   "idea": "The small part you disagree on can crowd out the large part you share.",
   "how": "List what you agree on and what you don't. If it's 90 to 10, stop letting the 10 run the show. Then put your attention on the 90.",
   "related": [
-   "expect-more",
-   "wait-for-the-window",
+   "cut-one-negative-first",
+   "weigh-both-sides",
    "ask-now"
   ],
   "img": {
@@ -4545,7 +4545,7 @@
   "idea": "A team and a family make different promises.",
   "how": "Love your team. Build your community. Save the word family for family.",
   "related": [
-   "a-reputation-to-live-up-to",
+   "who-before-what",
    "the-face-check",
    "eat-last"
   ]
@@ -4564,9 +4564,9 @@
   "idea": "You won't know which time is the last time.",
   "how": "Put the phone away at dinner. Go to the game. Name one good thing from the day.",
   "related": [
-   "change-yourself-first",
-   "let-them-fall",
-   "take-the-eisenhower-test-at-home"
+   "be-present",
+   "find-the-bite",
+   "come-out-and-play"
   ]
  },
  {
@@ -4586,7 +4586,7 @@
   "related": [
    "the-karma-ledger",
    "make-one-deposit-a-day",
-   "take-the-scorekeeping-test"
+   "the-waiter-test"
   ],
   "img": {
    "file": "expanding-campground",
@@ -4608,7 +4608,7 @@
   "how": "Before you give, ask yourself if you're keeping score. If you are, it's a trade. That's fine, just call it what it is. Giving back is when you stop counting.",
   "related": [
    "the-karma-ledger",
-   "police-the-campground",
+   "run-the-no-upside-test",
    "make-one-deposit-a-day"
   ]
  },
@@ -4649,7 +4649,7 @@
   "related": [
    "pay-it-forward",
    "back-a-builder",
-   "give-while-you-live"
+   "cover-the-people-who-count-on-you"
   ]
  },
  {
@@ -4666,7 +4666,7 @@
   "idea": "A skill is often worth more than a check.",
   "how": "Make a list of what you're good at, then find one cause that needs exactly that. A skill is often worth more than a check.",
   "related": [
-   "show-up",
+   "teach-it",
    "shorten-the-distance",
    "the-karma-ledger"
   ]
@@ -4707,7 +4707,7 @@
   "related": [
    "pay-it-forward",
    "back-a-builder",
-   "mask-first"
+   "the-specific-thank-you"
   ]
  },
  {

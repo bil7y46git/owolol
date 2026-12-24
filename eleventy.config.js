@@ -32,10 +32,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
-    ...book.parts.flatMap((p) => p.chapters.map((c) => [`/toolbox/#chapter-${c.n}`, c.title, `Tools from Chapter ${c.n}.`, "", "Chapter"])),
+    ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),
     ...ideas.map((x) => [`/ideas/#${x.id}`, x.plainName, x.plainLine, x.stops.map((s) => s.tool.name).join(" "), "Idea"]),
@@ -49,6 +49,7 @@ export default function (eleventyConfig) {
     ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a badge.", "game quiz play train brain thirty", "Page"],
     ["/right-dose/", "The Right Dose", "Five situations a day. Too little, the right dose or too much?", "game play spectrum balance", "Page"],
     ["/dip-or-dead-end/", "Dip or Dead End", "Five situations a day. Push through, adapt or quit smartly?", "game play quit persistence", "Page"],
+    ["/stack-the-odds/", "Stack the Odds", "Thirty turns in the water. How much was luck?", "game play chance luck probability waves", "Page"],
     ["/badges/", "Merit badges", "Do it, write it down, print the patch.", "patch certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
     ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],

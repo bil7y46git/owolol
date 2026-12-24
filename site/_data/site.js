@@ -16,5 +16,5 @@ export default {
   // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),
-  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js"), search: hashOf("js/search.js"), threeo: hashOf("js/three-o.js"), badges: hashOf("js/badges.js"), checkin: hashOf("js/check-in.js"), judge: hashOf("js/judge.js"), worktool: hashOf("js/worktool.js"), big30: hashOf("js/big-3-0.js"), nugget: hashOf("js/nugget.js"), weekly: hashOf("js/weekly.js"), foiler: hashOf("img/foiler.webp") },
+  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js"), search: hashOf("js/search.js"), threeo: hashOf("js/three-o.js"), badges: hashOf("js/badges.js"), checkin: hashOf("js/check-in.js"), judge: hashOf("js/judge.js"), worktool: hashOf("js/worktool.js"), big30: hashOf("js/big-3-0.js"), odds: hashOf("js/stack-the-odds.js"), nugget: hashOf("js/nugget.js"), weekly: hashOf("js/weekly.js"), foiler: hashOf("img/foiler.webp") },
 };

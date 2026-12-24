@@ -48,12 +48,12 @@ for (const [, url] of cards.matchAll(/class="btn" href="([^"]+)"/g)) {
   if (!readFileSync(join(out, url, "index.html"), "utf8").includes('class="how"')) fail(`${url} has no How to play`);
 }
 
-// 5. The addresses printed in the book: /1 to /21 lead to that chapter's tools, and /problems exists.
+// 5. The addresses printed in the book: /1 to /21 lead to that chapter's page, which has its tools, and /problems exists.
 const rule = readFileSync(join(out, ".htaccess"), "utf8").match(/^RedirectMatch 302 "([^"]+)" "([^"]+)"/m);
-const toolbox = readFileSync(join(out, "toolbox/index.html"), "utf8");
 for (let n = 1; n <= 21; n++) {
   const to = rule && `/${n}`.match(new RegExp(rule[1])) && `/${n}`.replace(new RegExp(rule[1]), rule[2]);
-  if (to !== `/toolbox/#chapter-${n}` || !toolbox.includes(`id="chapter-${n}"`)) fail(`owolol.com/${n} does not lead to Chapter ${n}`);
+  const page = join(out, `chapters/${n}/index.html`);
+  if (to !== `/chapters/${n}/` || !statSync(page, { throwIfNoEntry: false }) || !readFileSync(page, "utf8").includes(`/toolbox/#chapter-${n}"`)) fail(`owolol.com/${n} does not lead to Chapter ${n}`);
 }
 if (!statSync(join(out, "problems/index.html"), { throwIfNoEntry: false })) fail("owolol.com/problems is missing");
 

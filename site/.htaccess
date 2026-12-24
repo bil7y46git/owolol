@@ -17,4 +17,4 @@ Options -Indexes
 </IfModule>
 # Short addresses printed at the end of each chapter: owolol.com/1 to owolol.com/21.
 # The book prints these and owolol.com/problems, so never remove them.
-RedirectMatch 302 "^/([1-9]|1[0-9]|2[01])/?$" "/toolbox/#chapter-$1"
+RedirectMatch 302 "^/([1-9]|1[0-9]|2[01])/?$" "/chapters/$1/"

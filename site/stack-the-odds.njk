@@ -1,0 +1,12 @@
+---
+layout: layouts/page.njk
+title: Stack the Odds
+lead: Thirty turns in the water. Paddle, practice or rest?
+permalink: /stack-the-odds/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+{% set how = stackodds.how %}{% include "how-to-play.njk" %}
+<div id="odds" class="game" hidden></div>
+<noscript><p>Stack the Odds needs JavaScript. The <a href="/tools/run-a-luck-or-skill-review/">luck-or-skill review</a> works without it.</p></noscript>
+<script type="application/json" id="odds-rules">{{ stackodds.rules | json | safe }}</script>
+<script src="/assets/js/stack-the-odds.js?v={{ site.assetVersion.odds }}" defer></script>

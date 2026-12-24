@@ -7,14 +7,16 @@
 }
 ---
 {% set d = deep[tool.slug] %}{% set earns = badges.list | badgesWith(tool.slug) %}
+{% from "mark.njk" import mark %}
 <div class="tool deep">
+  {{ mark(marks.of[tool.slug]) }}
   <p class="idea">{{ tool.idea | math | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
   <dl class="glance">
     <div><dt>Use it when</dt><dd>{{ tool.when | math | safe }}</dd></div>
     <div><dt>You leave with</dt><dd>{{ d.gain | math | safe }}</dd></div>
     <div><dt>Time</dt><dd>{{ d.time }}</dd></div>
-    <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+    <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <a href="/chapters/{{ n }}/"><cite>{{ book.titles[n] }}</cite></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
   </dl>
   <p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>
   <section><h2>Do it</h2>
@@ -42,7 +44,7 @@
     <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
   </section>
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
-  <section><h2>{% if d.law or d.read %}Go deeper{% else %}Where to next{% endif %}</h2>
+  <section><h2>{% if d.law or d.read %}<img class="mark-pic" src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96">Go deeper{% else %}Where to next{% endif %}</h2>
     <dl class="further">
       {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | math | safe }}.</b> {{ d.law[1] | math | safe }}</dd></div>{% endif %}
       {% if d.read %}<div><dt>Read</dt><dd><cite>{{ d.read[0] }}</cite>, {{ d.read[1] }}</dd></div>{% endif %}
