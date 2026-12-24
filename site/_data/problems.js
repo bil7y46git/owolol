@@ -1,4 +1,5 @@
-// Solve a problem. The 16 problems, chapters and first tool match the book's Pick Your Problem list.
+// Solve a problem. The first 16 problems, chapters and first tool match the book's Pick Your Problem list.
+// The ten after them are only on the site. The book says more problems live here, so keep them.
 // Tools come from the chapter toolkits. "today" is the first action (David, Dec 24, 2026).
 // Tool: [name, how to use it, chapter, breaks down when (optional)]
 const HEALTH = "This is not medical advice. Use it at your own risk.";
@@ -121,4 +122,77 @@ export default [
       ["Mask first", "Set a budget of money, time and skill from your surplus, not from your rent or your health. If resentment shows up, you've given too much.", 21],
     ],
     today: "List three things you're good at. Message one group that could use one of them." },
+
+  // Only on the site.
+  { id: "angry", say: "I'm angry at someone.", read: [5, 14],
+    tools: [
+      ["Name it to tame it", "Before you answer in a hot moment, name the feeling to yourself in one word. Then answer.", 5],
+      ["One breath before you speak", "Take a deep breath and wait a moment. One breath is usually enough to keep you from saying the thing you can't take back.", 14],
+      ["Go in curious", "Before you talk to them, set one goal. Learn something about the other person you didn't know.", 14],
+    ],
+    today: "Name the feeling in one word. Then wait until tomorrow to send the message." },
+  { id: "direction", say: "I don't know what to do with my life.", read: [7],
+    tools: [
+      ["Run the three-circle check", "Draw three circles. What are you deeply passionate about? What could you be great at? What pays? Look for the overlap. If there isn't one yet, that's useful to know.", 7],
+      ["Find your daily ikigai", "Write down three small things that make tomorrow worth getting up for. Then make sure at least one of them happens.", 7],
+      ["Take the journey test", "Will the journey itself make you happier, win or lose? If yes, go. If all the happiness is at the finish line, think again.", 7],
+    ],
+    today: "Draw the three circles on a napkin and put one honest answer in each." },
+  { id: "failed", say: "I failed.", read: [12],
+    tools: [
+      ["Diagnose the fall", "Was it ignorance, unintended ignorance, luck or ineptitude? Then use the fix that matches. Learn, prepare, stay the course or practice.", 12],
+      ["Review every result", "Ask two questions. Did you prepare to the best of your ability? Did you give it everything? Then change one thing for next time.", 10],
+      ["Count your show-ups", "Track how often you're actually there. Showing up wins seasons.", 12],
+    ],
+    today: "Write down which of the four kinds of failure it was, and the one fix that goes with it." },
+  { id: "quit", say: "Should I quit?", read: [12],
+    tools: [
+      ["Dip or dead end?", "If more effort will make it better, push. If no amount of effort changes it, quit and point that effort somewhere it can pay off.", 12],
+      ["Set your quit point before you start", "Choose the date, budget or number that would make you stop. Choose it while you're calm.", 12, "you move the line every time you reach it"],
+      ["Do the regret math", "Ask which you'll regret more in ten years, trying and failing or never trying.", 12],
+    ],
+    today: "Answer one question in writing. If I worked twice as hard at this for six months, what would change?" },
+  { id: "stuck", say: "I'm stuck in my ways.", read: [11],
+    tools: [
+      ["Run an unlearning audit", "List the beliefs your work and life run on, and ask when you last checked each one. Anything past its date goes back on the bench.", 11],
+      ["Hunt for the case against", "Find the strongest case against what you believe. Write down anything that cuts against you the moment you see it.", 11],
+      ["Test it like a scientist", "Treat a strong belief as a hypothesis. Test it, and go with what the results say.", 11],
+    ],
+    today: "Pick one thing you're sure about. Spend ten minutes looking for the case against it." },
+  { id: "sell", say: "I have to sell something.", read: [15],
+    tools: [
+      ["Research before you show", "Open with a real question, not \"Can I help you?\" Don't pitch until you understand the need.", 15],
+      ["Educate, then stop", "Match the explanation to the need, then stop. If you don't know, say \"I don't know, but I can find out.\"", 15],
+      ["Prepare for objections", "List the objections you hear most. Write your answer to each one and practice it out loud.", 15],
+    ],
+    today: "Write three questions you'll ask before you say a word about what you're selling." },
+  { id: "industry", say: "My industry is changing fast.", read: [17],
+    tools: [
+      ["Take the Kodak test", "What is your film? Name the thing you'd protect even if it cost you the future, and ask who will eat that lunch if you don't.", 17],
+      ["Run the rhyme check", "Ask what the last revolution looked like at this same stage. What did people get wrong, and who won?", 17],
+      ["Judge the new tool at its best", "It will do the old job first. Look past that to the jobs nobody planned for.", 17],
+    ],
+    today: "Name your film in one sentence. Then try one new tool on one small job this week." },
+  { id: "raise", say: "I want to ask for a raise.", read: [15, 14],
+    tools: [
+      ["Know your value", "Write down what you bring before you talk price. Talk in dollars, not <i>percentages</i>.", 15],
+      ["Know your walk-away", "Before the talk, write down what you'll do if the answer is no.", 15],
+      ["One reason, then stop", "Lead with the ask. Give your strongest reason. Then let them ask for more.", 14],
+    ],
+    today: "Write down three things you did this year that made or saved money, with a dollar amount next to each." },
+  { id: "debt", say: "I'm in debt.", read: [19],
+    tools: [
+      ["Kill the expensive debt first", "Pay off high-rate debt before you invest. Pay more than the minimum, then keep it paid off.", 19],
+      ["Draw your line", "Decide where necessity ends and the extras begin. Write down what enough looks like, so the target stops moving.", 19],
+      ["Pay yourself first", "Once the expensive debt is gone, point the same payment at savings, automatically, on payday.", 19, "it leaves you living on a credit card"],
+    ],
+    today: "List every debt with its interest rate. Circle the highest one. That's where the extra money goes.",
+    note: "This is not financial advice." },
+  { id: "kids", say: "I'm raising kids and second-guessing myself.", read: [20],
+    tools: [
+      ["Play the hand you're dealt", "Stop taking all the credit and all the blame. Play your hand well, and give other parents the same grace.", 20],
+      ["Expect more", "Treat your kids as who they're capable of becoming, not just who they are today. Then step back and let them get there.", 20],
+      ["Let them fall", "Small falls now are cheap lessons. Let the small fires burn while the stakes are small.", 20],
+    ],
+    today: "Pick one small thing you usually fix for them. Today, let them handle it." },
 ];

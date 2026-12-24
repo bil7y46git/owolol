@@ -145,3 +145,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - "Your turn" has eight working parts (questions, checklist, rating, decision guide, list, calculator, timer, loop drawing), described in `content/tools/kit.js` and drawn by `worktool.js`. Nothing typed is saved or sent.
 - The Toolbox can be opened by need as well as by chapter. Each tool shows what it gives you to work with.
 - The build stops if a tool has no page, or a guide has an answer that leads nowhere.
+
+## D-024. The site keeps the book's promises (Dec 24, 2026, David: "Fix the promises statement")
+- The book says more problems live on owolol.com, so Solve a problem has ten more, 26 in all. The first 16 match the book. The wording of the ten is a proposal until David has read it.
+- owolol.com/1 to owolol.com/21 open that chapter's tools. They are redirects in `site/.htaccess`, not pages. The book is set to print these and owolol.com/problems, so they must keep working.
+- Every deploy checks all 22 addresses and fails if one breaks.

@@ -125,6 +125,17 @@ jobs:
           rsync -rlvz --delete --checksum \
             -e "ssh -p ${SG_PORT:-18765} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             _site/ "${SG_USER}@${SG_HOST}:${SG_STAGING_PATH%/}/"
+      - name: Check the addresses printed in the book
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          bad=0
+          for n in $(seq 1 21) problems; do
+            to="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://staging.owolol.com/$n")"
+            echo "/$n: $to"
+            if [ "$n" = problems ]; then want="/problems/"; else want="/toolbox/#chapter-$n"; fi
+            case "$to" in 30[12]*"staging.owolol.com$want") ;; *) bad=1 ;; esac
+          done
+          if [ "$bad" = 0 ]; then echo "Book addresses work."; else echo "::error::An address printed in the book does not work."; exit 1; fi
       - name: Check staging serves this build
         if: steps.secrets.outputs.ready == 'true'
         env:
