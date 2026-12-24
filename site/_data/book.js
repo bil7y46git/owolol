@@ -19,17 +19,17 @@ export default {
   ],
   // Free to read on the site. The rest of the book is sold (Dec 22, 2026).
   free: ["How to Read This Book", "Introduction", "Chapter 1: Success is Happiness"],
-  // Life check-in, ten questions. Question 7 is reworded so it can be rated 1 to 5.
+  // Life check-in, ten questions. Question 7 is reworded so it can be rated 1 to 5. The last item is the tool for that area.
   checkin: [
-    ["Success and happiness", "Am I pursuing my own definition of success?"],
-    ["Preparation and opportunity", "Am I doing what I can to improve my <i>odds</i>?"],
-    ["Character", "Am I proud of how I am doing things?"],
-    ["Gratitude", "Am I appreciating what I already have?"],
-    ["Purpose", "Does my effort have a clear purpose?"],
-    ["Outwork", "Am I working hard on the right things?"],
-    ["Outlearn", "Am I still learning, and changing my mind when I should?"],
-    ["Outlast", "Is my current pace sustainable?"],
-    ["Capacity", "Am I investing in my health and relationships?"],
-    ["Contribution", "Am I leaving things better than I found them?"],
+    ["Success and happiness", "Am I pursuing my own definition of success?", "write-your-own-definitions"],
+    ["Preparation and opportunity", "Am I doing what I can to improve my <i>odds</i>?", "stack-your-1s"],
+    ["Character", "Am I proud of how I am doing things?", "score-the-how"],
+    ["Gratitude", "Am I appreciating what I already have?", "water-your-own-grass"],
+    ["Purpose", "Does my effort have a clear purpose?", "write-your-why-in-one-sentence"],
+    ["Outwork", "Am I working hard on the right things?", "find-your-20"],
+    ["Outlearn", "Am I still learning, and changing my mind when I should?", "run-an-unlearning-audit"],
+    ["Outlast", "Is my current pace sustainable?", "set-your-20-mile-march"],
+    ["Capacity", "Am I investing in my health and relationships?", "run-a-balance-check"],
+    ["Contribution", "Am I leaving things better than I found them?", "police-the-campground"],
   ],
 };

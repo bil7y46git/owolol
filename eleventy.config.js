@@ -50,6 +50,11 @@ export default function (eleventyConfig) {
     })),
   }));
   eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));
+  eleventyConfig.addFilter("weeklyPicks", (list, tools) => list.map(([book, author, ch, use, teach]) => {
+    const get = (slug) => { const t = tools.find((x) => x.slug === slug); if (!t) throw new Error(`Weekly: no tool called ${slug}`); return t; };
+    const u = get(use), t = get(teach);
+    return { book, author, ch, use: [u.slug, u.name, italics(u.when)], teach: [t.slug, t.name, italics(t.idea)] };
+  }));
   // JSON that is safe inside a script tag.
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 

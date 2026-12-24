@@ -112,7 +112,7 @@ David decided all 18 ideas and asked for one build. He likes the site simple.
 - Skipped: Stack the Odds simulator, Read the Water, 20 mile march tracker, Logbook, growing campground, skill tree, teacher pages, word games, new symbols, founder note, "did you use this" button and the other games.
 - Merit badges replace Collect the Toolbox. You do a real task, write what you did and print the patch. They are self-reported and gate nothing. Titles are Crew at three badges and Skipper at all nine. Skipper and Crew are David's pick, the count of three is a proposal.
 - Badge notes stay in the browser, with save a copy, load a copy and delete. Three-O keeps nothing.
-- David couldn't find the game or the badges (Dec 24), so both are in the menu (Play, Badges) and have their own panels high on the home page. The badges page opens with three steps, each patch has a "See the task" button, the game's last screen links to the badges, and tool pages name the badges they help with. On phones, Support leaves the menu and stays in the footer.
+- David couldn't find the game or the badges (Dec 24), so both are in the menu (Play, Badges) and have their own panels high on the home page. The badges page opens with three steps, each patch has a "See the task" button, the game's last screen links to the badges, and tool pages name the badges they help with. The menu is Chapters, Tools, Play, Badges, Search and Help. Support, Help and Privacy are in the footer, and Help leaves the menu on phones.
 - Three-O draws on every chapter (David asked for the chapters' content in the games, Dec 24): 84 questions, 28 days, each written from a tool and naming its chapter. The wording is a proposal until David has read it.
 - Tools live in `site/_data/tools.json`, taken from the chapter toolkits and reworded for the site. "Breaks down when" shows only where the book has one. David is OK with the "Use it when" lines (Dec 24).
 - Three tools are left out because stock picking and market timing are off limits here: Watch the pendulum, Read the chart and the story, and The 3-1 portfolio. David confirmed this on Dec 24.
@@ -120,3 +120,12 @@ David decided all 18 ideas and asked for one build. He likes the site simple.
 - The free pieces carry the working draft's text (David asked to load it on Dec 24), marked SAMPLE until the final manuscript is in.
 - Search runs in the browser over `/search.json`. Nothing typed is sent anywhere. No new dependencies.
 - David asked for the forward roll drawing and The Unlearner badge in the Japanese style (Dec 24). The windsurfer now matches the wing foiler, with Mount Fuji behind.
+
+## D-021. Finish what's there, no new features (Dec 24, 2026, David)
+An outside review of staging came in, written before the D-020 build. David chose to finish the open pages and add no features.
+- Tools is in the menu.
+- Life check-in works: ratings 1 to 5, skips allowed, the lowest one or two areas with a tool each, no total, nothing saved.
+- Weekly picks work: 26 weeks, changing on Monday. Books come only from the chapters' learning lists. The pairings are a proposal until David has read them.
+- Help is written, and there is a privacy page. The privacy page is a draft until a lawyer has reviewed it.
+- Not taken from the review: more games, the Logbook, the skill tree, chapter experiences and the luck slider.
+- Still open: the donate button (needs the payment account), the cost page (needs real costs) and a public contact address.

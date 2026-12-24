@@ -1,0 +1,31 @@
+// Read one, use one, teach one. 26 weeks, changing on Monday, then around again.
+// Every book is on the learning list of the chapter shown. Tools and ideas come from tools.json.
+// [book, author, chapter, slug of the tool to use, slug of the tool whose idea to teach]
+export default [
+  ["Delivering Happiness", "Tony Hsieh", 1, "the-four-part-happiness-check", "shorten-the-distance"],
+  ["Great by Choice", "Jim Collins and Morten Hansen", 2, "run-a-luck-or-skill-review", "get-more-at-bats"],
+  ["Give and Take", "Adam Grant", 3, "make-one-deposit-a-day", "the-karma-ledger"],
+  ["Factfulness", "Hans Rosling", 4, "change-the-input", "read-the-trend-line-not-the-day"],
+  ["Radical Candor", "Kim Scott", 5, "the-spinach-rule", "the-window-and-the-mirror"],
+  ["Stumbling on Happiness", "Daniel Gilbert", 6, "water-your-own-grass", "trust-your-immune-system"],
+  ["Mastery", "Robert Greene", 7, "do-a-one-rig-audit", "grow-it-before-you-judge-it"],
+  ["The Essential Drucker", "Peter Drucker", 8, "find-your-20", "tight-deadlines"],
+  ["Atomic Habits", "James Clear", 9, "piggybacking", "nudges"],
+  ["Moneyball", "Michael Lewis", 10, "find-your-on-base-percentage", "run-the-incentive-check"],
+  ["Moonwalking with Einstein", "Joshua Foer", 11, "stack-the-channels", "teach-it"],
+  ["The Dip", "Seth Godin", 12, "dip-or-dead-end", "set-your-quit-point-before-you-start"],
+  ["The Good Life", "Robert Waldinger and Marc Schulz", 20, "run-a-sleep-audit", "check-all-three-legs"],
+  ["How to Win Friends and Influence People", "Dale Carnegie", 14, "say-tell-me-more", "go-in-curious"],
+  ["Getting to Yes", "Roger Fisher and William Ury", 15, "know-your-walk-away", "ask-why"],
+  ["Turning the Flywheel", "Jim Collins", 16, "draw-your-flywheel", "who-before-what"],
+  ["How We Got to Now", "Steven Johnson", 17, "judge-the-new-tool-at-its-best", "ask-the-hummingbird-question"],
+  ["Leaders Eat Last", "Simon Sinek", 18, "eat-last", "thank-the-messenger"],
+  ["The Psychology of Money", "Morgan Housel", 19, "pay-yourself-first", "start-the-clock"],
+  ["The Boys in the Boat", "Daniel James Brown", 20, "protect-the-play", "wait-for-the-window"],
+  ["From Strength to Strength", "Arthur Brooks", 21, "give-your-skill", "couple-it"],
+  ["Man's Search for Meaning", "Viktor Frankl", 1, "write-your-why-in-one-sentence", "find-your-daily-ikigai"],
+  ["Mindset", "Carol Dweck", 11, "keep-growing", "run-an-unlearning-audit"],
+  ["Crucial Conversations", "Kerry Patterson and Joseph Grenny", 14, "have-the-conversation", "one-breath-before-you-speak"],
+  ["The Checklist Manifesto", "Atul Gawande", 9, "find-your-brown-m-m", "design-for-the-newest-person"],
+  ["Antifragile", "Nassim Nicholas Taleb", 12, "take-stress-in-doses", "check-the-tube"],
+];
