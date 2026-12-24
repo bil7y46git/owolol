@@ -1,0 +1,26 @@
+---
+layout: layouts/page.njk
+title: Suggestion box
+lead: Check it before you send it.
+permalink: /suggestion-box/view.php
+eleventyExcludeFromCollections: true
+---
+<?php /* Drawn by send.php. Opened alone, it shows nothing. */ if (!defined('SUGGESTION_BOX')) { exit; } ?>
+<?php if ($problem !== ''): ?><p class="box-problem" role="alert"><?= $h($problem) ?></p><?php endif; ?>
+<?php if ($in['idea'] !== ''): ?>
+<dl class="box-check">
+  <?php if (isset(KINDS[$in['kind']])): ?><div><dt>What it is</dt><dd><?= $h(KINDS[$in['kind']]) ?></dd></div><?php endif; ?>
+  <div><dt>Your idea</dt><dd class="words"><?= $h($in['idea']) ?></dd></div>
+  <?php if ($in['about'] !== ''): ?><div><dt>Page or chapter</dt><dd><?= $h($in['about']) ?></dd></div><?php endif; ?>
+  <?php if ($in['credit'] !== ''): ?><div><dt>Name to credit</dt><dd><?= $h($in['credit']) ?></dd></div><?php endif; ?>
+</dl>
+<?php endif; ?>
+<?php if ($view === 'check'): ?>
+<form method="post" action="/suggestion-box/send.php">
+  <?php foreach ($in as $name => $value): ?><input type="hidden" name="<?= $h($name) ?>" value="<?= $h($value) ?>"><?php endforeach; ?>
+  <input type="hidden" name="token" value="<?= $h($token) ?>">
+  <div class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button type="submit" class="btn">Send it</button>
+</form>
+<?php endif; ?>
+<p>To change something, use your browser's Back button. Your words will still be there.</p>

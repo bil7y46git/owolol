@@ -57,5 +57,13 @@ for (let n = 1; n <= 21; n++) {
 }
 if (!statSync(join(out, "problems/index.html"), { throwIfNoEntry: false })) fail("owolol.com/problems is missing");
 
+// 6. The suggestion box: its pages are all there, and what it draws follows the copy rules too.
+for (const f of ["index.html", "send.php", "view.php", "thanks/index.html"]) {
+  const p = join(out, "suggestion-box", f);
+  if (!statSync(p, { throwIfNoEntry: false })) fail(`the suggestion box is missing ${f}`);
+  else if (readFileSync(p, "utf8").includes("\u2014")) fail(`${p} contains an em dash`);
+}
+if (walk(out).filter((f) => f.endsWith(".php")).length !== 2) fail("there is PHP outside the suggestion box");
+
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");

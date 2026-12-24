@@ -39,7 +39,7 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 - Every staging page carries a noindex tag, an orange "Staging site" banner, and robots.txt blocks all crawlers. `SITE_ENV=production` removes these at launch only.
 
 ## Not set up yet
-- PHP API, database, backups and cron jobs (Phase 3).
+- PHP API, database, backups and cron jobs (Phase 3). The suggestion box is the only PHP so far, and its files are not backed up beyond SiteGround's own backups.
 - Ads (see docs/decisions.md D-006).
 - Donation button: set `donateUrl` in `site/_data/site.js` to the provider's hosted checkout link (D-007).
 
@@ -51,6 +51,13 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 
 ## Updating the free pieces
 The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
+
+## The suggestion box
+- **Read the ideas:** SiteGround Site Tools > Site > File Manager. Open the site's folder (`staging.owolol.com` or `owolol.com`), then `owolol-private`, then `suggestions`. There is one text file a month. Staging and the live site have separate boxes.
+- **Delete an idea:** edit that month's file. If someone asks for theirs to be removed, search for their words.
+- **Never** move `owolol-private` into `public_html`, and never copy its files into this repo. Both are public.
+- `form-key` signs the form. If it is deleted, a new one is made and any half-finished form has to be sent again. `limits.json` counts ideas to stop spam and can be deleted at any time.
+- Every deploy asks `/suggestion-box/send.php?check=1` if the box can save. To send one real test idea, run the workflow by hand and tick "Send a test idea."
 
 ## The back door check
 The site must never give the book away. `backdoor.py` (kept with the project files, in website/source) counts how much of each chapter this repo repeats word for word. Run it before a deploy that adds words, with this repo's path and a folder of the chapters. Never put the chapters in this repo, because it is public.

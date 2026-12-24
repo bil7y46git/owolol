@@ -1,0 +1,29 @@
+---
+layout: layouts/page.njk
+title: Suggestion box
+lead: Have an idea that would make owolol better? Drop it in.
+permalink: /suggestion-box/
+---
+<p>The book is a snapshot. owolol keeps improving, and readers can help.</p>
+<form class="box" method="post" action="/suggestion-box/send.php">
+  <fieldset>
+    <legend>What is it?</legend>
+    <label><input type="radio" name="kind" value="idea" checked> A new idea</label>
+    <label><input type="radio" name="kind" value="tool"> A better way to use a tool</label>
+    <label><input type="radio" name="kind" value="example"> A real example</label>
+    <label><input type="radio" name="kind" value="fix"> A fix</label>
+  </fieldset>
+  <label for="box-idea">Your idea</label>
+  <textarea id="box-idea" name="idea" rows="7" required minlength="10" maxlength="2000" aria-describedby="box-idea-note"></textarea>
+  <p class="hint" id="box-idea-note">Say what it is and when you'd use it. Leave out private details about you or anyone else.</p>
+  <label for="box-about">Page or chapter, if it's about one</label>
+  <input type="text" id="box-about" name="about" maxlength="120">
+  <label for="box-credit">Name to credit, if you'd like credit</label>
+  <input type="text" id="box-credit" name="credit" maxlength="80" autocomplete="off" aria-describedby="box-credit-note">
+  <p class="hint" id="box-credit-note">If we use your idea, this name may appear with it. Leave it empty to stay anonymous.</p>
+  <p><button type="submit" class="btn">Next: check it</button></p>
+</form>
+<h2>What happens next</h2>
+<p>Your idea goes into a private box. Nothing is posted unless David Wells says yes. We don't ask for your email, so we can't write back.</p>
+<p>When you send an idea, you let us use it, edit it and share it on owolol and in the book. The <a href="/terms/#suggestions">terms</a> and the <a href="/privacy/#suggestions">privacy page</a> have the details.</p>
+<p class="note">This box isn't watched around the clock. In an emergency, call your local emergency number.</p>

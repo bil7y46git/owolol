@@ -7,6 +7,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      test_idea:
+        description: Send a test idea to the staging suggestion box
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -173,3 +178,28 @@ jobs:
           done
           if [ "$bad" = 1 ]; then echo "::error::An address printed in the book does not work."; exit 1; fi
           if [ "$skipped" = 1 ]; then echo "::warning::SiteGround's robot check answered, so the book addresses were not checked this time."; else echo "Book addresses work."; fi
+      - name: Check the suggestion box can save
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          got="$(curl -s "https://staging.owolol.com/suggestion-box/send.php?check=1" | head -c 300)"
+          case "$got" in
+            '{"ready":true,"address":true}') echo "The suggestion box can save." ;;
+            '{"ready":true,"address":false}') echo "::warning::The suggestion box can save, but it can't see visitors' own addresses, so its hourly limit is shared by everyone." ;;
+            '{"ready":false'*) echo "::error::The suggestion box can't save ideas. See The suggestion box in docs/runbook.md."; exit 1 ;;
+            *) echo "::warning::The suggestion box gave no clear answer: $(printf '%s' "$got" | tr -d '\r\n' | head -c 120)" ;;
+          esac
+      - name: Send a test idea
+        if: steps.secrets.outputs.ready == 'true' && inputs.test_idea
+        run: |
+          url=https://staging.owolol.com/suggestion-box/send.php
+          idea="Test from setup. You can ignore this one."
+          curl -s -c jar -o page --data-urlencode "idea=$idea" -d kind=idea "$url"
+          token="$(grep -o 'name="token" value="[^"]*' page | cut -d'"' -f4)"
+          [ -n "$token" ] || { echo "::error::No check page came back."; exit 1; }
+          to="$(curl -s -b jar -o /dev/null -w '%{http_code} %{redirect_url}' --data-urlencode "idea=$idea" --data-urlencode "token=$token" -d kind=idea "$url")"
+          echo "Sent: $to"
+          case "$to" in 303*"/suggestion-box/thanks/") ;; *) echo "::error::The test idea was not accepted."; exit 1 ;; esac
+          # Ask for a count only. This log is public, so never print what is in the box.
+          n="$(ssh -p "${SG_PORT:-18765}" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${SG_USER}@${SG_HOST}" "grep -c 'Test from setup' '${SG_STAGING_PATH%/}/../owolol-private/suggestions/'*.txt | tail -1 | grep -o '[0-9]*$'")"
+          echo "Test ideas found in the private folder: $n"
+          [ "${n:-0}" -ge 1 ] || { echo "::error::The test idea is not in the private folder."; exit 1; }

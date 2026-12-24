@@ -185,4 +185,11 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-032. The tent symbol says "From my campsite" (Dec 24, 2026, David renamed the book page)
 - The label was "Mine." David doesn't want to claim he had these ideas first. The key in `site/_data/marks.js` is still `mine`, which readers don't see.
 - Seven more tools carry it, to match the book's From My Campsite page: Charge a toll, Practice mental hygiene, Build a business in a box, Play the hand you're dealt, Run the 90/10 check, Trojan horse marketing and Police the campground.
-- The free pieces still say "Mine" because they show the book's own words. They change at the next refresh, once David accepts the new wording in How to Read This Book.
+- The free pieces say it too, refreshed after David accepted the new wording in How to Read This Book.
+
+## D-033. The suggestion box (Dec 24, 2026, David: "lets add a suggestion box on owolol for new ideas from the readers")
+- `/suggestion-box/` takes a new idea, a better way to use a tool, a real example or a fix. The page or chapter and a name to credit are optional. It never asks for an email and never sends one.
+- Ideas are saved as plain text in `owolol-private/suggestions/`, next to the web folder and never inside it. One file a month. Nothing is posted without David's OK.
+- It is the first PHP on the server (`site/suggestion-box/send.php`). No database, no sign-in and no new dependency. A sign-in page to read ideas would need the second factor, so for now David reads them in SiteGround's File Manager.
+- Guards: a signed token tied to a cookie, a check page before sending, a hidden field for robots, five ideas an hour from one address, 200 a day in all, and a 20 MB limit on the box.
+- The draft Privacy and Terms pages cover it. Both still need the lawyer's read, above all the line that lets an idea be printed in the book.
