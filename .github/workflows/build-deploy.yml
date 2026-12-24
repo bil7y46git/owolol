@@ -191,15 +191,24 @@ jobs:
       - name: Send a test idea
         if: steps.secrets.outputs.ready == 'true' && inputs.test_idea
         run: |
+          # Runs on the server itself, because SiteGround's robot check can stop requests from here.
+          # Prints codes and a count only. This log is public, so never print what is in the box.
+          ssh -p "${SG_PORT:-18765}" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${SG_USER}@${SG_HOST}" "SITE='${SG_STAGING_PATH%/}' bash -s" <<'REMOTE'
           url=https://staging.owolol.com/suggestion-box/send.php
           idea="Test from setup. You can ignore this one."
-          curl -s -c jar -o page --data-urlencode "idea=$idea" -d kind=idea "$url"
-          token="$(grep -o 'name="token" value="[^"]*' page | cut -d'"' -f4)"
-          [ -n "$token" ] || { echo "::error::No check page came back."; exit 1; }
-          to="$(curl -s -b jar -o /dev/null -w '%{http_code} %{redirect_url}' --data-urlencode "idea=$idea" --data-urlencode "token=$token" -d kind=idea "$url")"
+          box="$(dirname "$SITE")/owolol-private/suggestions"
+          count() { cat "$box"/*.txt 2>/dev/null | grep -c 'Test from setup'; }
+          before="$(count)"; t="$(mktemp -d)"
+          curl -s -c "$t/jar" -o "$t/page" --data-urlencode "idea=$idea" -d kind=idea "$url"
+          token="$(grep -o 'name="token" value="[^"]*' "$t/page" | cut -d'"' -f4)"
+          if [ -z "$token" ]; then
+            if grep -q sgcaptcha "$t/page"; then echo "Stopped by SiteGround's robot check. Try again in an hour."; else echo "No check page came back."; fi
+            rm -r "$t"; exit 1
+          fi
+          to="$(curl -s -b "$t/jar" -o /dev/null -w '%{http_code} %{redirect_url}' --data-urlencode "idea=$idea" --data-urlencode "token=$token" -d kind=idea "$url")"
+          rm -r "$t"
           echo "Sent: $to"
-          case "$to" in 303*"/suggestion-box/thanks/") ;; *) echo "::error::The test idea was not accepted."; exit 1 ;; esac
-          # Ask for a count only. This log is public, so never print what is in the box.
-          n="$(ssh -p "${SG_PORT:-18765}" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${SG_USER}@${SG_HOST}" "grep -c 'Test from setup' '${SG_STAGING_PATH%/}/../owolol-private/suggestions/'*.txt | tail -1 | grep -o '[0-9]*$'")"
-          echo "Test ideas found in the private folder: $n"
-          [ "${n:-0}" -ge 1 ] || { echo "::error::The test idea is not in the private folder."; exit 1; }
+          echo "Test ideas in the private folder: $before before, $(count) after"
+          case "$to" in 303*"/suggestion-box/thanks/") ;; *) exit 1 ;; esac
+          [ "$(count)" -gt "$before" ]
+          REMOTE

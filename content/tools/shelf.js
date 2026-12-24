@@ -105,7 +105,7 @@ export const laws = {
   stick: ["The talking stick", "Only the person holding it speaks. Let one person finish before anyone answers."],
   crucial: ["Crucial conversations", "High stakes, differing opinions, strong emotions. When you spot all three, slow down. From Kerry Patterson and Joseph Grenny."],
   silence: ["Silence or violence", "Under pressure, people go quiet or go on the attack. Know which one is yours."],
-  metcalfe: ["Metcalfe's law", "A network's value grows with the square of the people on it. From Bob Metcalfe."],
+  metcalfe: ["Metcalfe's law", "The number of possible connections grows roughly with the square of the people on a network. From Bob Metcalfe."],
   mentors: ["Mentors vs. sponsors", "A mentor gives you advice. A sponsor says your name in rooms you're not in."],
   why: ["Start with why", "People buy why you do it, not what you do. From Simon Sinek."],
   platinum: ["The Platinum Rule", "Treat people the way they want to be treated. From Tony Alessandra."],
