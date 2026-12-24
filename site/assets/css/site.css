@@ -407,3 +407,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page .result h2 { margin-top: 0; }
 @media (max-width: 48rem) { .picks { grid-template-columns: 1fr; } }
 @media (max-width: 36rem) { .scale { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 0.3rem; } .scale > span:first-child { order: 1; } .scale > span:last-child { order: 2; } }
+
+/* The fuller tool page */
+.page .deep { max-width: 60rem; }
+.deep section { border-top: 2px solid var(--text); margin-top: 2.4rem; padding-top: 1.1rem; }
+.deep h2 { font-size: 1.6rem; margin: 0 0 0.8rem; }
+.glance { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; background: #CFE5E8; color: #14284C; border-radius: 6px; margin: 1.5rem 0 0; }
+.glance div { padding: 1.1rem 1.3rem; }
+.glance div + div { border-left: 1px solid rgb(20 40 76 / 0.2); }
+.glance dt { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+.glance dd { margin: 0; line-height: 1.5; }
+.do { counter-reset: do; }
+.page .do li { display: block; counter-increment: do; position: relative; padding: 0.8rem 0 0.8rem 3.4rem; border-bottom: 1px solid var(--line); min-height: 3.8rem; }
+.page .do li:last-child { border-bottom: 0; }
+.do li::before { content: counter(do); position: absolute; left: 0; top: 0.75rem; font: 800 2.1rem/1 var(--head); color: var(--accent); }
+.do b { display: block; font: 800 1.2rem/1.35 var(--head); }
+.page .deep .example { background: var(--sand); color: #14284C; border: 0; border-radius: 6px; padding: 1.4rem 1.6rem 1.5rem; }
+.example h2 { color: inherit; }
+.example p + p { margin-top: 0.8rem; }
+.dose { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: stretch; gap: 0.6rem; margin: 0 0 1rem; }
+.page .dose li { display: block; border: 1.5px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem 1.2rem; }
+.page .dose .right { background: #14284C; color: #F8ECD2; border-color: #14284C; }
+.dose b { display: block; font: 800 1.15rem/1.3 var(--head); margin-bottom: 0.3rem; }
+.turn label { display: block; font-weight: 600; margin: 0.9rem 0 0.3rem; }
+.turn .note { margin-top: 0.7rem; }
+.further { margin: 0; }
+.further div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.2rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.further dt { font-weight: 600; } .further dd { margin: 0; line-height: 1.7; }
+@media (max-width: 48rem) {
+  .glance, .dose { grid-template-columns: 1fr; }
+  .glance div + div { border-left: 0; border-top: 1px solid rgb(20 40 76 / 0.2); }
+  .further div { grid-template-columns: 1fr; }
+}

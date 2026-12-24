@@ -6,6 +6,48 @@
   eleventyComputed: { title: (d) => d.tool?.name, description: (d) => d.tool?.idea }
 }
 ---
+{% set d = deep[tool.slug] %}{% set earns = badges.list | badgesWith(tool.slug) %}
+{% if d %}
+<div class="tool deep">
+  <p class="idea">{{ tool.idea | math | safe }}</p>
+  {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
+  <dl class="glance">
+    <div><dt>Use it when</dt><dd>{{ tool.when | math | safe }}</dd></div>
+    <div><dt>Time</dt><dd>{{ d.time }}</dd></div>
+    <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+  </dl>
+  <section><h2>Do it</h2>
+    <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | math | safe }}</b> {{ x[1] | math | safe }}</li>{% endfor %}</ol>
+  </section>
+  {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
+  <section class="example"><h2>What it looks like</h2>
+    {% for x in d.example %}<p>{{ x | math | safe }}</p>{% endfor %}
+  </section>
+  <section><h2>The right dose</h2>
+    <ul class="dose">
+      <li><b>Too little</b>{{ d.dose[0] | math | safe }}</li>
+      <li class="right"><b>The right dose</b>{{ d.dose[1] | math | safe }}</li>
+      <li><b>Too much</b>{{ d.dose[2] | math | safe }}</li>
+    </ul>
+    {% if tool.breaks %}<p><b>Breaks down when</b> {{ tool.breaks | math | safe }}</p>{% endif %}
+  </section>
+  <section class="turn"><h2>Your turn</h2>
+    {% for q in d.turn %}<label for="turn-{{ loop.index }}">{{ q | math | safe }}</label><textarea id="turn-{{ loop.index }}" rows="2" maxlength="1000"></textarea>{% endfor %}
+    <p class="note">Nothing you type is saved or sent. Print the page if you want to keep it.</p>
+  </section>
+  {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
+  <section><h2>Go deeper</h2>
+    <dl class="further">
+      {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | math | safe }}.</b> {{ d.law[1] | math | safe }}</dd></div>{% endif %}
+      {% if d.read %}<div><dt>Read</dt><dd><cite>{{ d.read[0] }}</cite>, {{ d.read[1] }}</dd></div>{% endif %}
+      {% if earns.length %}<div><dt>Earn</dt><dd>{% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      <div><dt>Use next</dt><dd>{% for r in tool.related %}{% set t = tools | toolBy(r) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+    </dl>
+  </section>
+  <p class="from"><a href="/toolbox/#chapter-{{ tool.ch[0] }}">More tools from Chapter {{ tool.ch[0] }}</a></p>
+  <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+</div>
+{% else %}
 <div class="tool">
   <p class="idea">{{ tool.idea | math | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
@@ -18,9 +60,10 @@
   {% if tool.breaks %}<h2>Breaks down when</h2>
   <p>{{ tool.breaks | capFirst | math | safe }}</p>{% endif %}
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
-  {% set earns = badges.list | badgesWith(tool.slug) %}{% if earns.length %}<p class="earns">This tool helps you earn a merit badge: {% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  {% if earns.length %}<p class="earns">This tool helps you earn a merit badge: {% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   <h2>Related tools</h2>
   <ul class="links">{% for r in tool.related %}{% set t = tools | toolBy(r) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
   <p class="from">In the book: {% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}; {% endif %}{% endfor %}. <a href="/toolbox/">All tools</a></p>
   <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 </div>
+{% endif %}
