@@ -154,5 +154,5 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-025. Find a nugget and reading paths (Dec 24, 2026, David chose "Everything, with three symbols")
 - Find a nugget shows one tool's idea at a time, at random. None comes back until all have been seen. Nothing is saved.
 - Pick your path has six reading paths, matching the page proposed for the book.
-- Both sit at the top of Chapters, not in the menu, to keep the menu short.
-- Ideas that travel comes next, as a simple list. Chapter pages, Stack the Odds and new symbols on the site stay out.
+- All three sit at the top of Chapters, not in the menu, to keep the menu short.
+- Ideas that travel follows eleven ideas across chapters, as a simple list. The wording is a proposal until David has read it. Chapter pages, Stack the Odds and new symbols on the site stay out.

@@ -1,0 +1,23 @@
+---
+layout: layouts/page.njk
+title: Ideas that travel
+lead: Follow one idea across the book.
+permalink: /ideas/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>The same idea can mean something different in your work, your money and your family. Pick one and see where it goes.</p>
+<div class="toolbox paths ideas">
+  <section class="part">
+    <h2>Pick an idea</h2>
+    {% for x in ideas %}
+    <details id="{{ x.id }}">
+      <summary><h3>{{ x.name | safe }}</h3> <span>{{ x.line | safe }}</span></summary>
+      <ul class="stops">{% for s in x.stops %}<li>
+        <h4>Chapter {{ s.ch }}: {{ s.where | safe }}</h4>
+        <p>{{ s.says | safe }}</p>
+        <p>Use it: <a href="/tools/{{ s.tool.slug }}/">{{ s.tool.name }}</a></p>
+      </li>{% endfor %}</ul>
+      {% if x.notes.length %}<p class="from">{{ x.notes | join(" ") }}</p>{% endif %}
+    </details>{% endfor %}
+  </section>
+</div>

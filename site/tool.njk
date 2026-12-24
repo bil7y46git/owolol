@@ -47,6 +47,7 @@
       {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | math | safe }}.</b> {{ d.law[1] | math | safe }}</dd></div>{% endif %}
       {% if d.read %}<div><dt>Read</dt><dd><cite>{{ d.read[0] }}</cite>, {{ d.read[1] }}</dd></div>{% endif %}
       {% if earns.length %}<div><dt>Earn</dt><dd>{% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      {% set trails = ideas | ideasWith(tool.slug) %}{% if trails.length %}<div><dt>Follow the idea</dt><dd>{% for x in trails %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
       <div><dt>Use next</dt><dd>{% for r in tool.related %}{% set t = tools | toolBy(r) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
     </dl>
   </section>
