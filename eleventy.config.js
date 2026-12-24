@@ -27,10 +27,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/toolbox/#chapter-${c.n}`, c.title, `Tools from Chapter ${c.n}.`, "", "Chapter"])),
+    ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],

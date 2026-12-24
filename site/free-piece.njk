@@ -6,11 +6,20 @@
   eleventyComputed: { title: (d) => d.piece?.title, lead: (d) => d.piece?.lead }
 }
 ---
-<p class="sample-line"><span class="sample-tag">SAMPLE</span> The full text goes here when the final manuscript is in. These are its sections.</p>
-<ol class="contents">{% for p in piece.parts %}<li>{{ p | safe }}</li>{% endfor %}</ol>
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<details class="on-page">
+  <summary>On this page</summary>
+  <ol class="contents">{% for p in piece.parts %}<li><a href="#{{ p[0] }}">{{ p[1] | safe }}</a></li>{% endfor %}</ol>
+</details>
+<article class="reading">
+{% include "free/" + piece.slug + ".html" %}
+</article>
 {% if piece.chapter %}
 <h2>Tools from this chapter</h2>
 <ul class="links">{% for t in tools | inChapter(piece.chapter) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
 {% endif %}
-<p>You may share this piece free of charge.</p>
-<p><a href="/read/">All three free pieces</a></p>
+<nav class="next-read" aria-label="Free pieces">
+  {% if pagination.nextPageHref.length %}<a class="btn" href="{{ pagination.nextPageHref }}">Next: {{ pagination.page.next.title }}</a>{% endif %}
+  <a href="/read/">All three free pieces</a>
+</nav>
+<p class="note">You may share this piece free of charge.</p>

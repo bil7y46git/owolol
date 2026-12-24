@@ -322,3 +322,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .certificate .patch { width: 5in; height: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .certificate h2 { font-size: 2.2rem; margin: 0.3in 0 0; } .certificate p { font-size: 1.2rem; margin: 0; }
 }
+
+/* The free pieces of the book */
+.reading { margin-top: 1.6rem; }
+.page .reading p, .page .reading li { font-size: 1.08rem; line-height: 1.72; }
+.reading h2 { font-size: 1.65rem; margin: 2.8rem 0 0.7rem; scroll-margin-top: 1rem; }
+.reading h3 { font-size: 1.25rem; margin: 2.1rem 0 0.5rem; scroll-margin-top: 1rem; }
+.reading blockquote { margin: 1.8rem 0; padding: 0.2rem 0 0.2rem 1.3rem; border-left: 4px solid var(--accent); }
+.page .reading blockquote p { font: 800 1.3rem/1.45 var(--head); margin: 0; }
+.reading blockquote footer { margin-top: 0.6rem; font-size: 0.95rem; color: var(--muted); }
+.points { margin: 1.1rem 0; }
+.points li { position: relative; padding: 0.2rem 0 0.2rem 1.4rem; }
+.points li::before { content: ""; position: absolute; left: 0.2rem; top: 1rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+.plain { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: 0.98rem; }
+.plain th, .plain td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--line); }
+.plain thead th { border-bottom: 2px solid var(--text); }
+.plain td:first-child { font-weight: 600; }
+.collide { background: var(--sand); color: var(--navy); border-radius: 4px; padding: 1.3rem 1.5rem 0.8rem; margin: 2rem 0; }
+.reading .collide h3 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+.collide dl { margin: 0; }
+.collide dl div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.2rem 1rem; padding: 0.6rem 0; border-top: 1px solid #CDB98D; }
+.collide dt { font-weight: 700; } .collide dd { margin: 0; }
+.on-page { border-block: 1px solid var(--line); padding: 0.8rem 0; }
+.on-page summary { font-weight: 600; cursor: pointer; }
+.next-read { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 2.6rem; }
+.next-read .btn { white-space: normal; }
+.free li a { color: inherit; }
+@media (max-width: 36rem) {
+  .collide dl div { grid-template-columns: 1fr; }
+  .plain:is(.cols-3, .cols-4) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .plain:is(.cols-3, .cols-4) :is(tbody, tr, td) { display: block; }
+  .plain:is(.cols-3, .cols-4) tr { border-bottom: 1px solid var(--line); padding: 0.7rem 0; }
+  .plain:is(.cols-3, .cols-4) td { border: 0; padding: 0.1rem 0; }
+  .plain:is(.cols-3, .cols-4) td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--muted); }
+}

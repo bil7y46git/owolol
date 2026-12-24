@@ -42,3 +42,6 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 - CSS and JS links carry a content hash (`site.css?v=...`), so a changed file always gets a new URL.
 - After each upload the deploy checks that staging serves the new build. SiteGround refuses purge requests from the deploy, so it cannot clear the cache itself. The footer shows the build time, so you can compare it with the deploy time.
 - If the deploy log warns that staging is stale: in Site Tools, open Speed, then Caching, and flush the Dynamic Cache. If it is still stale, check SG_STAGING_PATH.
+
+## Updating the free pieces
+The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.

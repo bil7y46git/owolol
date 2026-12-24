@@ -72,7 +72,7 @@ description: What do you want to get better at today? Free tools for a successfu
   <img src="/assets/img/foiler.webp?v={{ site.assetVersion.foiler }}" alt="A wing foiler rides above a wave in front of Mount Fuji, in the style of the print" width="2000" height="854" loading="lazy">
   <div class="wrap"><div class="free-text">
     <h2 id="free-title">Start reading free</h2>
-    <ul>{% for f in book.free %}<li>{{ f }}</li>{% endfor %}</ul>
+    <ul>{% for f in free %}<li><a href="/read/{{ f.slug }}/">{% if f.chapter %}Chapter {{ f.chapter }}: {% endif %}{{ f.title }}</a></li>{% endfor %}</ul>
     <a class="btn" href="/read/">Read free</a>
   </div></div>
 </section>
