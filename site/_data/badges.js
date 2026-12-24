@@ -2,7 +2,8 @@
 // Self-reported. Notes stay in the reader's browser. Badges never lock or unlock anything on the site.
 export default {
   // Titles David picked on Dec 24, 2026. "at" is the number of badges.
-  titles: [{ at: 3, name: "Crew" }, { at: 9, name: "Skipper" }],
+  titles: [{ at: 3, name: "Crew" }, { at: 10, name: "Skipper" }],
+  // The Big 3-0 is the one badge earned in a game (David, Dec 24). It has no notes to write.
   list: [
     { id: "grinder", name: "The Grinder", task: "Hold a pace you can sustain for 20 days. Set a floor for your worst day and a ceiling for your best day, and stay between them. The days don't have to be in a row.",
       ask: ["What were your floor and ceiling?", "What got done in the 20 days?"], tools: ["set-your-20-mile-march"], alt: "a paddler climbing a wave" },
@@ -22,5 +23,7 @@ export default {
       ask: ["Decision 1: your odds, and what happened?", "Decision 2: your odds, and what happened?", "Decision 3: your odds, and what happened?", "Decision 4: your odds, and what happened?", "Decision 5: your odds, and what happened?"], tools: ["stack-your-1s", "run-a-luck-or-skill-review"], alt: "rows of dots with a few filled in" },
     { id: "pay-it-forward", name: "Pay It Forward", task: "Teach three ideas to three people.",
       ask: ["The first idea: who learned it, and what did they do with it?", "The second idea: who learned it, and what did they do with it?", "The third idea: who learned it, and what did they do with it?"], tools: ["teach-it", "pay-it-forward"], alt: "the curl of a wave" },
+    { id: "big-3-0", name: "The Big 3-0", task: "Answer 30 questions from across the book. The ones you miss come back until you get all 30 right.",
+      ask: [], game: "/big-3-0/", tools: [], alt: "3-0 above a breaking wave" },
   ],
 };

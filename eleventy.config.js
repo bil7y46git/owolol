@@ -35,6 +35,9 @@ export default function (eleventyConfig) {
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],
+    ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a badge.", "game quiz play train brain thirty", "Page"],
+    ["/right-dose/", "The Right Dose", "Five situations a day. Too little, the right dose or too much?", "game play spectrum balance", "Page"],
+    ["/dip-or-dead-end/", "Dip or Dead End", "Five situations a day. Push through, adapt or quit smartly?", "game play quit persistence", "Page"],
     ["/badges/", "Merit badges", "Do it, write it down, print the patch.", "patch certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
     ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],
@@ -48,6 +51,12 @@ export default function (eleventyConfig) {
       if (!tool) throw new Error(`Three-O: no tool called ${x.tool}`);
       return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
     })),
+  }));
+  eleventyConfig.addFilter("judgmentData", (list, tools, titles) => list.map((row) => {
+    const [what, q, right, why, slug] = row.length === 5 ? row : ["", ...row];
+    const t = tools.find((x) => x.slug === slug);
+    if (!t) throw new Error(`Judgment games: no tool called ${slug}`);
+    return { what, q: italics(q), right, why: italics(why), tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
   }));
   eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));
   eleventyConfig.addFilter("weeklyPicks", (list, tools) => list.map(([book, author, ch, use, teach]) => {

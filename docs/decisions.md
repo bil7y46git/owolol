@@ -129,3 +129,11 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Help is written, and there is a privacy page. The privacy page is a draft until a lawyer has reviewed it.
 - Not taken from the review: more games, the Logbook, the skill tree, chapter experiences and the luck slider.
 - Still open: the donate button (needs the payment account), the cost page (needs real costs) and a public contact address.
+
+## D-022. Four games, working tools and a terms page (Dec 24, 2026, David)
+- The Big 3-0 (David's idea): 30 questions, ten for each O, from the Three-O questions. A missed question comes back until it's right. All 30 right earns The Big 3-0 merit badge, so there are ten badges and Skipper takes all ten. This replaces the yearly tournament of that name in D-012. The place in the game is kept in the browser.
+- Two new games, both David's yes: The Right Dose and Dip or Dead End. Twenty situations each, five a day by date. They reopen part of the Dec 24 "skip the other games" call. The situations are a proposal until David has read them.
+- Play in the menu opens a page with all four games.
+- Tool pages: David approved the six-section layout, then an outside review of the toolbox asked for tools that do something. He chose to start with two, Count your no's (calculator) and Prepare for objections (worksheet), and try them before any others are built. Other tools keep the short page. No tracker and no Logbook.
+- Working parts are shared: `work-rate.njk` and `work-list.njk` with `worktool.js`, chosen by `turn.type` in `site/_data/deep.js`. Nothing typed is saved or sent.
+- A plain-language terms page, asked for by David. It is a draft until a lawyer has reviewed it. Site text is CC BY-SA 4.0; the book, the name, the logo and the drawings are not.

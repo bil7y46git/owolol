@@ -37,7 +37,7 @@
       c.classList.toggle("earned", done);
       c.querySelector(".state").textContent = done ? "Earned" : started ? "Started" : "";
       c.querySelector(".print").hidden = !done;
-      c.querySelector("[type=submit]").hidden = done;
+      c.querySelector("[type=submit], .play-link").hidden = done;
     });
   }
   function fill() {
@@ -107,7 +107,7 @@
   del.addEventListener("click", function () {
     if (!sure) { sure = true; del.textContent = "Yes, delete them all"; status.textContent = "This can't be undone."; return; }
     sure = false; del.textContent = "Delete my notes";
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); localStorage.removeItem("owolol-big30"); } catch (e) {}
     state = clean(null); fill(); status.textContent = "Your notes are deleted.";
   });
   del.addEventListener("blur", function () { if (sure) { sure = false; del.textContent = "Delete my notes"; status.textContent = ""; } });

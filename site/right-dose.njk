@@ -1,0 +1,11 @@
+---
+layout: layouts/page.njk
+title: The Right Dose
+lead: Five situations a day. Too little, the right dose or too much?
+permalink: /right-dose/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<div id="judge" class="game" data-game="dose" data-wave="{{ "dose-wave" | drawing }}" hidden></div>
+<noscript><p>The Right Dose needs JavaScript. The <a href="/tools/the-dose-check/">dose check</a> works without it.</p></noscript>
+<script type="application/json" id="judge-data">{{ judgment.dose | judgmentData(tools, book.titles) | json | safe }}</script>
+<script src="/assets/js/judge.js?v={{ site.assetVersion.judge }}" defer></script>

@@ -1,0 +1,26 @@
+<div class="work" data-work="rate" hidden>
+  <p class="note">These are sample numbers. Type over them with yours.</p>
+  <div class="fields">
+    <div class="wide"><label for="w-what">What are you counting?</label><input id="w-what" name="what" type="text" maxlength="60" value="Sales calls" autocomplete="off"></div>
+    <div class="wide"><label for="w-yes">What counts as a yes?</label><input id="w-yes" name="yes" type="text" maxlength="60" value="A new customer" autocomplete="off"></div>
+    <div><label for="w-tries">Tries so far</label><input id="w-tries" name="tries" type="text" inputmode="numeric" maxlength="7" value="50" autocomplete="off"></div>
+    <div><label for="w-wins">Yeses so far</label><input id="w-wins" name="wins" type="text" inputmode="numeric" maxlength="7" value="5" autocomplete="off"></div>
+    <div><label for="w-goal">Yeses you want next</label><input id="w-goal" name="goal" type="text" inputmode="numeric" maxlength="7" value="10" autocomplete="off"></div>
+  </div>
+  <p class="say" role="status"></p>
+  <div class="numbers">
+    <dl class="big">
+      <div><dt>Tries for each yes, about</dt><dd data-out="per"></dd></div>
+      <div><dt>Success rate</dt><dd data-out="rate"></dd></div>
+      <div><dt>No's behind you</dt><dd data-out="nos"></dd></div>
+    </dl>
+    <div class="dots" aria-hidden="true"></div>
+    <p class="dots-say"></p>
+    <p class="plan"></p>
+    <p class="note">This is an estimate from your own numbers, not a promise. A small count can swing a lot.</p>
+  </div>
+  <label for="w-change">What will you change next?</label>
+  <input id="w-change" name="change" type="text" maxlength="200" autocomplete="off">
+  <div class="row"><button type="button" class="btn copy">Copy my numbers</button></div>
+  <p class="copied" role="status"></p>
+</div>
