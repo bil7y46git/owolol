@@ -113,7 +113,7 @@ David decided all 18 ideas and asked for one build. He likes the site simple.
 - Merit badges replace Collect the Toolbox. You do a real task, write what you did and print the patch. They are self-reported and gate nothing. Titles are Crew at three badges and Skipper at all nine. Skipper and Crew are David's pick, the count of three is a proposal.
 - Badge notes stay in the browser, with save a copy, load a copy and delete. Three-O keeps nothing.
 - Tools live in `site/_data/tools.json`, taken from the chapter toolkits and reworded for the site. "Breaks down when" shows only where the book has one. The "Use it when" and idea lines are proposals until David has read them.
-- Three tools are left out because stock picking and market timing are off limits here: Watch the pendulum, Read the chart and the story, and The 3-1 portfolio. This is a proposal.
+- Three tools are left out because stock picking and market timing are off limits here: Watch the pendulum, Read the chart and the story, and The 3-1 portfolio. David confirmed this on Dec 24.
 - GREEAATT is the book's short version, with credit to Rick Segel and Matthew Hudson. The full version waits for their permission.
 - The free pieces show their sections. The text goes in with the final manuscript.
 - Search runs in the browser over `/search.json`. Nothing typed is sent anywhere. No new dependencies.
