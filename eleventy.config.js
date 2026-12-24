@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
 // Build-time only. Nothing here runs on SiteGround.
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
@@ -8,6 +11,8 @@ export default function (eleventyConfig) {
   const MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
   const italics = (s) => String(s ?? "").replace(MATH, (m, idiom) => (idiom ? m : `<i>${m}</i>`));
   eleventyConfig.addFilter("math", italics);
+  // Address of a book drawing, with a short hash so browsers fetch the new file when a drawing changes.
+  eleventyConfig.addFilter("drawing", (name) => `/assets/img/book/${name}.webp?v=${createHash("sha1").update(readFileSync(`site/assets/img/book/${name}.webp`)).digest("hex").slice(0, 10)}`);
   // Finds a tool by its slug or its name.
   eleventyConfig.addFilter("toolBy", (tools, key) => {
     const tool = tools.find((t) => t.slug === key || t.name.toLowerCase() === String(key).toLowerCase());

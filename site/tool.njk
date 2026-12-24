@@ -14,7 +14,7 @@
   <h2>How to use it</h2>
   <p>{{ tool.how | math | safe }}</p>
   {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See all eight steps</a></p>{% endif %}
-  {% if tool.img %}<img class="drawing" src="/assets/img/book/{{ tool.img.file }}.webp" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
+  {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
   {% if tool.breaks %}<h2>Breaks down when</h2>
   <p>{{ tool.breaks | capFirst | math | safe }}</p>{% endif %}
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
