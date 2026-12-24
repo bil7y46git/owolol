@@ -160,3 +160,6 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-026. Instructions on every game (Dec 24, 2026, David: "Make sure each game has instructions.")
 - Each game opens with a "How to play" box: the goal, three steps and what to know. The text is in `site/_data/howto.js`. The build fails if a game on the Play page has none.
 - In The Right Dose, the red dot can now be dragged on the wave as well as with the slider.
+
+## D-027. New art for two badges (Dec 24, 2026, David)
+- Pay It Forward shows a paddler giving someone in the water a hand up. Toolbuilder shows a crossed saw and mallet. David picked each from three ideas because the old art didn't say what the badge was for.
