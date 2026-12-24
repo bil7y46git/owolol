@@ -7,7 +7,6 @@
 }
 ---
 {% set d = deep[tool.slug] %}{% set earns = badges.list | badgesWith(tool.slug) %}
-{% if d %}
 <div class="tool deep">
   <p class="idea">{{ tool.idea | math | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
@@ -20,12 +19,13 @@
   <p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>
   <section><h2>Do it</h2>
     <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | math | safe }}</b> {{ x[1] | math | safe }}</li>{% endfor %}</ol>
+    {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See the eight steps on one page</a></p>{% endif %}
   </section>
   {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
   <section class="example"><h2>What it looks like</h2>
-    {% for x in d.example %}<p>{{ x | math | safe }}</p>{% endfor %}
+    {% for x in d.eg %}<p>{{ x | math | safe }}</p>{% endfor %}
   </section>
-  <section><h2>The right dose</h2>
+  {% if d.dose %}<section><h2>The right dose</h2>
     <img class="dose-wave" src="{{ "dose-wave" | drawing }}" alt="" width="1500" height="610" loading="lazy">
     <ul class="dose">
       <li><b>Too little</b>{{ d.dose[0] | math | safe }}</li>
@@ -33,15 +33,16 @@
       <li><b>Too much</b>{{ d.dose[2] | math | safe }}</li>
     </ul>
     {% if tool.breaks %}<p><b>Breaks down when</b> {{ tool.breaks | math | safe }}</p>{% endif %}
-  </section>
+  </section>{% endif %}
   <section class="turn" id="your-turn"><h2>Your turn</h2>
-    {% include "work-" + d.turn.type + ".njk" %}
+    <div class="works"></div>
     <noscript><p>This part needs JavaScript. You can do the steps above on paper.</p></noscript>
     <p class="note">Nothing you type here is saved or sent. Copy it or print the page before you leave.</p>
+    <script type="application/json" id="turn-data">{{ d.turn | json | safe }}</script>
     <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
   </section>
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
-  <section><h2>Go deeper</h2>
+  <section><h2>{% if d.law or d.read %}Go deeper{% else %}Where to next{% endif %}</h2>
     <dl class="further">
       {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | math | safe }}.</b> {{ d.law[1] | math | safe }}</dd></div>{% endif %}
       {% if d.read %}<div><dt>Read</dt><dd><cite>{{ d.read[0] }}</cite>, {{ d.read[1] }}</dd></div>{% endif %}
@@ -52,23 +53,3 @@
   <p class="from"><a href="/toolbox/#chapter-{{ tool.ch[0] }}">More tools from Chapter {{ tool.ch[0] }}</a></p>
   <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 </div>
-{% else %}
-<div class="tool">
-  <p class="idea">{{ tool.idea | math | safe }}</p>
-  {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
-  <h2>Use it when</h2>
-  <p>{{ tool.when | math | safe }}</p>
-  <h2>How to use it</h2>
-  <p>{{ tool.how | math | safe }}</p>
-  {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See all eight steps</a></p>{% endif %}
-  {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
-  {% if tool.breaks %}<h2>Breaks down when</h2>
-  <p>{{ tool.breaks | capFirst | math | safe }}</p>{% endif %}
-  {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
-  {% if earns.length %}<p class="earns">This tool helps you earn a merit badge: {% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
-  <h2>Related tools</h2>
-  <ul class="links">{% for r in tool.related %}{% set t = tools | toolBy(r) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
-  <p class="from">In the book: {% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}; {% endif %}{% endfor %}. <a href="/toolbox/">All tools</a></p>
-  <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
-</div>
-{% endif %}

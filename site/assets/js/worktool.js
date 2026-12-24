@@ -1,89 +1,427 @@
 // Working tools: the "Your turn" part of a tool page. Nothing typed here is saved or sent.
+// What to draw comes from #turn-data (see content/tools/kit.js).
 (function () {
-  function copy(text, status) {
+  var place = document.querySelector(".turn .works"), data = document.getElementById("turn-data");
+  if (!place || !data) return;
+  var specs = JSON.parse(data.textContent), ids = 0;
+
+  // ---- small helpers ----
+  var MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
+  // Puts text in an element with its math words in italics. Never reads the text as HTML.
+  function rich(node, text) {
+    var last = 0;
+    node.textContent = "";
+    String(text).replace(MATH, function (m, idiom, word, at) {
+      if (idiom) return m;
+      node.appendChild(document.createTextNode(text.slice(last, at)));
+      node.appendChild(document.createElement("i")).textContent = m;
+      last = at + m.length;
+      return m;
+    });
+    node.appendChild(document.createTextNode(String(text).slice(last)));
+    return node;
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) rich(n, text); return n; }
+  function button(text, cls, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function live(cls) { var p = el("p", cls); p.setAttribute("role", "status"); return p; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function val(f) { return f.value.trim(); }
+  function count(n, one, many) { return n.toLocaleString("en-US") + " " + (n === 1 ? one : many || one + "s"); }
+
+  // A label, its hint and its field. Returns the field.
+  function field(box, label, hint, kind, value) {
+    var id = "t" + (++ids), l, f;
+    if (kind === "tick") {
+      l = el("label", "tick"); f = document.createElement("input"); f.type = "checkbox"; f.id = id; l.htmlFor = id;
+      l.appendChild(f); l.appendChild(el("span", "", label)); box.appendChild(l);
+      f.checked = value === true;
+      return f;
+    }
+    l = el("label", "", label); l.htmlFor = id; box.appendChild(l);
+    if (hint) { var h = el("p", "hint", hint); h.id = id + "h"; box.appendChild(h); }
+    f = document.createElement(kind === "long" ? "textarea" : "input");
+    if (kind === "long") { f.rows = 2; f.maxLength = 2000; } else { f.type = "text"; f.maxLength = kind === "num" ? 14 : 200; if (kind === "num") f.inputMode = "decimal"; }
+    f.id = id; f.autocomplete = "off"; f.value = value === undefined || value === true || value === false ? "" : value;
+    if (hint) f.setAttribute("aria-describedby", id + "h");
+    box.appendChild(f);
+    return f;
+  }
+  function number(f) { var v = f.value.replace(/[$,%\s]/g, ""); return /^\d*\.?\d+$|^\d+\.$/.test(v) ? Number(v) : NaN; }
+  function plain(n, places) { var p = Math.pow(10, places === undefined ? 1 : places); return (Math.round(n * p) / p).toLocaleString("en-US"); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+  // ---- calculators ----
+  // Each one has fields [name, label, sample, "text"?, lowest, highest] and work(v), which returns an error string
+  // or { out: [[label, value]...], say: [lines], dots: number in every hundred }.
+  var CALCS = {
+    rate: {
+      title: "My numbers",
+      fields: [["what", "What are you counting?", "Sales calls", "text"], ["yes", "What counts as a yes?", "A new customer", "text"], ["tries", "Tries so far", 50, "", 1], ["wins", "Yeses so far", 5], ["goal", "Yeses you want next", 10]],
+      note: "This is an estimate from your own numbers, not a promise. A small count can swing a lot.",
+      work: function (v) {
+        if (v.tries % 1 || v.wins % 1 || v.goal % 1) return "Use whole numbers.";
+        if (v.wins > v.tries) return "You can't have more yeses than tries. Check the two numbers.";
+        if (!v.wins) return "No yeses yet, so there isn't a ratio to work out. Keep counting, and change one thing.";
+        var rate = v.wins / v.tries * 100, full = Math.round(rate), need = Math.ceil(v.goal * v.tries / v.wins);
+        return {
+          out: [["Tries for each yes, about", plain(v.tries / v.wins)], ["Success rate", plain(rate) + "%"], ["No's behind you", plain(v.tries - v.wins)]], dots: full,
+          say: [full < 1 ? "Fewer than 1 in every 100 tries is a yes." : "About " + full + " in every 100 tries " + (full === 1 ? "is a yes." : "are yeses.")].concat(v.goal ? ["At this ratio, " + v.goal + (v.goal === 1 ? " yes takes" : " yeses take") + " about " + count(need, "try", "tries") + "."] : []),
+        };
+      },
+    },
+    stack: {
+      title: "My stack",
+      fields: [["n", "How many small edges?", 30, "", 1, 500], ["size", "How much is each one worth, in %?", 1, "", 0, 100]],
+      note: "Real edges aren't all the same size. This shows how they build on each other.",
+      work: function (v) {
+        var all = (Math.pow(1 + v.size / 100, v.n) - 1) * 100;
+        if (all > 1e7) return "That number is too big to be useful. Try a smaller one.";
+        return { out: [["Added up", plain(v.n * v.size) + "%"], ["Stacked", plain(all) + "%"]], say: ["Each edge builds on the last one, so " + count(v.n, "edge") + " of " + v.size + "% come to about " + plain(all) + "%."] };
+      },
+    },
+    grow: {
+      title: "What time does",
+      fields: [["m", "Dollars a month", 100, "", 1, 1e6], ["y", "Years", 30, "", 1, 80], ["r", "Yearly return to try, in %", 7, "", 0, 20], ["w", "Years you wait to start", 10, "", 0, 80]],
+      note: "This is arithmetic, not a forecast. Real returns go up and down, you can lose money, and it leaves out fees, taxes and inflation.",
+      work: function (v) {
+        if (v.w >= v.y) return "Waiting has to be shorter than the total years.";
+        var f = function (y) { var i = v.r / 1200, n = Math.round(y * 12); return i ? v.m * (Math.pow(1 + i, n) - 1) / i : v.m * n; };
+        var now = f(v.y), late = f(v.y - v.w), put = v.m * Math.round(v.y * 12);
+        return { out: [["You put in", money(put)], ["Growth", money(now - put)], ["It comes to about", money(now)]], say: v.w ? ["Start " + count(v.w, "year") + " later and it comes to about " + money(late) + ". Waiting costs about " + money(now - late) + "."] : [] };
+      },
+    },
+    fee: {
+      title: "What the fee costs",
+      fields: [["a", "Dollars invested", 100000, "", 1, 1e9], ["y", "Years", 30, "", 1, 80], ["r", "Yearly return before fees, in %", 7, "", 0, 20], ["lo", "Lower fee, in %", 0.1, "", 0, 10], ["hi", "Higher fee, in %", 1, "", 0, 10]],
+      note: "This is arithmetic, not a forecast. It assumes the same return every year, and real returns move around.",
+      work: function (v) {
+        if (v.hi < v.lo) return "Put the smaller fee first.";
+        var f = function (x) { return v.a * Math.pow(1 + (v.r - x) / 100, v.y); };
+        return { out: [["With the lower fee", money(f(v.lo))], ["With the higher fee", money(f(v.hi))], ["The difference", money(f(v.lo) - f(v.hi))]], say: ["Same investment, same " + count(v.y, "year") + ". The higher fee costs you about " + money(f(v.lo) - f(v.hi)) + "."] };
+      },
+    },
+    debt: {
+      title: "My payoff",
+      fields: [["b", "What you owe", 5000, "", 1, 1e8], ["r", "Interest rate, in %", 22, "", 0, 100], ["p", "What you pay each month", 150, "", 1, 1e8], ["x", "Extra you could add each month", 100, "", 0, 1e8]],
+      note: "This assumes you add nothing new to the balance and the rate stays the same.",
+      work: function (v) {
+        var f = function (pay) { var b = v.b, n = 0, t = 0; while (b > 0.005 && n < 1200) { var i = b * v.r / 1200; if (pay <= i) return null; b += i - pay; t += i; n++; } return n < 1200 ? { n: n, t: t } : null; };
+        var time = function (n) { var y = Math.floor(n / 12), m = n % 12; return [y ? count(y, "year") : "", m ? count(m, "month") : ""].filter(Boolean).join(" and "); };
+        var now = f(v.p), more = f(v.p + v.x);
+        if (!now) return more ? "That payment doesn't cover the interest, so the balance never goes away. With the extra " + money(v.x) + ", it's gone in " + time(more.n) + "." : "That payment doesn't cover the interest, so the balance never goes away. Try a bigger one.";
+        return { out: [["Months to zero", plain(now.n)], ["Interest you pay", money(now.t)]], say: ["At this pace you're done in " + time(now.n) + "."].concat(v.x ? ["Add " + money(v.x) + " a month and you're done in " + time(more.n) + ". You save about " + money(now.t - more.t) + " in interest."] : []) };
+      },
+    },
+    detour: {
+      title: "Detour or distance",
+      fields: [["l", "Years left to go", 30, "", 0.1, 80], ["d", "Years the detour takes", 1, "", 0.05, 40], ["g", "How much faster you'd go after, in %", 10, "", 0, 1000]],
+      note: "Your guess about the speed matters most here. Try a lower one and see if the answer holds. Money, joy and risk count too.",
+      work: function (v) {
+        if (v.d >= v.l) return "The detour takes as long as the whole trip. Stay the course.";
+        var after = (v.l - v.d) * (1 + v.g / 100), even = v.g ? v.d * (1 + v.g / 100) / (v.g / 100) : 0, gain = after - v.l;
+        return { out: [["Stay the course", plain(v.l) + " years of progress"], ["Take the detour", plain(after) + " years of progress"]], say: [Math.abs(gain) < 0.05 ? "It comes out about even." : gain > 0 ? "The detour comes out ahead by about " + plain(gain) + " years of progress at today's pace." : "The detour costs more than it gives back, by about " + plain(-gain) + " years of progress."].concat(v.g ? ["It pays off when you have more than about " + plain(even) + " years left."] : []) };
+      },
+    },
+    save: {
+      title: "Pay yourself first",
+      fields: [["p", "Take-home pay, each paycheck", 2000, "", 1, 1e7], ["s", "Percent you pay yourself", 5, "", 0, 100], ["n", "Paychecks a year", 26, "", 1, 366]],
+      note: "Pick an amount you can keep up without leaning on a credit card.",
+      work: function (v) { var s = v.p * v.s / 100; return { out: [["Move on payday", money(s)], ["Left to live on", money(v.p - s)], ["Saved in a year", money(s * v.n)]], say: ["In five years that's " + money(s * v.n * 5) + ", before any growth."] }; },
+    },
+    house: {
+      title: "What's left after the house",
+      fields: [["i", "Take-home pay each month", 6000, "", 1, 1e7], ["m", "Mortgage payment", 1700, "", 0, 1e7], ["o", "Property tax, insurance and dues", 500, "", 0, 1e7], ["r", "Set aside for repairs", 200, "", 0, 1e7], ["b", "Other bills you must pay", 1500, "", 0, 1e7]],
+      note: "Use your own numbers. A lender may approve more than you can comfortably carry.",
+      work: function (v) { var h = v.m + v.o + v.r, left = v.i - h - v.b; return { out: [["The house, each month", money(h)], ["Share of your pay", plain(h / v.i * 100, 0) + "%"], ["Left for everything else", (left < 0 ? "-" : "") + money(Math.abs(left))]], say: [left < 0 ? "The bills are bigger than the paycheck. This house carries you." : money(left) + " a month has to cover food, fun, savings and surprises. Could you do that for years?"] }; },
+    },
+    insure: {
+      title: "A rough coverage number",
+      fields: [["n", "Dollars a year they'd need", 50000, "", 0, 1e7], ["y", "For how many years?", 15, "", 0, 80], ["d", "Debts you'd want paid off", 200000, "", 0, 1e9], ["h", "Savings and coverage you have", 100000, "", 0, 1e9]],
+      note: "This is a starting point for a talk with a licensed professional. It leaves out inflation, taxes and what savings could earn.",
+      work: function (v) { var t = v.n * v.y + v.d, g = t - v.h; return { out: [["They'd need about", money(t)], ["You already have", money(v.h)], ["The gap", money(Math.max(0, g))]], say: [g > 0 ? "The gap is a rough size for a term policy." : "On these numbers, what you have already covers it."] }; },
+    },
+    advice: {
+      title: "What the advice costs",
+      fields: [["a", "Dollars they'd manage", 500000, "", 1, 1e10], ["f", "Yearly fee, in %", 1, "", 0, 10]],
+      note: "Ask for every fee in writing, including the fees inside the investments.",
+      work: function (v) { var y = v.a * v.f / 100; return { out: [["Each year", money(y)], ["Each month", money(y / 12)], ["Over ten years, if nothing grows", money(y * 10)]], say: ["What would they have to do for you to be worth " + money(y) + " a year?"] }; },
+    },
+    risk: {
+      title: "What the guarantee costs",
+      fields: [["s", "Sales a month", 100, "", 1, 1e7], ["p", "Profit on each sale, in dollars", 40, "", 0.01, 1e7], ["u", "Out of 100 buyers, how many would use it?", 5, "", 0, 100], ["c", "Cost each time, in dollars", 60, "", 0, 1e7]],
+      note: "Your guess about how many will use it is the weak spot. Test it small first.",
+      work: function (v) { var c = v.s * v.u / 100 * v.c, more = Math.ceil(c / v.p); return { out: [["Cost each month", money(c)], ["Extra sales to cover it", plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: ["If the promise brings more than " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?"] }; },
+    },
+    links: {
+      title: "How many connections",
+      fields: [["n", "People on the team", 12, "", 2, 10000]],
+      work: function (v) { if (v.n % 1) return "Use a whole number of people."; var f = function (n) { return n * (n - 1) / 2; }, a = Math.ceil(v.n / 2), b = v.n - a; return { out: [["People", plain(v.n)], ["Pairs to keep in the loop", plain(f(v.n))]], say: [v.n < 8 ? "That's a small team. Keep it that way." : "Split into teams of " + a + " and " + b + " and you have " + plain(f(a)) + " and " + plain(f(b)) + ". The talking gets shorter."] }; },
+    },
+    fraction: {
+      title: "The number behind the number",
+      fields: [["a", "How many before?", 2, "", 0, 1e12], ["b", "How many after?", 4, "", 0, 1e12], ["n", "Out of how many?", 10000, "", 1, 1e12]],
+      work: function (v) {
+        if (v.a > v.n || v.b > v.n) return "The total has to be the biggest number.";
+        var d = v.b - v.a, ch = v.a ? Math.round(d / v.a * 1000) / 10 : null, word = d === 0 ? "No change" : d > 0 ? "up" : "down";
+        return { out: [["The headline", d === 0 ? "No change" : ch === null ? "Up from zero" : (d > 0 ? "Up " : "Down ") + plain(Math.abs(ch)) + "%"], ["The count", d === 0 ? "0" : plain(Math.abs(d)) + (d > 0 ? " more" : " fewer")], ["The share", plain(v.a / v.n * 100, 2) + "% to " + plain(v.b / v.n * 100, 2) + "%"]], say: ["Same facts, three ways to say them. Out of " + plain(v.n) + ", it went from " + plain(v.a) + " to " + plain(v.b) + "."] };
+      },
+    },
+    daily: {
+      title: "My daily number",
+      fields: [["what", "What are you counting?", "pages", "text"], ["n", "How many a day?", 10, "", 0.1, 1e5], ["d", "Days a week", 7, "", 1, 7], ["s", "How many finish one book or course?", 300, "", 1, 1e6]],
+      work: function (v) { var y = v.n * v.d * 52, w = v.what || "pages"; return { out: [["In a month, about", plain(y / 12, 0)], ["In a year", plain(y, 0)], ["Finished in a year, about", plain(y / v.s)]], say: [plain(v.n) + " " + w + " a day is " + plain(y, 0) + " " + w + " a year."] }; },
+    },
+    march: {
+      title: "My 20 mile march",
+      fields: [["what", "What are you counting?", "minutes of practice", "text"], ["lo", "Floor: your worst day", 10, "", 0.01, 1e6], ["hi", "Ceiling: your strongest day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7], ["w", "Weeks", 12, "", 1, 520]],
+      work: function (v) {
+        if (v.hi < v.lo) return "The ceiling has to be at least as high as the floor.";
+        var n = v.d * v.w, u = v.what || "minutes";
+        return { out: [["Days on the march", plain(n)], ["At your floor", plain(v.lo * n, 0)], ["At your ceiling", plain(v.hi * n, 0)]], say: ["Hit the floor every time and you'll have " + plain(v.lo * n, 0) + " " + u + " after " + count(v.w, "week") + ".", v.hi / v.lo > 10 ? "Your ceiling is far above your floor. Bring it down so a good day doesn't cost you the next one." : "On a great day, stop at " + plain(v.hi) + ". Save some for tomorrow."] };
+      },
+    },
+    visits: {
+      title: "Times left",
+      fields: [["who", "Who are you thinking of?", "An old friend", "text"], ["n", "Times a year you see them", 2, "", 0, 366], ["y", "Years to look ahead", 10, "", 1, 80], ["x", "Times a year you could add", 2, "", 0, 366]],
+      note: "Nobody knows the real number. This one is just your current pace.",
+      work: function (v) { return { out: [["At today's pace", count(v.n * v.y, "visit")], ["If you add a few", count((v.n + v.x) * v.y, "visit")]], say: ["Put the next one on the calendar before you close this page."] }; },
+    },
+    weekends: {
+      title: "Weekends left at home",
+      fields: [["a", "Your kid's age", 8, "", 0, 30], ["g", "Age they might move out", 18, "", 1, 40]],
+      note: "They'll still be yours after that. This is only the time under one roof.",
+      work: function (v) { if (v.g <= v.a) return "They're already past that age. Put a dinner on the calendar."; var w = Math.round((v.g - v.a) * 52); return { out: [["Weekends", plain(w)], ["Summers", plain(Math.floor(v.g - v.a))]], say: ["That's a lot, and it's a number that only goes down. Pick what you'll protect this week."] }; },
+    },
+    dead: {
+      title: "My dead time",
+      fields: [["m", "Minutes a day you could use", 30, "", 1, 1440], ["d", "Days a week", 5, "", 1, 7], ["h", "Hours in one book or course", 10, "", 0.5, 1000]],
+      work: function (v) { var y = v.m * v.d * 52 / 60; return { out: [["Hours in a year", plain(y, 0)], ["Finished in a year, about", plain(y / v.h)]], say: ["You were going to spend those " + plain(y, 0) + " hours anyway."] }; },
+    },
+  };
+
+  // ---- the working parts. Each returns a function that gives its text for copying ----
+  var MAKE = {
+    ask: function (box, s) {
+      var list = s.questions.map(function (q) {
+        q = [].concat(q);
+        var short = q[0].charAt(0) === "-", label = short ? q[0].slice(1) : q[0];
+        return [label, field(box, label, q[1], short ? "text" : "long")];
+      });
+      if (s.words) {
+        var f = list[0][1], p = live("count"); f.after(p);
+        var tell = function () { var n = val(f) ? val(f).split(/\s+/).length : 0; rich(p, n > s.words ? n + " words. Cut " + count(n - s.words, "more word", "more words") + "." : n ? count(n, "word") + ". It fits." : "Aim for " + s.words + " words or fewer."); };
+        f.addEventListener("input", tell); tell();
+      }
+      return function () {
+        var some = list.some(function (x) { return val(x[1]); });
+        return some ? list.map(function (x) { return x[0] + "\n" + (val(x[1]) || "(not yet)"); }).join("\n\n") : "";
+      };
+    },
+
+    check: function (box, s) {
+      var say = live("tally"); box.appendChild(say);
+      var set = box.appendChild(el("div", s.grid ? "checks grid" : "checks")), list = s.items.map(function (t) { return [t, field(set, t, "", "tick")]; });
+      function run() { var n = list.filter(function (x) { return x[1].checked; }).length; rich(say, n === list.length ? s.done : n + " of " + list.length); }
+      box.addEventListener("change", run); run();
+      return function () { return list.some(function (x) { return x[1].checked; }) ? list.map(function (x) { return (x[1].checked ? "[x] " : "[ ] ") + x[0]; }).join("\n") : ""; };
+    },
+
+    score: function (box, s) {
+      var moved = false, say = live("verdict"), list = s.items.map(function (it) {
+        var row = box.appendChild(el("div", "slider")), id = "t" + (++ids), l = row.appendChild(el("label", "", it[0])), o = row.appendChild(el("output", "", "5")), f = document.createElement("input");
+        l.htmlFor = o.htmlFor = f.id = id; f.type = "range"; f.min = 1; f.max = 10; f.value = 5;
+        row.appendChild(f);
+        f.addEventListener("input", function () { o.textContent = f.value; moved = true; run(); });
+        return [it, f];
+      });
+      box.insertBefore(el("p", "hint", s.scale || "1 is low, 10 is high."), box.querySelector(".slider"));
+      box.appendChild(say);
+      function run() {
+        if (!moved) { rich(say, "Move the sliders to see where to start."); return; }
+        var nums = list.map(function (x) { return Number(x[1].value); }), end = (s.high ? Math.max : Math.min).apply(null, nums);
+        var first = list.filter(function (x, i) { return nums[i] === end; });
+        if (first.length === list.length && list.length > 1) { rich(say, "They're all even at " + end + ". Pick the one that would help the others most."); return; }
+        rich(say, (first.length > 1 ? "Tied: " + first.map(function (x) { return x[0][0].split(":")[0]; }).join(", ") + ". Start with the first. " : (s.high ? "The higher one: " : "Start here: ") + "\"" + first[0][0][0].split(":")[0] + "\" at " + end + ". ") + first[0][0][1]);
+      }
+      run();
+      return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + say.textContent : ""; };
+    },
+
+    pick: function (box, s) {
+      var keys = Object.keys(s.nodes), path = [], area = box.appendChild(el("div", "guide")), end = null;
+      function show(id, focus) {
+        var n = s.nodes[id];
+        area.textContent = ""; end = null;
+        if (Array.isArray(n)) {
+          var h = area.appendChild(el("h3", "", n[0])); h.tabIndex = -1;
+          var ul = area.appendChild(el("div", "choices"));
+          n.slice(1).forEach(function (a) { ul.appendChild(button(a[0], "btn quiet", function () { path.push([id, n[0], a[0]]); show(a[1], true); })); });
+        } else {
+          end = n;
+          var b = area.appendChild(el("div", "numbers")), t = b.appendChild(el("h3", "", n.t)); t.tabIndex = -1;
+          b.appendChild(el("p", "", n.p));
+        }
+        if (path.length) area.appendChild(button("Go back one", "remove", function () { show(path.pop()[0], true); }));
+        if (focus) area.querySelector("h3").focus();
+      }
+      show(keys[0]);
+      return function () { return path.length ? path.map(function (p) { return p[1] + " " + p[2]; }).concat(end ? ["", end.t, end.p] : []).join("\n") : ""; };
+    },
+
+    rows: function (box, s) {
+      var tally = s.max || s.ticked || s.share !== undefined ? live("tally") : null, list = el("div", "rows"), all = [];
+      if (tally) box.appendChild(tally);
+      box.appendChild(list);
+      function run() {
+        all.forEach(function (r, i) { rich(r.head, s.item + " " + (i + 1)); r.cut.setAttribute("aria-label", "Remove " + s.item.toLowerCase() + " " + (i + 1)); });
+        if (!tally) return;
+        var tick = s.cols.findIndex(function (c) { return c[1] === "tick"; }), n = all.length;
+        if (!n) { rich(tally, "Your list is empty. Add one."); return; }
+        if (s.max) {
+          n = all.filter(function (r) { return r.f.some(function (f) { return val(f); }); }).length;
+          rich(tally, !n ? "Nothing written yet." : n > s.max ? n + " is too many. " + (s.over || "Cut " + (n - s.max) + ".") : s.fits); return;
+        }
+        if (s.ticked) { rich(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked); return; }
+        var nums = all.map(function (r) { return [val(r.f[0]), number(r.f[s.share])]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
+        var sum = nums.reduce(function (t, x) { return t + x[1]; }, 0);
+        if (nums.length < 3) { rich(tally, "Add numbers to at least three to see who carries the load."); return; }
+        var part = 0, k = 0; while (part < sum * 0.7) part += nums[k++][1];
+        rich(tally, k + " of " + nums.length + (k === 1 ? " brings" : " bring") + " in " + Math.round(part / sum * 100) + "% of the total: " + nums.slice(0, k).map(function (x) { return x[0] || "(no name)"; }).join(", ") + ".");
+      }
+      function add(values) {
+        var r = { box: el("div", "work-row") }, top = r.box.appendChild(el("div", "top"));
+        r.head = top.appendChild(el("h3"));
+        r.cut = top.appendChild(button("Remove", "remove", function () { all.splice(all.indexOf(r), 1); r.box.remove(); run(); more.focus(); }));
+        var cells = r.box.appendChild(el("div", "cells"));
+        r.f = s.cols.map(function (c, i) { return field(cells.appendChild(el("div", c[1])), c[0], "", c[1], values[i]); });
+        all.push(r); list.appendChild(r.box); run();
+        return r;
+      }
+      var more = button("Add another", "btn quiet add", function () { add([]).f[0].focus(); });
+      (s.start || [[], [], []]).forEach(function (v) { add([].concat(v)); });
+      box.appendChild(more);
+      box.addEventListener("input", run); box.addEventListener("change", run);
+      return function () {
+        var out = all.map(function (r) {
+          return r.f.some(function (f) { return f.type !== "checkbox" && val(f); }) ? s.cols.map(function (c, i) { return c[0] + ": " + (c[1] === "tick" ? (r.f[i].checked ? "yes" : "not yet") : val(r.f[i]) || "(blank)"); }).join("\n") : "";
+        }).filter(Boolean);
+        return out.length ? out.concat(tally && s.share !== undefined ? [tally.textContent] : []).join("\n\n") : "";
+      };
+    },
+
+    calc: function (box, s) {
+      var c = CALCS[s.kind], start = s.start || {}, text = "", f = {};
+      box.appendChild(el("p", "hint", "These are sample numbers. Type over them with yours."));
+      var grid = box.appendChild(el("div", "fields"));
+      c.fields.forEach(function (x) { var d = grid.appendChild(el("div", x[3] === "text" || c.fields.length === 4 || c.fields.length === 2 ? "wide" : "")); f[x[0]] = field(d, x[1], "", x[3] === "text" ? "text" : "num", start[x[0]] !== undefined ? start[x[0]] : x[2]); });
+      var err = box.appendChild(live("say")), panel = box.appendChild(el("div", "numbers")), big = panel.appendChild(el("dl", "big")), dots = null, says = panel.appendChild(live("plan"));
+      if (s.kind === "rate") { dots = el("div", "dots"); dots.setAttribute("aria-hidden", "true"); for (var i = 0; i < 100; i++) dots.appendChild(document.createElement("i")); panel.insertBefore(dots, says); }
+      if (c.note) panel.appendChild(el("p", "note", c.note));
+      function run() {
+        var v = {}, bad = "", r;
+        c.fields.forEach(function (x) {
+          if (x[3] === "text") { v[x[0]] = val(f[x[0]]); return; }
+          var n = v[x[0]] = number(f[x[0]]), lo = x[4] || 0;
+          f[x[0]].removeAttribute("aria-invalid");
+          if (bad) return;
+          if (isNaN(n)) bad = "\"" + x[1] + "\" needs a number.";
+          else if (n < lo) bad = "\"" + x[1] + "\" should be " + plain(lo, 2) + " or more.";
+          else if (x[5] !== undefined && n > x[5]) bad = "\"" + x[1] + "\" should be " + plain(x[5]) + " or less.";
+          if (bad) f[x[0]].setAttribute("aria-invalid", "true");
+        });
+        r = bad || c.work(v);
+        bad = typeof r === "string" ? r : "";
+        rich(err, bad); panel.hidden = !!bad;
+        if (bad) { text = ""; return; }
+        big.textContent = "";
+        r.out.forEach(function (o) { var d = big.appendChild(el("div")); d.appendChild(el("dt", "", o[0])); d.appendChild(el("dd", o[1].length > 9 ? "long" : "", o[1])); });
+        rich(says, r.say.join(" "));
+        if (dots) each(dots.children, function (d, n) { d.className = n < r.dots ? "on" : ""; });
+        text = c.fields.map(function (x) { return x[1] + " " + (val(f[x[0]]) || "(blank)"); }).concat([""], r.out.map(function (o) { return o[0] + ": " + o[1]; }), r.say).join("\n");
+      }
+      box.addEventListener("input", run); run();
+      return function () { return text; };
+    },
+
+    timer: function (box, s) {
+      var total = s.minutes * 60, left = total, tick = null, until = 0, done = false;
+      var cue = box.appendChild(el("p", "cue")), clock = box.appendChild(el("p", "clock")), bar = box.appendChild(el("div", "bar")), fill = bar.appendChild(document.createElement("i")), say = live("say");
+      var round = s.cues.reduce(function (t, c) { return t + c[1]; }, 0);
+      var go = button("Start", "btn", function () { if (tick) stop(); else { if (done || left <= 0) reset(); until = Date.now() + left * 1000; tick = setInterval(run, 200); go.textContent = "Pause"; say.textContent = ""; run(); } });
+      var row = el("div", "row"); row.appendChild(go); row.appendChild(button("Start over", "btn quiet", function () { stop(); reset(); }));
+      box.appendChild(say); box.appendChild(row);
+      function stop() { clearInterval(tick); tick = null; go.textContent = left < total && left > 0 ? "Keep going" : "Start"; }
+      function reset() { left = total; done = false; say.textContent = ""; draw(); go.textContent = "Start"; }
+      function draw() {
+        var whole = Math.ceil(left - 0.001), at = (total - left) % (round || 1), i = 0;
+        clock.textContent = Math.floor(whole / 60) + ":" + ("0" + whole % 60).slice(-2);
+        fill.style.width = (total - left) / total * 100 + "%";
+        if (!s.cues.length) { cue.hidden = true; return; }
+        while (i < s.cues.length - 1 && at >= s.cues[i][1]) at -= s.cues[i++][1];
+        var words = left === total ? "Ready when you are." : left <= 0 ? "Done." : s.cues[i][0];
+        if (cue.textContent !== words) rich(cue, words);
+      }
+      function run() { left = Math.max(0, (until - Date.now()) / 1000); draw(); if (left <= 0) { done = true; stop(); rich(say, s.after || "Time's up."); } }
+      reset();
+      return function () { return ""; };
+    },
+
+    loop: function (box, s) {
+      var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), wrap = el("div", "loop"), left = wrap.appendChild(el("div")), list = [];
+      function node(tag, at, parent) { var n = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); }); (parent || svg).appendChild(n); return n; }
+      for (var i = 0; i < 6; i++) list.push(field(left, "Part " + (i + 1) + (i > 2 ? " (if you need it)" : ""), "", "text", s.start[i] || ""));
+      var closes = field(left, s.closes || "The last part really does lead back to the first", "", "tick");
+      svg.setAttribute("viewBox", "0 0 520 480"); svg.setAttribute("role", "img"); wrap.appendChild(svg); box.appendChild(wrap);
+      var say = box.appendChild(live("say"));
+      function lines(t) { var out = [""]; t.split(/\s+/).forEach(function (w) { var l = out[out.length - 1]; if (l && (l + " " + w).length > 17) out.push(w); else out[out.length - 1] = l ? l + " " + w : w; }); return out.slice(0, 4).map(function (l) { return l.length > 19 ? l.slice(0, 18) + "…" : l; }); }
+      function parts() { return list.map(val).filter(Boolean); }
+      function run() {
+        var p = parts(), n = p.length, R = 158, cx = 260, cy = 240;
+        svg.textContent = ""; svg.setAttribute("aria-label", n ? "A loop: " + p.join(", then ") + (closes.checked ? ", then back to the start." : ".") : "An empty loop");
+        node("circle", { cx: cx, cy: cy, r: R, "class": "ring" + (closes.checked ? "" : " open") });
+        p.forEach(function (t, i) {
+          var a = -Math.PI / 2 + i * 2 * Math.PI / n, m = a + Math.PI / n, x = cx + R * Math.cos(m), y = cy + R * Math.sin(m), g;
+          if (n > 1 && (i < n - 1 || closes.checked)) node("path", { d: "M-9 -11 L11 0 L-9 11 Z", "class": "tip", transform: "translate(" + x + " " + y + ") rotate(" + (m * 180 / Math.PI + 90) + ")" });
+          x = cx + R * Math.cos(a); y = cy + R * Math.sin(a);
+          g = lines(t);
+          node("rect", { x: x - 82, y: y - 16 - g.length * 11, width: 164, height: 32 + g.length * 22, rx: 6, "class": "part" });
+          g.forEach(function (l, k) { node("text", { x: x, y: y + 6 + (k - (g.length - 1) / 2) * 22, "text-anchor": "middle" }).textContent = l; });
+        });
+        rich(say, n < 3 ? "A loop needs at least three parts." : closes.checked ? "The loop closes. Now find the part that's turning slowest and push there." : "Read it out loud: this leads to that. Tick the box when the end leads back to the start.");
+      }
+      box.addEventListener("input", run); box.addEventListener("change", run); run();
+      return function () { var p = parts(); return p.length ? p.map(function (t, i) { return i + 1 + ". " + t; }).join("\n") + (closes.checked ? "\nBack to 1." : "\nThe loop doesn't close yet.") : ""; };
+    },
+  };
+
+  var texts = specs.map(function (s) {
+    var box = place.appendChild(el("div", "work work-" + s.type)), title = s.title || CALCS[s.kind].title;
+    if (specs.length > 1 && s.type !== "pick") box.appendChild(el("h3", "", title));
+    if (s.intro) box.appendChild(el("p", "", s.intro));
+    return [title, MAKE[s.type](box, s)];
+  });
+
+  // ---- take it with you ----
+  if (specs.some(function (s) { return s.type !== "timer"; })) {
+    var row = place.appendChild(el("div", "row take")), status = place.appendChild(live("copied"));
+    row.appendChild(button("Copy my answers", "btn copy", function () {
+      var parts = texts.map(function (t) { var body = t[1](); return body ? t[0] + "\n\n" + body : ""; }).filter(Boolean);
+      if (!parts.length) { status.textContent = "There's nothing to copy yet."; return; }
+      copy([document.querySelector("h1").textContent.trim()].concat(parts).join("\n\n"));
+    }));
+    row.appendChild(button("Print this page", "btn quiet", function () { window.print(); }));
+    place.addEventListener("input", function () { status.textContent = ""; });
+  }
+  function copy(text) {
     function ok() { status.textContent = "Copied. Paste it wherever you keep notes."; }
     function old() {
-      var t = document.createElement("textarea");
+      var t = document.createElement("textarea"), worked = false;
       t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
       document.body.appendChild(t); t.select();
-      var done = false;
-      try { done = document.execCommand("copy"); } catch (e) {}
+      try { worked = document.execCommand("copy"); } catch (e) {}
       t.remove();
-      if (done) ok(); else status.textContent = "Your browser wouldn't copy it. You can print the page instead.";
+      if (worked) ok(); else status.textContent = "Your browser wouldn't copy it. You can print the page instead.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
   }
-
-  // Calculator: tries, wins and a goal.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-work=rate]"), function (box) {
-    var get = function (n) { return box.querySelector("[name=" + n + "]"); };
-    var out = box.querySelector(".numbers"), say = box.querySelector(".say"), status = box.querySelector(".copied"), button = box.querySelector(".copy");
-    var dots = box.querySelector(".dots"), text = "";
-    for (var i = 0; i < 100; i++) dots.appendChild(document.createElement("i"));
-    function whole(el) { var v = el.value.trim(); return /^\d{1,7}$/.test(v) ? Number(v) : NaN; }
-    function show(name, v) { box.querySelector("[data-out=" + name + "]").textContent = v; }
-    function round(n) { return String(Math.round(n * 10) / 10); }
-    function run() {
-      var tries = whole(get("tries")), wins = whole(get("wins")), goal = get("goal").value.trim() === "" ? 0 : whole(get("goal")), msg = "";
-      status.textContent = "";
-      if (!(tries > 0)) msg = "Enter how many times you've tried. Use a whole number above zero.";
-      else if (isNaN(wins)) msg = "Enter how many yeses you've had. Use a whole number. Zero is fine.";
-      else if (wins > tries) msg = "You can't have more yeses than tries. Check the two numbers.";
-      else if (isNaN(goal)) msg = "Use a whole number for your goal, or leave it empty.";
-      else if (wins === 0) msg = "No yeses yet, so there isn't a ratio to work out. Keep counting, and change one thing.";
-      out.hidden = button.hidden = !!msg;
-      say.textContent = msg;
-      if (msg) return;
-      var per = tries / wins, rate = wins / tries * 100, what = get("what").value.trim() || "tries", yes = get("yes").value.trim() || "a yes";
-      show("per", round(per)); show("rate", round(rate) + "%"); show("nos", tries - wins);
-      var full = Math.round(rate);
-      Array.prototype.forEach.call(dots.children, function (d, n) { d.className = n < full ? "on" : ""; });
-      box.querySelector(".dots-say").textContent = full < 1 ? "Fewer than 1 in every 100 tries is a yes." : "About " + full + " in every 100 tries " + (full === 1 ? "is a yes." : "are yeses.");
-      var need = goal ? Math.ceil(goal * tries / wins) : 0;
-      var plan = goal ? "At this ratio, " + goal + (goal === 1 ? " yes takes" : " yeses take") + " about " + need + (need === 1 ? " try." : " tries.") : "";
-      box.querySelector(".plan").textContent = plan;
-      text = ["My numbers", "Counting: " + what, "A yes is: " + yes, "Tries: " + tries, "Yeses: " + wins, "No's: " + (tries - wins), "Success rate: " + round(rate) + "%", "Tries for each yes: about " + round(per)]
-        .concat(plan ? [plan] : [], get("change").value.trim() ? ["What I'll change next: " + get("change").value.trim()] : []).join("\n");
-    }
-    box.addEventListener("input", run);
-    button.addEventListener("click", function () { copy(text, status); });
-    run();
-  });
-
-  // Worksheet: a list you build, answer and practice.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-work=list]"), function (box) {
-    var rows = box.querySelector(".rows"), model = box.querySelector("template"), count = box.querySelector(".tally"), status = box.querySelector(".copied"), id = 0;
-    function each(fn) { Array.prototype.forEach.call(rows.children, fn); }
-    function tally() {
-      var done = rows.querySelectorAll("[type=checkbox]:checked").length, n = rows.children.length;
-      count.textContent = n ? done + " of " + n + " practiced out loud" : "Your list is empty. Add one.";
-      each(function (r, i) { r.querySelector("h3").textContent = box.dataset.item + " " + (i + 1); r.querySelector(".remove").setAttribute("aria-label", "Remove " + box.dataset.item.toLowerCase() + " " + (i + 1)); });
-    }
-    function add(text) {
-      var r = model.content.firstElementChild.cloneNode(true);
-      id += 1;
-      Array.prototype.forEach.call(r.querySelectorAll("[data-for]"), function (l) { l.htmlFor = l.dataset.for + "-" + id; });
-      Array.prototype.forEach.call(r.querySelectorAll("[data-id]"), function (f) { f.id = f.dataset.id + "-" + id; });
-      r.querySelector("[data-id=they]").value = text;
-      r.querySelector(".remove").addEventListener("click", function () { r.remove(); tally(); box.querySelector(".add").focus(); });
-      rows.appendChild(r);
-      tally();
-      return r;
-    }
-    JSON.parse(box.dataset.start).forEach(add);
-    box.addEventListener("change", tally);
-    box.addEventListener("input", function () { status.textContent = ""; });
-    box.querySelector(".add").addEventListener("click", function () { add("").querySelector("[data-id=they]").focus(); });
-    box.querySelector(".copy").addEventListener("click", function () {
-      var parts = [];
-      each(function (r) {
-        var they = r.querySelector("[data-id=they]").value.trim(), you = r.querySelector("[data-id=you]").value.trim();
-        if (they || you) parts.push("They say: " + (they || "(blank)") + "\nI say: " + (you || "(not written yet)") + "\nPracticed out loud: " + (r.querySelector("[type=checkbox]").checked ? "yes" : "not yet"));
-      });
-      if (!parts.length) { status.textContent = "There's nothing to copy yet."; return; }
-      copy([box.dataset.title].concat(parts).join("\n\n"), status);
-    });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-work]"), function (b) { b.hidden = false; });
 })();

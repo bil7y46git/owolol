@@ -137,3 +137,11 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Tool pages: David approved the six-section layout, then an outside review of the toolbox asked for tools that do something. He chose to start with two, Count your no's (calculator) and Prepare for objections (worksheet), and try them before any others are built. Other tools keep the short page. No tracker and no Logbook.
 - Working parts are shared: `work-rate.njk` and `work-list.njk` with `worktool.js`, chosen by `turn.type` in `site/_data/deep.js`. Nothing typed is saved or sent.
 - A plain-language terms page, asked for by David. It is a draft until a lawyer has reviewed it. Site text is CC BY-SA 4.0; the book, the name, the logo and the drawings are not.
+
+## D-023. Every tool page rewritten (Dec 24, 2026, David: "Rewrite the 240 tools.")
+- All 241 tools now use the fuller page: steps, a general example, "Your turn" and Go deeper. The short page is gone. The right dose appears only where it fits, so small tools stay shorter.
+- This replaces the "two tools first" part of D-022.
+- The writing is in `content/tools`, one file per group of chapters, from the chapter toolkits. Laws and books are in `content/tools/shelf.js`, and a book is used only if it's on that chapter's learning list. The steps, examples and doses are a proposal until David has read them.
+- "Your turn" has eight working parts (questions, checklist, rating, decision guide, list, calculator, timer, loop drawing), described in `content/tools/kit.js` and drawn by `worktool.js`. Nothing typed is saved or sent.
+- The Toolbox can be opened by need as well as by chapter. Each tool shows what it gives you to work with.
+- The build stops if a tool has no page, or a guide has an answer that leads nowhere.

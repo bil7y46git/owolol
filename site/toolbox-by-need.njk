@@ -1,0 +1,18 @@
+---
+layout: layouts/page.njk
+title: Toolbox by need
+lead: Start with what you're dealing with.
+permalink: /toolbox/by-need/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p class="ways"><b>By need</b> <a href="/toolbox/">By chapter</a> <a href="/problems/">Solve a problem</a></p>
+<div class="toolbox">
+  <section class="part">
+    <h2>What do you need?</h2>
+    {% for need in needs %}{% set list = tools | tagged(need[0]) %}
+    <details id="{{ need[0] }}">
+      <summary><h3>{{ need[1] }}</h3> <span>{{ list.length }} tools</span></summary>
+      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+    </details>{% endfor %}
+  </section>
+</div>

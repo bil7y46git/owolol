@@ -21,6 +21,11 @@ export default function (eleventyConfig) {
     if (!tool) throw new Error(`No tool called ${key}`);
     return tool;
   });
+  eleventyConfig.addFilter("tagged", (tools, tag) => {
+    const list = tools.filter((t) => t.tags.includes(tag));
+    if (!list.length) throw new Error(`No tools tagged ${tag}`);
+    return list;
+  });
   eleventyConfig.addFilter("inChapter", (tools, n) => tools.filter((t) => t.ch[0] === n));
   eleventyConfig.addFilter("mentions", (tools, n) => tools.filter((t) => t.ch.includes(n)));
   // Every fourth tool, for "Today's tool" on the home page. Health and money tools are left out because they need their note.
@@ -32,6 +37,7 @@ export default function (eleventyConfig) {
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/toolbox/#chapter-${c.n}`, c.title, `Tools from Chapter ${c.n}.`, "", "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
+    ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],

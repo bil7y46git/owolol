@@ -1,36 +1,42 @@
-// The fuller tool page: steps, an example, the right dose, a worksheet and where to go deeper.
-// Two tools so far (David, Dec 24). Keyed by tool slug.
-// turn.type picks the working part: "rate" is a calculator, "list" is a worksheet. A tool without an entry keeps the short page.
-export default {
-  "count-your-nos": {
-    gain: "Your numbers, and one thing to change",
-    time: "Two minutes now, then a minute after each try",
-    steps: [
-      ["Pick one thing to count.", "Calls, applications, pitches. One kind of try, and one clear definition of a yes."],
-      ["Mark every try.", "A tally on paper is enough. Count the tries that went nowhere too."],
-      ["Work out your ratio.", "Once a week, divide your tries by your yeses. That's about how many tries a yes takes you."],
-      ["Change one thing.", "Try a new opening line, a better list or a different time of day. See if the ratio moves."],
-    ],
-    example: ["You make 50 sales calls and get 5 yeses. That's 10 calls for each yes.", "The next no isn't a verdict on you. It's one of the calls a yes costs. Now you try a shorter opening. If the next 50 calls bring 7 yeses, keep it and test it again."],
-    dose: ["You remember the no's and forget how many times you tried.", "You log every try, check the ratio weekly and change one thing.", "You chase more tries and never work on getting better."],
-    turn: { type: "rate" },
-    law: ["What gets measured gets managed", "Track a number and it gets attention, and usually improves."],
-    read: ["Moneyball", "Michael Lewis"],
-  },
-  "prepare-for-objections": {
-    gain: "Your own answers, ready before the next conversation",
-    time: "15 minutes, then practice",
-    steps: [
-      ["List what you hear most.", "In any line of work, the same handful of objections keep coming up."],
-      ["Look for what's behind each one.", "\"It's too expensive\" might mean the price. It might mean they don't see the value yet."],
-      ["Write your answer.", "Show them you heard the concern, ask a question, then answer."],
-      ["Practice it out loud.", "Keep going until it sounds like you and not a script."],
-      ["Add the new ones.", "When one catches you flat, put it on the list."],
-    ],
-    example: ["A customer says, \"Your price is too high.\" You say, \"I understand. Can you tell me a little more about that?\"", "They tell you they're comparing it with a cheaper model that has half the warranty. Now you know the real concern, and you can talk about the warranty.", "Sometimes an objection is just a no. Respect that one."],
-    dose: ["You wing it, and the same question catches you every time.", "You know your answers and you still listen first.", "You recite a script and answer a question they didn't ask."],
-    turn: { type: "list", item: "Objection", title: "My answers to objections", intro: "Change these to the ones you hear, write what you'd say, then practice out loud.", start: ["Your price is too high.", "I'm happy with who I use now.", "I need more time to decide."] },
-    law: ["Interests, not positions", "Find what each side needs behind what it says it wants. From Roger Fisher and William Ury."],
-    read: ["To Sell Is Human", "Daniel Pink"],
-  },
-};
+// What each tool page says and does. The writing is in content/tools, one file per group of chapters.
+// This file joins it up and stops the build if something doesn't fit together.
+import { readFileSync } from "node:fs";
+import { laws, books } from "../../content/tools/shelf.js";
+import a from "../../content/tools/ch01-03.js";
+import b from "../../content/tools/ch04-07.js";
+import c from "../../content/tools/ch08-10.js";
+import d from "../../content/tools/ch11-13.js";
+import e from "../../content/tools/ch14-15.js";
+import f from "../../content/tools/ch16-17.js";
+import g from "../../content/tools/ch18-19.js";
+import h from "../../content/tools/ch20-21.js";
+
+const all = {};
+for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entries(part)) {
+  if (all[slug]) throw new Error(`Tool pages: ${slug} is written twice`);
+  all[slug] = t;
+}
+// What the tool gives you to work with, most distinctive first.
+const KINDS = [["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["pick", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
+
+const tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8")).map((t) => t.slug);
+for (const slug of Object.keys(all)) if (!tools.includes(slug)) throw new Error(`Tool pages: no tool called ${slug}`);
+for (const slug of tools) {
+  const t = all[slug], bad = (m) => { throw new Error(`Tool pages: ${slug} ${m}`); };
+  if (!t) bad("has no page");
+  if (!t.gain || !t.time || !(t.steps?.length > 1) || !t.eg?.length || !t.turn) bad("is missing a part");
+  if (t.steps.some((s) => s.length !== 2)) bad("has a step without two parts");
+  if (t.dose && t.dose.length !== 3) bad("needs three doses");
+  if (t.law && !laws[t.law]) bad(`points to a law that isn't there: ${t.law}`);
+  if (t.read && !books[t.read]) bad(`points to a book that isn't there: ${t.read}`);
+  t.turn = [].concat(t.turn);
+  for (const w of t.turn.filter((x) => x.type === "pick")) {
+    const next = Object.values(w.nodes).filter(Array.isArray).flatMap((n) => n.slice(1).map((x) => x[1]));
+    for (const n of next) if (!w.nodes[n]) bad(`has an answer that leads nowhere: ${n}`);
+    for (const id of Object.keys(w.nodes).slice(1)) if (!next.includes(id)) bad(`has a result nobody can reach: ${id}`);
+  }
+  t.kind = KINDS.find(([k]) => t.turn.some((w) => w.type === k))[1];
+  if (t.law) t.law = laws[t.law];
+  if (t.read) t.read = [t.read, books[t.read]];
+}
+export default all;

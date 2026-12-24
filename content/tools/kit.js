@@ -1,0 +1,19 @@
+// Short ways to describe the working part ("Your turn") of a tool page. site/assets/js/worktool.js draws them.
+// A question or label can be a string, or [label, hint]. Start a label with "-" for a one-line answer.
+
+// Guided questions. opts: intro, words (a word limit for the first answer).
+export const ask = (title, questions, opts = {}) => ({ type: "ask", title, questions, ...opts });
+// Tick boxes. done is what it says once every box is ticked.
+export const check = (title, items, done, opts = {}) => ({ type: "check", title, items, done, ...opts });
+// Sliders from 1 to 10. items: [label, what to do if it's the lowest]. opts.high points at the highest score instead.
+export const score = (title, items, opts = {}) => ({ type: "score", title, items, ...opts });
+// A decision guide. Questions: id: [question, [answer, next id]...]. Results: id: { t: heading, p: text }. Starts at the first one.
+export const pick = (title, nodes) => ({ type: "pick", title, nodes });
+// A list you build. cols: [label, "text" | "long" | "num" | "tick"]. opts: intro, start (rows of values), max, over, ticked, share.
+export const rows = (title, item, cols, opts = {}) => ({ type: "rows", title, item, cols, ...opts });
+// A calculator. The kinds are in worktool.js. opts.start changes the sample numbers.
+export const calc = (kind, opts = {}) => ({ type: "calc", kind, ...opts });
+// A timer. cues: [what to do, seconds], repeated until the time is up.
+export const timer = (title, minutes, cues = [], opts = {}) => ({ type: "timer", title, minutes, cues, ...opts });
+// A drawing of a loop, built from the parts typed in.
+export const loop = (title, start, opts = {}) => ({ type: "loop", title, start, ...opts });

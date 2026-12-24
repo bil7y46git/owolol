@@ -5,6 +5,7 @@ lead: Learn a tool. Try it. Practice it.
 permalink: /toolbox/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p class="ways"><b>By chapter</b> <a href="/toolbox/by-need/">By need</a> <a href="/problems/">Solve a problem</a></p>
 <form class="finder" action="/search/" method="get" role="search">
   <label for="filter">Search {{ tools.length }} tools</label>
   <div><input id="filter" name="q" type="search" autocomplete="off"><button type="submit" class="btn">Search</button></div>
@@ -16,7 +17,7 @@ permalink: /toolbox/
     {% for c in p.chapters %}{% set list = tools | inChapter(c.n) %}
     <details id="chapter-{{ c.n }}">
       <summary><h3><b>{{ c.n }}</b> {{ c.title }}</h3> <span>{{ list.length }} tools</span></summary>
-      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | math | safe }}</span></li>{% endfor %}</ul>
     </details>{% endfor %}
   </section>
 {% endfor %}
