@@ -87,6 +87,7 @@ David approved the final book cover on Dec 24 and asked to extend its artwork, f
 - Colors: navy #14284C, sand #F4E2BE, cream #F8ECD2 and stamp red #B93A22, all from the cover. All text pairs are checked for WCAG AA in the build.
 - Fonts: Shippori Mincho for headings, Slackey for Chill Out, Zone Out and Check Out only, Cormorant Garamond italic for "and when to", Inter for body text. Slackey is under the Apache License, the rest under the SIL Open Font License. All are stored in `site/assets/fonts/` with their license files. Plus Jakarta Sans is removed.
 - Logo: the woodblock OWO LOL stamp from the cover is in the header on its own, with no owolol wordmark beside it (David). The Shield owl (D-016) moves to the footer and stays as the browser tab icon.
+- Header: Hokusai's fisherman stands beside the stamp and his lines run down into the wave (David picked it from three mock-ups on Dec 24). He is cut from "Kajikazawa in Kai Province", a CC0 scan from Cooper Hewitt, Smithsonian (1941-31-117). The lines and the coil are redrawn as SVG so they stretch to the menu and show in dark mode. The file is `fisherman.webp`.
 - Dark mode keeps the art as printed and turns the page deep navy.
 
 ## D-018. Book decisions carried to the site (Dec 24, 2026)

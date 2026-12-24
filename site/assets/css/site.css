@@ -43,10 +43,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Header */
 .site-header { background: var(--bg); }
-.header-row { padding-top: 0.6rem; padding-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 1.5rem; flex-wrap: wrap; }
+.header-row { padding-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
 .logo { display: block; }
 .stamp { display: block; width: 3.3rem; height: 3.3rem; }
 .stamp text { font: 800 25px var(--head); letter-spacing: 2px; fill: #B93A22; }
+/* The fisherman stands on the bottom edge of the header and his lines run down into the wave. */
+.fisher { --h: 5.4rem; --hand: calc(var(--h) * 711 / 460); position: relative; flex: 1; min-width: 0; height: var(--h); align-self: flex-end; }
+.fisher img, .fisher-coil { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 740 / 460; }
+.fisher svg { fill: none; stroke: var(--text); }
+.fisher-coil path { stroke-width: 4; }
+.fisher-lines { position: absolute; left: var(--hand); bottom: 0; width: calc(100% - var(--hand)); height: 59.5%; }
+.fisher-lines path { stroke-width: 1; vector-effect: non-scaling-stroke; }
 .nav-list { display: flex; gap: 0.3rem 1.5rem; align-items: center; flex-wrap: wrap; }
 .nav-list a { display: block; font-weight: 500; font-size: 0.92rem; color: var(--text); text-decoration: none; padding: 0.6rem 0; }
 .nav-list a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
@@ -170,15 +177,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .page-top .wrap { min-height: 0; padding-top: 1.8rem; padding-bottom: 0.4rem; }
   .page-top h1, .page-top p { max-width: none; }
 }
+/* Too narrow for one row: the menu drops below, and the fisherman stands on the line above it. */
+@media (max-width: 54rem) {
+  .header-row { position: relative; flex-wrap: wrap; gap: 0 1rem; }
+  .header-row nav { width: 100%; border-top: 1px solid var(--line); }
+  .nav-list { justify-content: space-between; flex-wrap: nowrap; }
+  .fisher { margin-right: 6.2rem; }
+  .nav-list li:last-child { position: absolute; right: 1.3rem; top: 0.7rem; }
+}
 @media (max-width: 36rem) {
   .parts { columns: 1; } .book { padding-bottom: 2rem; }
   .nav-list { gap: 0 1rem; }
-  .header-row nav { width: 100%; } .nav-list { justify-content: space-between; }
   .nav-list a { padding: 0.35rem 0; }
   .stamp { width: 2.8rem; height: 2.8rem; }
-  .header-row { position: relative; } .theme-toggle { position: absolute; right: 1.3rem; top: 0.7rem; padding: 0.3rem 0.6rem; font-size: 0.78rem; } .nav-list a { font-size: 0.9rem; } .nav-list { flex-wrap: nowrap; }
+  .theme-toggle { padding: 0.3rem 0.6rem; font-size: 0.78rem; } .nav-list a { font-size: 0.9rem; }
+  .fisher { --h: 4.4rem; }
   .cover-line { font-size: 0.72rem; letter-spacing: 0.16em; }
   .hero-search .btn { padding: 0.8rem 0.8rem; }
 }
+@media (max-width: 23.5rem) { .fisher { --h: 3.4rem; } .header-row { padding-top: 1.2rem; } .nav-list { gap: 0 0.5rem; } }
 @media (max-width: 21rem) { .hero-search { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
