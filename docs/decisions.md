@@ -181,3 +181,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 
 ## D-031. "Use next" always leads to another chapter (Dec 24, 2026, David: "lets finish it for the rest")
 - All 723 links between tools go to a tool from a different chapter. The build stops if one doesn't. "More tools from Chapter N" covers the chapter itself.
+
+## D-032. The tent symbol says "From my campsite" (Dec 24, 2026, David renamed the book page)
+- The label was "Mine." David doesn't want to claim he had these ideas first. The key in `site/_data/marks.js` is still `mine`, which readers don't see.
+- Seven more tools carry it, to match the book's From My Campsite page: Charge a toll, Practice mental hygiene, Build a business in a box, Play the hand you're dealt, Run the 90/10 check, Trojan horse marketing and Police the campground.
+- The free pieces still say "Mine" because they show the book's own words. They change at the next refresh, once David accepts the new wording in How to Read This Book.

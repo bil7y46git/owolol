@@ -1,13 +1,13 @@
 // The three symbols from the book, doing the same job here (David, Dec 24, 2026). They go on tools, never alone: always with words.
-// mine: ideas on the book's "Ideas That Are Mine" page. waterman: tools whose lesson comes from the water.
+// mine: ideas on the book's "From My Campsite" page. waterman: tools whose lesson comes from the water.
 import { readFileSync } from "node:fs";
 const tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url)));
 const lists = {
-  mine: ["score-yourself-on-a-spectrum", "shorten-the-distance", "the-karma-ledger", "read-the-trend-line-not-the-day", "stay-rigged", "tune-it", "cut-one-negative-first", "take-the-new-ceo-test", "redirect-the-autopilot", "do-a-one-rig-audit", "double-time", "count-your-nos", "diagnose-the-fall", "check-the-tube"],
+  mine: ["score-yourself-on-a-spectrum", "shorten-the-distance", "the-karma-ledger", "read-the-trend-line-not-the-day", "stay-rigged", "tune-it", "cut-one-negative-first", "take-the-new-ceo-test", "redirect-the-autopilot", "do-a-one-rig-audit", "double-time", "count-your-nos", "diagnose-the-fall", "check-the-tube", "charge-a-toll", "practice-mental-hygiene", "build-a-business-in-a-box", "play-the-hand-youre-dealt", "run-the-90-10-check", "trojan-horse-marketing", "police-the-campground"],
   waterman: ["pay-attention", "flyer-or-cover", "read-the-wave", "brace", "run-an-unlearning-audit", "weigh-the-detour-against-the-distance", "check-your-heading"],
 };
 const kinds = {
-  mine: { id: "mine", name: "Mine", says: "An idea David Wells came up with, or named." },
+  mine: { id: "mine", name: "From my campsite", says: "An idea David Wells worked out, or put a name on, along the way." },
   waterman: { id: "waterman", name: "The waterman", says: "A lesson from the water." },
 };
 const of = {};
