@@ -99,3 +99,9 @@ David asked to gather every other change made since the last site update. These 
 - Free on the site: How to Read This Book, the Introduction and Chapter 1. The rest of the book is sold (Dec 22). The page is in place, the text is not.
 - Ads and affiliates (Dec 14): no ads at launch, an ad network later once traffic qualifies, and no ads on health and money pages. Book links go through Bookshop.org only, each labeled "Paid". This replaces AdSense and Amazon Associates in D-008. The placement rules in D-014 still hold if ads are added later.
 - Still to build in later phases: the full GREEAATT playbook, Pick your problem and the formula page (needed on day one), the spectrum words page, "When good advice collides" pages, "Breaks down when" lines on laws and theories, and the book's drawings on idea pages.
+
+## D-019. Solve a problem (Dec 24, 2026, David)
+David is working through outside website feedback one idea at a time. Idea 1: each problem ends with one thing to do today (his pick from four options).
+- The 16 problems, their chapters and the first tool match the book's Pick Your Problem list. The other tools come from the chapter toolkits. All of it lives in `site/_data/problems.js`.
+- The first actions, the second and third tools, and the note on the "Things are tense at home" answer are proposals until David has read them. The page carries the SAMPLE tag until the final book is in.
+- Each problem has its own link, for example `/problems/#busy`. The page works without JavaScript.

@@ -1,13 +1,16 @@
 // The book's structure, in the order of its table of contents (Dec 24, 2026).
 const ch = (n, title) => ({ n, title });
+const parts = [
+  { n: "I", title: "Defining the Game", chapters: [ch(1, "Success is Happiness"), ch(2, "The Odds and Luck"), ch(3, "Karma, Faith and the Unexplained")] },
+  { n: "II", title: "Mindset", chapters: [ch(4, "Good Things, Bad Things, Ugly Things"), ch(5, "Character and Positive Thinking"), ch(6, "Gratitude and Mindfulness"), ch(7, "Purpose and Passion")] },
+  { n: "III", title: "Do the Work", chapters: [ch(8, "Hard Work and Working Smart"), ch(9, "Habits and Discipline"), ch(10, "Be a Professional"), ch(11, "Continuous Learning and Unlearning"), ch(12, "Failure, Persistence and Smart Quitting"), ch(13, "Health")] },
+  { n: "IV", title: "Putting It to Work", chapters: [ch(14, "People Skills"), ch(15, "Selling, Marketing and Negotiation"), ch(16, "Business 101"), ch(17, "Technology, Innovation and Change"), ch(18, "Leadership"), ch(19, "Money and Investing")] },
+  { n: "V", title: "What Really Matters", chapters: [ch(20, "Love, Family and Parenting"), ch(21, "Giving Back")] },
+];
 export default {
-  parts: [
-    { n: "I", title: "Defining the Game", chapters: [ch(1, "Success is Happiness"), ch(2, "The Odds and Luck"), ch(3, "Karma, Faith and the Unexplained")] },
-    { n: "II", title: "Mindset", chapters: [ch(4, "Good Things, Bad Things, Ugly Things"), ch(5, "Character and Positive Thinking"), ch(6, "Gratitude and Mindfulness"), ch(7, "Purpose and Passion")] },
-    { n: "III", title: "Do the Work", chapters: [ch(8, "Hard Work and Working Smart"), ch(9, "Habits and Discipline"), ch(10, "Be a Professional"), ch(11, "Continuous Learning and Unlearning"), ch(12, "Failure, Persistence and Smart Quitting"), ch(13, "Health")] },
-    { n: "IV", title: "Putting It to Work", chapters: [ch(14, "People Skills"), ch(15, "Selling, Marketing and Negotiation"), ch(16, "Business 101"), ch(17, "Technology, Innovation and Change"), ch(18, "Leadership"), ch(19, "Money and Investing")] },
-    { n: "V", title: "What Really Matters", chapters: [ch(20, "Love, Family and Parenting"), ch(21, "Giving Back")] },
-  ],
+  parts,
+  // Chapter titles by number.
+  titles: Object.fromEntries(parts.flatMap((p) => p.chapters.map((c) => [c.n, c.title]))),
   // The title's spectrum. Wording follows the framework drawing in the Introduction.
   spectrum: [
     { push: "Outwork", pushMeans: "Put in the effort", ease: "Chill Out", easeMeans: "Rest from doing" },

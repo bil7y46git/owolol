@@ -15,3 +15,13 @@
     label();
   });
 })();
+
+// A link such as /problems/#busy opens that problem.
+(function () {
+  function openTarget() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+})();

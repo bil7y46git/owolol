@@ -1,7 +1,29 @@
 ---
 layout: layouts/page.njk
 title: Solve a problem
-lead: Pick what you are dealing with. Get two or three tools to try.
+lead: Pick what you are dealing with. Get three tools and one thing to do today.
 permalink: /problems/
-sample: true
 ---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<div class="problems">
+{% for p in problems %}
+  <details id="{{ p.id }}" name="problem">
+    <summary><h2>{{ p.say }}</h2></summary>
+    <div class="answer">
+      <ol class="tools">
+        {% for t in p.tools %}<li>
+          <h3>{{ t[0] }}</h3>
+          <p>{{ t[1] | safe }}</p>
+          {% if t[3] %}<p class="breaks"><b>Breaks down when</b> {{ t[3] }}.</p>{% endif %}
+        </li>{% endfor %}
+      </ol>
+      <div class="today">
+        <h3>Do this today</h3>
+        <p>{{ p.today }}</p>
+      </div>
+      <p class="from">In the book: {% for n in p.read %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+      {% if p.note %}<p class="from">{{ p.note }}</p>{% endif %}
+    </div>
+  </details>
+{% endfor %}
+</div>
