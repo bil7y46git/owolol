@@ -1,0 +1,6 @@
+<details class="how" open>
+  <summary><h2>How to play</h2></summary>
+  <p><b>The goal.</b> {{ how.goal }}</p>
+  <ol class="steps">{% for s in how.steps %}<li><b>{{ s[0] }}</b> {{ s[1] }}</li>{% endfor %}</ol>
+  <p>{{ how.know }}</p>
+</details>

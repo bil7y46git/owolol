@@ -5,6 +5,7 @@ lead: Three questions a day. One for Outwork, one for Outlearn, one for Outlast.
 permalink: /three-o/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+{% set how = howto.threeo %}{% include "how-to-play.njk" %}
 <div id="three-o" class="game" hidden></div>
 <noscript><p>Three-O needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
 <script type="application/json" id="three-o-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>

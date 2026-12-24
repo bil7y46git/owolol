@@ -38,7 +38,7 @@
     box.textContent = "";
     var old = saved();
     var h = add(box, "h2", old ? "You have " + (TOTAL - old.left.length) + " of 30 right so far." : "Ready?");
-    add(box, "p", "Ten questions each for Outwork, Outlearn and Outlast. If you miss one, you see why, and it comes back later. Take your time. Your place is saved in this browser.");
+    add(box, "p", old ? "Pick up where you left off, or start over with a new set." : "Thirty questions. Take your time.");
     var row = add(box, "div", "", "row");
     function button(text, cls, fn) { var b = add(row, "button", text, cls); b.type = "button"; b.addEventListener("click", fn); }
     button(old ? "Keep going" : "Start", "btn", function () { game = old || deal(); saves = write(KEY, game); ask(); });

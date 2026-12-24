@@ -156,3 +156,7 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Pick your path has six reading paths, matching the page proposed for the book.
 - All three sit at the top of Chapters, not in the menu, to keep the menu short.
 - Ideas that travel follows eleven ideas across chapters, as a simple list. The wording is a proposal until David has read it. Chapter pages, Stack the Odds and new symbols on the site stay out.
+
+## D-026. Instructions on every game (Dec 24, 2026, David: "Make sure each game has instructions.")
+- Each game opens with a "How to play" box: the goal, three steps and what to know. The text is in `site/_data/howto.js`. The build fails if a game on the Play page has none.
+- In The Right Dose, the red dot can now be dragged on the wave as well as with the slider.

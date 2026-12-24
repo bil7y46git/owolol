@@ -1,0 +1,39 @@
+// How to play, shown at the top of each game. goal: what you're trying to do. steps: in order. know: one last thing.
+export default {
+  threeo: {
+    goal: "Pick the answer that works in real life.",
+    steps: [
+      ["Read the question.", "There are three, one each for Outwork, Outlearn and Outlast."],
+      ["Tap one of the three answers.", "You get one pick."],
+      ["See why.", "You get the reason, the tool and the chapter. Then press Next question."],
+    ],
+    know: "No clock and no score. Tomorrow brings three different questions.",
+  },
+  big30: {
+    goal: "Get all 30 questions right and earn the Big 3-0 merit badge.",
+    steps: [
+      ["Press Start, then tap an answer.", "You find out right away if you got it, and why."],
+      ["If you miss one, keep going.", "It comes back later until you get it right."],
+      ["Fill the bar.", "At 30 right, the badge is yours and you can print the patch."],
+    ],
+    know: "No clock. Your place is saved in this browser, so you can stop and come back.",
+  },
+  dose: {
+    goal: "Decide if each situation is too little, the right dose or too much.",
+    steps: [
+      ["Read the situation.", "The word above it says what to judge, such as rules or exercise."],
+      ["Move the red dot along the wave.", "Left is too little, the top is the right dose and right is too much. You can also use the slider."],
+      ["Press the My call button.", "You see why. If you missed, a second dot shows where the answer was."],
+    ],
+    know: "Five situations a day. No clock and no score.",
+  },
+  dip: {
+    goal: "Decide if you should push through, adapt or quit smartly.",
+    steps: [
+      ["Read the situation.", "Ask yourself if more effort is making it better."],
+      ["Make the call.", "Push through if it is. Adapt if the goal makes sense but the way you're doing it doesn't. Quit smartly if more effort won't change it."],
+      ["See why.", "You get the reason, the tool and the chapter. Then press Next one."],
+    ],
+    know: "Five situations a day. No clock and no score.",
+  },
+};

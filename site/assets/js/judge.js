@@ -21,6 +21,7 @@
     add(box, "p", (x.what || "The call") + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
+    add(box, "p", dose ? "Is that too little, the right dose or too much? Move the red dot." : "What's your call?", "ask");
     if (dose) slider(x); else buttons(x);
     if (focus) h.focus();
   }
@@ -47,7 +48,7 @@
 
   function slider(x) {
     var wave = add(box, "div", "", "wave"), img = add(wave, "img");
-    img.src = box.dataset.wave; img.alt = ""; img.width = 1500; img.height = 610;
+    img.src = box.dataset.wave; img.alt = ""; img.draggable = false; img.width = 1500; img.height = 610;
     var dot = add(wave, "i", "", "rider"), range = add(box, "input", "", "slide");
     range.type = "range"; range.min = 0; range.max = 100; range.value = 50; range.setAttribute("aria-label", "How much?");
     var names = add(box, "div", "<span>Too little</span><span>The right dose</span><span>Too much</span>", "zones");
@@ -62,6 +63,15 @@
       Array.prototype.forEach.call(names.children, function (s, i) { s.className = i === z ? "on" : ""; });
     }
     range.addEventListener("input", move);
+    // The dot can be dragged on the wave too.
+    function drag(e) {
+      if (range.disabled || (e.type === "pointermove" && !e.buttons)) return;
+      var r = wave.getBoundingClientRect();
+      range.value = Math.round((e.clientX - r.left) / r.width * 100);
+      move();
+    }
+    wave.addEventListener("pointerdown", function (e) { if (wave.setPointerCapture) wave.setPointerCapture(e.pointerId); drag(e); });
+    wave.addEventListener("pointermove", drag);
     go.addEventListener("click", function () {
       var i = zone(Number(range.value));
       range.disabled = true; go.hidden = true;

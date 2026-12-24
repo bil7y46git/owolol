@@ -5,6 +5,7 @@ lead: Thirty questions from across the book. Get all 30 right and earn the badge
 permalink: /big-3-0/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+{% set how = howto.big30 %}{% include "how-to-play.njk" %}
 <div id="big30" class="game" hidden></div>
 <noscript><p>The Big 3-0 needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
 <script type="application/json" id="big30-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>

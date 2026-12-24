@@ -42,5 +42,11 @@ const game = JSON.parse(readFileSync(join(out, "three-o/index.html"), "utf8").ma
 const asked = new Set(game.days.flat().map((x) => Number(x.ch.match(/\d+/)[0])));
 for (let n = 1; n <= 21; n++) if (!asked.has(n)) fail(`Three-O has no question from Chapter ${n}`);
 
+// 4. Every game on the Play page explains how to play.
+const cards = readFileSync(join(out, "play/index.html"), "utf8").match(/<div class="games">.*?<\/div>\s*<\/div>/s)[0];
+for (const [, url] of cards.matchAll(/class="btn" href="([^"]+)"/g)) {
+  if (!readFileSync(join(out, url, "index.html"), "utf8").includes('class="how"')) fail(`${url} has no How to play`);
+}
+
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");
