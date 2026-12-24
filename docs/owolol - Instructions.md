@@ -1,6 +1,6 @@
 # owolol - Instructions
 
-The master build guide for owolol. Plain and short. Updated Dec 8, 2026.
+The master build guide for owolol. Plain and short. Updated Dec 24, 2026.
 
 A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two in sync. When they differ, this project folder copy wins, then copy it to the repo.
 
@@ -50,8 +50,9 @@ A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two i
 ## Key decisions so far
 
 - Daily game: Three-O, one question per O (Outwork, Outlearn, Outlast). Yearly tournament: The Big Three-O. The Five-O tie-in is dropped.
-- Look: "Lagoon" design, vivid ocean palette, Plus Jakarta Sans headings and Inter body text, realistic tawny owl.
-- Money: AdSense ads in set boxes only, Amazon Associates links on learning lists, PayPal donate button. Gifts are never called tax deductible.
+- Look: "The Wave", taken from the final book cover. Hokusai's Great Wave, navy, sand and stamp red, Shippori Mincho headings, Slackey for the three outs, Inter body text, OWO LOL stamp as the logo (D-017).
+- Book decisions carried over on Dec 24: five parts, the three outs, free reading, weekly picks and life check-in (D-018).
+- Money: no ads at launch, an ad network later, Bookshop.org links labeled "Paid", PayPal donate button. Gifts are never called tax deductible.
 - Successor: Haile Wells, through LastPass Emergency Access.
 - Full log: `docs/decisions.md` in the site repo.
 

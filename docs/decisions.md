@@ -80,3 +80,21 @@ Ads show only in boxes the site places, each labeled "Advertisement". Google's A
 
 ## D-016. Owl mark: "Shield" icon (Dec 12, 2026, David)
 David dropped the cartoon tawny owl from D-011 and asked for an icon. The letters of the name draw the owl: the two O's are the eyes, the w is the beak, and the l, o, l are two wings around a belly. From three mockups (1 Shield, 2 Letters only, 3 App tile; files in the project's branding/icon-owl folder) he picked Shield: letter strokes on an owl body with ear tufts. He then asked for shades of brown, so the body is a tawny to dark brown blend with cream strokes and an amber beak, which also stands out against the blue page. The artwork is one SVG group in the base layout, used for the header logo and the small owl on the home page panel, plus `site/assets/img/owl.svg` for the browser tab icon. This replaces the owl in D-011.
+
+## D-017. Look and feel: "The Wave", from the book cover (Dec 24, 2026, David)
+David approved the final book cover on Dec 24 and asked to extend its artwork, fonts and design to the site. This replaces the Lagoon look in D-011. The layout choices below are proposed until David approves the preview.
+- Art: Hokusai's Great Wave, the same public domain scan as the cover, with the paddle surfer from the back cover. Files are `wave-wide.webp` (home, wide screens), `wave-tall.webp` (home on small screens, page headers) and `surfer.webp` (free reading). The footer credits Hokusai with the same wording as the book's copyright page.
+- Colors: navy #14284C, sand #F4E2BE, cream #F8ECD2 and stamp red #B93A22, all from the cover. All text pairs are checked for WCAG AA in the build.
+- Fonts: Shippori Mincho for headings, Slackey for Chill Out, Zone Out and Check Out only, Cormorant Garamond italic for "and when to", Inter for body text. Slackey is under the Apache License, the rest under the SIL Open Font License. All are stored in `site/assets/fonts/` with their license files. Plus Jakarta Sans is removed.
+- Logo: the woodblock OWO LOL stamp from the cover is in the header. The Shield owl (D-016) moves to the footer and stays as the browser tab icon.
+- Dark mode keeps the art as printed and turns the page deep navy.
+
+## D-018. Book decisions carried to the site (Dec 24, 2026)
+David asked to gather every other change made since the last site update. These were decided in the book project on the dates shown.
+- Subtitle is "A User Guide for Advice", without "Good" (Dec 14).
+- The title's other ends are Chill Out, Zone Out and Check Out (Dec 23). They have their own section on the home page.
+- Chapters are grouped in five parts, and Chapter 1 is "Success is Happiness" (Dec 23). See `site/_data/book.js`.
+- Two features are added: read one, use one, teach one (weekly), and the ten-question life check-in (Dec 23). The pages are laid out and marked SAMPLE. Their timing, phase and the new wording of question 7 are proposals.
+- Free on the site: How to Read This Book, the Introduction and Chapter 1. The rest of the book is sold (Dec 22). The page is in place, the text is not.
+- Ads and affiliates (Dec 14): no ads at launch, an ad network later once traffic qualifies, and no ads on health and money pages. Book links go through Bookshop.org only, each labeled "Paid". This replaces AdSense and Amazon Associates in D-008. The placement rules in D-014 still hold if ads are added later.
+- Still to build in later phases: the full GREEAATT playbook, Pick your problem and the formula page (needed on day one), the spectrum words page, "When good advice collides" pages, "Breaks down when" lines on laws and theories, and the book's drawings on idea pages.

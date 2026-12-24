@@ -1,10 +1,13 @@
 ---
-layout: layouts/base.njk
-title: Explore
+layout: layouts/page.njk
+title: Chapters
+lead: The toolkit is grouped the way the book is, in five parts.
 permalink: /explore/
 ---
-<div class="page">
-<h1>Explore</h1>
-<p><span class="sample-tag">SAMPLE</span></p>
-<p>This page is a placeholder. It will be built in a later phase.</p>
-</div>
+{% for p in book.parts %}
+<section class="part">
+  <h2><span>Part {{ p.n }}</span> {{ p.title }}</h2>
+  <ol>{% for c in p.chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> {{ c.title }}</li>{% endfor %}</ol>
+</section>
+{% endfor %}
+<p class="note"><span class="sample-tag">SAMPLE</span> Each chapter gets its own page of tools in a later phase.</p>

@@ -1,0 +1,11 @@
+---
+layout: layouts/page.njk
+title: Life check-in
+lead: Ten questions. Rate each one from 1 (needs attention) to 5 (doing well).
+permalink: /check-in/
+---
+<p>This is not a score for your life. It shows where your attention might be most useful right now.</p>
+<ol class="questions">{% for q in book.checkin %}<li><b>{{ q[0] }}</b> <span>{{ q[1] | safe }}</span></li>{% endfor %}</ol>
+<p>At the end you see your one or two lowest areas, each with a tool to try. There is no total. Your answers stay in your browser.</p>
+<p>This is not a medical or mental health test.</p>
+<p class="note"><span class="sample-tag">SAMPLE</span> The ratings are switched on in a later phase.</p>

@@ -1,17 +1,15 @@
 ---
-layout: layouts/base.njk
+layout: layouts/page.njk
 title: Support owolol
+lead: owolol is free. Gifts from readers help pay for it.
 permalink: /support/
 description: owolol is free. Gifts from readers help pay for it.
 ---
-<div class="page">
-<h1>Support owolol</h1>
 <p>owolol is free to use, with no reader account required. Gifts from people who value the work help pay for hosting and keep the toolkit improving.</p>
 <p><strong>Gifts are not tax deductible.</strong></p>
 {% if site.donateUrl %}
-<p><a class="btn btn-primary" href="{{ site.donateUrl }}" rel="noopener">Give with PayPal</a></p>
+<p><a class="btn" href="{{ site.donateUrl }}" rel="noopener">Give with PayPal</a></p>
 {% else %}
 <p><span class="sample-tag">Donation button coming soon</span></p>
 {% endif %}
 <p>Where the money goes is shown on the cost page, which is added in a later phase.</p>
-</div>

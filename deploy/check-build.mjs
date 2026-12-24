@@ -14,19 +14,14 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = [
-  // Light theme (Lagoon, D-011)
-  ["#12324F", "#FFFFFF", "text on page"], ["#4D6680", "#FFFFFF", "muted on page"], ["#4D6680", "#F3F9FE", "muted on footer"], ["#4D6680", "#EAF4FF", "muted on top wash"],
-  ["#0A2540", "#FFFFFF", "heading on page"], ["#0A2540", "#E6F3FF", "heading on today's tool"], ["#12324F", "#EAF4FF", "nav text on top wash"],
-  ["#0B5ED7", "#FFFFFF", "link on page"], ["#0B5ED7", "#F3F9FE", "link on footer"], ["#FFFFFF", "#0B5ED7", "button text on blue"], ["#FFFFFF", "#0A2540", "button text on navy"],
-  ["#075E96", "#E6F3FF", "eyebrow on today's tool"], ["#075E96", "#DFF8F3", "eyebrow on today's tool, green end"],
-  ["#076FB0", "#FFFFFF", "card link 2"], ["#087A83", "#FFFFFF", "card link 3"], ["#0A7D5E", "#FFFFFF", "card link 4"],
-  ["#FFFFFF", "#0946B5", "hero text, gradient start"], ["#FFFFFF", "#0A5CCB", "hero text, gradient middle"], ["#FFFFFF", "#0A74C2", "hero text, gradient end of text column"],
-  ["#5B7389", "#FFFFFF", "search placeholder"], ["#3A2600", "#FFB53D", "ink on sun"],
-  // Dark theme
-  ["#E8F2FA", "#071A2E", "dark text"], ["#E8F2FA", "#0E2740", "dark text on card"], ["#E8F2FA", "#12304D", "dark text on today's tool"],
-  ["#A9C0D3", "#071A2E", "dark muted"], ["#A9C0D3", "#0E2740", "dark muted on card"], ["#A9C0D3", "#0A2138", "dark muted on footer"],
-  ["#7CC4FF", "#071A2E", "dark link"], ["#7CC4FF", "#0E2740", "dark link on card"], ["#7CC4FF", "#12304D", "dark eyebrow on today's tool"], ["#7CC4FF", "#0A2138", "dark link on footer"],
-  ["#06223D", "#7CC4FF", "dark button text"], ["#5FD4F5", "#0E2740", "dark card link 2"], ["#4FDCD6", "#0E2740", "dark card link 3"], ["#4FE0B4", "#0E2740", "dark card link 4"],
+  // Fixed art colors, both modes (The Wave, D-017)
+  ["#14284C", "#F4E2BE", "navy on sand"], ["#14284C", "#CFE5E8", "navy on foam"], ["#14284C", "#FFFFFF", "search text"], ["#55637D", "#FFFFFF", "search placeholder"],
+  ["#F8ECD2", "#14284C", "cream on navy"], ["#A9D3E6", "#14284C", "link on footer"], ["#BCC4D2", "#14284C", "small print on footer"],
+  ["#FFFFFF", "#B93A22", "white on stamp red"], ["#14284C", "#FDFAF2", "free reading panel"],
+  // Light mode
+  ["#4F5D78", "#FDFAF2", "muted on page"], ["#1A4F8A", "#FDFAF2", "link on page"], ["#B93A22", "#FDFAF2", "part label on page"],
+  // Dark mode
+  ["#F8ECD2", "#0C1830", "dark text"], ["#BCC4D2", "#0C1830", "dark muted"], ["#A9D3E6", "#0C1830", "dark link"], ["#F2917A", "#0C1830", "dark part label"],
 ];
 for (const [fg, bg, name] of pairs) {
   const r = ratio(fg, bg);
