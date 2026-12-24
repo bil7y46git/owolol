@@ -556,3 +556,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page .how .steps li { border: 0; }
 .game .ask { margin: 0.6rem 0 0; }
 .wave { touch-action: pan-y; cursor: grab; user-select: none; }
+
+/* The book's three symbols, in the free pieces only */
+.reading .symbol { display: block; width: 2.6rem; height: 2.6rem; margin: 2.8rem 0 0; filter: invert(var(--flip, 0)); }
+.reading .symbol + :is(h2, h3) { margin-top: 0.6rem; }
+.reading td .symbol { margin: 0.2rem 0; }
+:root[data-theme="dark"] { --flip: 1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --flip: 1; } }
+@media print { .reading .symbol { filter: none; } }

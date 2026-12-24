@@ -163,3 +163,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 
 ## D-027. New art for two badges (Dec 24, 2026, David)
 - Pay It Forward shows a paddler giving someone in the water a hand up. Toolbuilder shows a crossed saw and mallet. David picked each from three ideas because the old art didn't say what the badge was for.
+
+## D-028. Free pieces refreshed, with the book's symbols (Dec 24, 2026)
+- David accepted the open cards in How to Read This Book, so the three free pieces were loaded again from the working documents.
+- The book's three symbols (Go deeper, The waterman, Mine) show inside the free pieces, because those show the book's own pages. They are nowhere else on the site (D-020).
+- The book now names Find a nugget, the page where ideas travel, and owolol.com/8 as an example. Keep those names and addresses.
