@@ -149,7 +149,7 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-024. The site keeps the book's promises (Dec 24, 2026, David: "Fix the promises statement")
 - The book says more problems live on owolol.com, so Solve a problem has ten more, 26 in all. The first 16 match the book. The wording of the ten is a proposal until David has read it.
 - owolol.com/1 to owolol.com/21 open that chapter's tools. They are redirects in `site/.htaccess`, not pages. The book is set to print these and owolol.com/problems, so they must keep working.
-- Every deploy checks all 22 addresses and fails if one breaks.
+- The build checks all 22 addresses, and each deploy tries three on the server. A full check there set off SiteGround's robot check.
 
 ## D-025. Find a nugget and reading paths (Dec 24, 2026, David chose "Everything, with three symbols")
 - Find a nugget shows one tool's idea at a time, at random. None comes back until all have been seen. Nothing is saved.

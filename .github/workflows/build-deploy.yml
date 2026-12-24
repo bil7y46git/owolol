@@ -125,17 +125,6 @@ jobs:
           rsync -rlvz --delete --checksum \
             -e "ssh -p ${SG_PORT:-18765} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             _site/ "${SG_USER}@${SG_HOST}:${SG_STAGING_PATH%/}/"
-      - name: Check the addresses printed in the book
-        if: steps.secrets.outputs.ready == 'true'
-        run: |
-          bad=0
-          for n in $(seq 1 21) problems; do
-            to="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://staging.owolol.com/$n")"
-            echo "/$n: $to"
-            if [ "$n" = problems ]; then want="/problems/"; else want="/toolbox/#chapter-$n"; fi
-            case "$to" in 30[12]*"staging.owolol.com$want") ;; *) bad=1 ;; esac
-          done
-          if [ "$bad" = 0 ]; then echo "Book addresses work."; else echo "::error::An address printed in the book does not work."; exit 1; fi
       - name: Check staging serves this build
         if: steps.secrets.outputs.ready == 'true'
         env:
@@ -155,3 +144,18 @@ jobs:
           done
           curl -sI "${STAGING_URL}/" | grep -i 'cache\|age\|server\|date' || true
           echo "::warning::Staging does not serve this build yet. If the plain request is older, the SiteGround cache needs flushing in Site Tools > Speed > Caching. If both are older, check SG_STAGING_PATH."
+      - name: Check the addresses printed in the book
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          # The build checks the rule for all 21. This tries three on the server. Few requests, because
+          # SiteGround answers a burst with its robot check (202), which says nothing about the address.
+          bad=0; skipped=0
+          for n in 1 21 problems; do
+            to="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://staging.owolol.com/$n")"
+            echo "/$n: $to"
+            if [ "$n" = problems ]; then want="/problems/"; else want="/toolbox/#chapter-$n"; fi
+            case "$to" in 30[12]*"staging.owolol.com$want") ;; 202*) skipped=1 ;; *) bad=1 ;; esac
+            sleep 2
+          done
+          if [ "$bad" = 1 ]; then echo "::error::An address printed in the book does not work."; exit 1; fi
+          if [ "$skipped" = 1 ]; then echo "::warning::SiteGround's robot check answered, so the book addresses were not checked this time."; else echo "Book addresses work."; fi
