@@ -86,7 +86,7 @@ David approved the final book cover on Dec 24 and asked to extend its artwork, f
 - Art: Hokusai's Great Wave, the same public domain scan as the cover, with the paddle surfer from the back cover. Files are `wave-wide.webp` (home, wide screens), `wave-tall.webp` (home on small screens), `wave-crest.webp` (page headers) and `foiler.webp` (free reading: David asked for a wing foiler there in place of the paddle surfer, drawn in the same style). The footer credits Hokusai with the same wording as the book's copyright page.
 - Colors: navy #14284C, sand #F4E2BE, cream #F8ECD2 and stamp red #B93A22, all from the cover. All text pairs are checked for WCAG AA in the build.
 - Fonts: Shippori Mincho for headings, Slackey for Chill Out, Zone Out and Check Out only, Cormorant Garamond italic for "and when to", Inter for body text. Slackey is under the Apache License, the rest under the SIL Open Font License. All are stored in `site/assets/fonts/` with their license files. Plus Jakarta Sans is removed.
-- Logo: the woodblock OWO LOL stamp from the cover is in the header. The Shield owl (D-016) moves to the footer and stays as the browser tab icon.
+- Logo: the woodblock OWO LOL stamp from the cover is in the header on its own, with no owolol wordmark beside it (David). The Shield owl (D-016) moves to the footer and stays as the browser tab icon.
 - Dark mode keeps the art as printed and turns the page deep navy.
 
 ## D-018. Book decisions carried to the site (Dec 24, 2026)
