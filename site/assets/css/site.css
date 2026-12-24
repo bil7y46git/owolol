@@ -521,7 +521,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .loop .tip { fill: #B93A22; } .loop .part { fill: #FDFAF2; stroke: #14284C; stroke-width: 2.5; }
 .loop text { fill: #14284C; font: 600 17px var(--body); }
 .kind { font-weight: 600; }
-.ways { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1.2rem 0 0; } .ways a, .ways b { padding: 0.6rem 0; } .page .ways a { color: var(--link); text-decoration: underline; }
+.page .ways { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1.2rem 0 0; border: 0; } .page .ways :is(a, b) { padding: 0.6rem 0; height: auto; } .page .ways a { color: var(--link); text-decoration: underline; }
 @media (max-width: 48rem) { .loop { grid-template-columns: 1fr; } .work .clock { font-size: 2.6rem; } }
 @media print { .site-header, .site-footer, .env-banner, .jump, .work .row, .turn .take, .work-row .remove, .guide .remove, .work .add, .further, .skip-link { display: none !important; } }
 .game + noscript + .on-page { margin-top: 2rem; }
+
+/* Find a nugget and the reading paths */
+.nugget[hidden] { display: none; }
+.page .nugget { max-width: 44rem; margin: 0 0 1.4rem; }
+.nugget > div { min-height: 13rem; }
+.nugget .idea { font: 800 1.7rem/1.35 var(--head); margin: 0 0 0.9rem; }
+.nugget p { margin: 0 0 0.4rem; }
+.nugget :is(a, .credit, .from) { color: inherit; }
+.paths details ol { padding: 0 0 1rem 1.9rem; }
+.parts .also { display: inline-block; padding: 0.6rem 0.8rem; }
+@media (max-width: 36rem) { .paths summary { flex-wrap: wrap; } .paths summary span { flex-basis: 100%; white-space: normal; margin: 0; } .paths summary { row-gap: 0.1rem; } }

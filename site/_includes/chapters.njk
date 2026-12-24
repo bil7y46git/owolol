@@ -1,0 +1,2 @@
+{# A list of chapters, each with a link to its tools. #}
+{% macro chapterList(chapters, tools) %}<ol>{% for c in chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> <span>{{ c.title }} <a class="count" href="/toolbox/#chapter-{{ c.n }}">{{ (tools | inChapter(c.n)).length }} tools<span class="visually-hidden"> from Chapter {{ c.n }}</span></a></span></li>{% endfor %}</ol>{% endmacro %}

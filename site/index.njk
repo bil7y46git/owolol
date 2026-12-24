@@ -25,7 +25,7 @@ description: What do you want to get better at today? Free tools for a successfu
     <li><a href="/problems/"><strong>Solve a problem</strong><span>Three tools, one thing to do today</span></a></li>
     <li><a href="/play/"><strong>Train your brain</strong><span>Four games to practice with</span></a></li>
     <li><a href="/toolbox/"><strong>Build your toolbox</strong><span>Learn. Try. Practice.</span></a></li>
-    <li><a href="/explore/"><strong>Explore and learn</strong><span>Chapters and ideas</span></a></li>
+    <li><a href="/explore/"><strong>Explore and learn</strong><span>Chapters, paths and nuggets</span></a></li>
   </ul>
 </section>
 
@@ -75,7 +75,7 @@ description: What do you want to get better at today? Free tools for a successfu
     <div><h3><span>Part {{ p.n }}</span> {{ p.title }}</h3>
     <ol>{% for c in p.chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> {{ c.title }}</li>{% endfor %}</ol></div>
     {% endfor %}
-    <p><a class="btn" href="/explore/">See all chapters</a></p>
+    <p><a class="btn" href="/explore/">See all chapters</a> <a class="also" href="/paths/">Pick your path</a></p>
   </div>
 </section>
 

@@ -4,10 +4,23 @@ title: Chapters
 lead: The toolkit is grouped the way the book is, in five parts.
 permalink: /explore/
 ---
+{% from "chapters.njk" import chapterList %}
+<div class="games">
+  <div class="play-card">
+    <h2>Pick your path</h2>
+    <p>Six ways to read the book, from the young adult to the lifelong learner.</p>
+    <p><a class="btn" href="/paths/">See the paths</a></p>
+  </div>
+  <div class="play-card sand">
+    <h2>Find a nugget</h2>
+    <p>Discover something you weren't looking for.</p>
+    <p><a class="btn" href="/nugget/">Show me one</a></p>
+  </div>
+</div>
 {% for p in book.parts %}
 <section class="part">
   <h2><span>Part {{ p.n }}</span> {{ p.title }}</h2>
-  <ol>{% for c in p.chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> <span>{{ c.title }} <a class="count" href="/toolbox/#chapter-{{ c.n }}">{{ (tools | inChapter(c.n)).length }} tools<span class="visually-hidden"> from Chapter {{ c.n }}</span></a></span></li>{% endfor %}</ol>
+  {{ chapterList(p.chapters, tools) }}
 </section>
 {% endfor %}
 <section class="part">

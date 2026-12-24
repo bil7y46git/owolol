@@ -1,0 +1,24 @@
+---
+layout: layouts/page.njk
+title: Pick your path
+lead: Six ways to read the book.
+permalink: /paths/
+---
+{% from "chapters.njk" import chapterList %}
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>Start with Chapters 1 to 3. They define the game. Then pick a path. Follow it, leave it halfway, mix two together or make your own. There's no wrong way to do this.</p>
+<section class="part">
+  <h2>Start here</h2>
+  {{ chapterList(paths.start, tools) }}
+</section>
+<div class="toolbox paths">
+  <section class="part">
+    <h2>Then pick a path</h2>
+    {% for p in paths.list %}
+    <details id="{{ p.id }}">
+      <summary><h3>{{ p.who }}</h3> <span>{{ p.after }}</span></summary>
+      {{ chapterList(p.chapters, tools) }}
+    </details>{% endfor %}
+  </section>
+</div>
+<p>Not sure where to start? <a href="/read/">Read Chapter 1 free</a> or <a href="/nugget/">find a nugget</a>.</p>

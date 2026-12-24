@@ -1,0 +1,23 @@
+---
+layout: layouts/page.njk
+title: Find a nugget
+lead: Discover something you weren't looking for.
+permalink: /nugget/
+---
+<div id="nugget" class="play-card nugget" hidden>
+  <div aria-live="polite">
+    <p class="idea" data-n="idea"></p>
+    <p class="credit" data-n="credit"></p>
+    <p>Use it: <a data-n="tool"></a></p>
+    <p class="from">Chapter <span data-n="ch"></span></p>
+    <p class="from" data-n="note"></p>
+  </div>
+  <p><button type="button" class="btn">Find another nugget</button></p>
+</div>
+<noscript>
+  <p>One idea from each chapter. The <a href="/toolbox/">Toolbox</a> has the rest.</p>
+  <ul class="links">{% for p in book.parts %}{% for c in p.chapters %}{% set t = (tools | inChapter(c.n))[0] %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.idea | math | safe }}{% if t.note %} {{ t.note }}{% endif %}</span></li>{% endfor %}{% endfor %}</ul>
+</noscript>
+<p><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<script type="application/json" id="nugget-data">{{ tools | nuggets(book.titles) | json | safe }}</script>
+<script src="/assets/js/nugget.js?v={{ site.assetVersion.nugget }}" defer></script>

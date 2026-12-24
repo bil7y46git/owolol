@@ -32,11 +32,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/toolbox/#chapter-${c.n}`, c.title, `Tools from Chapter ${c.n}.`, "", "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
+    ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),
+    ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
+    ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
@@ -70,6 +73,8 @@ export default function (eleventyConfig) {
     const u = get(use), t = get(teach);
     return { book, author, ch, use: [u.slug, u.name, italics(u.when)], teach: [t.slug, t.name, italics(t.idea)] };
   }));
+  // Find a nugget: every tool's idea, with its tool and chapter.
+  eleventyConfig.addFilter("nuggets", (tools, titles) => tools.map((t) => ({ idea: italics(t.idea), credit: t.credit ? `Adapted from the work of ${t.credit}.` : "", tool: [t.slug, t.name], ch: `${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" })));
   // JSON that is safe inside a script tag.
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 

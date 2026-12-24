@@ -150,3 +150,9 @@ An outside review of staging came in, written before the D-020 build. David chos
 - The book says more problems live on owolol.com, so Solve a problem has ten more, 26 in all. The first 16 match the book. The wording of the ten is a proposal until David has read it.
 - owolol.com/1 to owolol.com/21 open that chapter's tools. They are redirects in `site/.htaccess`, not pages. The book is set to print these and owolol.com/problems, so they must keep working.
 - Every deploy checks all 22 addresses and fails if one breaks.
+
+## D-025. Find a nugget and reading paths (Dec 24, 2026, David chose "Everything, with three symbols")
+- Find a nugget shows one tool's idea at a time, at random. None comes back until all have been seen. Nothing is saved.
+- Pick your path has six reading paths, matching the page proposed for the book.
+- Both sit at the top of Chapters, not in the menu, to keep the menu short.
+- Ideas that travel comes next, as a simple list. Chapter pages, Stack the Odds and new symbols on the site stay out.

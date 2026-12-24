@@ -46,6 +46,9 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
 ## Updating the free pieces
 The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
 
+## Reading paths
+The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Change both together. The build stops if a chapter is on no path.
+
 ## Changing a tool page
 - Name, idea, "Use it when" and related tools: `site/_data/tools.json`.
 - Steps, example, right dose and "Your turn": `content/tools/ch*.js`. The parts you can use are listed in `content/tools/kit.js`.
