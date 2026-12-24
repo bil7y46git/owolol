@@ -7,7 +7,15 @@ permalink: /explore/
 {% for p in book.parts %}
 <section class="part">
   <h2><span>Part {{ p.n }}</span> {{ p.title }}</h2>
-  <ol>{% for c in p.chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> {{ c.title }}</li>{% endfor %}</ol>
+  <ol>{% for c in p.chapters %}<li value="{{ c.n }}"><b>{{ c.n }}</b> <span>{{ c.title }} <a class="count" href="/toolbox/#chapter-{{ c.n }}">{{ (tools | inChapter(c.n)).length }} tools<span class="visually-hidden"> from Chapter {{ c.n }}</span></a></span></li>{% endfor %}</ol>
 </section>
 {% endfor %}
-<p class="note"><span class="sample-tag">SAMPLE</span> Each chapter gets its own page of tools in a later phase.</p>
+<section class="part">
+  <h2>More from the book</h2>
+  <ul class="links">
+    <li><a href="/formula/">The formula</a> <span>Success and happiness on one page.</span></li>
+    <li><a href="/greeaatt/">GREEAATT</a> <span>Eight steps for selling without the push.</span></li>
+    <li><a href="/read/">Read free</a> <span>Three pieces of the book.</span></li>
+    <li><a href="/badges/">Merit badges</a> <span>Do it, write it down, print the patch.</span></li>
+  </ul>
+</section>

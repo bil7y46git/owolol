@@ -1,0 +1,16 @@
+---js
+{
+  layout: "layouts/page.njk",
+  pagination: { data: "free", size: 1, alias: "piece" },
+  permalink: "/read/{{ piece.slug }}/",
+  eleventyComputed: { title: (d) => d.piece?.title, lead: (d) => d.piece?.lead }
+}
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> The full text goes here when the final manuscript is in. These are its sections.</p>
+<ol class="contents">{% for p in piece.parts %}<li>{{ p | safe }}</li>{% endfor %}</ol>
+{% if piece.chapter %}
+<h2>Tools from this chapter</h2>
+<ul class="links">{% for t in tools | inChapter(piece.chapter) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+{% endif %}
+<p>You may share this piece free of charge.</p>
+<p><a href="/read/">All three free pieces</a></p>

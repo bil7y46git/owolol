@@ -1,0 +1,5 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+{{ tools | searchIndex(problems, book) | json | safe }}

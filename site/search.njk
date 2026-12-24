@@ -3,5 +3,12 @@ layout: layouts/page.njk
 title: Search
 lead: Find a tool, an idea or a chapter.
 permalink: /search/
-sample: true
 ---
+<form class="finder" action="/search/" method="get" role="search">
+  <label for="find">What do you want help with?</label>
+  <div><input id="find" name="q" type="search" autocomplete="off"><button type="submit" class="btn">Search</button></div>
+</form>
+<p id="search-status" class="note" role="status"></p>
+<ul id="results" class="links"></ul>
+<noscript><p>Search needs JavaScript. You can browse every tool by chapter in the <a href="/toolbox/">Toolbox</a>.</p></noscript>
+<script src="/assets/js/search.js?v={{ site.assetVersion.search }}" defer></script>

@@ -105,3 +105,15 @@ David is working through outside website feedback one idea at a time. Idea 1: ea
 - The 16 problems, their chapters and the first tool match the book's Pick Your Problem list. The other tools come from the chapter toolkits. All of it lives in `site/_data/problems.js`.
 - The first actions, the second and third tools, and the note on the "Things are tense at home" answer are proposals until David has read them. The page carries the SAMPLE tag until the final book is in.
 - Each problem has its own link, for example `/problems/#busy`. The page works without JavaScript.
+
+## D-020. One build from the outside feedback (Dec 24, 2026, David)
+David decided all 18 ideas and asked for one build. He likes the site simple.
+- In: Solve a problem (D-019); one page per tool in the same layout; pages for the three free pieces only; GREEAATT and the formula, words and drawings only; Three-O with the reason after each question; merit badges; the book's color drawings on tool pages; Three-O ends with "That's enough for today. Go use one."
+- Skipped: Stack the Odds simulator, Read the Water, 20 mile march tracker, Logbook, growing campground, skill tree, teacher pages, word games, new symbols, founder note, "did you use this" button and the other games.
+- Merit badges replace Collect the Toolbox. You do a real task, write what you did and print the patch. They are self-reported and gate nothing. Titles are Crew at three badges and Skipper at all nine. Skipper and Crew are David's pick, the count of three is a proposal.
+- Badge notes stay in the browser, with save a copy, load a copy and delete. Three-O keeps nothing.
+- Tools live in `site/_data/tools.json`, taken from the chapter toolkits and reworded for the site. "Breaks down when" shows only where the book has one. The "Use it when" and idea lines are proposals until David has read them.
+- Three tools are left out because stock picking and market timing are off limits here: Watch the pendulum, Read the chart and the story, and The 3-1 portfolio. This is a proposal.
+- GREEAATT is the book's short version, with credit to Rick Segel and Matthew Hudson. The full version waits for their permission.
+- The free pieces show their sections. The text goes in with the final manuscript.
+- Search runs in the browser over `/search.json`. Nothing typed is sent anywhere. No new dependencies.

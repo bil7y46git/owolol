@@ -3,6 +3,47 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "site/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "site/.htaccess": ".htaccess" });
+
+  // Math words are in italics on every page (see CLAUDE.md). Idioms, titles and the % sign stay plain.
+  const MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
+  const italics = (s) => String(s ?? "").replace(MATH, (m, idiom) => (idiom ? m : `<i>${m}</i>`));
+  eleventyConfig.addFilter("math", italics);
+  // Finds a tool by its slug or its name.
+  eleventyConfig.addFilter("toolBy", (tools, key) => {
+    const tool = tools.find((t) => t.slug === key || t.name.toLowerCase() === String(key).toLowerCase());
+    if (!tool) throw new Error(`No tool called ${key}`);
+    return tool;
+  });
+  eleventyConfig.addFilter("inChapter", (tools, n) => tools.filter((t) => t.ch[0] === n));
+  eleventyConfig.addFilter("mentions", (tools, n) => tools.filter((t) => t.ch.includes(n)));
+  // Every fourth tool, for "Today's tool" on the home page. Health and money tools are left out because they need their note.
+  eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
+  eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
+  // What the search page looks through: [address, name, line under it, extra words, kind].
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book) => [
+    ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
+    ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
+    ...book.parts.flatMap((p) => p.chapters.map((c) => [`/toolbox/#chapter-${c.n}`, c.title, `Tools from Chapter ${c.n}.`, "", "Chapter"])),
+    ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
+    ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
+    ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],
+    ["/badges/", "Merit badges", "Do it, write it down, print the patch.", "patch certificate achievement", "Page"],
+    ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
+    ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],
+    ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
+  ]);
+  // Three-O gets each tool's name and address, and its math words in italics.
+  eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools) => ({
+    nudges,
+    days: days.map((day) => day.map((x) => {
+      const tool = tools.find((t) => t.slug === x.tool);
+      if (!tool) throw new Error(`Three-O: no tool called ${x.tool}`);
+      return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name] };
+    })),
+  }));
+  // JSON that is safe inside a script tag.
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   return {

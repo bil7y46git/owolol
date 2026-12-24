@@ -65,7 +65,7 @@ export default [
   { id: "risk", say: "I'm afraid to take the risk, or to quit.", read: [12],
     tools: [
       ["Run the worst-case drill", "Name the worst that can happen, accept it, then work to improve on it. Count the cost of doing nothing too.", 12],
-      ["Ask, dip or dead end?", "If more effort will make it better, push. If no amount of effort changes it, quit and point that effort somewhere it can pay off.", 12],
+      ["Dip or dead end?", "If more effort will make it better, push. If no amount of effort changes it, quit and point that effort somewhere it can pay off.", 12],
       ["Set your quit point before you start", "Choose the date, budget or number that would make you stop. Choose it while you're calm.", 12, "you move the line every time you reach it"],
     ],
     today: "Write down the worst that can happen. Under it, write one step that would make it less likely or less costly." },

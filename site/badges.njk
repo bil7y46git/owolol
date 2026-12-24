@@ -1,0 +1,45 @@
+---
+layout: layouts/page.njk
+title: Merit badges
+lead: Do it for real. Write down what you did. Print the patch.
+permalink: /badges/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>Nobody checks your work, so this only means something if you did it. Everything on owolol is open to you with or without a badge.</p>
+<p>Three badges make you <b>{{ badges.titles[0].name }}</b>. All nine make you <b>{{ badges.titles[1].name }}</b>.</p>
+<p id="badge-count" class="badge-count" role="status"></p>
+<noscript><p>You need JavaScript to save notes here. You can still do every task on paper.</p></noscript>
+<div class="badges">
+{% for b in badges.list %}
+  <details class="badge" id="{{ b.id }}" data-name="{{ b.name }}">
+    <summary>{% include "patch.njk" %}<h2>{{ b.name }}</h2><span class="state">Not started</span></summary>
+    <div class="badge-body">
+      <p>{{ b.task | math | safe }}</p>
+      <p class="from">Tools that help: {% for s in b.tools %}{% set t = tools | toolBy(s) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+      <form>
+        {% for a in b.ask %}<label for="{{ b.id }}-{{ loop.index }}">{{ a | math | safe }}</label>
+        <textarea id="{{ b.id }}-{{ loop.index }}" rows="3" maxlength="2000"></textarea>{% endfor %}
+        <p class="saved" role="status"></p>
+        <button type="submit" class="btn">I did it</button>
+        <button type="button" class="btn print" hidden>Print the patch</button>
+      </form>
+    </div>
+  </details>
+{% endfor %}
+</div>
+<section class="notes-box" aria-labelledby="notes-title">
+  <h2 id="notes-title">Your notes</h2>
+  <p>Your notes are saved in this browser only. owolol never sees them. Clearing your browser data deletes them, so save a copy if you want to keep them.</p>
+  <label for="badge-who">Name for the printed patch (optional)</label>
+  <input id="badge-who" type="text" maxlength="60" autocomplete="off">
+  <div class="row">
+    <button type="button" class="btn" id="badge-save">Save a copy</button>
+    <button type="button" class="btn" id="badge-load">Load a copy</button>
+    <input id="badge-file" type="file" accept="application/json,.json" hidden aria-label="Choose a saved copy">
+    <button type="button" class="btn quiet" id="badge-delete">Delete my notes</button>
+  </div>
+  <p id="notes-status" role="status"></p>
+</section>
+<div id="certificate" class="certificate" aria-hidden="true"></div>
+<script type="application/json" id="badge-titles">{{ badges.titles | json | safe }}</script>
+<script src="/assets/js/badges.js?v={{ site.assetVersion.badges }}" defer></script>

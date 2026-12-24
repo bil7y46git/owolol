@@ -1,0 +1,4733 @@
+[
+ {
+  "slug": "write-your-own-definitions",
+  "name": "Write your own definitions",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "goal"
+  ],
+  "when": "You're chasing something and aren't sure it's yours.",
+  "idea": "You can't hit a target somebody else picked for you.",
+  "how": "Write one sentence for success and one for happiness. Make them yours, not your parents' or your industry's. Put them where you'll see them.",
+  "related": [
+   "make-a-vision-board",
+   "write-your-why-in-one-sentence",
+   "run-the-three-circle-check"
+  ]
+ },
+ {
+  "slug": "score-yourself-on-a-spectrum",
+  "name": "Score yourself on a spectrum",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "goal",
+   "review"
+  ],
+  "when": "You're doing fine on paper but something feels off.",
+  "idea": "Success and happiness are two different scores. One can be high while the other is low.",
+  "how": "Give yourself a 1 to 10 on each. If success is an 8 and happiness is a 4, you know where your next hour of effort should go.",
+  "related": [
+   "check-your-heading",
+   "the-four-part-happiness-check",
+   "find-your-daily-ikigai"
+  ]
+ },
+ {
+  "slug": "have-i-done-the-work",
+  "name": "Have I done the work?",
+  "ch": [
+   1,
+   12
+  ],
+  "tags": [
+   "review",
+   "pro"
+  ],
+  "when": "A meeting, a pitch, a test or a race is coming.",
+  "idea": "Preparation is the half you control. Ask while there's still time to fix the answer.",
+  "how": "Before anything that matters, like a meeting, a pitch or a race, ask yourself, \"Have I done the work?\" Answer it honestly the day before, not the day after.",
+  "related": [
+   "review-every-result",
+   "keep-a-numbers-notebook",
+   "inspect-dont-expect"
+  ]
+ },
+ {
+  "slug": "check-your-comparison",
+  "name": "Check your comparison",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "A good result feels like a bad one.",
+  "idea": "How you feel about a result depends on what you compare it to.",
+  "how": "When a result feels bad, ask what you're comparing it to. Are you the silver medalist staring at gold, or the bronze medalist glad to be on the podium?",
+  "related": [
+   "read-the-trend-line-not-the-day",
+   "read-the-wave",
+   "run-the-maybe-test"
+  ]
+ },
+ {
+  "slug": "keep-growing",
+  "name": "Keep growing",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "learn",
+   "change"
+  ],
+  "when": "Life is comfortable and a little flat.",
+  "idea": "Contentedness needs growth, or it turns into standing still.",
+  "how": "Pick one new thing each season, like a skill, a sport or a place. Make it hard enough that you're a beginner again. If it feels a little uncomfortable, you're in the right spot. And when you catch yourself saying \"I'm not good at this,\" add the word \"yet.\"",
+  "related": [
+   "test-it-like-a-scientist",
+   "run-an-unlearning-audit",
+   "run-the-rhyme-check"
+  ],
+  "img": {
+   "file": "ambition-and-contentedness",
+   "alt": "A grid of ambition and contentedness. High on both is growing and content. High ambition alone is never enough."
+  }
+ },
+ {
+  "slug": "shorten-the-distance",
+  "name": "Shorten the distance",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "give",
+   "people"
+  ],
+  "when": "Your work feels like it doesn't matter.",
+  "idea": "The closer you are to the people you help, the easier it is to see why the work counts.",
+  "how": "Find a way to see the end user of your work. Ride along with a customer, answer support calls for a day, volunteer where your product or service is used. Feel it land.",
+  "related": [
+   "make-one-deposit-a-day",
+   "the-specific-thank-you",
+   "ask-now"
+  ]
+ },
+ {
+  "slug": "name-the-trap",
+  "name": "Name the trap",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "change",
+   "risk"
+  ],
+  "when": "You feel stuck in a job, a place or a role.",
+  "idea": "A trap with a name and a list of exits is a plan.",
+  "how": "Write down what's holding you, in plain words. Then write what would have to be true for you to change course, and start building toward it a little at a time.",
+  "related": [
+   "flyer-or-cover",
+   "pour-gasoline-on-it",
+   "dip-or-dead-end"
+  ]
+ },
+ {
+  "slug": "find-the-bite",
+  "name": "Find the bite",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "calm",
+   "reframe"
+  ],
+  "when": "The days are running together.",
+  "idea": "A small good thing counts more when you catch it while it's happening.",
+  "how": "Once a day, stop and notice one small good thing while it's happening. A sandwich, a hug, the light on the water. Size doesn't matter. Catching it in the moment does, because a good thing you only remember later is half the bite.",
+  "related": [
+   "change-the-input",
+   "check-the-story",
+   "trust-your-immune-system"
+  ]
+ },
+ {
+  "slug": "invest-in-your-crew",
+  "name": "Invest in your crew",
+  "ch": [
+   1,
+   14
+  ],
+  "tags": [
+   "people",
+   "family",
+   "give"
+  ],
+  "when": "You haven't seen the people who matter in a while.",
+  "idea": "Good relationships do more for a happy, healthy life than almost anything else you can work on.",
+  "how": "Put time with friends and family on the calendar like a meeting you won't cancel. Join something where people show up for each other.",
+  "related": [
+   "ask-now",
+   "say-tell-me-more",
+   "be-present"
+  ]
+ },
+ {
+  "slug": "the-four-part-happiness-check",
+  "name": "The four-part happiness check",
+  "ch": [
+   1
+  ],
+  "tags": [
+   "goal",
+   "review"
+  ],
+  "when": "You had a bad week and can't say why.",
+  "idea": "Happiness at work has four parts: control, progress, connection and meaning. One of them is usually low.",
+  "how": "Run your week past the four parts: perceived control, perceived progress, connectedness, and vision or meaning. Pick the weakest one and do one thing this week to move it.",
+  "related": [
+   "check-your-heading",
+   "score-yourself-on-a-spectrum",
+   "take-the-journey-test"
+  ],
+  "credit": "Tony Hsieh"
+ },
+ {
+  "slug": "get-more-at-bats",
+  "name": "Get more at-bats",
+  "ch": [
+   2
+  ],
+  "tags": [
+   "luck",
+   "risk"
+  ],
+  "when": "You're waiting for the perfect chance.",
+  "idea": "More tries give luck more chances to find you.",
+  "how": "Count your shots, not just your hits. If you want more luck, give randomness more chances to find you.",
+  "related": [
+   "stay-rigged",
+   "flyer-or-cover",
+   "pay-attention"
+  ],
+  "img": {
+   "file": "stack-the-odds",
+   "alt": "One try at 1 in 10. Outwork adds more shots, Outlearn improves the odds on each one, and Outlast gives them time to work."
+  }
+ },
+ {
+  "slug": "pay-attention",
+  "name": "Pay attention",
+  "ch": [
+   2
+  ],
+  "tags": [
+   "luck",
+   "learn"
+  ],
+  "when": "You're following along and hoping the leader is right.",
+  "idea": "The person who was listening is the one who can lead when the plan breaks.",
+  "how": "Listen like you'll be the one leading, because one day you will be. If something isn't clear, ask. When the leader takes a wrong turn, be the one who knows where the right one is.",
+  "related": [
+   "stay-rigged",
+   "get-more-at-bats",
+   "run-a-luck-or-skill-review"
+  ]
+ },
+ {
+  "slug": "run-a-luck-or-skill-review",
+  "name": "Run a luck-or-skill review",
+  "ch": [
+   2
+  ],
+  "tags": [
+   "luck",
+   "review"
+  ],
+  "when": "You just had a big win or a big loss.",
+  "idea": "A good decision can lose and a bad one can win. Judge the decision apart from the result.",
+  "how": "After a big win or a big loss, ask two questions. What did you decide? What did the dice decide? Keep the good decisions even when the dice go against you. Don't take credit for the dice when they go your way.",
+  "related": [
+   "stay-rigged",
+   "get-more-at-bats",
+   "pay-attention"
+  ]
+ },
+ {
+  "slug": "flyer-or-cover",
+  "name": "Flyer or cover",
+  "ch": [
+   2,
+   17
+  ],
+  "tags": [
+   "risk",
+   "luck",
+   "change"
+  ],
+  "when": "You're clearly ahead or clearly behind.",
+  "idea": "The right amount of risk depends on your position. Behind, you need it. Ahead, you protect against it.",
+  "how": "When you're behind, following the leader can't win, so take a calculated risk. When you're ahead, protect the lead and match the rival who makes a move. When two rivals move at once, use what you know to pick the real threat.",
+  "related": [
+   "pour-gasoline-on-it",
+   "dip-or-dead-end",
+   "name-the-trap"
+  ]
+ },
+ {
+  "slug": "the-mail-it-back-test",
+  "name": "The mail-it-back test",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "char"
+  ],
+  "when": "Nobody would notice if you cut the corner.",
+  "idea": "A small dishonest win can stay on your mind for years.",
+  "how": "Before you pocket the extra change, make the U-turn or tell the white lie, ask yourself whether you'd someday want to mail it back with an apology. If yes, skip it now. It's cheaper.",
+  "related": [
+   "the-five-cs-audit",
+   "the-waiter-test",
+   "all-work-is-honorable"
+  ]
+ },
+ {
+  "slug": "make-one-deposit-a-day",
+  "name": "Make one deposit a day",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "give",
+   "people",
+   "char"
+  ],
+  "when": "You want better relationships, or better breaks.",
+  "idea": "Good deeds raise the odds of good outcomes. They don't guarantee them.",
+  "how": "A favor, an introduction, a kind word. Ask nothing back. Keep your boundaries so the takers don't drain you.",
+  "related": [
+   "shorten-the-distance",
+   "police-the-campground",
+   "take-the-scorekeeping-test"
+  ]
+ },
+ {
+  "slug": "empty-a-secret",
+  "name": "Empty a secret",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "calm",
+   "people"
+  ],
+  "when": "Something you're hiding keeps pulling your mind back.",
+  "idea": "Thinking about a secret wears people down more than the act of hiding it.",
+  "how": "If something keeps pulling your mind back, tell someone you trust, or fix it. Confiding tends to help, because it brings support.",
+  "related": [
+   "grieve-first",
+   "name-it-to-tame-it",
+   "one-breath-before-you-speak"
+  ]
+ },
+ {
+  "slug": "cut-one-negative-first",
+  "name": "Cut one negative first",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "reframe",
+   "habit"
+  ],
+  "when": "You keep trying to add good habits and nothing changes.",
+  "idea": "Bad pulls harder than good, so removing one bad thing often helps more than adding a good one.",
+  "how": "Pick one negative thing you say out loud, about yourself, your job or your situation, and stop saying it for a week. Then try forever.",
+  "related": [
+   "check-your-comparison",
+   "give-the-lecture",
+   "neutral-thinking"
+  ]
+ },
+ {
+  "slug": "make-a-vision-board",
+  "name": "Make a vision board",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "goal"
+  ],
+  "when": "You know what you want but lose sight of it.",
+  "idea": "A picture you see every day keeps the goal in front of you. The work still has to follow.",
+  "how": "Put pictures of what you want where you'll see them every day. Update it as your goals change. Then go do the work the picture points to.",
+  "related": [
+   "write-your-own-definitions",
+   "build-your-stack-then-master-it",
+   "weigh-the-detour-against-the-distance"
+  ]
+ },
+ {
+  "slug": "stack-your-1s",
+  "name": "Stack your 1%s",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "habit",
+   "luck"
+  ],
+  "when": "A big change feels out of reach.",
+  "idea": "Small edges compound.",
+  "how": "List five small edges you could add this month, like ten more minutes of reading, one more call or one more hour of sleep. Small gains compound.",
+  "related": [
+   "set-your-20-mile-march",
+   "change-the-setting",
+   "bundle-it"
+  ]
+ },
+ {
+  "slug": "read-the-trend-line-not-the-day",
+  "name": "Read the trend line, not the day",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "Today was bad and it feels like everything is.",
+  "idea": "One low point tells you little. The direction of the line tells you a lot.",
+  "how": "When you hit a low, zoom out and ask if the line is still rising. Keep it rising by adding one new thing each week, like a new place, a new skill or a new person.",
+  "related": [
+   "the-stockdale-check",
+   "zoom-out",
+   "check-your-comparison"
+  ],
+  "img": {
+   "file": "shape-of-a-life",
+   "alt": "A life drawn as waves. Days spin up and down, seasons rise and fall, and the long arc of growth climbs underneath."
+  }
+ },
+ {
+  "slug": "read-the-wave",
+  "name": "Read the wave",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "Something in your life is rising or falling fast.",
+  "idea": "Most things move in patterns. Knowing how big and how often helps you choose what to do.",
+  "how": "When something in your life rises or falls, ask three questions. How big is this swing? How often does it come? What is it lining up with, or canceling out? Then ride it, or send the opposite wave.",
+  "related": [
+   "run-the-maybe-test",
+   "check-the-story",
+   "trust-your-immune-system"
+  ]
+ },
+ {
+  "slug": "brace",
+  "name": "Brace",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "calm",
+   "risk"
+  ],
+  "when": "You can see trouble coming, or you're in it.",
+  "idea": "You can't stop every wave, but you can get low and stay in the boat.",
+  "how": "Read the water and get low early. Don't fight it, and don't wait until you're going over. Hold off on big decisions, protect the basics, lean on your people and ride it out. Build the brace before you need it, with reserves, rest and people. Every small swirl you ride out is a rep.",
+  "related": [
+   "run-the-worst-case-drill",
+   "the-fear-stairway",
+   "find-the-bite"
+  ]
+ },
+ {
+  "slug": "tune-it",
+  "name": "Tune it",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "review",
+   "calm"
+  ],
+  "when": "Life wobbles and nothing is obviously wrong.",
+  "idea": "One part out of rhythm can throw off the rest. More effort won't fix that.",
+  "how": "When life wobbles and nothing is obviously wrong, look for the piece that's out of rhythm with the rest. Work, health, people or habits. Bring that one back in step before you add more effort.",
+  "related": [
+   "have-i-done-the-work",
+   "run-a-balance-check",
+   "diagnose-the-fall"
+  ]
+ },
+ {
+  "slug": "stay-rigged",
+  "name": "Stay rigged",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "luck",
+   "pro"
+  ],
+  "when": "Things aren't lining up right now.",
+  "idea": "You can't schedule a great day, but you can be ready for one.",
+  "how": "Some days the wind, the waves, the timing and the people all line up. That's confluence. You can't schedule those days. You can be fit, rigged and on the beach when one arrives.",
+  "related": [
+   "run-a-luck-or-skill-review",
+   "get-more-at-bats",
+   "pay-attention"
+  ]
+ },
+ {
+  "slug": "the-dose-check",
+  "name": "The dose check",
+  "ch": [
+   3,
+   19,
+   20
+  ],
+  "tags": [
+   "review",
+   "money",
+   "family"
+  ],
+  "when": "Something good has stopped working.",
+  "idea": "More helps until it peaks. After that, more hurts.",
+  "how": "When something good stops working, more hours, more giving, more pushing, ask whether you need less of it, not more. It works for spending, for effort and for how much you do for your kids.",
+  "related": [
+   "run-a-balance-check",
+   "check-the-gauges-every-week",
+   "set-your-mix"
+  ],
+  "img": {
+   "file": "right-dose",
+   "alt": "More helps, up to a point. Too little is not enough to help. The right dose is where it works. Too much, and the same medicine starts to hurt."
+  }
+ },
+ {
+  "slug": "the-karma-ledger",
+  "name": "The karma ledger",
+  "ch": [
+   3
+  ],
+  "tags": [
+   "give",
+   "char"
+  ],
+  "when": "You're wondering whether you'll get anything back.",
+  "idea": "Counting what you're owed turns a gift into a trade.",
+  "how": "Make deposits and don't track withdrawals. Do the favor, make the introduction, then forget about it.",
+  "related": [
+   "police-the-campground",
+   "take-the-scorekeeping-test",
+   "make-one-deposit-a-day"
+  ]
+ },
+ {
+  "slug": "run-the-maybe-test",
+  "name": "Run the Maybe test",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "Your gut says \"disaster\" or \"jackpot.\"",
+  "idea": "You usually can't know yet whether an event is good or bad.",
+  "how": "When something happens and your gut says \"disaster\" or \"jackpot,\" say \"maybe\" out loud. Then ask the farmer's question. How could I know whether this is good or bad yet? Usually you can't. That alone takes the air out of the panic.",
+  "related": [
+   "read-the-trend-line-not-the-day",
+   "read-the-wave",
+   "the-stockdale-check"
+  ]
+ },
+ {
+  "slug": "take-the-new-ceo-test",
+  "name": "Take the new-CEO test",
+  "ch": [
+   4,
+   17
+  ],
+  "tags": [
+   "change",
+   "reframe"
+  ],
+  "when": "You're stuck and too close to the problem.",
+  "idea": "A stranger isn't attached to the old story. You can borrow their eyes.",
+  "how": "Imagine you were let go this morning and a smart stranger was hired to replace you. What would they do on day one? Then walk out the door, come back in, and do it yourself.",
+  "related": [
+   "take-the-kodak-test",
+   "judge-the-new-tool-at-its-best",
+   "ask-the-hummingbird-question"
+  ],
+  "credit": "Andy Grove"
+ },
+ {
+  "slug": "give-the-lecture",
+  "name": "Give the lecture",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "reframe",
+   "learn"
+  ],
+  "when": "You're in the middle of something hard.",
+  "idea": "Picturing the lesson gives you some distance from the pain.",
+  "how": "When you're in the middle of something hard, imagine explaining it to a room a few years from now. What would you tell them you learned?",
+  "related": [
+   "cut-one-negative-first",
+   "zoom-out",
+   "check-your-comparison"
+  ]
+ },
+ {
+  "slug": "check-the-story",
+  "name": "Check the story",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "reframe",
+   "people",
+   "calm"
+  ],
+  "when": "Someone made you angry.",
+  "idea": "You're reacting to your story about why they did it, and the story may be wrong.",
+  "how": "When someone makes you angry, write down the story you're telling yourself about why they did it. Then write two other stories that could also be true. You don't have to believe the kinder ones. You just have to admit you don't know which one is right.",
+  "related": [
+   "read-the-trend-line-not-the-day",
+   "read-the-wave",
+   "the-stockdale-check"
+  ]
+ },
+ {
+  "slug": "change-the-input",
+  "name": "Change the input",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "calm",
+   "reframe"
+  ],
+  "when": "The headlines have you worried.",
+  "idea": "Headlines show the worst of one day. Long-term data shows the direction.",
+  "how": "Spend less time on headlines and more on trends. When the news makes something sound like the end of the world, look up the long-term data before you react. Then put your energy into what is in front of you and what you can control.",
+  "related": [
+   "find-the-bite",
+   "empty-a-secret",
+   "brace"
+  ]
+ },
+ {
+  "slug": "trust-your-immune-system",
+  "name": "Trust your immune system",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "Something bad happened and it feels permanent.",
+  "idea": "People overestimate how long bad events will hurt.",
+  "how": "You will feel bad. You will probably feel better sooner than you predict. Make decisions knowing that the pain you feel today is not the pain you'll feel in a year.",
+  "related": [
+   "zoom-out",
+   "check-your-comparison",
+   "read-the-trend-line-not-the-day"
+  ]
+ },
+ {
+  "slug": "run-the-no-upside-test",
+  "name": "Run the no-upside test",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "calm",
+   "char"
+  ],
+  "when": "You're about to react.",
+  "idea": "Some reactions cost you and help nobody.",
+  "how": "Before you react, ask what's in it for you or anyone else. If the answer is nothing, let it go.",
+  "related": [
+   "redirect-the-autopilot",
+   "water-your-own-grass",
+   "find-your-water"
+  ]
+ },
+ {
+  "slug": "grieve-first",
+  "name": "Grieve first",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "calm",
+   "people"
+  ],
+  "when": "You've had a real loss.",
+  "idea": "Some things aren't lessons yet. Grief comes before the reframe.",
+  "how": "When an ugly thing hits, don't reach for a reframe yet. Grieve it. Take breaks from it when you need them, lean on your people and let your life grow back around it. The reframing can wait until you're ready for it.",
+  "related": [
+   "empty-a-secret",
+   "name-it-to-tame-it",
+   "one-breath-before-you-speak"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "neutral-thinking",
+  "name": "Neutral thinking",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "You're caught between fake cheer and gloom.",
+  "idea": "You don't have to feel positive to make a good next move. Neutral is enough.",
+  "how": "When something hits you, reframe it to neutral. Not good, not bad. Just a thing. Then make the next play.",
+  "related": [
+   "read-the-wave",
+   "the-stockdale-check",
+   "zoom-out"
+  ],
+  "credit": "Trevor Moawad"
+ },
+ {
+  "slug": "choose-to-belong-anyway",
+  "name": "Choose to belong anyway",
+  "ch": [
+   4
+  ],
+  "tags": [
+   "people",
+   "reframe"
+  ],
+  "when": "You walk into a room and feel like an outsider.",
+  "idea": "Feeling like you don't belong isn't proof that you don't.",
+  "how": "Show up as yourself. Ask the question. Raise your hand. The feeling may never go away, and it doesn't have to. You just can't let it decide for you.",
+  "related": [
+   "invest-in-your-crew",
+   "the-spinach-rule",
+   "five-minutes-early-voice-down-first"
+  ]
+ },
+ {
+  "slug": "the-stockdale-check",
+  "name": "The Stockdale check",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "Things are going sideways.",
+  "idea": "You need both halves: the hard facts, and the belief that you'll come through.",
+  "how": "When things go sideways, write two lines. First, the brutal facts, with no spin. Second, why you'll still prevail. If you can't write the first line, you're the blind optimist. If you can't write the second, you're the pessimist. You need both.",
+  "related": [
+   "neutral-thinking",
+   "run-the-maybe-test",
+   "check-the-story"
+  ],
+  "credit": "Jim Collins"
+ },
+ {
+  "slug": "the-five-cs-audit",
+  "name": "The five C's audit",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "char",
+   "review"
+  ],
+  "when": "You've been in a sour mood, or around one.",
+  "idea": "Criticizing, complaining, comparing, competing and contending spread from person to person.",
+  "how": "At the end of the day, ask whether you criticized, complained, compared, competed or contended. Pick one and catch it tomorrow.",
+  "related": [
+   "the-mail-it-back-test",
+   "score-the-how",
+   "all-work-is-honorable"
+  ],
+  "credit": "Stephen Covey"
+ },
+ {
+  "slug": "the-spinach-rule",
+  "name": "The spinach rule",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "people",
+   "char"
+  ],
+  "when": "You see a problem someone else can't see.",
+  "idea": "Staying quiet to be nice often protects you more than it protects them.",
+  "how": "When you see something a person needs to know, tell them privately, kindly and soon. If you stay silent to spare their feelings, you're sparing yours.",
+  "breaks": "it's about your taste, not their need.",
+  "related": [
+   "five-minutes-early-voice-down-first",
+   "make-one-deposit-a-day",
+   "choose-to-belong-anyway"
+  ],
+  "credit": "Kim Scott"
+ },
+ {
+  "slug": "name-it-to-tame-it",
+  "name": "Name it to tame it",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "calm",
+   "people"
+  ],
+  "when": "You're about to answer in a hot moment.",
+  "idea": "Putting a word on a strong feeling helps calm it.",
+  "how": "Before you answer in a hot moment, name the feeling to yourself in one word. Then answer.",
+  "related": [
+   "grieve-first",
+   "empty-a-secret",
+   "one-breath-before-you-speak"
+  ],
+  "credit": "Daniel J. Siegel and Tina Payne Bryson",
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "the-waiter-test",
+  "name": "The waiter test",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "char",
+   "people"
+  ],
+  "when": "You want an honest look at your character.",
+  "idea": "How you treat people who can't help you shows who you are.",
+  "how": "Notice how you treat the people who can't do anything for you. That's your real reputation.",
+  "related": [
+   "the-mail-it-back-test",
+   "make-one-deposit-a-day",
+   "the-spinach-rule"
+  ],
+  "credit": "Bill Swanson"
+ },
+ {
+  "slug": "five-minutes-early-voice-down-first",
+  "name": "Five minutes early, voice down first",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "people",
+   "char",
+   "pro"
+  ],
+  "when": "You want people to feel respected before you say anything important.",
+  "idea": "Small habits tell people they matter.",
+  "how": "Two small habits that tell people they matter before you say a word. On time is late, and a lower voice takes the heat out of any argument.",
+  "related": [
+   "know-your-sponsors-and-be-one",
+   "the-spinach-rule",
+   "get-an-outside-view"
+  ]
+ },
+ {
+  "slug": "the-window-and-the-mirror",
+  "name": "The window and the mirror",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "lead",
+   "char"
+  ],
+  "when": "Something just went very well or very badly.",
+  "idea": "Look out the window to give credit. Look in the mirror to take blame.",
+  "how": "After a win, name who made it happen, out loud. After a miss, start the sentence with \"I.\"",
+  "related": [
+   "give-the-credit-away",
+   "say-i-dont-know",
+   "score-the-how"
+  ],
+  "credit": "Jim Collins"
+ },
+ {
+  "slug": "stay-and-talk",
+  "name": "Stay and talk",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "You're the outsider and want to leave.",
+  "idea": "Contributing is how you come to feel you deserve the spot.",
+  "how": "When you're the outsider, don't leave. Earn your spot, then sit down next to them and talk. Find something to contribute first. Contributing is how you come to feel you deserve the spot.",
+  "related": [
+   "go-in-curious",
+   "have-your-questions-ready",
+   "say-it-back-and-get-a-yes"
+  ]
+ },
+ {
+  "slug": "be-approachable",
+  "name": "Be approachable",
+  "ch": [
+   5
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "You want people to feel welcome around you.",
+  "idea": "Being easy to talk to is a skill you can practice.",
+  "how": "Smile, say hello and invite the new person in.",
+  "related": [
+   "mirror-with-care",
+   "swap-the-pronouns",
+   "define-your-terms"
+  ]
+ },
+ {
+  "slug": "redirect-the-autopilot",
+  "name": "Redirect the autopilot",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "calm",
+   "health"
+  ],
+  "when": "Your heart is pounding and you can't think straight.",
+  "idea": "The alarm goes off in the body, so go in through the body to turn it down.",
+  "how": "When the alarm goes off, don't try to think your way out. Go in through the body first. Run the flight-response kit. Breathe, wiggle your toes, yawn, grimace, before you say a word. Calm the body and the mind follows.",
+  "related": [
+   "learn-to-breathe",
+   "find-your-water",
+   "practice-mental-hygiene"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "water-your-own-grass",
+  "name": "Water your own grass",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "calm",
+   "habit"
+  ],
+  "when": "You keep looking at what other people have.",
+  "idea": "What you notice at the end of the day shapes how you remember it.",
+  "how": "End the day with a few lines in a journal or a quick thought dump on what went right.",
+  "related": [
+   "turn-down-the-inputs",
+   "run-the-no-upside-test",
+   "the-quick-check"
+  ]
+ },
+ {
+  "slug": "pay-it-forward",
+  "name": "Pay it forward",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "give"
+  ],
+  "when": "Someone helped you and you can't repay them.",
+  "idea": "A break you can't return can still be passed on.",
+  "how": "When someone gives you a break you can't repay, pass one on.",
+  "related": [
+   "the-karma-ledger",
+   "back-a-builder",
+   "couple-it"
+  ]
+ },
+ {
+  "slug": "find-your-water",
+  "name": "Find your water",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "calm",
+   "health"
+  ],
+  "when": "Your mind won't settle.",
+  "idea": "Some activities hold your whole attention. That's rest.",
+  "how": "Pick the activity that puts your attention in one place, and do it often.",
+  "breaks": "the water becomes the place you hide.",
+  "related": [
+   "redirect-the-autopilot",
+   "learn-to-breathe",
+   "practice-mental-hygiene"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "learn-to-breathe",
+  "name": "Learn to breathe",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "calm",
+   "health"
+  ],
+  "when": "You're tense, or about to be.",
+  "idea": "A long, slow exhale tells your body the danger has passed.",
+  "how": "Breathe in through the nose and out through the mouth, with the exhale about three times longer. Do it for five minutes a day, and any time the alarm goes off.",
+  "related": [
+   "redirect-the-autopilot",
+   "find-your-water",
+   "keep-the-hobby-a-hobby"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "tune-up-your-other-autopilots",
+  "name": "Tune up your other autopilots",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "health",
+   "habit"
+  ],
+  "when": "You do something every day and have never looked at how.",
+  "idea": "Walking, sleeping and chewing run on their own. A little attention can improve them.",
+  "how": "Walking, sleeping, chewing. Break each one down the way you broke down breathing. Start with sleep.",
+  "related": [
+   "take-stress-in-doses",
+   "build-your-plan",
+   "earn-the-sundae"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "get-an-outside-view",
+  "name": "Get an outside view",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "people",
+   "calm"
+  ],
+  "when": "You're being hard on yourself.",
+  "idea": "You're a poor judge of your own case.",
+  "how": "When you're being too hard on yourself, you're the worst judge in the room. Tell the story out loud to someone you trust and ask, \"Am I being fair to myself?\" Pick a friend who will tell you the truth, not just what you want to hear. A support group works the same way. If the same weight keeps coming back, or it starts getting in the way of your sleep, your work or the people you love, talk to a professional. That isn't the tools failing. It's the next tool.",
+  "related": [
+   "grieve-first",
+   "name-it-to-tame-it",
+   "stay-and-talk"
+  ]
+ },
+ {
+  "slug": "zoom-out",
+  "name": "Zoom out",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "reframe",
+   "calm"
+  ],
+  "when": "One bad day is taking up the whole picture.",
+  "idea": "From far enough back, a bad day is a dip in a longer curve.",
+  "how": "On a bad day, step back to the whole curve and count what's on it.",
+  "related": [
+   "trust-your-immune-system",
+   "neutral-thinking",
+   "run-the-maybe-test"
+  ]
+ },
+ {
+  "slug": "turn-down-the-inputs",
+  "name": "Turn down the inputs",
+  "ch": [
+   6
+  ],
+  "tags": [
+   "calm",
+   "habit"
+  ],
+  "when": "You feel anxious after you scroll or watch.",
+  "idea": "What you take in sets your mood.",
+  "how": "Pick the feed, channel or app that leaves you anxious and ungrateful. Cut it back this week and see how you feel.",
+  "related": [
+   "water-your-own-grass",
+   "brace",
+   "change-the-input"
+  ]
+ },
+ {
+  "slug": "write-your-why-in-one-sentence",
+  "name": "Write your why in one sentence",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "goal"
+  ],
+  "when": "You've lost the reason behind the work.",
+  "idea": "A clear reason makes hard days easier to carry.",
+  "how": "Write down what you have to get back to or get done. If it takes a paragraph, keep cutting until it fits on a sticky note. Put it where you'll see it on a bad day.",
+  "related": [
+   "write-it-down",
+   "write-your-own-definitions",
+   "score-yourself-on-a-spectrum"
+  ]
+ },
+ {
+  "slug": "run-the-three-circle-check",
+  "name": "Run the three-circle check",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "goal"
+  ],
+  "when": "You're choosing a direction for your work.",
+  "idea": "The strongest work sits where passion, skill and pay overlap.",
+  "how": "Draw three circles on a napkin. What are you deeply passionate about? What could you be the best at? What pays? Write your honest answers in each and look for the overlap. If there isn't one yet, that's useful to know.",
+  "related": [
+   "the-four-part-happiness-check",
+   "make-a-vision-board",
+   "weigh-the-detour-against-the-distance"
+  ],
+  "credit": "Jim Collins"
+ },
+ {
+  "slug": "find-your-daily-ikigai",
+  "name": "Find your daily ikigai",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "goal",
+   "calm"
+  ],
+  "when": "You're waiting for one big purpose to show up.",
+  "idea": "A reason to get up can be small.",
+  "how": "Skip the chart. Write down three small things that make tomorrow worth getting up for. Then make sure at least one of them happens.",
+  "related": [
+   "keep-the-hobby-a-hobby",
+   "write-it-down",
+   "write-your-own-definitions"
+  ]
+ },
+ {
+  "slug": "take-the-journey-test",
+  "name": "Take the journey test",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "goal",
+   "risk"
+  ],
+  "when": "You're drawn to a goal other people call unrealistic.",
+  "idea": "If the road itself makes you happier, you win something either way.",
+  "how": "Before you chase something the crowd calls unrealistic, ask one question. Will the journey itself make me happier, win or lose? If yes, go, and pack extra persistence. If all the happiness is at the finish line, listen to the crowd.",
+  "related": [
+   "weigh-the-detour-against-the-distance",
+   "do-the-regret-math",
+   "set-your-quit-point-before-you-start"
+  ]
+ },
+ {
+  "slug": "build-your-stack-then-master-it",
+  "name": "Build your stack, then master it",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "goal",
+   "learn"
+  ],
+  "when": "You're good at several things and great at none.",
+  "idea": "A rare mix of skills can beat being the top person at one.",
+  "how": "List the two or three things where you could be in the top 25 percent, and look for the combination nobody else has. Then pick the one you're most passionate about and go deep. The stack makes you rare. Mastery makes you hard to beat.",
+  "related": [
+   "weigh-the-detour-against-the-distance",
+   "write-a-learning-plan",
+   "grow-it-before-you-judge-it"
+  ],
+  "credit": "Scott Adams"
+ },
+ {
+  "slug": "do-a-one-rig-audit",
+  "name": "Do a one-rig audit",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "focus"
+  ],
+  "when": "You have too many tools, projects or options.",
+  "idea": "One setup you know cold beats ten you barely use.",
+  "how": "Where are you carrying a quiver you don't need? Too many tools, too many side projects, too many options. Pick the kit that's right 80 percent of the time and learn it cold.",
+  "related": [
+   "the-think-pause",
+   "three-priorities",
+   "find-your-20"
+  ]
+ },
+ {
+  "slug": "grow-it-before-you-judge-it",
+  "name": "Grow it before you judge it",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "learn",
+   "goal"
+  ],
+  "when": "A new interest hasn't grabbed you yet.",
+  "idea": "Passion often comes after the hours, not before.",
+  "how": "Give a new interest real hours before you decide it isn't your passion. Passion often shows up sideways.",
+  "breaks": "the hours keep telling you no.",
+  "related": [
+   "write-a-learning-plan",
+   "keep-growing",
+   "double-time"
+  ]
+ },
+ {
+  "slug": "be-a-pro-at-whats-in-front-of-you",
+  "name": "Be a pro at what's in front of you",
+  "ch": [
+   7
+  ],
+  "tags": [
+   "pro",
+   "goal"
+  ],
+  "when": "This isn't the job you want.",
+  "idea": "Doing today's work well is how better work finds you.",
+  "how": "Whatever your job is today, do it like a professional. Measure yourself, raise the bar, and let the right job find you.",
+  "related": [
+   "nothing-new-on-race-day",
+   "find-your-on-base-percentage",
+   "count-your-nos"
+  ]
+ },
+ {
+  "slug": "the-think-pause",
+  "name": "The THINK pause",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "focus"
+  ],
+  "when": "You're about to start something big.",
+  "idea": "Five minutes of thought can save weeks of effort.",
+  "how": "Before you start anything big, stop for five minutes. Is this the right thing to do? Is there a simpler way? Then do it hard.",
+  "related": [
+   "do-a-one-rig-audit",
+   "first-things-first-and-the-end-in-mind",
+   "good-or-great"
+  ]
+ },
+ {
+  "slug": "three-priorities",
+  "name": "Three priorities",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "focus",
+   "goal"
+  ],
+  "when": "Everything feels important.",
+  "idea": "If you have more than three priorities, you don't have any.",
+  "how": "Write yours down. If there are more than three, cut until there aren't. Then put them on your calendar before anything urgent gets there.",
+  "related": [
+   "first-things-first-and-the-end-in-mind",
+   "do-a-one-rig-audit",
+   "tight-deadlines"
+  ]
+ },
+ {
+  "slug": "find-your-20",
+  "name": "Find your 20",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "focus",
+   "review"
+  ],
+  "when": "You're busy all week with little to show for it.",
+  "idea": "A small share of the work usually produces most of the results.",
+  "how": "List your tasks, customers or products and count what each one produces. Circle the few carrying the load and give them your best hours. Cut, shrink or hand off the rest.",
+  "related": [
+   "do-a-one-rig-audit",
+   "first-things-first-and-the-end-in-mind",
+   "the-think-pause"
+  ],
+  "credit": "Vilfredo Pareto"
+ },
+ {
+  "slug": "good-or-great",
+  "name": "Good or great?",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "focus"
+  ],
+  "when": "You're polishing something nobody needs polished.",
+  "idea": "Most jobs need to be good and done. A few need to be great.",
+  "how": "Decide before you start whether a job needs to be good and done or truly great. Most jobs are the first kind.",
+  "related": [
+   "do-a-one-rig-audit",
+   "three-priorities",
+   "find-your-20"
+  ]
+ },
+ {
+  "slug": "pour-gasoline-on-it",
+  "name": "Pour gasoline on it",
+  "ch": [
+   8,
+   17
+  ],
+  "tags": [
+   "risk",
+   "biz",
+   "change"
+  ],
+  "when": "You have an idea and don't know if it will work.",
+  "idea": "Small tests are cheap. Save the big push for what's already burning.",
+  "how": "Test the idea cheaply. When something works, go all in. Most ideas won't work, so keep the first test small. The rare one that takes off deserves everything you've got.",
+  "breaks": "one lucky win looks like a trend.",
+  "related": [
+   "flyer-or-cover",
+   "dip-or-dead-end",
+   "hire-your-20-consultant"
+  ]
+ },
+ {
+  "slug": "tight-deadlines",
+  "name": "Tight deadlines",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "focus"
+  ],
+  "when": "A task keeps growing.",
+  "idea": "Work swells to fill the time you give it.",
+  "how": "Give the work less time than feels comfortable.",
+  "related": [
+   "good-or-great",
+   "first-things-first-and-the-end-in-mind",
+   "do-a-one-rig-audit"
+  ],
+  "credit": "C. Northcote Parkinson"
+ },
+ {
+  "slug": "the-quick-check",
+  "name": "The quick check",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "calm",
+   "focus"
+  ],
+  "when": "You feel rushed.",
+  "idea": "Quick is a decision. Hurried is what happens when the day decides for you.",
+  "how": "When you feel rushed, slow your hands down and ask whether you've decided what to do, or the day is deciding for you.",
+  "related": [
+   "run-the-no-upside-test",
+   "turn-down-the-inputs",
+   "find-the-bite"
+  ]
+ },
+ {
+  "slug": "weigh-the-detour-against-the-distance",
+  "name": "Weigh the detour against the distance",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "goal",
+   "risk",
+   "learn"
+  ],
+  "when": "You're thinking about retraining or changing course.",
+  "idea": "A long detour can be a bargain when there's a long way left to go.",
+  "how": "Compare what the detour costs with how far you have left to go. A year of retraining at the start of a 30-year career is a bargain. The same year a month from the finish line usually isn't.",
+  "related": [
+   "take-the-journey-test",
+   "build-your-stack-then-master-it",
+   "borrow-a-mistake"
+  ],
+  "img": {
+   "file": "canal-bend",
+   "alt": "A race around a canal bend. The outside path is 42% longer but in deep, fast water, and it finishes first."
+  }
+ },
+ {
+  "slug": "double-time",
+  "name": "Double time",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "learn",
+   "focus"
+  ],
+  "when": "You have a commute, a line or a chore.",
+  "idea": "Dead time can hold something worth learning.",
+  "how": "Find one stretch of dead time this week and fill it with something worth learning.",
+  "related": [
+   "design-the-practice",
+   "do-the-homework",
+   "run-the-merit-badge-test"
+  ]
+ },
+ {
+  "slug": "all-work-is-honorable",
+  "name": "All work is honorable",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "char",
+   "pro"
+  ],
+  "when": "A job feels beneath you.",
+  "idea": "People notice who does the small jobs well.",
+  "how": "No job is beneath you. Do the small jobs well, and learn every job you can.",
+  "related": [
+   "five-minutes-early-voice-down-first",
+   "the-five-cs-audit",
+   "the-waiter-test"
+  ]
+ },
+ {
+  "slug": "write-your-job-down",
+  "name": "Write your job down",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "biz",
+   "focus"
+  ],
+  "when": "You're the only one who can do your job.",
+  "idea": "You can't move up until someone else can do what you do.",
+  "how": "Automate it, teach it, then tell your boss you have free time to help somewhere else.",
+  "related": [
+   "draw-your-system",
+   "face-one-brutal-fact",
+   "draw-your-flywheel"
+  ]
+ },
+ {
+  "slug": "give-the-credit-away",
+  "name": "Give the credit away",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "lead",
+   "char"
+  ],
+  "when": "A project went well.",
+  "idea": "People who get credit bring you more good work.",
+  "how": "Name the person who did the work, out loud, where it counts.",
+  "related": [
+   "the-window-and-the-mirror",
+   "say-i-dont-know",
+   "run-the-incentive-check"
+  ]
+ },
+ {
+  "slug": "run-a-balance-check",
+  "name": "Run a balance check",
+  "ch": [
+   8
+  ],
+  "tags": [
+   "review",
+   "family",
+   "health"
+  ],
+  "when": "Work or life has been winning for a while.",
+  "idea": "Balance is a correction you keep making.",
+  "how": "Once a month, ask which side has been sitting low, work or life. If one side has been down for more than a season, tip it back on purpose. Expect to overshoot, and correct again.",
+  "related": [
+   "the-dose-check",
+   "check-all-three-legs",
+   "keep-the-ledger"
+  ],
+  "img": {
+   "file": "tip-it-back",
+   "alt": "A seesaw tipping back. Balance is something you do."
+  }
+ },
+ {
+  "slug": "set-your-20-mile-march",
+  "name": "Set your 20 mile march",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit",
+   "goal"
+  ],
+  "when": "You go hard, burn out and stop.",
+  "idea": "Steady progress inside a floor and a ceiling beats bursts of effort.",
+  "how": "Pick a floor you can hit on your worst day and a ceiling you won't pass on your best. Write both down.",
+  "related": [
+   "tie-yourself-to-the-mast",
+   "stack-your-1s",
+   "count-your-show-ups"
+  ],
+  "credit": "Jim Collins and Morten Hansen"
+ },
+ {
+  "slug": "change-the-setting",
+  "name": "Change the setting",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You keep falling into an old habit in the same place.",
+  "idea": "Habits are tied to where and when they happen. Move the cue and you weaken the habit.",
+  "how": "Find the cue that triggers the old habit and move it, change it or avoid it.",
+  "related": [
+   "stack-your-1s",
+   "count-your-show-ups",
+   "piggybacking"
+  ]
+ },
+ {
+  "slug": "first-things-first-and-the-end-in-mind",
+  "name": "First things first and the end in mind",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "focus",
+   "goal",
+   "habit"
+  ],
+  "when": "Your mornings disappear.",
+  "idea": "Know where you're going, then do the one thing that moves you there.",
+  "how": "Every morning, ask two questions. Where am I going? What's the one thing today that moves me there? Do that first.",
+  "related": [
+   "three-priorities",
+   "tight-deadlines",
+   "set-your-20-mile-march"
+  ],
+  "credit": "Stephen Covey"
+ },
+ {
+  "slug": "write-it-down",
+  "name": "Write it down",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "goal",
+   "habit"
+  ],
+  "when": "Your goal lives only in your head.",
+  "idea": "A goal on paper is easier to check and harder to dodge.",
+  "how": "The big goal, the mini goals and the daily floor. On paper, where you'll see it.",
+  "related": [
+   "write-your-why-in-one-sentence",
+   "run-the-three-circle-check",
+   "find-your-daily-ikigai"
+  ]
+ },
+ {
+  "slug": "design-the-practice",
+  "name": "Design the practice",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "learn",
+   "pro",
+   "habit"
+  ],
+  "when": "You put in hours but don't improve.",
+  "idea": "Practice works when it's aimed at the part you're bad at.",
+  "how": "Pick one sharp piece of the skill, work it at the edge of what you can do, and get feedback. Practice in race conditions.",
+  "related": [
+   "pick-a-daily-number",
+   "disguise-the-hard-work",
+   "do-the-homework"
+  ],
+  "credit": "Geoff Colvin",
+  "img": {
+   "file": "forward-roll",
+   "alt": "A windsurfing forward roll in six steps: speed, jump, throw it, tuck, come around and land. Splat? Go back to number 1."
+  }
+ },
+ {
+  "slug": "nothing-new-on-race-day",
+  "name": "Nothing new on race day",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "pro"
+  ],
+  "when": "A big moment is coming.",
+  "idea": "Under pressure, you do what you've rehearsed.",
+  "how": "Before the big moment, rehearse it for real. On the day, run what you practiced.",
+  "related": [
+   "be-a-pro-at-whats-in-front-of-you",
+   "show-up",
+   "pick-a-rival"
+  ]
+ },
+ {
+  "slug": "bundle-it",
+  "name": "Bundle it",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You know you should, but you don't feel like it.",
+  "idea": "Pairing a \"should\" with a \"want\" makes the should easier to start.",
+  "how": "Pair the thing you should do with something you want. The good audiobook only plays at the gym.",
+  "related": [
+   "stack-your-1s",
+   "charge-a-toll",
+   "nudges"
+  ],
+  "credit": "Katy Milkman"
+ },
+ {
+  "slug": "piggybacking",
+  "name": "Piggybacking",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You keep forgetting the new habit.",
+  "idea": "A habit you already have is a ready-made reminder.",
+  "how": "Hang the new habit on one you already do.",
+  "related": [
+   "label-reframe-picture-replace",
+   "keep-a-scorecard",
+   "five-minutes-every-day"
+  ]
+ },
+ {
+  "slug": "charge-a-toll",
+  "name": "Charge a toll",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "The fun thing always wins.",
+  "idea": "Put the good habit in the doorway of the one you enjoy.",
+  "how": "Put a small barrier in front of something you enjoy, and make the barrier a habit you want. No couch and TV until you've done five minutes of stretching on the floor.",
+  "related": [
+   "count-your-show-ups",
+   "stack-your-1s",
+   "change-the-setting"
+  ]
+ },
+ {
+  "slug": "nudges",
+  "name": "Nudges",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You rely on willpower and it runs out.",
+  "idea": "You tend to do what's easy, so make the right thing easy.",
+  "how": "Set up your surroundings so the right choice is the easy one.",
+  "related": [
+   "bundle-it",
+   "piggybacking",
+   "charge-a-toll"
+  ]
+ },
+ {
+  "slug": "tie-yourself-to-the-mast",
+  "name": "Tie yourself to the mast",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit",
+   "goal"
+  ],
+  "when": "You know future you will try to get out of it.",
+  "idea": "Decide now, while you're strong, and close the exits.",
+  "how": "Make a commitment now that future you can't easily wiggle out of. Pay for the class up front, or tell a friend who will ask how it went.",
+  "related": [
+   "set-your-20-mile-march",
+   "write-it-down",
+   "nudges"
+  ]
+ },
+ {
+  "slug": "label-reframe-picture-replace",
+  "name": "Label, reframe, picture, replace",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You want to drop a bad habit.",
+  "idea": "A bad habit gives you something. Find out what, then get it another way.",
+  "how": "For a bad habit, name it, find what it gets you, picture the new way and how it feels, and distract yourself when the urge hits.",
+  "related": [
+   "tie-yourself-to-the-mast",
+   "keep-a-scorecard",
+   "five-minutes-every-day"
+  ]
+ },
+ {
+  "slug": "keep-a-scorecard",
+  "name": "Keep a scorecard",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit",
+   "review"
+  ],
+  "when": "You can't tell whether you're keeping up.",
+  "idea": "A visible mark each day keeps you honest.",
+  "how": "A check mark every day you hit your floor. Don't break the streak.",
+  "breaks": "the streak matters more than the work.",
+  "related": [
+   "label-reframe-picture-replace",
+   "count-your-show-ups",
+   "stack-your-1s"
+  ]
+ },
+ {
+  "slug": "five-minutes-every-day",
+  "name": "Five minutes, every day",
+  "ch": [
+   9
+  ],
+  "tags": [
+   "habit"
+  ],
+  "when": "You can't stick to a habit.",
+  "idea": "A habit too small to skip gets done.",
+  "how": "When in doubt, shrink the habit until it's too small to skip.",
+  "breaks": "five minutes never grows.",
+  "related": [
+   "tune-up-your-other-autopilots",
+   "change-the-setting",
+   "bundle-it"
+  ]
+ },
+ {
+  "slug": "keep-a-numbers-notebook",
+  "name": "Keep a numbers notebook",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "review"
+  ],
+  "when": "You work hard and can't tell if you're improving.",
+  "idea": "You can't improve what you never write down.",
+  "how": "Pick the few numbers that tell you whether you're improving at the thing you care about. Write them down every time. When you're stuck, show the notebook to someone who can help.",
+  "breaks": "the number becomes the goal.",
+  "related": [
+   "inspect-dont-expect",
+   "have-i-done-the-work",
+   "be-a-pro-at-whats-in-front-of-you"
+  ]
+ },
+ {
+  "slug": "find-your-on-base-percentage",
+  "name": "Find your on-base percentage",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "biz"
+  ],
+  "when": "You're chasing the number everyone chases.",
+  "idea": "The measure that wins may be one nobody else is watching.",
+  "how": "Ask what actually wins in your game, then look for the measure nobody else is watching. Repeat customers might matter more than total sales. Qualified conversations might matter more than dials.",
+  "related": [
+   "nothing-new-on-race-day",
+   "be-a-pro-at-whats-in-front-of-you",
+   "ask-three-questions-of-any-number"
+  ]
+ },
+ {
+  "slug": "inspect-dont-expect",
+  "name": "Inspect, don't expect",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "review"
+  ],
+  "when": "You set a goal and haven't looked at it since.",
+  "idea": "A goal you never check is a wish.",
+  "how": "Once a week, look at your numbers. A goal you never check is a wish.",
+  "related": [
+   "keep-a-numbers-notebook",
+   "have-i-done-the-work",
+   "review-every-result"
+  ]
+ },
+ {
+  "slug": "count-your-nos",
+  "name": "Count your no's",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "sell"
+  ],
+  "when": "You're facing a lot of rejection, like sales calls, job applications or fundraising.",
+  "idea": "If you know your ratio of tries to wins, each no is a step toward the next yes.",
+  "how": "Write down every attempt and every yes. Divide one by the other to get your ratio. Then count each no as one step closer, and work on improving the ratio.",
+  "related": [
+   "ask-for-the-next-step",
+   "prepare-for-objections",
+   "nothing-new-on-race-day"
+  ]
+ },
+ {
+  "slug": "show-up",
+  "name": "Show up",
+  "ch": [
+   10,
+   21
+  ],
+  "tags": [
+   "pro",
+   "give",
+   "risk"
+  ],
+  "when": "You're talking yourself out of it.",
+  "idea": "You can't measure what you never attempt.",
+  "how": "Enter the race, apply for the job, pitch the client. You don't have to lead it. The field is usually friendlier than you think, and most good work gets done by people who simply came.",
+  "related": [
+   "give-your-skill",
+   "be-a-pro-at-whats-in-front-of-you",
+   "nothing-new-on-race-day"
+  ]
+ },
+ {
+  "slug": "pick-a-rival",
+  "name": "Pick a rival",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "learn"
+  ],
+  "when": "You've stopped pushing yourself.",
+  "idea": "Someone a little better than you shows you what's possible.",
+  "how": "Find someone a little better than you and use them as your measuring stick. Don't avoid them. Chase them.",
+  "breaks": "the chase turns into envy.",
+  "related": [
+   "ask-three-questions-of-any-number",
+   "design-the-practice",
+   "review-every-result"
+  ]
+ },
+ {
+  "slug": "review-every-result",
+  "name": "Review every result",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "review",
+   "pro",
+   "learn"
+  ],
+  "when": "You just finished something, win or lose.",
+  "idea": "A result you learn from is worth more than one you only celebrate or mourn.",
+  "how": "After every race, deal or project, ask two questions. Did I prepare to the best of my ability? Did I give it everything? Then change one thing for next time.",
+  "related": [
+   "diagnose-the-fall",
+   "have-i-done-the-work",
+   "run-an-unlearning-audit"
+  ]
+ },
+ {
+  "slug": "ask-three-questions-of-any-number",
+  "name": "Ask three questions of any number",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "pro",
+   "learn"
+  ],
+  "when": "Someone shows you an impressive number.",
+  "idea": "Numbers can mislead without lying.",
+  "how": "What's on top, and what's on the bottom? How many, and who? What else could explain it?",
+  "related": [
+   "pick-a-rival",
+   "design-the-practice",
+   "do-the-homework"
+  ]
+ },
+ {
+  "slug": "do-the-homework",
+  "name": "Do the homework",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "learn",
+   "pro"
+  ],
+  "when": "You're sure you already know the answer.",
+  "idea": "Writing your guess down first shows you how good your guesses are.",
+  "how": "Write your guess down before you look. Test it small, count the results and go around again.",
+  "related": [
+   "design-the-practice",
+   "stack-the-channels",
+   "quiet-the-teller"
+  ]
+ },
+ {
+  "slug": "run-the-incentive-check",
+  "name": "Run the incentive check",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "lead",
+   "biz"
+  ],
+  "when": "People keep doing something that makes no sense to you.",
+  "idea": "People do what they're rewarded for.",
+  "how": "Before you judge a behavior, look at what it's rewarded for. Before you set a reward, picture the behavior it will buy, including the sneaky version.",
+  "related": [
+   "who-before-what",
+   "keep-it-to-two-pizzas",
+   "blame-the-system-first"
+  ]
+ },
+ {
+  "slug": "keep-a-list-of-what-you-cant-count",
+  "name": "Keep a list of what you can't count",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "lead",
+   "pro"
+  ],
+  "when": "You manage by the numbers.",
+  "idea": "Trust and morale don't show up on a report until they're gone.",
+  "how": "Trust, morale, how your customers feel. Manage those too.",
+  "related": [
+   "lead-the-change-and-keep-a-debt-ledger",
+   "the-after-he-makes-it-huddle",
+   "a-reputation-to-live-up-to"
+  ]
+ },
+ {
+  "slug": "score-the-how",
+  "name": "Score the how",
+  "ch": [
+   10
+  ],
+  "tags": [
+   "char",
+   "lead"
+  ],
+  "when": "You won.",
+  "idea": "A win that hurts the people around you isn't a clean win.",
+  "how": "After every win, ask who paid for it. If the answer is the people around you, it wasn't a clean win.",
+  "related": [
+   "the-window-and-the-mirror",
+   "give-the-credit-away",
+   "say-i-dont-know"
+  ]
+ },
+ {
+  "slug": "run-the-merit-badge-test",
+  "name": "Run the merit badge test",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "money"
+  ],
+  "when": "You're thinking about a degree, license or certificate.",
+  "idea": "A credential can be a requirement, a catalyst or a security blanket. Only two are worth paying for.",
+  "how": "Before you spend time or money on a degree, license or certificate, ask whether it's a requirement, a catalyst or a security blanket. Spend your education time where it pays.",
+  "related": [
+   "ask-whats-priced-in",
+   "learn-one-new-thing-every-month",
+   "keep-growing"
+  ]
+ },
+ {
+  "slug": "write-a-learning-plan",
+  "name": "Write a learning plan",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "goal"
+  ],
+  "when": "You read a lot but not toward anything.",
+  "idea": "Luck will teach you some things. A plan teaches you more.",
+  "how": "Serendipity will teach you some things. A plan teaches you more. Write down what you need to learn this year, how you'll learn it and which badges, if any, you need along the way.",
+  "related": [
+   "grow-it-before-you-judge-it",
+   "build-your-stack-then-master-it",
+   "keep-growing"
+  ]
+ },
+ {
+  "slug": "pick-a-daily-number",
+  "name": "Pick a daily number",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "habit"
+  ],
+  "when": "You never find time to read or study.",
+  "idea": "A small amount every day compounds.",
+  "how": "Pages, minutes or chapters. Make it small enough to do every day. Knowledge compounds.",
+  "related": [
+   "disguise-the-hard-work",
+   "design-the-practice",
+   "double-time"
+  ]
+ },
+ {
+  "slug": "disguise-the-hard-work",
+  "name": "Disguise the hard work",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "habit"
+  ],
+  "when": "The thing you need to practice is dull.",
+  "idea": "People stick with hard work when it feels like play.",
+  "how": "Find the hard thing you need and build it into something you already love to do. Keep score, build a streak and find a rival. Make one goal public, and give one person visible credit for something they did well. Let the fun carry the work.",
+  "breaks": "the fun crowds out the hard part.",
+  "related": [
+   "pick-a-daily-number",
+   "design-the-practice",
+   "learn-one-new-thing-every-month"
+  ],
+  "credit": "Randy Pausch"
+ },
+ {
+  "slug": "stack-the-channels",
+  "name": "Stack the channels",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn"
+  ],
+  "when": "You read it and it didn't stick.",
+  "idea": "Taking something in two ways, then doing it, helps it stay.",
+  "how": "Notice whether things stick best when you hear them, see them, read and write them, or do them. Start there, then take in anything important at least two ways and finish with doing.",
+  "related": [
+   "keep-growing",
+   "grow-it-before-you-judge-it",
+   "double-time"
+  ]
+ },
+ {
+  "slug": "quiet-the-teller",
+  "name": "Quiet the teller",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "calm"
+  ],
+  "when": "You're overthinking a physical skill.",
+  "idea": "Your body can work out a lot when your head stops giving orders.",
+  "how": "Pick one thing to notice and let your body work out the rest. Judge less, watch more.",
+  "related": [
+   "teach-it",
+   "find-your-surfskis",
+   "hunt-for-the-case-against"
+  ],
+  "credit": "Tim Gallwey"
+ },
+ {
+  "slug": "teach-it",
+  "name": "Teach it",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "people"
+  ],
+  "when": "You think you understand something.",
+  "idea": "Explaining it out loud shows you where you don't.",
+  "how": "Explain what you're learning to someone else. The gaps show up fast.",
+  "related": [
+   "find-your-surfskis",
+   "learn-one-new-thing-every-month",
+   "keep-growing"
+  ]
+ },
+ {
+  "slug": "find-your-surfskis",
+  "name": "Find your surfskis",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "people"
+  ],
+  "when": "You're the fastest one in your group.",
+  "idea": "People ahead of you pull you along.",
+  "how": "Train, work or study with people who are faster than you. Let the gap pull you along.",
+  "breaks": "the gap is so wide you quit.",
+  "related": [
+   "teach-it",
+   "grow-it-before-you-judge-it",
+   "double-time"
+  ]
+ },
+ {
+  "slug": "borrow-a-mistake",
+  "name": "Borrow a mistake",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "risk"
+  ],
+  "when": "You're about to start something big.",
+  "idea": "Someone has already made the mistake you're about to make.",
+  "how": "Before you start something big, find someone who's done it and ask what they'd do differently. Their scars are your shortcut.",
+  "related": [
+   "hunt-for-the-case-against",
+   "ask-what-you-failed-at-this-week",
+   "diagnose-the-fall"
+  ]
+ },
+ {
+  "slug": "hunt-for-the-case-against",
+  "name": "Hunt for the case against",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "risk"
+  ],
+  "when": "You've fallen in love with a plan.",
+  "idea": "We notice what agrees with us and miss what doesn't.",
+  "how": "Before a big decision, find the best case against it. Write down anything that cuts against you the moment you see it. Then attack your own plan the way a competitor would.",
+  "related": [
+   "borrow-a-mistake",
+   "ask-what-you-failed-at-this-week",
+   "diagnose-the-fall"
+  ]
+ },
+ {
+  "slug": "test-it-like-a-scientist",
+  "name": "Test it like a scientist",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "change"
+  ],
+  "when": "You hold a strong belief you've never checked.",
+  "idea": "A belief is a guess until you test it.",
+  "how": "Treat a strong belief as a hypothesis. Test it, and go with what the results say.",
+  "related": [
+   "keep-growing",
+   "run-an-unlearning-audit",
+   "find-the-reason"
+  ]
+ },
+ {
+  "slug": "run-an-unlearning-audit",
+  "name": "Run an unlearning audit",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "learn",
+   "change",
+   "review"
+  ],
+  "when": "You're working from things you learned years ago.",
+  "idea": "Some of what you know has expired.",
+  "how": "Once a year, list the beliefs your work and life run on, and ask when you last checked each one. Anything that's past its date goes back on the bench.",
+  "related": [
+   "test-it-like-a-scientist",
+   "steer-it",
+   "give-it-your-rules-and-verify-everything"
+  ]
+ },
+ {
+  "slug": "check-your-heading",
+  "name": "Check your heading",
+  "ch": [
+   11
+  ],
+  "tags": [
+   "goal",
+   "review"
+  ],
+  "when": "You've been busy for months without looking up.",
+  "idea": "You can drift a long way while working hard.",
+  "how": "Look up against something fixed, so the current doesn't carry you off course.",
+  "related": [
+   "score-yourself-on-a-spectrum",
+   "the-four-part-happiness-check",
+   "make-a-vision-board"
+  ]
+ },
+ {
+  "slug": "ask-what-you-failed-at-this-week",
+  "name": "Ask what you failed at this week",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk",
+   "learn",
+   "family"
+  ],
+  "when": "Nobody around you admits to mistakes.",
+  "idea": "No failures usually means nothing hard was tried.",
+  "how": "Ask it of yourself, your kids or your team, at dinner or on a Friday. If the answer is nothing, try something harder next week.",
+  "related": [
+   "let-them-fall",
+   "borrow-a-mistake",
+   "hunt-for-the-case-against"
+  ]
+ },
+ {
+  "slug": "diagnose-the-fall",
+  "name": "Diagnose the fall",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "review",
+   "risk",
+   "learn"
+  ],
+  "when": "Something failed and you want to fix it.",
+  "idea": "Different failures need different fixes.",
+  "how": "Was it ignorance, unintended ignorance, luck or ineptitude? Then use the fix that matches. Learn, prepare, stay the course or practice.",
+  "related": [
+   "check-the-tube",
+   "review-every-result",
+   "tune-it"
+  ]
+ },
+ {
+  "slug": "run-the-worst-case-drill",
+  "name": "Run the worst-case drill",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk",
+   "calm"
+  ],
+  "when": "Fear is stopping you.",
+  "idea": "A fear you've written down is smaller than one you haven't.",
+  "how": "Name the worst that can happen, accept it, then work to improve on it. For a bigger decision, write what could go wrong, how you'd prevent it and how you'd repair it. Spend the most time on the cost of doing nothing.",
+  "related": [
+   "the-fear-stairway",
+   "brace",
+   "pour-gasoline-on-it"
+  ],
+  "credit": "Willis H. Carrier and Tim Ferriss"
+ },
+ {
+  "slug": "flub-or-knievel",
+  "name": "Flub or Knievel?",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk"
+  ],
+  "when": "You're scared to try something.",
+  "idea": "Looking foolish and getting hurt are different costs. We often mix them up.",
+  "how": "Before you jump, ask what the fall would really cost. Separate what people will think from the real cost to your body, your money or the people who count on you. If it's only a flub, go. If it's a Knievel, prepare harder and size the bet down.",
+  "related": [
+   "the-fear-stairway",
+   "flyer-or-cover",
+   "pour-gasoline-on-it"
+  ]
+ },
+ {
+  "slug": "do-the-regret-math",
+  "name": "Do the regret math",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk",
+   "goal"
+  ],
+  "when": "You can't decide whether to try.",
+  "idea": "Over time, people tend to regret what they didn't do.",
+  "how": "Ask which you'll regret more in ten years, trying and failing or never trying.",
+  "related": [
+   "set-your-quit-point-before-you-start",
+   "take-the-journey-test",
+   "weigh-the-detour-against-the-distance"
+  ],
+  "credit": "Thomas Gilovich and Victoria Husted Medvec"
+ },
+ {
+  "slug": "set-your-quit-point-before-you-start",
+  "name": "Set your quit point before you start",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk",
+   "goal"
+  ],
+  "when": "You're starting something that could run on forever.",
+  "idea": "You think more clearly before you're in the middle of it.",
+  "how": "Decide ahead of time what would make you stop, whether it's a date, a budget or a number. Decide it while you're calm, not in the middle of the dip.",
+  "breaks": "you move the line every time you reach it.",
+  "related": [
+   "do-the-regret-math",
+   "take-the-journey-test",
+   "flub-or-knievel"
+  ]
+ },
+ {
+  "slug": "dip-or-dead-end",
+  "name": "Dip or dead end?",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "risk",
+   "change"
+  ],
+  "when": "You want to quit and don't know if you should.",
+  "idea": "Some hard stretches end. Others don't, whatever you put in.",
+  "how": "If more effort will make it better, push. If no amount of effort changes it, quit and point that effort somewhere it can pay off.",
+  "related": [
+   "flyer-or-cover",
+   "pour-gasoline-on-it",
+   "name-the-trap"
+  ],
+  "credit": "Seth Godin",
+  "img": {
+   "file": "dip-or-dead-end",
+   "alt": "Is more effort making it better? If yes, it's a dip, so push through. If it used to, the rules changed, so adapt. If no, it's a dead end, so quit smartly."
+  }
+ },
+ {
+  "slug": "count-your-show-ups",
+  "name": "Count your show-ups",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "habit",
+   "pro"
+  ],
+  "when": "You keep missing days.",
+  "idea": "Talent wins races. Showing up wins seasons.",
+  "how": "Track how often you're actually there. Talent wins races. Showing up wins seasons.",
+  "related": [
+   "piggybacking",
+   "charge-a-toll",
+   "nudges"
+  ]
+ },
+ {
+  "slug": "keep-the-hobby-a-hobby",
+  "name": "Keep the hobby a hobby",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "calm",
+   "goal"
+  ],
+  "when": "Something you love has turned into a job.",
+  "idea": "Not everything you're good at has to pay.",
+  "how": "If chasing something as a pro is ruining the thing you love, it's fine to turn it back into a hobby.",
+  "related": [
+   "find-your-daily-ikigai",
+   "the-quick-check",
+   "change-the-input"
+  ]
+ },
+ {
+  "slug": "check-the-tube",
+  "name": "Check the tube",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "review",
+   "risk"
+  ],
+  "when": "Things are calm.",
+  "idea": "A small nick, ignored, is where the break happens when the load comes.",
+  "how": "A nick can kill you. Look for the small nick you've been ignoring, in your health, your money, your work or a relationship. Fix it while the water is flat, before the big wind comes.",
+  "related": [
+   "diagnose-the-fall",
+   "tune-it",
+   "the-dose-check"
+  ],
+  "img": {
+   "file": "check-the-tube",
+   "alt": "Two tubes under load. The perfect one spreads the stress and bends. The one with a small scratch snaps at the scratch."
+  }
+ },
+ {
+  "slug": "take-stress-in-doses",
+  "name": "Take stress in doses",
+  "ch": [
+   12
+  ],
+  "tags": [
+   "health",
+   "risk",
+   "habit"
+  ],
+  "when": "You want to get tougher without breaking.",
+  "idea": "Stress plus recovery makes you stronger. Stress alone wears you down.",
+  "how": "Pick challenges small enough to recover from, then give yourself the rest. Stress, then recovery, then a little more stress.",
+  "breaks": "you skip the recovery.",
+  "related": [
+   "run-a-sleep-audit",
+   "tune-up-your-other-autopilots",
+   "build-your-plan"
+  ],
+  "credit": "Nassim Nicholas Taleb",
+  "img": {
+   "file": "bounce-back-to-center",
+   "alt": "A lively ball bounces back and a flat one doesn't. Same bad day, two people. One gets back to center fast and one slowly."
+  },
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "come-out-and-play",
+  "name": "Come out and play",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "people"
+  ],
+  "when": "Exercise feels like a chore.",
+  "idea": "You'll keep doing what you enjoy.",
+  "how": "Pick an activity you'd do even if it burned zero calories. Ask a friend to join you, the way they used to knock on your door.",
+  "related": [
+   "be-your-own-advocate",
+   "take-stress-in-doses",
+   "tune-up-your-other-autopilots"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "build-your-plan",
+  "name": "Build your plan",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "habit"
+  ],
+  "when": "You keep meaning to get in shape.",
+  "idea": "A workout on the calendar happens more often than one in your head.",
+  "how": "Pick something, schedule it, do it, track it, and once it's a pattern, grow it. Check with your doctor first if you've been inactive or have a health question.",
+  "related": [
+   "take-stress-in-doses",
+   "tune-up-your-other-autopilots",
+   "earn-the-sundae"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "check-all-three-legs",
+  "name": "Check all three legs",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "review"
+  ],
+  "when": "You do one kind of exercise.",
+  "idea": "Fitness stands on three legs: engine, frame and fuel.",
+  "how": "Engine, frame and fuel. If your week has cardio but no strength, balance or stretching, add the missing piece. Stay limber.",
+  "related": [
+   "keep-the-ledger",
+   "run-a-balance-check",
+   "come-out-and-play"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "respect-the-pain-wall",
+  "name": "Respect the pain wall",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health"
+  ],
+  "when": "A workout starts to hurt.",
+  "idea": "Fatigue and injury feel different, and they call for different answers.",
+  "how": "Push through ordinary fatigue. Stop for sharp pain, joint pain, chest pain or dizziness, and get medical help for chest pain. Rest days are part of the plan, and when more starts to hurt, back off.",
+  "related": [
+   "master-your-gas-tank",
+   "eat-the-rainbow",
+   "check-the-gauge"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "master-your-gas-tank",
+  "name": "Master your gas tank",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "pro"
+  ],
+  "when": "You start too fast and fade.",
+  "idea": "Pace is a decision you make from the distance.",
+  "how": "Know the distance, then set the intensity. Start hard to get to the front, settle into a grind you can hold, then spend everything you have left so the tank reads zero at the line.",
+  "related": [
+   "respect-the-pain-wall",
+   "food-first",
+   "take-stress-in-doses"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "keep-the-ledger",
+  "name": "Keep the ledger",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "review"
+  ],
+  "when": "Your weight is moving and you don't know why.",
+  "idea": "What you take in and what you burn both count.",
+  "how": "Calories are the score. Know roughly what you take in and what you burn.",
+  "related": [
+   "check-all-three-legs",
+   "run-a-balance-check",
+   "come-out-and-play"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "eat-the-rainbow",
+  "name": "Eat the rainbow",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health"
+  ],
+  "when": "Your meals all look the same.",
+  "idea": "Variety and whole foods cover more of what your body needs.",
+  "how": "Whole foods, lots of colors, all three fuels in balance. Mix it up through the week, and swap the juice and the soda for the whole fruit and water.",
+  "related": [
+   "respect-the-pain-wall",
+   "master-your-gas-tank",
+   "check-the-gauge"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "earn-the-sundae",
+  "name": "Earn the sundae",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "habit"
+  ],
+  "when": "You feel guilty about treats, or have too many.",
+  "idea": "A planned treat is a reward. An unplanned one is a habit.",
+  "how": "Plan your treats as rewards for effort, and keep them small enough that they don't undo the work. Life is to be enjoyed, so celebrate with what you love, then balance the ledger.",
+  "breaks": "every day is a reward day.",
+  "related": [
+   "run-a-sleep-audit",
+   "tune-up-your-other-autopilots",
+   "take-stress-in-doses"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "check-the-gauge",
+  "name": "Check the gauge",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health"
+  ],
+  "when": "You're tired, traveling or sweating a lot.",
+  "idea": "Color is an easy way to see whether you're drinking enough.",
+  "how": "Pale yellow is the target. Drink on purpose on travel days, and don't overdo it.",
+  "related": [
+   "eat-the-rainbow",
+   "food-first",
+   "be-your-own-advocate"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "run-a-sleep-audit",
+  "name": "Run a sleep audit",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "habit"
+  ],
+  "when": "You wake up tired.",
+  "idea": "Good sleep comes from a routine more than from luck.",
+  "how": "Same time every day, a dark and cool room, screens off, a wind-down routine and morning light.",
+  "related": [
+   "build-your-plan",
+   "earn-the-sundae",
+   "tune-up-your-other-autopilots"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "practice-mental-hygiene",
+  "name": "Practice mental hygiene",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "calm"
+  ],
+  "when": "You take care of your body and forget your head.",
+  "idea": "A few minutes of attention a day is upkeep for your mind.",
+  "how": "A few minutes of real presence every day, however you find it. And smile on purpose. It's free, and it's a back door into your mood.",
+  "related": [
+   "learn-to-breathe",
+   "redirect-the-autopilot",
+   "find-your-water"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "food-first",
+  "name": "Food first",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health"
+  ],
+  "when": "You're about to buy a supplement.",
+  "idea": "Food usually gives you more than a pill can.",
+  "how": "Get what you can from food before you reach for a supplement. Read the label, and talk to your doctor before you take anything.",
+  "related": [
+   "come-out-and-play",
+   "check-all-three-legs",
+   "respect-the-pain-wall"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "be-your-own-advocate",
+  "name": "Be your own advocate",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "health",
+   "people"
+  ],
+  "when": "You have a medical appointment.",
+  "idea": "You know your body and your life. Your doctor needs to hear both.",
+  "how": "Bring a list. Ask what happens if you wait, what the risks are both ways, and whether there's something simpler to try first.",
+  "related": [
+   "come-out-and-play",
+   "be-approachable",
+   "master-your-gas-tank"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "learn-one-new-thing-every-month",
+  "name": "Learn one new thing every month",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "learn",
+   "health"
+  ],
+  "when": "You haven't been a beginner in years.",
+  "idea": "Curiosity keeps a mind active.",
+  "how": "Pick something you've never done and give it a month. Stay a beginner at something.",
+  "related": [
+   "run-the-merit-badge-test",
+   "stack-the-channels",
+   "quiet-the-teller"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "the-fear-stairway",
+  "name": "The fear stairway",
+  "ch": [
+   13
+  ],
+  "tags": [
+   "risk",
+   "calm"
+  ],
+  "when": "A fear is keeping you from something you want.",
+  "idea": "Small, repeated doses of a fear shrink it.",
+  "how": "List the steps from easy to scary. Take the lowest one, get through it, then take the next. Go at a pace you can recover from.",
+  "related": [
+   "run-the-worst-case-drill",
+   "brace",
+   "flub-or-knievel"
+  ],
+  "note": "This is not medical advice. Use it at your own risk."
+ },
+ {
+  "slug": "go-in-curious",
+  "name": "Go in curious",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "You're about to meet someone.",
+  "idea": "People open up to someone who wants to know.",
+  "how": "Before your next conversation, set one goal. Learn something about the other person you didn't know.",
+  "related": [
+   "invest-in-your-crew",
+   "choose-to-belong-anyway",
+   "stay-and-talk"
+  ]
+ },
+ {
+  "slug": "have-your-questions-ready",
+  "name": "Have your questions ready",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "sell"
+  ],
+  "when": "You have an interview, a first date or a sales call.",
+  "idea": "Your questions show how much you've thought about the other person.",
+  "how": "Before a job interview, a first date or a sales call, decide what you want to know. Your questions are the tell.",
+  "related": [
+   "build-your-story",
+   "one-reason-then-stop",
+   "mirror-with-care"
+  ]
+ },
+ {
+  "slug": "say-tell-me-more",
+  "name": "Say \"tell me more\"",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "family"
+  ],
+  "when": "You're about to jump in with your own story.",
+  "idea": "Three words keep the focus on them.",
+  "how": "Use it at least twice before you tell a story of your own.",
+  "related": [
+   "invest-in-your-crew",
+   "be-present",
+   "expect-more"
+  ]
+ },
+ {
+  "slug": "be-present",
+  "name": "Be present",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "family"
+  ],
+  "when": "You're half listening.",
+  "idea": "People can tell when you're somewhere else.",
+  "how": "Phone away, eyes up. Listen to the answer, not to your next question.",
+  "related": [
+   "invest-in-your-crew",
+   "say-tell-me-more",
+   "wait-for-the-window"
+  ]
+ },
+ {
+  "slug": "say-it-back-and-get-a-yes",
+  "name": "Say it back, and get a yes",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "The conversation is important or tense.",
+  "idea": "You don't know that you understood until they say so.",
+  "how": "\"Here's what I think you said. Is that right?\" Don't move on until you hear yes.",
+  "related": [
+   "be-approachable",
+   "get-an-outside-view",
+   "choose-to-belong-anyway"
+  ],
+  "credit": "Stephen Covey"
+ },
+ {
+  "slug": "mirror-with-care",
+  "name": "Mirror with care",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "sell"
+  ],
+  "when": "You want someone to feel heard.",
+  "idea": "Matching someone's pace shows you're with them.",
+  "how": "Match their pace, name the emotion you see, or repeat their last few words as a question. Only when you mean it.",
+  "breaks": "it turns into a trick. People can tell.",
+  "related": [
+   "have-your-questions-ready",
+   "build-your-story",
+   "one-reason-then-stop"
+  ]
+ },
+ {
+  "slug": "swap-the-pronouns",
+  "name": "Swap the pronouns",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "lead"
+  ],
+  "when": "You're talking about a team or a problem you share.",
+  "idea": "\"We\" puts you on the same side of the table.",
+  "how": "\"I\" becomes \"we.\" \"You\" becomes \"our.\"",
+  "related": [
+   "define-your-terms",
+   "disagree-then-commit",
+   "thank-the-messenger"
+  ]
+ },
+ {
+  "slug": "define-your-terms",
+  "name": "Define your terms",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "lead"
+  ],
+  "when": "Someone uses a word half the room doesn't know.",
+  "idea": "Clear words let everyone take part.",
+  "how": "Spell out the acronym. Ask when someone else doesn't. Say \"I don't know\" when you don't. The room is usually full of people who don't know either.",
+  "related": [
+   "swap-the-pronouns",
+   "the-hallway-check",
+   "a-reputation-to-live-up-to"
+  ]
+ },
+ {
+  "slug": "yes-and",
+  "name": "Yes, and",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "Someone brings you an idea.",
+  "idea": "Building on an idea gets you further than blocking it.",
+  "how": "Build on what they said instead of blocking it.",
+  "breaks": "\"and\" covers a real no.",
+  "related": [
+   "stay-and-talk",
+   "be-approachable",
+   "get-an-outside-view"
+  ]
+ },
+ {
+  "slug": "one-breath-before-you-speak",
+  "name": "One breath before you speak",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "calm",
+   "people"
+  ],
+  "when": "A comment just tipped you sideways.",
+  "idea": "One breath is often enough to stop the thing you can't take back.",
+  "how": "When a comment tips you sideways, take a deep breath and wait a moment. It's a brace for conversations, and one breath is usually enough to keep you from saying the thing you can't take back.",
+  "related": [
+   "empty-a-secret",
+   "grieve-first",
+   "name-it-to-tame-it"
+  ]
+ },
+ {
+  "slug": "build-your-story",
+  "name": "Build your story",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "sell"
+  ],
+  "when": "You need people to remember your point.",
+  "idea": "A story carries a point further than a list of facts.",
+  "how": "Normal, explosion, new normal. Real people, real emotion, a specific moment, specific details.",
+  "related": [
+   "have-your-questions-ready",
+   "mirror-with-care",
+   "one-reason-then-stop"
+  ]
+ },
+ {
+  "slug": "write-it-down-first",
+  "name": "Write it down first",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "You have a big conversation coming.",
+  "idea": "If you can't write it in a paragraph, you're not ready to say it.",
+  "how": "One paragraph before any big conversation. What do I want, what do they want, what's the one thing they need to understand?",
+  "related": [
+   "yes-and",
+   "have-the-conversation",
+   "weigh-both-sides"
+  ]
+ },
+ {
+  "slug": "one-reason-then-stop",
+  "name": "One reason, then stop",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "sell"
+  ],
+  "when": "You're making a case.",
+  "idea": "Your weakest reason is the one they'll argue with.",
+  "how": "Lead with the answer or the ask. Give your one best reason. Then let them ask for more.",
+  "related": [
+   "build-your-story",
+   "research-before-you-show",
+   "build-a-visualization-question"
+  ]
+ },
+ {
+  "slug": "have-the-conversation",
+  "name": "Have the conversation",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people"
+  ],
+  "when": "You've been avoiding someone.",
+  "idea": "The talk you put off rarely gets easier.",
+  "how": "Pick the one you've been avoiding. Start with the facts and what you really want.",
+  "related": [
+   "write-it-down-first",
+   "choose-to-belong-anyway",
+   "the-spinach-rule"
+  ],
+  "credit": "Kerry Patterson and Joseph Grenny"
+ },
+ {
+  "slug": "weigh-both-sides",
+  "name": "Weigh both sides",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "review"
+  ],
+  "when": "You're stuck in an argument.",
+  "idea": "Most disagreements have some truth on each side.",
+  "how": "When you hear \"some,\" \"often\" or \"usually,\" or you're stuck in an argument, run four steps. Name what's true on their side. Put a rough weight on it, like 70/30. Decide where you land and say it plainly. \"You're right about that part, and here's why I still land over here.\" Then re-trim when the facts change.",
+  "breaks": "it turns into fence-sitting. Some calls need a yes or a no.",
+  "related": [
+   "five-minutes-early-voice-down-first",
+   "stay-and-talk",
+   "be-approachable"
+  ]
+ },
+ {
+  "slug": "know-your-sponsors-and-be-one",
+  "name": "Know your sponsors, and be one",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "pro"
+  ],
+  "when": "You want to move up, or help someone who does.",
+  "idea": "Careers turn on what people say about you when you're not there.",
+  "how": "Who says your name in rooms you're not in? Whose name do you say?",
+  "related": [
+   "five-minutes-early-voice-down-first",
+   "get-an-outside-view",
+   "go-in-curious"
+  ]
+ },
+ {
+  "slug": "the-specific-thank-you",
+  "name": "The specific thank-you",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "give"
+  ],
+  "when": "Someone helped you.",
+  "idea": "Naming what the help made possible is what makes a thank-you land.",
+  "how": "Out loud, and say what their help made possible.",
+  "related": [
+   "invest-in-your-crew",
+   "shorten-the-distance",
+   "ask-now"
+  ]
+ },
+ {
+  "slug": "start-with-why",
+  "name": "Start with why",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "goal"
+  ],
+  "when": "You have a pitch or an interview.",
+  "idea": "People care more about why you do it than what you do.",
+  "how": "Before your next pitch or interview, write one sentence on why you do what you do. Lead with it.",
+  "related": [
+   "trojan-horse-marketing",
+   "educate-then-stop",
+   "offer-good-better-best"
+  ],
+  "credit": "Simon Sinek"
+ },
+ {
+  "slug": "research-before-you-show",
+  "name": "Research before you show",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "You're about to pitch.",
+  "idea": "You can't match a solution to a need you haven't heard.",
+  "how": "Open with a welcome and a real question, not \"Can I help you?\" Don't pitch until you understand the need. If you're selling yourself, do your homework on the company and the person.",
+  "related": [
+   "persuade-without-pushing",
+   "tether-and-thank",
+   "ask-why"
+  ]
+ },
+ {
+  "slug": "build-a-visualization-question",
+  "name": "Build a visualization question",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "Someone is interested but unsure.",
+  "idea": "A good question helps people picture the outcome.",
+  "how": "Write one question that helps someone picture the outcome. Where will you store it? How will you get it around? What does success look like a year from now?",
+  "related": [
+   "play-tit-for-tat",
+   "have-your-four-stories-ready",
+   "research-before-you-show"
+  ]
+ },
+ {
+  "slug": "educate-then-stop",
+  "name": "Educate, then stop",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "You know a lot about what you're selling.",
+  "idea": "Too much information confuses people. Teach enough to help them choose.",
+  "how": "Match the explanation to the need, then stop. If you don't know, say \"I don't know, but I can find out.\"",
+  "related": [
+   "build-a-visualization-question",
+   "persuade-without-pushing",
+   "tether-and-thank"
+  ]
+ },
+ {
+  "slug": "offer-good-better-best",
+  "name": "Offer good, better, best",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell"
+  ],
+  "when": "You're showing someone their options.",
+  "idea": "Two or three choices help people decide. Ten choices stop them.",
+  "how": "Show two or three options, never ten. Then ask what they think.",
+  "related": [
+   "trojan-horse-marketing",
+   "start-with-why",
+   "know-your-value"
+  ]
+ },
+ {
+  "slug": "ask-for-the-next-step",
+  "name": "Ask for the next step",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "pro"
+  ],
+  "when": "An interview or a sales talk is wrapping up.",
+  "idea": "Many people do all the work and never ask.",
+  "how": "Not the hard close. The next step, and when it happens.",
+  "related": [
+   "prepare-for-objections",
+   "count-your-nos",
+   "reverse-the-risk"
+  ]
+ },
+ {
+  "slug": "persuade-without-pushing",
+  "name": "Persuade without pushing",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "You want to change someone's mind.",
+  "idea": "Winning the argument can lose you the person.",
+  "how": "Listen for \"but\" in your own sentences and swap in \"and.\" Give the honest drawback along with the good stuff. Read the style, director, socializer, relater or thinker, and adjust to them, not to you. Use feel, felt, found. Mirror their pace and their last few words.",
+  "related": [
+   "educate-then-stop",
+   "ask-why",
+   "play-tit-for-tat"
+  ],
+  "credit": "Tony Alessandra"
+ },
+ {
+  "slug": "know-your-value",
+  "name": "Know your value",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "money"
+  ],
+  "when": "You're about to talk price or pay.",
+  "idea": "If you can't say what you bring, the talk will be about what you cost.",
+  "how": "Write down what you bring before you talk price, yours or your product's. Talk in dollars, not percentages.",
+  "related": [
+   "know-your-walk-away",
+   "greeaatt",
+   "trojan-horse-marketing"
+  ]
+ },
+ {
+  "slug": "reverse-the-risk",
+  "name": "Reverse the risk",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "biz"
+  ],
+  "when": "A buyer is nervous.",
+  "idea": "People say yes more easily when a mistake won't cost them.",
+  "how": "Offer a guarantee, a trial or an easy way out, and mean it.",
+  "breaks": "you can't afford to honor it.",
+  "related": [
+   "trojan-horse-marketing",
+   "own-your-list",
+   "start-with-why"
+  ],
+  "credit": "Jay Abraham"
+ },
+ {
+  "slug": "tether-and-thank",
+  "name": "Tether and thank",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "The sale or the interview is over.",
+  "idea": "The relationship starts when the deal ends.",
+  "how": "Follow up, stay in touch and be stoked for the people who say yes.",
+  "related": [
+   "have-your-four-stories-ready",
+   "research-before-you-show",
+   "build-a-visualization-question"
+  ]
+ },
+ {
+  "slug": "know-your-walk-away",
+  "name": "Know your walk-away",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "risk"
+  ],
+  "when": "You're heading into a negotiation.",
+  "idea": "You can only say no if you know what happens when you do.",
+  "how": "Before any negotiation that matters, write down what you'll do if there's no deal. Then don't take less. And be the last to speak.",
+  "related": [
+   "offer-good-better-best",
+   "ask-for-the-next-step",
+   "know-your-value"
+  ]
+ },
+ {
+  "slug": "ask-why",
+  "name": "Ask why",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "You and the other side want opposite things.",
+  "idea": "A position is what they say they want. The interest is the reason behind it.",
+  "how": "At the table, keep asking until you find the interest behind the position.",
+  "breaks": "it starts to sound like an interrogation.",
+  "related": [
+   "educate-then-stop",
+   "persuade-without-pushing",
+   "tether-and-thank"
+  ],
+  "credit": "Roger Fisher and William Ury"
+ },
+ {
+  "slug": "play-tit-for-tat",
+  "name": "Play tit for tat",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "You'll deal with this person again.",
+  "idea": "Being fair first, firm second and quick to forgive works over the long run.",
+  "how": "Cooperate first, push back when pushed, forgive fast and be clear.",
+  "related": [
+   "ask-why",
+   "have-your-four-stories-ready",
+   "research-before-you-show"
+  ],
+  "credit": "Anatol Rapoport and Robert Axelrod"
+ },
+ {
+  "slug": "prepare-for-objections",
+  "name": "Prepare for objections",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "pro"
+  ],
+  "when": "You keep getting caught by the same question.",
+  "idea": "Most objections are predictable.",
+  "how": "List the objections you hear most. Write your answer to each one and practice it out loud. When a new one catches you flat, add it to the list.",
+  "breaks": "the answer turns into a script and you stop listening.",
+  "related": [
+   "ask-for-the-next-step",
+   "count-your-nos",
+   "reverse-the-risk"
+  ]
+ },
+ {
+  "slug": "have-your-four-stories-ready",
+  "name": "Have your four stories ready",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell",
+   "people"
+  ],
+  "when": "People ask what you do and why.",
+  "idea": "Four short stories cover most of what a customer wants to know.",
+  "how": "Write a short value, founder, purpose and customer story. Give each one a normal, an explosion and a new normal.",
+  "related": [
+   "play-tit-for-tat",
+   "build-a-visualization-question",
+   "educate-then-stop"
+  ]
+ },
+ {
+  "slug": "greeaatt",
+  "name": "GREEAATT",
+  "ch": [
+   15
+  ],
+  "tags": [
+   "sell"
+  ],
+  "when": "You sell anything, including yourself.",
+  "idea": "Selling goes better as a series of steps, each one about the other person.",
+  "how": "Greeting, Research, Educate, Explore, Ask, Add-ons, Tether, Thank. Take them in order, and offer one add-on at a time.",
+  "related": [
+   "know-your-walk-away",
+   "start-with-why",
+   "offer-good-better-best"
+  ],
+  "credit": "Rick Segel and Matthew Hudson"
+ },
+ {
+  "slug": "draw-your-system",
+  "name": "Draw your system",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz"
+  ],
+  "when": "You're starting a business, or yours feels messy.",
+  "idea": "If you can't draw it, you don't understand it yet.",
+  "how": "One page. Where does the money come in, where does it go out, who does the work, and what does the customer get? If you can't draw it, you don't understand it yet.",
+  "related": [
+   "write-your-job-down",
+   "purpose-then-model",
+   "find-your-brown-m-m"
+  ]
+ },
+ {
+  "slug": "back-a-builder",
+  "name": "Back a builder",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "give",
+   "biz"
+  ],
+  "when": "You want to help your town.",
+  "idea": "A small business grows on customers, referrals and honest feedback.",
+  "how": "Pick one local business this month. Buy from them, send a friend and tell them the truth about their product.",
+  "related": [
+   "couple-it",
+   "pay-it-forward",
+   "mask-first"
+  ]
+ },
+ {
+  "slug": "check-the-gauges-every-week",
+  "name": "Check the gauges every week",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "review",
+   "money"
+  ],
+  "when": "You find out about problems late.",
+  "idea": "A few numbers, checked often, warn you early.",
+  "how": "Sales, expenses, cash in the bank, and what it costs to win a customer. Same day, same numbers, every week.",
+  "related": [
+   "face-one-brutal-fact",
+   "find-your-brown-m-m",
+   "ask-and-then-what"
+  ]
+ },
+ {
+  "slug": "face-one-brutal-fact",
+  "name": "Face one brutal fact",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "lead",
+   "review"
+  ],
+  "when": "You know something is wrong and haven't said it.",
+  "idea": "A problem you won't name can't be fixed.",
+  "how": "Once a month, write down the thing you've been avoiding. Then decide what you'll do about it.",
+  "related": [
+   "find-your-brown-m-m",
+   "ask-and-then-what",
+   "blame-the-system-first"
+  ]
+ },
+ {
+  "slug": "who-before-what",
+  "name": "Who before what",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "lead",
+   "biz"
+  ],
+  "when": "You're about to launch a big plan.",
+  "idea": "The right people can fix a poor plan. The reverse is rare.",
+  "how": "Before the next big plan, ask whether the right people are on the bus and in the right seats.",
+  "related": [
+   "hire-slow",
+   "make-a-rasci-card-then-walk-around",
+   "run-the-incentive-check"
+  ],
+  "credit": "Jim Collins"
+ },
+ {
+  "slug": "keep-it-to-two-pizzas",
+  "name": "Keep it to two pizzas",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "lead",
+   "biz"
+  ],
+  "when": "Meetings are big and slow.",
+  "idea": "Small teams talk more and wait less.",
+  "how": "If a team can't be fed with two pizzas, split it.",
+  "related": [
+   "hire-slow",
+   "make-a-rasci-card-then-walk-around",
+   "run-the-incentive-check"
+  ],
+  "credit": "Amazon"
+ },
+ {
+  "slug": "hire-your-20-consultant",
+  "name": "Hire your $20 consultant",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "change"
+  ],
+  "when": "You need a first draft or a second opinion.",
+  "idea": "AI is a low-cost helper, and you still have to check its work.",
+  "how": "Use AI to draft the plan, model the numbers and poke holes in your idea. Then check its work.",
+  "related": [
+   "take-the-kodak-test",
+   "ask-the-hummingbird-question",
+   "write-your-job-down"
+  ]
+ },
+ {
+  "slug": "draw-your-flywheel",
+  "name": "Draw your flywheel",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz"
+  ],
+  "when": "Every sale feels like starting over.",
+  "idea": "In a good business, each part feeds the next.",
+  "how": "This leads to that, which leads back to the start. If the loop doesn't close, keep working on it.",
+  "related": [
+   "write-your-job-down",
+   "build-a-business-in-a-box",
+   "design-for-the-newest-person"
+  ],
+  "credit": "Jim Collins",
+  "img": {
+   "file": "flywheel",
+   "alt": "A flywheel. Lower prices bring more customers, who bring more sellers, which lowers costs, which lowers prices."
+  }
+ },
+ {
+  "slug": "purpose-then-model",
+  "name": "Purpose, then model",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "goal"
+  ],
+  "when": "You know why the business exists but not how it pays.",
+  "idea": "A purpose needs a business model to keep it alive.",
+  "how": "Write your purpose in one sentence. Then make sure the business model pays for it.",
+  "related": [
+   "write-your-job-down",
+   "draw-your-system",
+   "check-the-gauges-every-week"
+  ]
+ },
+ {
+  "slug": "own-your-list",
+  "name": "Own your list",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "sell"
+  ],
+  "when": "Your customers all live on someone else's platform.",
+  "idea": "A platform can change its rules. A list is yours.",
+  "how": "Collect the names and emails of people who ask to hear from you, and keep the list somewhere you control.",
+  "related": [
+   "reverse-the-risk",
+   "trojan-horse-marketing",
+   "hire-your-20-consultant"
+  ]
+ },
+ {
+  "slug": "find-your-brown-m-m",
+  "name": "Find your brown M&M",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "lead",
+   "review"
+  ],
+  "when": "You can't check everything.",
+  "idea": "One small detail can tell you whether the rest was done right.",
+  "how": "Pick one small, easy check that tells you whether the system is being followed.",
+  "related": [
+   "face-one-brutal-fact",
+   "ask-and-then-what",
+   "blame-the-system-first"
+  ]
+ },
+ {
+  "slug": "build-a-business-in-a-box",
+  "name": "Build a business in a box",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz"
+  ],
+  "when": "The business stops when you do.",
+  "idea": "If someone else can run it from your notes, you have a system.",
+  "how": "Could you hand someone a box with every process, procedure and tool, and have them run it? If not, start packing.",
+  "related": [
+   "draw-your-flywheel",
+   "purpose-then-model",
+   "own-your-list"
+  ]
+ },
+ {
+  "slug": "design-for-the-newest-person",
+  "name": "Design for the newest person",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "biz",
+   "lead"
+  ],
+  "when": "New people keep making the same mistakes.",
+  "idea": "A simple process works for everyone. A clever one works for its author.",
+  "how": "Make every process simple enough for your least experienced person to follow. Then hire great people anyway.",
+  "related": [
+   "face-one-brutal-fact",
+   "find-your-brown-m-m",
+   "hire-slow"
+  ]
+ },
+ {
+  "slug": "blame-the-system-first",
+  "name": "Blame the system first",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "lead",
+   "biz",
+   "review"
+  ],
+  "when": "Something went wrong.",
+  "idea": "Most mistakes were easy to make because of how the work was set up.",
+  "how": "When something goes wrong, ask what in the system allowed it before you ask who.",
+  "breaks": "the same person keeps breaking it.",
+  "related": [
+   "ask-and-then-what",
+   "make-a-rasci-card-then-walk-around",
+   "run-the-incentive-check"
+  ]
+ },
+ {
+  "slug": "lead-the-change-and-keep-a-debt-ledger",
+  "name": "Lead the change, and keep a debt ledger",
+  "ch": [
+   16
+  ],
+  "tags": [
+   "lead",
+   "biz",
+   "change"
+  ],
+  "when": "You're changing how people work.",
+  "idea": "Shortcuts are loans. Sooner or later you pay them back.",
+  "how": "Explain the why before the what, start small, and keep a list of the shortcuts and put-off decisions you owe. Pay a little down every month, and say no to the opportunity that would bury you.",
+  "related": [
+   "who-before-what",
+   "keep-it-to-two-pizzas",
+   "hire-slow"
+  ]
+ },
+ {
+  "slug": "run-the-rhyme-check",
+  "name": "Run the rhyme check",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "learn"
+  ],
+  "when": "Something new shows up and everyone has an opinion.",
+  "idea": "New technology tends to follow old patterns.",
+  "how": "When something new shows up, ask what the last revolution looked like at this same stage. What did people get wrong, and who won?",
+  "related": [
+   "judge-the-new-tool-at-its-best",
+   "find-the-reason",
+   "steer-it"
+  ]
+ },
+ {
+  "slug": "take-the-kodak-test",
+  "name": "Take the Kodak test",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "biz"
+  ],
+  "when": "Your business depends on one thing.",
+  "idea": "If you won't compete with your own product, someone else will.",
+  "how": "What is your film? Name the thing you'd protect even if it cost you the future, and ask who will eat that lunch if you don't.",
+  "related": [
+   "ask-the-hummingbird-question",
+   "lead-the-change-and-keep-a-debt-ledger",
+   "take-the-new-ceo-test"
+  ]
+ },
+ {
+  "slug": "judge-the-new-tool-at-its-best",
+  "name": "Judge the new tool at its best",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "learn"
+  ],
+  "when": "You tried something new and it wasn't very good.",
+  "idea": "New tools start out weak. Their best use usually comes later.",
+  "how": "It will do the old job first. Look past that to the jobs nobody planned for.",
+  "related": [
+   "run-the-rhyme-check",
+   "give-it-your-rules-and-verify-everything",
+   "find-the-reason"
+  ]
+ },
+ {
+  "slug": "ask-the-hummingbird-question",
+  "name": "Ask the hummingbird question",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "biz"
+  ],
+  "when": "A change is coming to someone else's industry.",
+  "idea": "Changes spill over into places nobody planned.",
+  "how": "What will this change do to the jobs and businesses next to yours?",
+  "related": [
+   "take-the-kodak-test",
+   "hire-your-20-consultant",
+   "lead-the-change-and-keep-a-debt-ledger"
+  ],
+  "credit": "Steven Johnson"
+ },
+ {
+  "slug": "find-the-reason",
+  "name": "Find the reason",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "learn"
+  ],
+  "when": "The easy fix hasn't been done and you can't see why.",
+  "idea": "There's often a reason. Find it before you spend the money.",
+  "how": "When the easy solution isn't in place, dig until you know why before you build.",
+  "breaks": "\"why\" becomes a reason never to build.",
+  "related": [
+   "run-the-rhyme-check",
+   "judge-the-new-tool-at-its-best",
+   "steer-it"
+  ]
+ },
+ {
+  "slug": "steer-it",
+  "name": "Steer it",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "learn"
+  ],
+  "when": "AI makes you nervous.",
+  "idea": "You can't stop a wave of change, but you can choose how you use it.",
+  "how": "Pick one way to put AI to good use in your work or your community this month.",
+  "related": [
+   "give-it-your-rules-and-verify-everything",
+   "run-the-rhyme-check",
+   "judge-the-new-tool-at-its-best"
+  ]
+ },
+ {
+  "slug": "give-it-your-rules-and-verify-everything",
+  "name": "Give it your rules, and verify everything",
+  "ch": [
+   17
+  ],
+  "tags": [
+   "change",
+   "learn"
+  ],
+  "when": "You're using AI for real work.",
+  "idea": "AI can be wrong and sound sure. The understanding has to stay with you.",
+  "how": "Feed it your own material, check what comes back, and never delegate the understanding.",
+  "related": [
+   "find-the-reason",
+   "steer-it",
+   "test-it-like-a-scientist"
+  ]
+ },
+ {
+  "slug": "the-after-he-makes-it-huddle",
+  "name": "The \"after he makes it\" huddle",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead"
+  ],
+  "when": "Your team is about to face a big moment.",
+  "idea": "Planning past the win tells people you expect it.",
+  "how": "Before a big moment, talk about what happens after the win. Plan around success as if it's already happened.",
+  "related": [
+   "keep-a-list-of-what-you-cant-count",
+   "call-your-team-a-team",
+   "the-window-and-the-mirror"
+  ]
+ },
+ {
+  "slug": "a-reputation-to-live-up-to",
+  "name": "A reputation to live up to",
+  "ch": [
+   18,
+   20
+  ],
+  "tags": [
+   "lead",
+   "family",
+   "people"
+  ],
+  "when": "You want more of something good from someone.",
+  "idea": "People grow toward what you tell them you see.",
+  "how": "Name the specific strength you want more of, out loud, and make sure it's true.",
+  "related": [
+   "call-your-team-a-team",
+   "disagree-then-commit",
+   "thank-the-messenger"
+  ]
+ },
+ {
+  "slug": "know-their-domain-before-you-direct-it",
+  "name": "Know their domain before you direct it",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "learn"
+  ],
+  "when": "You lead people who know more than you.",
+  "idea": "You don't need to be the expert, but you need to follow the conversation.",
+  "how": "Learn enough of each person's work to follow the conversation and respect the expert.",
+  "related": [
+   "say-i-dont-know",
+   "keep-a-list-of-what-you-cant-count",
+   "give-the-credit-away"
+  ]
+ },
+ {
+  "slug": "the-face-check",
+  "name": "The face check",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "calm"
+  ],
+  "when": "Something just went wrong in front of your team.",
+  "idea": "People read your face before they hear your words.",
+  "how": "When things go wrong, everyone looks at your face first. Decide what signal to send.",
+  "related": [
+   "keep-a-list-of-what-you-cant-count",
+   "who-before-what",
+   "keep-it-to-two-pizzas"
+  ]
+ },
+ {
+  "slug": "eat-last",
+  "name": "Eat last",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "give"
+  ],
+  "when": "There's something to share, or something to cut.",
+  "idea": "People follow leaders who take care of them first.",
+  "how": "Let the team go first. When there's a cut to make, start with your own. When there's credit to hand out, take yours last.",
+  "related": [
+   "know-their-domain-before-you-direct-it",
+   "the-face-check",
+   "the-burn-the-ships-test"
+  ]
+ },
+ {
+  "slug": "the-burn-the-ships-test",
+  "name": "The burn-the-ships test",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "risk"
+  ],
+  "when": "You're thinking about going all in.",
+  "idea": "Full commitment is powerful, and it only makes sense when you can survive being wrong.",
+  "how": "Is the mission right? Is the bet survivable? Two yeses, strike the match.",
+  "related": [
+   "eat-last",
+   "once-a-mistake-twice-a-talk-three-times-a-pattern",
+   "redirect-the-hamster"
+  ]
+ },
+ {
+  "slug": "disagree-then-commit",
+  "name": "Disagree, then commit",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "people"
+  ],
+  "when": "The group is split on a decision.",
+  "idea": "A team can argue and still move together.",
+  "how": "Argue hard before the decision. Back it with everything after, especially when it wasn't yours.",
+  "breaks": "the call crosses an ethical line.",
+  "related": [
+   "the-hallway-check",
+   "a-reputation-to-live-up-to",
+   "thank-the-messenger"
+  ]
+ },
+ {
+  "slug": "thank-the-messenger",
+  "name": "Thank the messenger",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "people"
+  ],
+  "when": "Someone brings you bad news.",
+  "idea": "Punish bad news once and you'll stop hearing it.",
+  "how": "Out loud, in front of others, especially when the news is bad.",
+  "related": [
+   "disagree-then-commit",
+   "the-hallway-check",
+   "a-reputation-to-live-up-to"
+  ]
+ },
+ {
+  "slug": "the-hallway-check",
+  "name": "The hallway check",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "people"
+  ],
+  "when": "Meetings are quiet and the talk starts after.",
+  "idea": "People say the truth where it feels safe.",
+  "how": "If there's more truth in the hallway than in the meeting, fix the meeting.",
+  "related": [
+   "disagree-then-commit",
+   "thank-the-messenger",
+   "swap-the-pronouns"
+  ]
+ },
+ {
+  "slug": "hire-slow",
+  "name": "Hire slow",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "biz"
+  ],
+  "when": "You need someone right now.",
+  "idea": "Who is on the team decides more than what you do later.",
+  "how": "Put your energy where 60 percent of the result is decided, into who's on the team and what it's for.",
+  "related": [
+   "who-before-what",
+   "keep-it-to-two-pizzas",
+   "blame-the-system-first"
+  ],
+  "credit": "Richard Hackman"
+ },
+ {
+  "slug": "once-a-mistake-twice-a-talk-three-times-a-pattern",
+  "name": "Once a mistake, twice a talk, three times a pattern",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead"
+  ],
+  "when": "Someone on your team slipped up.",
+  "idea": "A fair rule keeps you from overreacting, or from waiting too long.",
+  "how": "Let one mistake go. Talk about the second. Treat the third as a pattern, and check the system before you act on it.",
+  "related": [
+   "call-your-team-a-team",
+   "the-window-and-the-mirror",
+   "give-the-credit-away"
+  ]
+ },
+ {
+  "slug": "ask-and-then-what",
+  "name": "Ask \"and then what?\"",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "review",
+   "biz"
+  ],
+  "when": "You're about to add a rule.",
+  "idea": "People respond to rules, and not always the way you meant.",
+  "how": "Before you add a rule, picture how people will actually respond. Then see if there's one you can take away.",
+  "related": [
+   "blame-the-system-first",
+   "face-one-brutal-fact",
+   "find-your-brown-m-m"
+  ]
+ },
+ {
+  "slug": "redirect-the-hamster",
+  "name": "Redirect the hamster",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "focus"
+  ],
+  "when": "You have ten ideas before lunch.",
+  "idea": "Too many ideas can wear out the people who have to carry them.",
+  "how": "Pick one idea, bring a plan, run a small test.",
+  "related": [
+   "keep-a-list-of-what-you-cant-count",
+   "lead-the-change-and-keep-a-debt-ledger",
+   "the-after-he-makes-it-huddle"
+  ]
+ },
+ {
+  "slug": "make-a-rasci-card-then-walk-around",
+  "name": "Make a RASCI card, then walk around",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "biz"
+  ],
+  "when": "Nobody knows who decides.",
+  "idea": "Clear roles at the start prevent arguments later.",
+  "how": "Write down who does the work, who decides, who supports, who gets asked and who gets told. Then walk the floor, ask, listen and leave.",
+  "related": [
+   "run-the-incentive-check",
+   "who-before-what",
+   "keep-it-to-two-pizzas"
+  ]
+ },
+ {
+  "slug": "say-i-dont-know",
+  "name": "Say \"I don't know\"",
+  "ch": [
+   18
+  ],
+  "tags": [
+   "lead",
+   "learn",
+   "char"
+  ],
+  "when": "You don't have the answer.",
+  "idea": "When the leader admits it, everyone else can.",
+  "how": "Go first, and ask for advice.",
+  "related": [
+   "know-their-domain-before-you-direct-it",
+   "the-window-and-the-mirror",
+   "give-the-credit-away"
+  ]
+ },
+ {
+  "slug": "start-the-clock",
+  "name": "Start the clock",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "habit"
+  ],
+  "when": "You think you have too little to invest.",
+  "idea": "The biggest lever in investing is time.",
+  "how": "The biggest lever in investing is time. Start now, even small. The last ten years of compounding do most of the work, and you only get them if you start early and stay in.",
+  "related": [
+   "pay-yourself-first",
+   "draw-your-line",
+   "kill-the-expensive-debt-first"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "pay-yourself-first",
+  "name": "Pay yourself first",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "habit"
+  ],
+  "when": "Nothing is left at the end of the month.",
+  "idea": "Money you never see is money you don't spend.",
+  "how": "Set up an automatic transfer to savings or investments on payday, before you can spend it.",
+  "breaks": "it leaves you living on a credit card.",
+  "related": [
+   "start-the-clock",
+   "defer-the-tax",
+   "build-a-passive-core"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "draw-your-line",
+  "name": "Draw your line",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "goal"
+  ],
+  "when": "You earn more and still feel short.",
+  "idea": "Without a line, wants turn into needs.",
+  "how": "Decide where necessity ends and the extras begin. Write down what enough looks like, so the target stops moving.",
+  "related": [
+   "check-the-fee",
+   "know-your-style",
+   "let-the-house-work-for-you"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "kill-the-expensive-debt-first",
+  "name": "Kill the expensive debt first",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "You carry a card balance.",
+  "idea": "Paying off high-rate debt saves you more than most investments will earn.",
+  "how": "Pay off high-rate debt before you invest. Pay more than the minimum, then keep it paid off.",
+  "related": [
+   "cover-the-people-who-count-on-you",
+   "hire-help-when-the-numbers-get-big",
+   "the-dose-check"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "defer-the-tax",
+  "name": "Defer the tax",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "You're saving for retirement.",
+  "idea": "Tax you haven't paid yet can keep compounding for you.",
+  "how": "Use the retirement accounts the law allows, and let the tax you haven't paid yet keep compounding for you. Ask a tax professional which ones fit you.",
+  "related": [
+   "start-the-clock",
+   "pay-yourself-first",
+   "the-dose-check"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "build-a-passive-core",
+  "name": "Build a passive core",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "You don't know where to start.",
+  "idea": "Owning a little of everything at low cost does the heavy lifting.",
+  "how": "Put most of your long-term money in low-cost, diversified index funds. Tinker at the edges with money you can afford to learn on.",
+  "related": [
+   "draw-your-line",
+   "kill-the-expensive-debt-first",
+   "defer-the-tax"
+  ],
+  "img": {
+   "file": "core-and-edges",
+   "alt": "A large core of index funds does the heavy lifting. Stocks you pick yourself stay at the edges."
+  },
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "check-the-fee",
+  "name": "Check the fee",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "Someone offers you an investment.",
+  "idea": "A small yearly fee adds up to a large cost over a lifetime.",
+  "how": "Before you buy anything, find out what it costs every year. A 1 percent difference can cost you six figures over a lifetime.",
+  "related": [
+   "build-a-passive-core",
+   "know-your-style",
+   "set-your-mix"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "know-your-style",
+  "name": "Know your style",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "You keep switching strategies.",
+  "idea": "A plan you can stick with beats one you abandon.",
+  "how": "Decide whether you're more value or more growth, and pick the one you can stick with through a bad stretch.",
+  "related": [
+   "check-the-fee",
+   "let-the-house-work-for-you",
+   "cover-the-people-who-count-on-you"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "set-your-mix",
+  "name": "Set your mix",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "review"
+  ],
+  "when": "You've never decided how your money is split.",
+  "idea": "Your mix should match when you need the money and how much swing you can take.",
+  "how": "Choose your split between stocks, bonds, real estate and alternatives on purpose, based on when you need the money and how much swing you can stomach. Check it once a year, not every time the news gets loud.",
+  "related": [
+   "the-dose-check",
+   "check-the-gauges-every-week",
+   "hire-help-when-the-numbers-get-big"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "let-the-house-work-for-you",
+  "name": "Let the house work for you",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "family"
+  ],
+  "when": "You're thinking of buying a home.",
+  "idea": "A mortgage you can carry works like forced savings.",
+  "how": "If you buy a home, buy one you can comfortably carry, and let the mortgage be your forced savings.",
+  "breaks": "the payment squeezes everything else.",
+  "related": [
+   "cover-the-people-who-count-on-you",
+   "the-dose-check",
+   "ask-whats-priced-in"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "cover-the-people-who-count-on-you",
+  "name": "Cover the people who count on you",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "family"
+  ],
+  "when": "Someone depends on your paycheck.",
+  "idea": "Insurance is for the people who would be stuck without you.",
+  "how": "If anyone depends on your paycheck, buy term life insurance. In the early years, keep insurance and investing separate, and read the fees before you buy anything that bolts the two together.",
+  "related": [
+   "let-the-house-work-for-you",
+   "the-dose-check",
+   "invest-in-your-crew"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "hire-help-when-the-numbers-get-big",
+  "name": "Hire help when the numbers get big",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money"
+  ],
+  "when": "Your money has become more than you can manage.",
+  "idea": "Good advice should be worth more than it costs.",
+  "how": "Early on, index funds, a tax-deferred account and a budget will carry you. Once you have real money to manage, or tax, estate and family questions, find a fiduciary. The test is simple. The advice should be worth more than it costs.",
+  "related": [
+   "start-the-clock",
+   "the-dose-check",
+   "run-the-merit-badge-test"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "ask-whats-priced-in",
+  "name": "Ask what's priced in",
+  "ch": [
+   19
+  ],
+  "tags": [
+   "money",
+   "learn"
+  ],
+  "when": "You heard good news about a company.",
+  "idea": "A price already includes what most people expect.",
+  "how": "Before you buy, ask what the price already assumes. Good news you expected isn't news.",
+  "related": [
+   "run-the-merit-badge-test",
+   "pay-yourself-first",
+   "keep-growing"
+  ],
+  "note": "This is not financial advice."
+ },
+ {
+  "slug": "play-the-hand-youre-dealt",
+  "name": "Play the hand you're dealt",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "reframe"
+  ],
+  "when": "You're blaming yourself for how your kid is doing.",
+  "idea": "You don't pick the cards. You only play them.",
+  "how": "Stop taking all the credit and all the blame. Play your hand well, and give other parents the same grace.",
+  "related": [
+   "take-the-eisenhower-test-at-home",
+   "change-yourself-first",
+   "run-the-90-10-check"
+  ]
+ },
+ {
+  "slug": "let-them-fall",
+  "name": "Let them fall",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "risk"
+  ],
+  "when": "You want to step in and fix it.",
+  "idea": "Small falls now are cheap lessons.",
+  "how": "Let them go out without the coat. Let them get the C, miss the bus, lose the game. Small falls now are cheap lessons. Let the small fires burn while the stakes are small.",
+  "breaks": "the fall can't be undone, like safety or health.",
+  "related": [
+   "ask-what-you-failed-at-this-week",
+   "play-the-hand-youre-dealt",
+   "protect-the-play"
+  ],
+  "img": {
+   "file": "parenting",
+   "alt": "Let the small fires burn. With too little structure they never grow up. With too much protection they never learn to stand. The right dose is high expectations, real limits and room to fall."
+  }
+ },
+ {
+  "slug": "expect-more",
+  "name": "Expect more",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "people"
+  ],
+  "when": "You've started to expect less.",
+  "idea": "People tend to rise, or sink, to what you expect.",
+  "how": "Treat your kids as who they're capable of becoming, not just who they are today. Then step back and let them get there.",
+  "breaks": "it turns into pressure to be someone they're not.",
+  "related": [
+   "wait-for-the-window",
+   "run-the-90-10-check",
+   "ask-now"
+  ]
+ },
+ {
+  "slug": "take-the-eisenhower-test-at-home",
+  "name": "Take the Eisenhower test at home",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "lead"
+  ],
+  "when": "You're giving a lot of orders.",
+  "idea": "Leading means they want to do it.",
+  "how": "Are they doing it because they want to, or only because you said so? If it's only because you said so, you're commanding, not leading.",
+  "related": [
+   "a-reputation-to-live-up-to",
+   "play-the-hand-youre-dealt",
+   "let-them-fall"
+  ]
+ },
+ {
+  "slug": "wait-for-the-window",
+  "name": "Wait for the window",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "people"
+  ],
+  "when": "You have good advice and they don't want it.",
+  "idea": "Advice only works when someone is ready for it.",
+  "how": "Advice offered before someone is ready bounces off. Back their interests, stay close, and be there when they come looking.",
+  "related": [
+   "expect-more",
+   "run-the-90-10-check",
+   "ask-now"
+  ]
+ },
+ {
+  "slug": "change-yourself-first",
+  "name": "Change yourself first",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "char"
+  ],
+  "when": "You want your partner to change.",
+  "idea": "The one person you can change is you.",
+  "how": "If you're trying to change your partner, look in the mirror. Accept them as they are, and see what changes in you.",
+  "related": [
+   "take-the-eisenhower-test-at-home",
+   "protect-the-play",
+   "play-the-hand-youre-dealt"
+  ]
+ },
+ {
+  "slug": "run-the-90-10-check",
+  "name": "Run the 90/10 check",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "people"
+  ],
+  "when": "You keep having the same fight.",
+  "idea": "The small part you disagree on can crowd out the large part you share.",
+  "how": "List what you agree on and what you don't. If it's 90 to 10, stop letting the 10 run the show. Then put your attention on the 90.",
+  "related": [
+   "expect-more",
+   "wait-for-the-window",
+   "ask-now"
+  ],
+  "img": {
+   "file": "the-90-10-rule",
+   "alt": "A wide block for the 90% you agree on, which holds things up, and a thin one for the 10%, where you agree to disagree."
+  }
+ },
+ {
+  "slug": "call-your-team-a-team",
+  "name": "Call your team a team",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "lead",
+   "family"
+  ],
+  "when": "You call the people at work your family.",
+  "idea": "A team and a family make different promises.",
+  "how": "Love your team. Build your community. Save the word family for family.",
+  "related": [
+   "a-reputation-to-live-up-to",
+   "the-face-check",
+   "eat-last"
+  ]
+ },
+ {
+  "slug": "protect-the-play",
+  "name": "Protect the play",
+  "ch": [
+   20
+  ],
+  "tags": [
+   "family",
+   "calm"
+  ],
+  "when": "Work and screens are eating your evenings.",
+  "idea": "You won't know which time is the last time.",
+  "how": "Put the phone away at dinner. Go to the game. Name one good thing from the day.",
+  "related": [
+   "change-yourself-first",
+   "let-them-fall",
+   "take-the-eisenhower-test-at-home"
+  ]
+ },
+ {
+  "slug": "police-the-campground",
+  "name": "Police the campground",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "char",
+   "habit"
+  ],
+  "when": "You see a small mess that isn't yours.",
+  "idea": "If everyone leaves a place a little better, it stays good for everyone.",
+  "how": "Wherever you are, leave it a little better than you found it. One piece of trash, one tidy table, one teammate helped. Don't walk past and become the second parent.",
+  "related": [
+   "the-karma-ledger",
+   "make-one-deposit-a-day",
+   "take-the-scorekeeping-test"
+  ],
+  "img": {
+   "file": "expanding-campground",
+   "alt": "Circles growing outward from you to family, work, community and the planet."
+  }
+ },
+ {
+  "slug": "take-the-scorekeeping-test",
+  "name": "Take the scorekeeping test",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "char"
+  ],
+  "when": "You're about to do something for someone.",
+  "idea": "A gift with a score attached is a trade.",
+  "how": "Before you give, ask yourself if you're keeping score. If you are, it's a trade. That's fine, just call it what it is. Giving back is when you stop counting.",
+  "related": [
+   "the-karma-ledger",
+   "police-the-campground",
+   "make-one-deposit-a-day"
+  ]
+ },
+ {
+  "slug": "couple-it",
+  "name": "Couple it",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "biz"
+  ],
+  "when": "You want to give more and have little time.",
+  "idea": "Giving that also helps you is giving you'll keep doing.",
+  "how": "Look for giving that helps you too, like a cleanup, a free class or a community race. Make sure the gift is real, then let it open doors.",
+  "breaks": "the gift is only a pitch.",
+  "related": [
+   "back-a-builder",
+   "pay-it-forward",
+   "shorten-the-distance"
+  ]
+ },
+ {
+  "slug": "mask-first",
+  "name": "Mask first",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "health",
+   "money"
+  ],
+  "when": "You're giving until it hurts.",
+  "idea": "You can't help anyone once you've run out.",
+  "how": "Set a giving budget of money, time and skill from your surplus, not from your rent or your health. If resentment shows up, you've gone past the right dose.",
+  "related": [
+   "pay-it-forward",
+   "back-a-builder",
+   "give-while-you-live"
+  ]
+ },
+ {
+  "slug": "give-your-skill",
+  "name": "Give your skill",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "pro"
+  ],
+  "when": "You want to help and don't have much money.",
+  "idea": "A skill is often worth more than a check.",
+  "how": "Make a list of what you're good at, then find one cause that needs exactly that. A skill is often worth more than a check.",
+  "related": [
+   "show-up",
+   "shorten-the-distance",
+   "the-karma-ledger"
+  ]
+ },
+ {
+  "slug": "ask-now",
+  "name": "Ask now",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "family",
+   "give",
+   "people"
+  ],
+  "when": "Someone you love won't be here forever.",
+  "idea": "Some questions can only be asked while there's time.",
+  "how": "Pick one person you love who won't be here forever. This week, call them and ask the question you'd regret never asking. Then say \"tell me more.\"",
+  "related": [
+   "invest-in-your-crew",
+   "expect-more",
+   "wait-for-the-window"
+  ]
+ },
+ {
+  "slug": "give-while-you-live",
+  "name": "Give while you live",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "give",
+   "family"
+  ],
+  "when": "You're saving the good stuff for later.",
+  "idea": "A thank-you is worth more while they can hear it.",
+  "how": "Don't save the good stuff for later. The thank-you, the time, the help. Use some of today's 86,400 seconds on it.",
+  "related": [
+   "pay-it-forward",
+   "back-a-builder",
+   "mask-first"
+  ]
+ },
+ {
+  "slug": "trojan-horse-marketing",
+  "name": "Trojan horse marketing",
+  "ch": [
+   21
+  ],
+  "tags": [
+   "sell",
+   "biz",
+   "give"
+  ],
+  "when": "You want people to notice your work.",
+  "idea": "People come for something free and real, and stay because it helped.",
+  "how": "Lead with something free and real, like a class, a guide or a demo. Never lead with the price.",
+  "related": [
+   "reverse-the-risk",
+   "own-your-list",
+   "greeaatt"
+  ]
+ }
+]

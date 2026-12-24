@@ -1,0 +1,26 @@
+---
+layout: layouts/page.njk
+title: GREEAATT
+lead: Eight steps for selling without the push. It works for a product, an idea or yourself.
+permalink: /greeaatt/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p class="idea">Questions develop needs. Features meet them.</p>
+<ol class="steps">
+{% for s in greeaatt.steps %}
+  <li>
+    <h2>{{ s[0] }}</h2>
+    <div><p>{{ s[1] }}</p>
+    <p><b>Selling yourself.</b> {{ s[2] }}</p>
+    {% if s[3] %}{% set t = tools | toolBy(s[3]) %}<p class="from">Tool: <a href="/tools/{{ t.slug }}/">{{ t.name }}</a></p>{% endif %}</div>
+  </li>
+{% endfor %}
+</ol>
+<h2>Questions that build trust</h2>
+<ul class="questions">{% for q in greeaatt.questions %}<li><b>{{ q[0] }}</b> <span>{{ q[1] }}</span></li>{% endfor %}</ul>
+<p>Only ask if you want the answer. Then listen.</p>
+<h2>When you hear an objection</h2>
+<p>An objection may be someone telling you what they need before they can say yes. Ask "Can you tell me a little more about that?" It may also be a no. Respect that one.</p>
+<p><a href="/tools/prepare-for-objections/">Prepare for objections</a> before you hear them.</p>
+<p class="credit">GREEAATT grew out of the G.R.E.A.T. selling system in <cite>The Retail Sales Bible</cite> by Rick Segel and Matthew Hudson. Their five steps are Greeting, Researching, Experimenting, Add-ons and Tether.</p>
+<p class="from">In the book: Chapter 15, <cite>{{ book.titles[15] }}</cite>.</p>

@@ -3,5 +3,9 @@ layout: layouts/page.njk
 title: Three-O
 lead: Three questions a day. One for Outwork, one for Outlearn, one for Outlast.
 permalink: /three-o/
-sample: true
 ---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<div id="three-o" class="game" hidden></div>
+<noscript><p>Three-O needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
+<script type="application/json" id="three-o-data">{{ threeo | threeoData(tools) | json | safe }}</script>
+<script src="/assets/js/three-o.js?v={{ site.assetVersion.threeo }}" defer></script>

@@ -25,3 +25,14 @@
   openTarget();
   window.addEventListener("hashchange", openTarget);
 })();
+
+// Today's tool on the home page. The date picks it, so everyone sees the same one.
+(function () {
+  var card = document.querySelector("[data-todays-tool]"), data = document.getElementById("daily-tools");
+  if (!card || !data) return;
+  var list = JSON.parse(data.textContent), now = new Date();
+  var t = list[Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % list.length];
+  card.href = "/tools/" + t[0] + "/";
+  card.querySelector("strong").textContent = t[1];
+  card.querySelector("strong + span").textContent = t[2];
+})();

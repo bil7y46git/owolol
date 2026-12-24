@@ -25,7 +25,7 @@ description: What do you want to get better at today? Free tools for a successfu
     <li><a href="/problems/"><strong>Solve a problem</strong><span>Three tools, one thing to do today</span></a></li>
     <li><a href="/three-o/"><strong>Train your brain</strong><span>Play today's Three-O</span></a></li>
     <li><a href="/toolbox/"><strong>Build your toolbox</strong><span>Learn. Try. Practice.</span></a></li>
-    <li><a href="/explore/"><strong>Explore and learn</strong><span>Ideas, chapters and teachers</span></a></li>
+    <li><a href="/explore/"><strong>Explore and learn</strong><span>Chapters and ideas</span></a></li>
   </ul>
 </section>
 
@@ -48,10 +48,11 @@ description: What do you want to get better at today? Free tools for a successfu
 <section class="wrap practice" aria-labelledby="practice-title">
   <h2 id="practice-title">Put it to use</h2>
   <div class="practice-grid">
-    <a class="today" href="/explore/"><span>Today's tool</span><strong>Sample tool name</strong><span class="sample-tag">SAMPLE</span></a>
+    {% set first = tools | toolBy("stack-your-1s") %}<a class="today" data-todays-tool href="/tools/{{ first.slug }}/"><span>Today's tool</span><strong>{{ first.name }}</strong><span>{{ first.when }}</span></a>
     <a href="/weekly/"><span>Every week</span><strong>Read one, use one, teach one</strong><span>Three picks. No streaks.</span></a>
     <a href="/check-in/"><span>Every quarter</span><strong>Life check-in</strong><span>Ten questions. No total, just where to look next.</span></a>
   </div>
+  <p class="more">Did one of these for real? Write it down and <a href="/badges/">earn a merit badge</a>.</p>
 </section>
 
 <section class="wrap book" aria-labelledby="book-title">
@@ -75,3 +76,5 @@ description: What do you want to get better at today? Free tools for a successfu
     <a class="btn" href="/read/">Read free</a>
   </div></div>
 </section>
+
+<script type="application/json" id="daily-tools">{{ tools | dailyTools | json | safe }}</script>

@@ -1,0 +1,25 @@
+---js
+{
+  layout: "layouts/page.njk",
+  pagination: { data: "tools", size: 1, alias: "tool" },
+  permalink: "/tools/{{ tool.slug }}/",
+  eleventyComputed: { title: (d) => d.tool?.name, description: (d) => d.tool?.idea }
+}
+---
+<div class="tool">
+  <p class="idea">{{ tool.idea | math | safe }}</p>
+  {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
+  <h2>Use it when</h2>
+  <p>{{ tool.when | math | safe }}</p>
+  <h2>How to use it</h2>
+  <p>{{ tool.how | math | safe }}</p>
+  {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See all eight steps</a></p>{% endif %}
+  {% if tool.img %}<img class="drawing" src="/assets/img/book/{{ tool.img.file }}.webp" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
+  {% if tool.breaks %}<h2>Breaks down when</h2>
+  <p>{{ tool.breaks | capFirst | math | safe }}</p>{% endif %}
+  {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
+  <h2>Related tools</h2>
+  <ul class="links">{% for r in tool.related %}{% set t = tools | toolBy(r) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+  <p class="from">In the book: {% for n in tool.ch %}Chapter {{ n }}, <cite>{{ book.titles[n] }}</cite>{% if not loop.last %}; {% endif %}{% endfor %}. <a href="/toolbox/">All tools</a></p>
+  <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+</div>

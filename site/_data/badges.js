@@ -1,0 +1,26 @@
+// Merit badges (David, Dec 24, 2026): do a real task, write what you did, get the patch to print.
+// Self-reported. Notes stay in the reader's browser. Badges never lock or unlock anything on the site.
+export default {
+  // Titles David picked on Dec 24, 2026. "at" is the number of badges.
+  titles: [{ at: 3, name: "Crew" }, { at: 9, name: "Skipper" }],
+  list: [
+    { id: "grinder", name: "The Grinder", task: "Hold a pace you can sustain for 20 days. Set a floor for your worst day and a ceiling for your best day, and stay between them. The days don't have to be in a row.",
+      ask: ["What were your floor and ceiling?", "What got done in the 20 days?"], tools: ["set-your-20-mile-march"], alt: "a paddler climbing a wave" },
+    { id: "question-asker", name: "Question Asker", task: "Have five real conversations where you ask more than you tell.",
+      ask: ["Conversation 1: what did you learn?", "Conversation 2: what did you learn?", "Conversation 3: what did you learn?", "Conversation 4: what did you learn?", "Conversation 5: what did you learn?"], tools: ["go-in-curious", "say-tell-me-more"], alt: "Hokusai's fisherman leaning out over the water" },
+    { id: "smart-quitter", name: "Smart Quitter", task: "Look hard at something that isn't working. If it's a dead end, leave it.",
+      ask: ["What did you quit, and how did you know it was a dead end?", "Where does that time or effort go now?"], tools: ["dip-or-dead-end", "set-your-quit-point-before-you-start"], alt: "a wing foiler riding away over a wave" },
+    { id: "toolbuilder", name: "Toolbuilder", task: "Use each of the book's six pictures once on something real.",
+      ask: ["The right dose: what needed more, or less?", "The shape of a life: what does the trend line say?", "Stack the odds: which small edges did you add?", "Tip it back: what was out of balance?", "The flywheel: what feeds what?", "Dip or dead end: which one was it?"], tools: ["the-dose-check", "read-the-trend-line-not-the-day", "stack-your-1s", "run-a-balance-check", "draw-your-flywheel", "dip-or-dead-end"], alt: "the right dose curve, drawn as a wave" },
+    { id: "bookworm", name: "The Bookworm", task: "Read five books and use one idea from each.",
+      ask: ["Book 1: which idea did you use?", "Book 2: which idea did you use?", "Book 3: which idea did you use?", "Book 4: which idea did you use?", "Book 5: which idea did you use?"], tools: ["write-a-learning-plan", "teach-it"], alt: "the owolol owl" },
+    { id: "campground-keeper", name: "Campground Keeper", task: "Leave three places or people a little better than you found them.",
+      ask: ["The first one: what did you do?", "The second one: what did you do?", "The third one: what did you do?"], tools: ["police-the-campground"], alt: "Mount Fuji" },
+    { id: "unlearner", name: "The Unlearner", task: "Change your mind about something you believed for a long time.",
+      ask: ["What did you use to believe?", "What changed your mind, and what do you believe now?"], tools: ["run-an-unlearning-audit", "hunt-for-the-case-against"], alt: "a windsurfer upside down in a forward roll" },
+    { id: "odds-stacker", name: "Odds Stacker", task: "Think in probability on five decisions. Write your odds before you know how each one turns out.",
+      ask: ["Decision 1: your odds, and what happened?", "Decision 2: your odds, and what happened?", "Decision 3: your odds, and what happened?", "Decision 4: your odds, and what happened?", "Decision 5: your odds, and what happened?"], tools: ["stack-your-1s", "run-a-luck-or-skill-review"], alt: "rows of dots with a few filled in" },
+    { id: "pay-it-forward", name: "Pay It Forward", task: "Teach three ideas to three people.",
+      ask: ["The first idea: who learned it, and what did they do with it?", "The second idea: who learned it, and what did they do with it?", "The third idea: who learned it, and what did they do with it?"], tools: ["teach-it", "pay-it-forward"], alt: "the curl of a wave" },
+  ],
+};
