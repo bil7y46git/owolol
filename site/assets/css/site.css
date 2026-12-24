@@ -117,7 +117,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Home: free reading, over the back cover art */
 .free { position: relative; background: #DDD0B8; color: var(--navy); --btn-bg: #14284C; --btn-text: #F8ECD2; }
-.free > img { width: 100%; height: clamp(26rem, 41.35vw, 44rem); object-fit: cover; object-position: 70% 100%; }
+.free > img { width: 100%; height: clamp(26rem, 42.7vw, 46rem); object-fit: cover; object-position: 72% 40%; }
 .free > .wrap { position: absolute; inset: 0; display: flex; align-items: flex-start; padding-top: clamp(1.4rem, 3vw, 3rem); }
 .free-text { background: #FDFAF2; padding: 1.5rem 1.7rem 1.7rem; border-radius: 6px; max-width: 24rem; }
 .free li { padding: 0.45rem 0; border-bottom: 1px solid #D9CBAA; }
