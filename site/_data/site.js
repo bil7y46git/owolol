@@ -16,5 +16,5 @@ export default {
   // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),
-  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js") },
+  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js"), foiler: hashOf("img/foiler.webp") },
 };
