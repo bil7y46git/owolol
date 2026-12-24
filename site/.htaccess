@@ -11,7 +11,7 @@ Options -Indexes
 # SiteGround page cache and makes browsers check for a newer copy on every visit.
 # CSS and JS links carry a content hash (?v=...), so those can be cached.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|txt|xml)$">
+  <FilesMatch "\.(html|txt|xml|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
