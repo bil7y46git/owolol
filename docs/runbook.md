@@ -26,6 +26,12 @@ Every push to `main` runs `.github/workflows/build-deploy.yml`: build, checks, t
    - `SG_KNOWN_HOSTS` (optional at first): after the first deploy, copy the host key line printed in the deploy log and save it here.
 4. Re-run the latest workflow from the Actions tab. The deploy step should upload the site.
 
+### Before the repo goes private
+On GitHub's free plan a private repo ignores environment secrets, so the deploy would skip with a warning and staging would stop updating. GitHub Pro keeps them working. On the free plan:
+1. In Settings > Secrets and variables > Actions, under Repository secrets, add SG_HOST, SG_PORT, SG_USER, SG_STAGING_PATH, SG_SSH_KEY and SG_SSH_PASSPHRASE with the same values as in `staging`. GitHub never shows a saved secret, so the values come from SiteGround. If the old key wasn't kept, make a new one in SSH Keys Manager.
+2. Run the workflow. The build log should say "set" for each one.
+3. Make the repo private, then run the workflow again and look for "Staging serves this build."
+
 ### If a deploy fails
 - Read the failed step in the Actions tab. "Permission denied (publickey)" means the key or username is wrong. "Host key verification failed" means SG_KNOWN_HOSTS no longer matches; check with SiteGround before replacing it.
 

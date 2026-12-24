@@ -26,6 +26,20 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # Environment secrets stop working if this repo goes private on GitHub's free plan. Repository secrets keep working.
+      - name: Are the secrets ready for a private repo?
+        if: github.event_name != 'pull_request'
+        env:
+          SG_HOST: ${{ secrets.SG_HOST && 'yes' }}
+          SG_USER: ${{ secrets.SG_USER && 'yes' }}
+          SG_STAGING_PATH: ${{ secrets.SG_STAGING_PATH && 'yes' }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY && 'yes' }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE && 'yes' }}
+          SG_PORT: ${{ secrets.SG_PORT && 'yes' }}
+        run: |
+          for n in SG_HOST SG_USER SG_STAGING_PATH SG_SSH_KEY SG_SSH_PASSPHRASE SG_PORT; do
+            if [ "${!n}" = yes ]; then echo "Repository secret $n: set"; else echo "Repository secret $n: not set"; fi
+          done
       - run: npm ci
       - run: npm run build
       - run: npm run check
@@ -34,7 +48,7 @@ jobs:
           name: site
           path: _site
           include-hidden-files: true
-          retention-days: 7
+          retention-days: 1
 
   deploy:
     needs: build
