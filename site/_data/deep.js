@@ -21,6 +21,8 @@ const KINDS = [["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], 
 
 const shelf = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const tools = shelf.map((t) => t.slug);
+// The steps live in content/tools only. The book's own toolkit wording stays in the book.
+for (const t of shelf) if (t.how) throw new Error(`Tool pages: take "how" out of tools.json for ${t.slug}`);
 // "Use next" always leads to another chapter.
 for (const t of shelf) for (const r of t.related) {
   const to = shelf.find((x) => x.slug === r);

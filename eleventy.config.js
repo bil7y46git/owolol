@@ -31,10 +31,12 @@ export default function (eleventyConfig) {
   // Every fourth tool, for "Today's tool" on the home page. Health and money tools are left out because they need their note.
   eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
+  // Plain words people may search for that the tool's own page doesn't use.
+  const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "mirror-with-care": "emotion", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
-    ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, t.how, t.credit, ...t.tags].filter(Boolean).join(" "), "Tool"]),
+    ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),

@@ -2,4 +2,4 @@
 permalink: /search.json
 eleventyExcludeFromCollections: true
 ---
-{{ tools | searchIndex(problems, book, free, paths, ideas, chapters) | json | safe }}
+{{ tools | searchIndex(problems, book, free, paths, ideas, chapters, deep) | json | safe }}
