@@ -43,7 +43,8 @@
     var why = add(box, "div", "", "why");
     var p = add(why, "p", (i === x.right ? "<b>Yes.</b> " : "<b>Not quite.</b> ") + x.why);
     p.tabIndex = -1;
-    add(why, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a>");
+    add(why, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a><br>From " + x.ch);
+    if (x.note) add(why, "p", x.note, "note");
     var next = add(why, "button", at < 2 ? "Next question" : "Finish", "btn");
     next.type = "button";
     next.addEventListener("click", function () { at += 1; if (at < 3) ask(true); else done(); });

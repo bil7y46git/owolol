@@ -112,6 +112,7 @@ David decided all 18 ideas and asked for one build. He likes the site simple.
 - Skipped: Stack the Odds simulator, Read the Water, 20 mile march tracker, Logbook, growing campground, skill tree, teacher pages, word games, new symbols, founder note, "did you use this" button and the other games.
 - Merit badges replace Collect the Toolbox. You do a real task, write what you did and print the patch. They are self-reported and gate nothing. Titles are Crew at three badges and Skipper at all nine. Skipper and Crew are David's pick, the count of three is a proposal.
 - Badge notes stay in the browser, with save a copy, load a copy and delete. Three-O keeps nothing.
+- Three-O draws on every chapter (David asked for the chapters' content in the games, Dec 24): 84 questions, 28 days, each written from a tool and naming its chapter. The wording is a proposal until David has read it.
 - Tools live in `site/_data/tools.json`, taken from the chapter toolkits and reworded for the site. "Breaks down when" shows only where the book has one. David is OK with the "Use it when" lines (Dec 24).
 - Three tools are left out because stock picking and market timing are off limits here: Watch the pendulum, Read the chart and the story, and The 3-1 portfolio. David confirmed this on Dec 24.
 - GREEAATT is the book's short version, with credit to Rick Segel and Matthew Hudson. The full version waits for their permission.

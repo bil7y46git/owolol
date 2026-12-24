@@ -37,5 +37,10 @@ for (const file of walk(out).filter((f) => f.endsWith(".html"))) {
   if (!/<title>[^<]+<\/title>/.test(html)) fail(`${file} missing title`);
   if (process.env.SITE_ENV !== "production" && !html.includes('content="noindex')) fail(`${file} staging page is indexable`);
 }
+// 3. Three-O asks at least one question from every chapter.
+const game = JSON.parse(readFileSync(join(out, "three-o/index.html"), "utf8").match(/id="three-o-data">(.*?)<\/script>/s)[1]);
+const asked = new Set(game.days.flat().map((x) => Number(x.ch.match(/\d+/)[0])));
+for (let n = 1; n <= 21; n++) if (!asked.has(n)) fail(`Three-O has no question from Chapter ${n}`);
+
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");

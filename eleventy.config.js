@@ -41,12 +41,12 @@ export default function (eleventyConfig) {
     ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
   ]);
   // Three-O gets each tool's name and address, and its math words in italics.
-  eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools) => ({
+  eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools, titles) => ({
     nudges,
     days: days.map((day) => day.map((x) => {
       const tool = tools.find((t) => t.slug === x.tool);
       if (!tool) throw new Error(`Three-O: no tool called ${x.tool}`);
-      return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name] };
+      return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
     })),
   }));
   // JSON that is safe inside a script tag.
