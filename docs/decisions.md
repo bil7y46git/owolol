@@ -255,4 +255,5 @@ An outside review of staging came in, written before the D-020 build. David chos
 - He chose the home page only. Wording on the other pages stays as it is.
 
 ## D-044. The Learning list sends readers to the books (Dec 25, 2026, David: "I agree with the change on the learning lists. Make it happen in book and website.")
-- The page opens with the line from the Introduction: "This is not a cheat sheet for skipping the books. It's a guide for finding the right book in a sea of books." Each chapter's list opens with "Go to the source." to match the book. Chapter 13 has no list, so it doesn't get the line.
+- The page opens with the line from the Introduction: "This is not a cheat sheet for skipping the books. It's a guide for finding the right book in an ocean of books." Each chapter's list opens with "Go to the source." to match the book. Chapter 13 has no list, so it doesn't get the line.
+- David changed "a sea of books" to "ocean" in the live Introduction the same day, so the site says "an ocean of books" in both places. The free Introduction and How to Read This Book are refreshed from the live docs.
