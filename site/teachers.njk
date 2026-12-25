@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+title: Teachers
+lead: The people the book learns from, and where to find their ideas here.
+permalink: /teachers/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>Start with one name. Try a tool, then go read the book.</p>
+<p class="note">Nobody listed here has endorsed the book or this site.</p>
+{% macro people(list) %}<ul class="links">{% for x in list %}<li id="{{ x.slug }}"><b class="title">{{ x.name }}</b> <span class="law">{{ x.line }}</span>
+    <span class="uses">Try it: {% for t in x.tools %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
+    {% if x.laws.length %}<span class="uses">The ideas: {% for l in x.laws %}<a href="/laws/#{{ l.slug }}">{{ l.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+    {% if x.books.length %}<span class="uses">Read: {% for b in x.books %}<a href="{{ learning | onLearningList(b, []) }}"><cite>{{ b }}</cite></a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+<section class="part learning" id="first"><h2>The book leans on these most</h2>
+  {{ people(teachers | whoLead(true)) }}
+</section>
+<section class="part learning" id="more"><h2>More teachers</h2>
+  <p>Each one is behind three or more tools, ideas or books on the site.</p>
+  {{ people(teachers | whoLead(false)) }}
+</section>
+<p class="note">Health ideas here are not medical advice, so use them at your own risk. Money ideas are not financial advice.</p>

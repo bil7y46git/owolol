@@ -44,11 +44,13 @@
     <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
   </section>
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
+  {% if quotes[tool.slug] %}<figure class="quote"><blockquote><p>"{{ quotes[tool.slug][0] | safe }}"</p></blockquote><figcaption>{{ quotes[tool.slug][1] | safe }}</figcaption></figure>{% endif %}
   <section><h2>{% if d.law or d.read or d.also.length %}<img class="mark-pic" src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96">Go deeper{% else %}Where to next{% endif %}</h2>
     <dl class="further">
       {% if d.law %}<div><dt>The idea behind it</dt><dd><a href="/laws/#{{ d.law.slug }}">{{ d.law.name }}</a>. {{ d.law.line }}{% if d.law.from %} From {{ d.law.from | endStop }}{% endif %}</dd></div>{% endif %}
       {% if d.also.length %}<div><dt>See also</dt><dd>{% for x in d.also %}<a href="/laws/#{{ x.slug }}">{{ x.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
       {% if d.read %}<div><dt>Read</dt><dd><a href="{{ learning | onLearningList(d.read[0], tool.ch) }}"><cite>{{ d.read[0] }}</cite></a>, {{ d.read[1] }}</dd></div>{% endif %}
+      {% set who = teachers | teachersOf("tools", tool.slug) %}{% if who.length %}<div><dt>Learn from</dt><dd>{% for x in who %}<a href="/teachers/#{{ x.slug }}">{{ x.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
       {% set game = tool.slug | practiceIn(collide, judgment, threeo) %}{% if game %}<div><dt>Practice this</dt><dd><a href="{{ game[0] }}">{{ game[1] }}</a></dd></div>{% endif %}
       {% if earns.length %}<div><dt>Earn</dt><dd>{% for b in earns %}<a href="/stamps/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
       {% set trails = ideas | ideasWith(tool.slug) %}{% if trails.length %}<div><dt>Follow the idea</dt><dd>{% for x in trails %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}

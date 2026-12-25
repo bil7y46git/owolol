@@ -439,6 +439,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .dose b { display: block; font: 800 1.15rem/1.3 var(--head); margin-bottom: 0.3rem; }
 .turn label { display: block; font-weight: 600; margin: 0.9rem 0 0.3rem; }
 .turn .note { margin-top: 0.7rem; }
+.tool .quote { margin: 2rem 0; padding: 0.2rem 0 0.2rem 1.3rem; border-left: 4px solid var(--accent); }
+.quote blockquote { margin: 0; }
+.page .quote blockquote p { font: 800 1.2rem/1.45 var(--head); margin: 0; text-wrap: pretty; }
+.quote figcaption { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
 .further { margin: 0; }
 .further div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.2rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
 .further dt { font-weight: 600; } .further dd { margin: 0; line-height: 1.7; }

@@ -37,7 +37,7 @@ export default function (eleventyConfig) {
   // Plain words people may search for that the tool's own page doesn't use.
   const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "mirror-with-care": "emotion", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning, laws) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning, laws, teachers) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
@@ -45,12 +45,15 @@ export default function (eleventyConfig) {
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),
     ...ideas.map((x) => [`/ideas/#${x.id}`, x.name, x.line, x.stops.map((s) => s.tool.name).join(" "), "Idea"]),
     ...laws.map((x) => [`/laws/#${x.slug}`, x.name, x.line, x.from || "", "Law or theory"]),
+    ...teachers.map((x) => [`/teachers/#${x.slug}`, x.name, x.line, "", "Teacher"]),
+    ...[...new Map(learning.flatMap((c) => c.items.filter((x) => x[0] === "Book").map((x) => [x[1], x[2]])))].map(([title, by]) => [eleventyConfig.getFilter("onLearningList")(learning, title, []), title, by, "", "Book"]),
+    ["/teachers/", "Teachers", "The people the book learns from.", "author expert mentor", "Page"],
     ["/laws/", "Laws and theories", "The ideas behind the tools, chapter by chapter.", "law theory principle effect research science", "Page"],
     ["/ideas/", "Ideas that travel", "Follow one idea across the book.", "connections across chapters", "Page"],
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
-    ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.flatMap((x) => [x[1], x[2]])).join(" "), "Page"],
+    ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.filter((x) => x[0] !== "Book").flatMap((x) => [x[1], x[2]])).join(" ") + " book video read", "Page"],
     ["/campsite/", "From My Campsite", "Ideas David Wells worked out, or put a name on, along the way.", "author tent symbol david wells own ideas", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
@@ -111,10 +114,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("lawTools", (law, deep, tools) => usesLaw(deep, tools, law));
   eleventyConfig.addFilter("lawsIn", (laws, n) => laws.filter((x) => x.ch === n));
   // The tools and laws that point to a book, shown where their link lands on the Learning list.
-  eleventyConfig.addFilter("pointToBook", (title, n, learning, tools, deep, laws) => {
+  eleventyConfig.addFilter("pointToBook", (title, n, learning, tools, deep, laws, teachers) => {
     const lands = (ch) => eleventyConfig.getFilter("onLearningList")(learning, title, ch).startsWith(`/learning-list/#c${n}-`);
-    return { tools: tools.filter((t) => deep[t.slug].read?.[0] === title && lands(t.ch)), laws: laws.filter((x) => x.book === title && lands([x.ch])) };
+    return { tools: tools.filter((t) => deep[t.slug].read?.[0] === title && lands(t.ch)), laws: laws.filter((x) => x.book === title && lands([x.ch])), teachers: lands([]) ? teachers.filter((x) => x.books.includes(title)) : [] };
   });
+  // Teachers (D-046): the primary experts or everyone else, and who is behind one tool or law.
+  eleventyConfig.addFilter("whoLead", (teachers, primary) => teachers.filter((x) => x.primary === primary));
+  eleventyConfig.addFilter("teachersOf", (teachers, kind, slug) => teachers.filter((x) => x[kind].some((y) => y.slug === slug)));
   // One game to practice a tool in, if a game asks about it. The judgment games come before the quiz.
   eleventyConfig.addFilter("practiceIn", (slug, collide, judgment, threeo) =>
     collide.some((x) => x.tool.slug === slug) ? ["/collide/", "When Good Advice Collides"]

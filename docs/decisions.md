@@ -266,4 +266,11 @@ David: "list all the quotes and any other material you have copyright issues wit
 - **Practice this** is one game link on a tool that a game asks about. **See also** is a second law, where no tool has it as the main idea.
 - **Cut back** to two of four: Covey's leadership roles, Tony Alessandra's styles and Kindra Hall's stories. Kent Keith's line is gone.
 - **Terms and privacy:** the sentence about a lawyer is off both pages (his pick). Terms now cover company, product and program names, and say the Creative Commons license doesn't cover GREEAATT. The GREEAATT page is untouched, because it's on hold.
-- Still to come, after David sees the lists: teachers and quotes.
+- Teachers and quotes followed the same day (D-046).
+
+## D-046. Teachers and quotes (Dec 25, 2026, David: "This is a good plan. Make it happen.")
+- He approved the list "Teachers and quotes for the website" with no edits: 40 entries for teachers and 89 quotes.
+- **Teachers** is a page at /teachers/: a name, one line and links to tools, ideas and books. The writing is in `content/tools/teachers.js`. Links come from credits already on the site. The page says nobody listed has endorsed the book. Rick Segel and Matthew Hudson are left out while GREEAATT is on hold.
+- **Quotes** are in `content/tools/quotes.js`, one on a tool page above Go deeper. The credit carries the status, the way How to Read This Book explains: a plain name is confirmed, "Often credited to" is not. The build stops on more than 25 words or a name on the keep-off list.
+- **Search** finds teachers and each book. Teachers is linked from Chapters. The menu and home page stay as they are.
+- The five C's audit keeps all five words, because the name depends on them. Story pointers were dropped, because every tool already links to its chapter.

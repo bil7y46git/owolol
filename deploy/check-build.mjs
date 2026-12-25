@@ -81,15 +81,15 @@ for (const file of walk(out).filter((f) => f.endsWith("index.html"))) {
   if (html.includes('href=""')) fail(`${file} has an empty link`);
 }
 
-// 9. The knowledge framework (D-045): every link between a tool, a law and a book works, and runs both ways.
+// 9. The knowledge framework (D-045): every link between a tool, a law, a book and a teacher works, and runs both ways.
 const page = {};
 const load = (url) => (page[url] ??= statSync(join(out, url, "index.html"), { throwIfNoEntry: false }) ? readFileSync(join(out, url, "index.html"), "utf8") : "");
 const entry = (html, id) => html.split(/<li id="/).slice(1).find((x) => x.startsWith(`${id}"`))?.split("</li>")[0] ?? "";
-const shelves = ["/laws/", "/learning-list/"];
+const shelves = ["/laws/", "/learning-list/", "/teachers/"];
 let links = 0;
 for (const f of walk(join(out, "tools")).filter((x) => x.endsWith("index.html"))) {
   const from = f.slice(out.length, -"index.html".length);
-  for (const [, url, id] of readFileSync(f, "utf8").matchAll(/href="(\/(?:laws|learning-list)\/)#([^"]+)"/g)) {
+  for (const [, url, id] of readFileSync(f, "utf8").matchAll(/href="(\/(?:laws|learning-list|teachers)\/)#([^"]+)"/g)) {
     links++;
     if (!entry(load(url), id).includes(`href="${from}"`)) fail(`${from} links to ${url}#${id}, which doesn't link back`);
   }
@@ -103,9 +103,14 @@ for (const url of shelves) for (const [, block] of load(url).matchAll(/<li id="(
     else if (shelves.includes(to) && !entry(load(to), hash).includes(`href="${url}#${id}"`)) fail(`${url}#${id} links to ${to}#${hash}, which doesn't link back`);
   }
 }
-if (links < 800) fail(`the knowledge framework has only ${links} links`);
+if (links < 1400) fail(`the knowledge framework has only ${links} links`);
 // The laws page never leaves a law without a tool.
 for (const [, block] of load("/laws/").matchAll(/<li id="(.*?)<\/li>/gs)) if (!block.includes('href="/tools/')) fail(`the law ${block.split('"')[0]} has no tool`);
+
+// One quote per tool at most, each with its credit (D-046).
+const quoted = walk(join(out, "tools")).filter((x) => x.endsWith("index.html")).map((f) => [f, readFileSync(f, "utf8").split('<figure class="quote">').slice(1)]).filter(([, q]) => q.length);
+for (const [f, q] of quoted) if (q.length > 1 || !/<figcaption>[^<]/.test(q[0])) fail(`${f} needs exactly one quote with a credit`);
+if (!quoted.length) fail("no tool page shows its quote");
 
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");

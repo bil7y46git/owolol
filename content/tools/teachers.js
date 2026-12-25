@@ -1,0 +1,48 @@
+// The people the book learns from (D-046). David approved the names and lines on Dec 25, 2026.
+// A name and one line on what they teach. No photos, and nothing that sounds like an endorsement.
+// Rick Segel and Matthew Hudson are left out while GREEAATT is on hold.
+// first: the book's primary experts. more: anyone else behind three or more tools, ideas or books.
+export const first = {
+  "Robert Greenleaf": "Servant leadership. A leader's first job is to help other people grow.",
+  "Warren Buffett": "Money and investing. Be patient, and know what you own.",
+  "Stephen Covey": "Habits. Start with character, and work from the inside out.",
+  "W. Edwards Deming": "Quality in business. Fix the system before you blame the person.",
+  "Wallace Wattles": "The power of positive thought. A clear picture of what you want, followed by action.",
+  "Tim Ferriss": "Practical testing. Question the usual advice, and try it small.",
+  "Jim Collins": "Business and leadership. Why some companies last and others fade.",
+  "Carol Dweck": "Mindset. Ability can grow with effort, good methods and help.",
+};
+export const more = {
+  "Nassim Nicholas Taleb": "Luck, risk and the rare events nobody plans for.",
+  "Josh Kaufman": "The basics of business, without the degree.",
+  "Viktor Frankl": "Meaning, even in the hardest conditions.",
+  "Dale Carnegie": "Getting along with people, and worrying less.",
+  "Kerry Patterson and Joseph Grenny": "How to have the talk you've been avoiding.",
+  "Adam Grant": "How giving helps you, and when it wears you out.",
+  "Seth Godin": "Marketing worth talking about, and knowing when to quit.",
+  "The Dalai Lama and Howard Cutler": "Happiness as something you can practice.",
+  "Geoff Colvin": "Practice that's built to make you better.",
+  "Daniel Gilbert": "Why we're poor at predicting what will make us happy.",
+  "Roger Fisher and William Ury": "Negotiating over what people need, not what they demand.",
+  "John Bogle": "Low-cost investing, and what fees do over time.",
+  "Robert Waldinger and Marc Schulz": "Good relationships as the base of a good life.",
+  "Jocko Willink and Leif Babin": "Leaders who take responsibility for the result.",
+  "Brené Brown": "Courage, belonging and saying the hard thing.",
+  "Peter Drucker": "Management, and choosing the right work to do.",
+  "Maxwell Maltz": "How the picture you hold of yourself shapes what you do.",
+  "John Wooden and Steve Jamison": "Preparation, effort and teaching a team.",
+  "Morgan Housel": "How behavior, more than knowledge, decides what happens with money.",
+  "James Clear": "Small habits, and how to make them stick.",
+  "Michael Lewis": "True stories about people who measured what others missed.",
+  "Daniel Pink": "Why everyone sells, and how to do it honestly.",
+  "Mike Krzyzewski": "Building a team on trust.",
+  "Morten Hansen": "What steady companies do in unsteady times, with Jim Collins.",
+  "Jerry Porras": "What long-lasting companies have in common, with Jim Collins.",
+  "Steven Levitt and Stephen Dubner": "Incentives, and the odd results they cause.",
+  "Simon Sinek": "Starting with why, and leaders who put their people first.",
+  "Steven Johnson": "How one invention leads to others nobody expected.",
+  "Burton Malkiel": "Why prices are hard to predict.",
+  "Richard Thaler and Cass Sunstein": "Setting up choices so the good one is the easy one.",
+  "Frank Luntz": "Picking words by what people hear.",
+  "Thomas Stanley and William Danko": "How ordinary people build wealth by living below their means.",
+};
