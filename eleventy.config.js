@@ -14,8 +14,8 @@ export default function (eleventyConfig) {
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
-  // Pages with a Share button: tools, chapters, free pieces, games and badges.
-  eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|badges)\/$/.test(url || ""));
+  // Pages with a Share button: tools, chapters, free pieces, games and stamps.
+  eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps)\/$/.test(url || ""));
   eleventyConfig.addFilter("endStop", (s) => (/[.?!]$/.test(s) ? s : s + "."));
   eleventyConfig.addFilter("withLink", (list) => list.filter((f) => f.url));
   // Finds a tool by its slug or its name.
@@ -53,12 +53,12 @@ export default function (eleventyConfig) {
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],
-    ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a badge.", "game quiz play train brain thirty", "Page"],
+    ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a stamp.", "game quiz play train brain thirty", "Page"],
     ["/right-dose/", "The Right Dose", "Five situations a day. Too little, the right dose or too much?", "game play spectrum balance", "Page"],
     ["/dip-or-dead-end/", "Dip or Dead End", "Five situations a day. Push through, adapt or quit smartly?", "game play quit persistence", "Page"],
     ["/collide/", "When Good Advice Collides", "Three scenarios a day. Two pieces of good advice. Which one fits?", "game play conflict judgment decide spectrum", "Page"],
     ["/stack-the-odds/", "Stack the Odds", "Thirty turns in the water. How much was luck?", "game play chance luck probability waves", "Page"],
-    ["/badges/", "Merit badges", "Do it, write it down, print the patch.", "patch certificate achievement", "Page"],
+    ["/stamps/", "Stamps", "Do it, write it down, print the stamp.", "badge patch seal certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
     ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],
     ["/suggestion-box/", "Suggestion box", "Have an idea that would make owolol better? Drop it in.", "suggest feedback contact mistake fix error typo contribute improve", "Page"],

@@ -1,4 +1,4 @@
-// Merit badges. Notes are kept in this browser only and are never sent anywhere.
+// Stamps. They were called merit badges until Dec 25, 2026, and the saved notes keep that name so nobody loses theirs. Notes are kept in this browser only and are never sent anywhere.
 (function () {
   var KEY = "owolol-badges";
   var titles = JSON.parse(document.getElementById("badge-titles").textContent);
@@ -32,7 +32,7 @@
 
   function draw() {
     var n = count(), t = title(n);
-    document.getElementById("badge-count").textContent = n + " of " + cards.length + " badges." + (t ? " You're " + t + "." : "");
+    document.getElementById("badge-count").textContent = n + " of " + cards.length + " stamps." + (t ? " You're " + t + "." : "");
     var now = document.getElementById("badge-now"), doing = cards.filter(function (c) { var b = state.badges[c.id]; return b && b.doing && !b.done; });
     now.textContent = doing.length ? "You're working on " : "";
     doing.forEach(function (c, i) {
@@ -106,7 +106,7 @@
   document.getElementById("badge-save").addEventListener("click", function () {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-    a.download = "owolol-badges.json"; a.click();
+    a.download = "owolol-stamps.json"; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     status.textContent = "Saved a copy to your device.";
   });
@@ -134,7 +134,7 @@
   try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   fill();
 
-  // A link such as /badges/#grinder opens that badge.
+  // A link such as /stamps/#grinder opens that stamp.
   function openLinked() {
     var c = cards.filter(function (x) { return "#" + x.id === location.hash; })[0];
     if (c) { c.open = true; c.scrollIntoView(); }
