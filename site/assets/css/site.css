@@ -272,11 +272,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* The formula and GREEAATT */
 .formulas li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .formulas b { display: block; font-size: 0.9rem; }
-.formulas i { font: italic 700 1.4rem/1.35 "Cormorant Garamond", Georgia, serif; }
+.formulas span { font: 800 1.2rem/1.45 var(--head); }
 .table-wrap { overflow-x: auto; }
 .key { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
 .key th, .key td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--line); }
-.key tbody th { font: italic 700 1.25rem/1.3 "Cormorant Garamond", Georgia, serif; white-space: nowrap; }
+.key tbody th { font: 800 1.1rem/1.3 var(--head); white-space: nowrap; }
 .key td:last-child { white-space: nowrap; }
 .page .steps { max-width: 52rem; margin-top: 1.4rem; border-top: 2px solid var(--text); }
 .steps li { display: grid; grid-template-columns: 10rem 1fr; gap: 0.3rem 1.6rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }

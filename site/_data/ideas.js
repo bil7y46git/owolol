@@ -1,5 +1,5 @@
 // Ideas that travel: one idea followed across chapters. Each stop is a chapter, a short label, what the idea means there and a tool.
-// *word* is a math word, set in italics. The build stops if a stop names a tool that isn't in its chapter.
+// The build stops if a stop names a tool that isn't in its chapter.
 import { readFileSync } from "node:fs";
 import book from "./book.js";
 const tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url)));
@@ -110,25 +110,25 @@ const list = [
  },
  {
   "id": "compounding",
-  "name": "*Compounding*",
+  "name": "Compounding",
   "line": "Small gains that build on each other.",
   "stops": [
    {
     "ch": 3,
     "where": "Good reinforcing good",
-    "says": "Not every improvement *compounds*. When they build on one another, that's where the *math* gets good.",
+    "says": "Not every improvement compounds. When they build on one another, that's where the math gets good.",
     "tool": "stack-your-1s"
    },
    {
     "ch": 9,
     "where": "Daily habits",
-    "says": "Get 1 *percent* better, 30 times, and you're about 35 *percent* better.",
+    "says": "Get 1 percent better, 30 times, and you're about 35 percent better.",
     "tool": "set-your-20-mile-march"
    },
    {
     "ch": 11,
     "where": "Knowledge",
-    "says": "What you learn builds up like *compound* interest.",
+    "says": "What you learn builds up like compound interest.",
     "tool": "pick-a-daily-number"
    },
    {
@@ -159,13 +159,13 @@ const list = [
  },
  {
   "id": "odds",
-  "name": "Stack the *odds*",
+  "name": "Stack the odds",
   "line": "You can't control it. You can tilt it.",
   "stops": [
    {
     "ch": 1,
     "where": "Success and happiness",
-    "says": "Somebody else could do everything right and still struggle. Do what you can to stack the *odds*.",
+    "says": "Somebody else could do everything right and still struggle. Do what you can to stack the odds.",
     "tool": "have-i-done-the-work"
    },
    {
@@ -177,7 +177,7 @@ const list = [
    {
     "ch": 3,
     "where": "How you live",
-    "says": "The way you treat people tilts the *odds*, for you and for your community.",
+    "says": "The way you treat people tilts the odds, for you and for your community.",
     "tool": "make-one-deposit-a-day"
    },
    {
@@ -189,7 +189,7 @@ const list = [
    {
     "ch": 13,
     "where": "Health",
-    "says": "You can do everything right and still get a bad break. You can still improve your *odds* every day.",
+    "says": "You can do everything right and still get a bad break. You can still improve your odds every day.",
     "tool": "build-your-plan"
    }
   ]
@@ -281,7 +281,7 @@ const list = [
   "stops": [
    {
     "ch": 3,
-    "where": "The lopsided *math*",
+    "where": "The lopsided math",
     "says": "Bad outweighs good, so cut one negative before you add a positive.",
     "tool": "cut-one-negative-first"
    },
@@ -312,7 +312,7 @@ const list = [
    {
     "ch": 20,
     "where": "Marriage",
-    "says": "The 10 *percent* will always try to grab the microphone.",
+    "says": "The 10 percent will always try to grab the microphone.",
     "tool": "run-the-90-10-check"
    }
   ]
@@ -454,16 +454,14 @@ const list = [
   ]
  }
 ];
-const italics = (s) => s.replace(/\*(.+?)\*/g, "<i>$1</i>");
-const plain = (s) => s.replace(/\*/g, "");
 export default list.map((idea) => {
   const stops = idea.stops.map((s) => {
     const tool = tools.find((t) => t.slug === s.tool);
     if (!tool || !tool.ch.includes(s.ch)) throw new Error(`Ideas that travel: ${idea.id} has no tool called ${s.tool} in Chapter ${s.ch}`);
-    return { ch: s.ch, title: book.titles[s.ch], where: italics(s.where), says: italics(s.says), tool };
+    return { ch: s.ch, title: book.titles[s.ch], where: s.where, says: s.says, tool };
   });
   // Health (Chapter 13) and money (Chapter 19) stops carry a note, and so does any tool that has one.
   const chapterNote = { 13: "This is not medical advice. Use it at your own risk.", 19: "This is not financial advice." };
   const notes = [...new Set(stops.flatMap((s) => [chapterNote[s.ch], s.tool.note]).filter(Boolean))];
-  return { id: idea.id, name: italics(idea.name), plainName: plain(idea.name), line: italics(idea.line), plainLine: plain(idea.line), stops, notes };
+  return { id: idea.id, name: idea.name, line: idea.line, stops, notes };
 });

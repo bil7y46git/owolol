@@ -231,3 +231,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Follow owolol: Facebook, X, Instagram, YouTube and TikTok, in the footer and on About. The addresses go in `follow` in `site/_data/site.js`. An empty one doesn't show on the live site. LinkedIn was in the Dec 8 social plan and isn't in David's Dec 25 list, so it's left out.
 - Plain links only, with no code from the social networks. That keeps the promise about personal data. The build fails if a page loads anything from another site.
 - Shared links show the cover art (`site/assets/img/share.jpg`).
+
+## D-040. Math words are plain on the website (Dec 25, 2026, David: "Lets remove all the italics from the Math terms on the website")
+- Every page, game, worksheet and the formula page. The three free pieces too, though they're book text. The refresh script strips the italics.
+- The printed book keeps its math italics. How to Read This Book has a section explaining them, so the site adds one line under that heading saying the math words are plain here.
+- Titles of books and chapters stay in italics, and so do the cover's script lines ("The ingredients for happiness," "when mixed with"). The build fails if a word goes back into italics.

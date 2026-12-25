@@ -8,7 +8,7 @@
   var nudge = data.nudges[day % data.nudges.length];
   var at = 0;
 
-  // The questions come from this site's own build, so their italics are safe to use as HTML.
+  // The questions come from this site's own build, so they're safe to use as HTML.
   function add(parent, tag, html, cls) {
     var el = document.createElement(tag);
     if (html) el.innerHTML = html;

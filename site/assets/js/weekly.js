@@ -6,7 +6,7 @@
   function at(name) { return box.querySelector('[data-pick="' + name + '"]'); }
   ["book", "author", "ch"].forEach(function (k) { at(k).textContent = p[k]; });
   ["use", "teach"].forEach(function (k) { at(k).textContent = p[k][1]; at(k).href = "/tools/" + p[k][0] + "/"; });
-  // These come from this site's own build, so their italics are safe to use as HTML.
+  // These come from this site's own build, so they're safe to use as HTML.
   at("when").innerHTML = p.use[2];
   at("idea").innerHTML = p.teach[2];
 })();

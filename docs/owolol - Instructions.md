@@ -23,7 +23,7 @@ A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two i
 - Plain, crisp, practical. Short sentences. Second person on wiki pages.
 - No em dashes anywhere. Use commas, colons or restructure.
 - No flowery language. No humor in page copy.
-- Math words and concepts in italics in page copy (*percent*, *compounding*, *odds*, *average*). Leave the % sign, chapter titles, book titles and idioms plain.
+- Math words are plain on the website, no italics (David, Dec 25, 2026). The printed book keeps its math italics.
 - Every quote shows its status: Verified, Adapted from [person] (with the original), or Often credited to (unverified, marked ??).
 
 ## Content rules
