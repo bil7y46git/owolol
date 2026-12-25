@@ -92,13 +92,13 @@
       var cert = document.getElementById("certificate"), b = state.badges[c.id], t = title(count());
       cert.textContent = "";
       var patch = c.querySelector(".patch").cloneNode(true);
-      patch.innerHTML = patch.innerHTML.replace(/(id="|href="#)(top|low)-/g, "$1print-$2-");
       cert.appendChild(patch);
-      [["h2", c.dataset.name], ["p", state.name], ["p", new Date(b.done + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })], ["p", t]].forEach(function (x) {
+      [["h2", c.dataset.name], ["p", state.name], ["p", new Date(b.done + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })], ["p", t], ["p", "owolol"]].forEach(function (x) {
         if (!x[1]) return;
         var el = document.createElement(x[0]); el.textContent = x[1]; cert.appendChild(el);
       });
-      window.print();
+      var go = function () { window.print(); };
+      patch.decode().then(go, go); // the seal has to be ready before the page prints
     });
   });
 

@@ -1,12 +1,1 @@
-<svg class="patch" viewBox="0 0 240 240" role="img" aria-label="{{ b.name }} stamp, with {{ b.alt }}">
-  <defs>
-    <path id="top-{{ b.id }}" d="M30 120a90 90 0 0 1 180 0"/><path id="low-{{ b.id }}" d="M20 120a100 100 0 0 0 200 0"/>
-  </defs>
-  <circle cx="120" cy="120" r="118" fill="#14284C"/>
-  <circle cx="120" cy="120" r="113" fill="none" stroke="#F4E2BE" stroke-width="2" stroke-dasharray="7 4"/>
-  {% if b.id == "bookworm" %}<circle cx="120" cy="120" r="76" fill="#F4E2BE"/><image href="/assets/img/owl.svg" x="68" y="62" width="104" height="116"/>
-  {% else %}<image href="{{ b.id | badgePicture }}" x="44" y="44" width="152" height="152"/>{% endif %}
-  <circle cx="120" cy="120" r="77" fill="none" stroke="#B93A22" stroke-width="4"/>
-  <text class="patch-name"><textPath href="#top-{{ b.id }}" startOffset="50%" text-anchor="middle">{{ b.name }}</textPath></text>
-  <text class="patch-foot"><textPath href="#low-{{ b.id }}" startOffset="50%" text-anchor="middle">owolol</textPath></text>
-</svg>
+<img class="patch" src="{{ b.id | badgePicture }}" width="480" height="480" alt="{{ b.name }} stamp, a square red seal with {{ b.alt }}">
