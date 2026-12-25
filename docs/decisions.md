@@ -248,3 +248,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Names, tasks, Crew and Skipper are the same. Notes already saved in a browser still open, and so do saved copies, because the storage name didn't change.
 - The pictures are square red seals, like the owolol stamp on the cover (David picked style 3 of three, Dec 25). They're cut from the earlier color pictures. A stamp not yet earned shows faded.
 - The tool Run the merit badge test and the law Merit badges vs. knowledge are the book's words for degrees and licenses (Chapter 11), not the site's awards. They stay unless David changes the book.
+
+## D-043. Happiness comes first on the home page (Dec 25, 2026, David chose "Yes, put it on staging")
+- The home page opens with the three outs mixed with Chill Out, Zone Out and Check Out. The spectrum section sits above the four ways in, with a button to the happiness check and a link to the happiness reading path. About is worded to match.
+- The stamps shown on the home page are Campground Keeper, Smart Quitter and Pay It Forward.
+- He chose the home page only. Wording on the other pages stays as it is.

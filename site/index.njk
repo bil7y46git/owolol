@@ -11,13 +11,32 @@ description: What do you want to get better at today? Free tools for a successfu
     <p class="cover-line">A user guide for advice</p>
     <p class="motto"><span>Outwork</span> <span>Outlearn</span> <span>Outlast</span></p>
     <p class="happy">The ingredients for happiness</p>
+    <p class="mixed"><em>when mixed with</em> <b>Chill Out</b> <b>Zone Out</b> <b>Check Out</b></p>
     <h1 id="hero-title">When good advice is bad advice.</h1>
-    <p class="hero-line">What to use, when to use it and how much.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
       <label for="q">What do you want to get better at today?</label>
       <div><input id="q" name="q" type="search" placeholder="Help me with..." autocomplete="off">
       <button type="submit" class="btn">Find my tools</button></div>
     </form>
+  </div>
+</section>
+
+<section class="spectrum" aria-labelledby="spectrum-title">
+  <div class="wrap">
+    <h2 id="spectrum-title">Good advice has two ends</h2>
+    <p class="judge-line">The spectrum shows you the choices. Judgment makes the call.</p>
+    <p class="intro">What to use, when to use it and how much.</p>
+    <ul>
+      {% for s in book.spectrum %}
+      <li>
+        <p class="push"><b>{{ s.push }}</b><span>{{ s.pushMeans }}</span></p>
+        <i class="line" aria-hidden="true"></i>
+        <p class="ease"><em>when mixed with</em><b>{{ s.ease }}</b><span>{{ s.easeMeans }}</span></p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="recipe">The ingredients are here. The recipe is yours.</p>
+    <p class="start-here"><a class="btn" href="/tools/the-four-part-happiness-check/">Take the happiness check</a> <a class="also" href="/paths/#search-for-happiness">Follow the search for happiness</a></p>
   </div>
 </section>
 
@@ -32,24 +51,6 @@ description: What do you want to get better at today? Free tools for a successfu
   <p class="no-data"><b>Free, with no account. We don't want your personal data.</b> <a href="/privacy/">See what we count</a></p>
 </section>
 
-<section class="spectrum" aria-labelledby="spectrum-title">
-  <div class="wrap">
-    <h2 id="spectrum-title">Good advice has two ends</h2>
-    <p class="judge-line">The spectrum shows you the choices. Judgment makes the call.</p>
-    <p class="intro">Where are you on the spectrum, and what is the right dose?</p>
-    <ul>
-      {% for s in book.spectrum %}
-      <li>
-        <p class="push"><b>{{ s.push }}</b><span>{{ s.pushMeans }}</span></p>
-        <i class="line" aria-hidden="true"></i>
-        <p class="ease"><em>when mixed with</em><b>{{ s.ease }}</b><span>{{ s.easeMeans }}</span></p>
-      </li>
-      {% endfor %}
-    </ul>
-    <p class="recipe">The ingredients are here. The recipe is yours.</p>
-  </div>
-</section>
-
 <section class="wrap play" aria-label="Play and earn">
   <div class="play-card">
     <h2>Play today's Three-O</h2>
@@ -59,7 +60,7 @@ description: What do you want to get better at today? Free tools for a successfu
   <div class="play-card patches">
     <h2>Earn your stamp</h2>
     <p>Pick one, do the task for real, write down what you did and print your stamp.</p>
-    <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["grinder", "smart-quitter", "unlearner"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
+    <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["campground-keeper", "smart-quitter", "pay-it-forward"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
     <p><a class="btn" href="/stamps/">Pick a stamp</a></p>
   </div>
 </section>
