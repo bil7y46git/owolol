@@ -16,7 +16,7 @@
 </article>
 {% if piece.chapter %}
 <h2>Tools from this chapter</h2>
-<ul class="links">{% for t in tools | inChapter(piece.chapter) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+<ul class="links">{% for t in tools | inChapter(piece.chapter) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | safe }}</span></li>{% endfor %}</ul>
 {% endif %}
 <nav class="next-read" aria-label="Free pieces">
   {% if pagination.nextPageHref.length %}<a class="btn" href="{{ pagination.nextPageHref }}">Next: {{ pagination.page.next.title }}</a>{% endif %}

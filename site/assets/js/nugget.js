@@ -15,7 +15,7 @@
   function next() {
     if (!deck.length) shuffle();
     last = deck.pop();
-    // The idea comes from this site's own build, so its italics are safe to use as HTML.
+    // The idea comes from this site's own build, so it's safe to use as HTML.
     at("idea").innerHTML = last.idea;
     at("tool").textContent = last.tool[1];
     at("tool").href = "/tools/" + last.tool[0] + "/";

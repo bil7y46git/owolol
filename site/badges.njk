@@ -20,10 +20,10 @@ permalink: /badges/
   <details class="badge" id="{{ b.id }}" data-name="{{ b.name }}">
     <summary>{% include "patch.njk" %}<h2>{{ b.name }}</h2><span class="state"></span><span class="see">See the task</span></summary>
     <div class="badge-body">
-      <p>{{ b.task | math | safe }}</p>
+      <p>{{ b.task | safe }}</p>
       {% if b.tools.length %}<p class="from">Tools that help: {% for s in b.tools %}{% set t = tools | toolBy(s) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
       <form>
-        {% for a in b.ask %}<label for="{{ b.id }}-{{ loop.index }}">{{ a | math | safe }}</label>
+        {% for a in b.ask %}<label for="{{ b.id }}-{{ loop.index }}">{{ a | safe }}</label>
         <textarea id="{{ b.id }}-{{ loop.index }}" rows="3" maxlength="2000"></textarea>{% endfor %}
         <p class="saved" role="status"></p>
         {% if b.game %}<a class="btn play-link" href="{{ b.game }}">Play {{ b.name }}</a>{% else %}<button type="submit" class="btn">I did it</button> <button type="button" class="btn quiet work-on">I'm working on this</button>{% endif %}

@@ -10,10 +10,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "site/suggestion-box/send.php": "suggestion-box/send.php" });
   eleventyConfig.addPassthroughCopy({ "site/count/add.php": "count/add.php" });
 
-  // Math words are in italics on every page (see CLAUDE.md). Idioms, titles and the % sign stay plain.
-  const MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
-  const italics = (s) => String(s ?? "").replace(MATH, (m, idiom) => (idiom ? m : `<i>${m}</i>`));
-  eleventyConfig.addFilter("math", italics);
   // Address of a book drawing or a badge picture, with a short hash so browsers fetch the new file when it changes.
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
@@ -47,7 +43,7 @@ export default function (eleventyConfig) {
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),
-    ...ideas.map((x) => [`/ideas/#${x.id}`, x.plainName, x.plainLine, x.stops.map((s) => s.tool.name).join(" "), "Idea"]),
+    ...ideas.map((x) => [`/ideas/#${x.id}`, x.name, x.line, x.stops.map((s) => s.tool.name).join(" "), "Idea"]),
     ["/ideas/", "Ideas that travel", "Follow one idea across the book.", "connections across chapters", "Page"],
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
@@ -67,23 +63,23 @@ export default function (eleventyConfig) {
     ["/suggestion-box/", "Suggestion box", "Have an idea that would make owolol better? Drop it in.", "suggest feedback contact mistake fix error typo contribute improve", "Page"],
     ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
   ]);
-  // Three-O gets each tool's name and address, and its math words in italics.
+  // Three-O gets each tool's name and address.
   eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools, titles) => ({
     nudges,
     days: days.map((day) => day.map((x) => {
       const tool = tools.find((t) => t.slug === x.tool);
       if (!tool) throw new Error(`Three-O: no tool called ${x.tool}`);
-      return { o: x.o, q: italics(x.q), answers: x.answers.map(italics), right: x.right, why: italics(x.why), tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
+      return { o: x.o, q: x.q, answers: x.answers, right: x.right, why: x.why, tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
     })),
   }));
   eleventyConfig.addFilter("judgmentData", (list, tools, titles) => list.map((row) => {
     const [what, q, right, why, slug] = row.length === 5 ? row : ["", ...row];
     const t = tools.find((x) => x.slug === slug);
     if (!t) throw new Error(`Judgment games: no tool called ${slug}`);
-    return { what, q: italics(q), right, why: italics(why), tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
+    return { what, q: q, right, why: why, tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
   }));
   eleventyConfig.addFilter("collideData", (list, titles) => list.map((x) => ({
-    ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice.map(italics), q: italics(x.q), fit: x.fit, why: italics(x.why), turn: italics(x.turn), fit2: x.fit2, why2: italics(x.why2), keep: italics(x.keep),
+    ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice, q: x.q, fit: x.fit, why: x.why, turn: x.turn, fit2: x.fit2, why2: x.why2, keep: x.keep,
     tool: [x.tool.slug, x.tool.name], note: x.tool.note || "",
   })));
   // Every kind of working part, for the Toolbox filter.
@@ -93,10 +89,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("weeklyPicks", (list, tools) => list.map(([book, author, ch, use, teach]) => {
     const get = (slug) => { const t = tools.find((x) => x.slug === slug); if (!t) throw new Error(`Weekly: no tool called ${slug}`); return t; };
     const u = get(use), t = get(teach);
-    return { book, author, ch, use: [u.slug, u.name, italics(u.when)], teach: [t.slug, t.name, italics(t.idea)] };
+    return { book, author, ch, use: [u.slug, u.name, u.when], teach: [t.slug, t.name, t.idea] };
   }));
   // Find a nugget: every tool's idea, with its tool and chapter.
-  eleventyConfig.addFilter("nuggets", (tools, titles) => tools.map((t) => ({ idea: italics(t.idea), credit: t.credit ? `Adapted from the work of ${t.credit}.` : "", tool: [t.slug, t.name], ch: `${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" })));
+  eleventyConfig.addFilter("nuggets", (tools, titles) => tools.map((t) => ({ idea: t.idea, credit: t.credit ? `Adapted from the work of ${t.credit}.` : "", tool: [t.slug, t.name], ch: `${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" })));
   // JSON that is safe inside a script tag.
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 

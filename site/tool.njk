@@ -10,31 +10,31 @@
 {% from "mark.njk" import mark %}
 <div class="tool deep">
   {{ mark(marks.of[tool.slug]) }}
-  <p class="idea">{{ tool.idea | math | safe }}</p>
+  <p class="idea">{{ tool.idea | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
   <dl class="glance">
-    <div><dt>Use it when</dt><dd>{{ tool.when | math | safe }}</dd></div>
-    <div><dt>You leave with</dt><dd>{{ d.gain | math | safe }}</dd></div>
+    <div><dt>Use it when</dt><dd>{{ tool.when | safe }}</dd></div>
+    <div><dt>You leave with</dt><dd>{{ d.gain | safe }}</dd></div>
     <div><dt>Time</dt><dd>{{ d.time }}</dd></div>
     <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <a href="/chapters/{{ n }}/"><cite>{{ book.titles[n] }}</cite></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
   </dl>
   <p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>
   <section><h2>Do it</h2>
-    <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | math | safe }}</b> {{ x[1] | math | safe }}</li>{% endfor %}</ol>
+    <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | safe }}</b> {{ x[1] | safe }}</li>{% endfor %}</ol>
     {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See the eight steps on one page</a></p>{% endif %}
   </section>
   {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
   <section class="example"><h2>What it looks like</h2>
-    {% for x in d.eg %}<p>{{ x | math | safe }}</p>{% endfor %}
+    {% for x in d.eg %}<p>{{ x | safe }}</p>{% endfor %}
   </section>
   {% if d.dose %}<section><h2>The right dose</h2>
     <img class="dose-wave" src="{{ "dose-wave" | drawing }}" alt="" width="1500" height="610" loading="lazy">
     <ul class="dose">
-      <li><b>Too little</b>{{ d.dose[0] | math | safe }}</li>
-      <li class="right"><b>The right dose</b>{{ d.dose[1] | math | safe }}</li>
-      <li><b>Too much</b>{{ d.dose[2] | math | safe }}</li>
+      <li><b>Too little</b>{{ d.dose[0] | safe }}</li>
+      <li class="right"><b>The right dose</b>{{ d.dose[1] | safe }}</li>
+      <li><b>Too much</b>{{ d.dose[2] | safe }}</li>
     </ul>
-    {% if tool.breaks %}<p><b>Breaks down when</b> {{ tool.breaks | math | safe }}</p>{% endif %}
+    {% if tool.breaks %}<p><b>Breaks down when</b> {{ tool.breaks | safe }}</p>{% endif %}
   </section>{% endif %}
   <section class="turn" id="your-turn"><h2>Your turn</h2>
     <div class="works"></div>
@@ -46,7 +46,7 @@
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
   <section><h2>{% if d.law or d.read %}<img class="mark-pic" src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96">Go deeper{% else %}Where to next{% endif %}</h2>
     <dl class="further">
-      {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | math | safe }}.</b> {{ d.law[1] | math | safe }}</dd></div>{% endif %}
+      {% if d.law %}<div><dt>The idea behind it</dt><dd><b>{{ d.law[0] | safe }}.</b> {{ d.law[1] | safe }}</dd></div>{% endif %}
       {% if d.read %}<div><dt>Read</dt><dd><cite>{{ d.read[0] }}</cite>, {{ d.read[1] }}</dd></div>{% endif %}
       {% if earns.length %}<div><dt>Earn</dt><dd>{% for b in earns %}<a href="/badges/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
       {% set trails = ideas | ideasWith(tool.slug) %}{% if trails.length %}<div><dt>Follow the idea</dt><dd>{% for x in trails %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}

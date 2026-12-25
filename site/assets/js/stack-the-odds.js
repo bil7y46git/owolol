@@ -93,7 +93,7 @@
     if (!n("practice")) return "You never practiced, so every wave was a long shot.";
     if (s.tries < 8) return "You left little time to paddle. A good chance only helps if you use it.";
     if (!n("rest")) return "You never rested. This time you got away with it.";
-    return "You used all three. That's how you stack the <i>odds</i>.";
+    return "You used all three. That's how you stack the odds.";
   }
 
   function again() {
@@ -116,9 +116,9 @@
     h.tabIndex = -1;
     add(box, "p", light());
     var dl = add(box, "dl", "", "stats");
-    [["Waves tried", s.tries], ["Final chance", s.chance + "%"], ["What the <i>odds</i> said", s.expected.toFixed(1)]].forEach(function (x) { var d = add(dl, "div"); add(d, "dt", x[0]); add(d, "dd", String(x[1])); });
+    [["Waves tried", s.tries], ["Final chance", s.chance + "%"], ["What the odds said", s.expected.toFixed(1)]].forEach(function (x) { var d = add(dl, "div"); add(d, "dt", x[0]); add(d, "dd", String(x[1])); });
     var gap = s.caught - s.expected;
-    add(box, "p", "On the waves you tried, the <i>odds</i> said about " + s.expected.toFixed(1) + ". You caught " + s.caught + ". " + (Math.abs(gap) < 0.05 ? "No luck in it either way." : "The rest was luck, " + (gap > 0 ? "good this time." : "bad this time.")));
+    add(box, "p", "On the waves you tried, the odds said about " + s.expected.toFixed(1) + ". You caught " + s.caught + ". " + (Math.abs(gap) < 0.05 ? "No luck in it either way." : "The rest was luck, " + (gap > 0 ? "good this time." : "bad this time.")));
     box.appendChild(trail);
     box.appendChild(key);
     var row = add(box, "div", "", "row"), result = add(box, "p", "", "ask");
@@ -127,7 +127,7 @@
     sim.type = "button";
     sim.addEventListener("click", function () {
       var r = again();
-      result.innerHTML = "The same choices, 1,000 times. The <i>average</i> is " + r[0].toFixed(1) + " waves. " + (r[1] === r[2] ? "Most runs caught " + r[1] + "." : "Eight runs in ten caught between " + r[1] + " and " + r[2] + ".");
+      result.innerHTML = "The same choices, 1,000 times. The average is " + r[0].toFixed(1) + " waves. " + (r[1] === r[2] ? "Most runs caught " + r[1] + "." : "Eight runs in ten caught between " + r[1] + " and " + r[2] + ".");
     });
     var re = add(row, "button", "Play again", "btn quiet");
     re.type = "button";

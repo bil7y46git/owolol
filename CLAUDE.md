@@ -22,7 +22,7 @@ owolol is a free, community-improved wiki that turns the book Outwork, Outlearn,
 - No personal stories from the book appear on the wiki. Tool pages use plain, general examples.
 - Wiki voice: practical, fact-based, plain, short sentences, second person. No humor in page copy. No flowery language.
 - Never use em dashes in any copy, code comments shown to users, or docs. Use commas, colons or restructure.
-- Every math word and concept is in italics in page copy (math, percent, compounding, odds, average, probability, statistics, formula and the like). Leave the % sign, chapter titles, book titles and idioms such as "at odds with" plain.
+- Math words are plain on the website: no italics (David, Dec 25, 2026). The printed book keeps its math italics, so never carry this rule back to the book. Book and chapter titles keep theirs.
 - Every quote shows its verification status: Verified, Adapted from [person] (paired with the original), or Often credited to (unverified, marked ??).
 - Off-limits: politics, religion, stock picks, market timing, recommended asset allocations. Money content is rules of thumb only.
 - Health and fitness pages carry a "not medical advice, at your own risk" note. Money pages carry a "not financial advice" note.

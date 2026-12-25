@@ -22,7 +22,7 @@ export default {
   // Life check-in, ten questions. Question 7 is reworded so it can be rated 1 to 5. The last item is the tool for that area.
   checkin: [
     ["Success and happiness", "Am I pursuing my own definition of success?", "write-your-own-definitions"],
-    ["Preparation and opportunity", "Am I doing what I can to improve my <i>odds</i>?", "stack-your-1s"],
+    ["Preparation and opportunity", "Am I doing what I can to improve my odds?", "stack-your-1s"],
     ["Character", "Am I proud of how I am doing things?", "score-the-how"],
     ["Gratitude", "Am I appreciating what I already have?", "water-your-own-grass"],
     ["Purpose", "Does my effort have a clear purpose?", "write-your-why-in-one-sentence"],

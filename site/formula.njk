@@ -11,15 +11,15 @@ permalink: /formula/
 <p><b>Preparation</b> is hard work, a plan you're willing to adapt, continuous education, training, curiosity, health and positive thinking.</p>
 <p><b>Opportunity</b> is karma, randomness and knowing when to quit.</p>
 <p><b>Contentedness</b> is gratitude, goals, positive thinking, connectedness, philanthropy and purpose.</p>
-<h2>As a <i>formula</i></h2>
+<h2>As a formula</h2>
 <ul class="formulas">
-  {% for f in formula.lines %}<li><b>{{ f[0] }}</b> <i>{{ f[1] }}</i></li>{% endfor %}
+  {% for f in formula.lines %}<li><b>{{ f[0] }}</b> <span>{{ f[1] }}</span></li>{% endfor %}
 </ul>
-<p>Preparation and opportunity are <i>multiplied</i>, so a zero in either one gives you zero. The pieces of contentedness are <i>added</i>. Each one helps, and missing one doesn't wipe out the rest.</p>
+<p>Preparation and opportunity are multiplied, so a zero in either one gives you zero. The pieces of contentedness are added. Each one helps, and missing one doesn't wipe out the rest.</p>
 <p>S gets you success on paper. H gets you the real thing.</p>
 <h2>What each letter means</h2>
 <div class="table-wrap"><table class="key">
   <thead><tr><th scope="col">Letter</th><th scope="col">What it is</th><th scope="col">Chapter</th></tr></thead>
-  <tbody>{% for k in formula.key %}<tr><th scope="row"><i>{{ k[0] }}</i></th><td><b>{{ k[1] }}</b> {{ k[2] | math | safe }}</td><td>{% for n in k[3] %}<a href="/toolbox/#chapter-{{ n }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for k in formula.key %}<tr><th scope="row">{{ k[0] }}</th><td><b>{{ k[1] }}</b> {{ k[2] | safe }}</td><td>{% for n in k[3] %}<a href="/toolbox/#chapter-{{ n }}">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
 </table></div>
 <p class="note">Version 1.0. It's a way to think, not a score for your life.</p>

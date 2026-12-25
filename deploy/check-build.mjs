@@ -77,6 +77,7 @@ for (const file of walk(out).filter((f) => f.endsWith("index.html"))) {
   const html = readFileSync(file, "utf8");
   if (/^_site\/(tools|chapters|read)\/[^/]+\/index/.test(file) && !html.includes('class="share"')) fail(`${file} has no Share button`);
   if (/<(script|iframe|img)[^>]+src="(https?:)?\/\//.test(html)) fail(`${file} loads something from another site`);
+  if (/<i>/.test(html)) fail(`${file} has a word in italics. Math words are plain on the site (D-040)`);
   if (html.includes('href=""')) fail(`${file} has an empty link`);
 }
 

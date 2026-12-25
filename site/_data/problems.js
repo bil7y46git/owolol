@@ -23,7 +23,7 @@ export default [
     tools: [
       ["Run a luck-or-skill review", "After a big win or loss, ask two questions. What did you decide? What did the dice decide? Keep the good decisions, even when the dice go against you.", 2],
       ["Get more at-bats", "Count your shots, not just your hits. More tries give luck more chances to find you.", 2],
-      ["Stack your 1%s", "List five small edges you could add this month, like one more call or one more hour of sleep. Small gains <i>compound</i>.", 3],
+      ["Stack your 1%s", "List five small edges you could add this month, like one more call or one more hour of sleep. Small gains compound.", 3],
     ],
     today: "Take one recent result. Write what you decided in one column and what the dice decided in the other." },
   { id: "bad-news", say: "Something bad just happened.", read: [4],
@@ -175,7 +175,7 @@ export default [
     today: "Name your film in one sentence. Then try one new tool on one small job this week." },
   { id: "raise", say: "I want to ask for a raise.", read: [15, 14],
     tools: [
-      ["Know your value", "Write down what you bring before you talk price. Talk in dollars, not <i>percentages</i>.", 15],
+      ["Know your value", "Write down what you bring before you talk price. Talk in dollars, not percentages.", 15],
       ["Know your walk-away", "Before the talk, write down what you'll do if the answer is no.", 15],
       ["One reason, then stop", "Lead with the ask. Give your strongest reason. Then let them ask for more.", 14],
     ],

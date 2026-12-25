@@ -15,7 +15,7 @@ permalink: /toolbox/by-need/
       {% if starts[need[0]] %}<div class="starts"><h4>Start here</h4>
       <ul>{% for s in starts[need[0]] %}{% set t = tools | toolBy(s[1]) %}<li>{{ s[0] }} <a href="/tools/{{ t.slug }}/">{{ t.name }}</a></li>{% endfor %}</ul></div>
       <h4>All {{ list.length }} tools</h4>{% endif %}
-      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | safe }}</span></li>{% endfor %}</ul>
     </details>{% endfor %}
   </section>
 </div>

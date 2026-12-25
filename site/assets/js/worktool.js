@@ -6,22 +6,8 @@
   var specs = JSON.parse(data.textContent), ids = 0;
 
   // ---- small helpers ----
-  var MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
-  // Puts text in an element with its math words in italics. Never reads the text as HTML.
-  function rich(node, text) {
-    var last = 0;
-    node.textContent = "";
-    String(text).replace(MATH, function (m, idiom, word, at) {
-      if (idiom) return m;
-      node.appendChild(document.createTextNode(text.slice(last, at)));
-      node.appendChild(document.createElement("i")).textContent = m;
-      last = at + m.length;
-      return m;
-    });
-    node.appendChild(document.createTextNode(String(text).slice(last)));
-    return node;
-  }
-  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) rich(n, text); return n; }
+  function put(node, text) { node.textContent = text; return node; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) put(n, text); return n; }
   function button(text, cls, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
   function live(cls) { var p = el("p", cls); p.setAttribute("role", "status"); return p; }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -227,7 +213,7 @@
       });
       if (s.words) {
         var f = list[0][1], p = live("count"); f.after(p);
-        var tell = function () { var n = val(f) ? val(f).split(/\s+/).length : 0; rich(p, n > s.words ? n + " words. Cut " + count(n - s.words, "more word", "more words") + "." : n ? count(n, "word") + ". It fits." : "Aim for " + s.words + " words or fewer."); };
+        var tell = function () { var n = val(f) ? val(f).split(/\s+/).length : 0; put(p, n > s.words ? n + " words. Cut " + count(n - s.words, "more word", "more words") + "." : n ? count(n, "word") + ". It fits." : "Aim for " + s.words + " words or fewer."); };
         f.addEventListener("input", tell); tell();
       }
       return function () {
@@ -239,7 +225,7 @@
     check: function (box, s) {
       var say = live("tally"); box.appendChild(say);
       var set = box.appendChild(el("div", s.grid ? "checks grid" : "checks")), list = s.items.map(function (t) { return [t, field(set, t, "", "tick")]; });
-      function run() { var n = list.filter(function (x) { return x[1].checked; }).length; rich(say, n === list.length ? s.done : n + " of " + list.length); }
+      function run() { var n = list.filter(function (x) { return x[1].checked; }).length; put(say, n === list.length ? s.done : n + " of " + list.length); }
       box.addEventListener("change", run); run();
       return function () { return list.some(function (x) { return x[1].checked; }) ? list.map(function (x) { return (x[1].checked ? "[x] " : "[ ] ") + x[0]; }).join("\n") : ""; };
     },
@@ -255,11 +241,11 @@
       box.insertBefore(el("p", "hint", s.scale || "1 is low, 10 is high."), box.querySelector(".slider"));
       box.appendChild(say);
       function run() {
-        if (!moved) { rich(say, "Move the sliders to see where to start."); return; }
+        if (!moved) { put(say, "Move the sliders to see where to start."); return; }
         var nums = list.map(function (x) { return Number(x[1].value); }), end = (s.high ? Math.max : Math.min).apply(null, nums);
         var first = list.filter(function (x, i) { return nums[i] === end; });
-        if (first.length === list.length && list.length > 1) { rich(say, "They're all even at " + end + ". Pick the one that would help the others most."); return; }
-        rich(say, (first.length > 1 ? "Tied: " + first.map(function (x) { return x[0][0].split(":")[0]; }).join(", ") + ". Start with the first. " : (s.high ? "The higher one: " : "Start here: ") + "\"" + first[0][0][0].split(":")[0] + "\" at " + end + ". ") + first[0][0][1]);
+        if (first.length === list.length && list.length > 1) { put(say, "They're all even at " + end + ". Pick the one that would help the others most."); return; }
+        put(say, (first.length > 1 ? "Tied: " + first.map(function (x) { return x[0][0].split(":")[0]; }).join(", ") + ". Start with the first. " : (s.high ? "The higher one: " : "Start here: ") + "\"" + first[0][0][0].split(":")[0] + "\" at " + end + ". ") + first[0][0][1]);
       }
       run();
       return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + say.textContent : ""; };
@@ -326,20 +312,20 @@
       if (tally) box.appendChild(tally);
       box.appendChild(list);
       function run() {
-        all.forEach(function (r, i) { rich(r.head, s.item + " " + (i + 1)); r.cut.setAttribute("aria-label", "Remove " + s.item.toLowerCase() + " " + (i + 1)); });
+        all.forEach(function (r, i) { put(r.head, s.item + " " + (i + 1)); r.cut.setAttribute("aria-label", "Remove " + s.item.toLowerCase() + " " + (i + 1)); });
         if (!tally) return;
         var tick = s.cols.findIndex(function (c) { return c[1] === "tick"; }), n = all.length;
-        if (!n) { rich(tally, "Your list is empty. Add one."); return; }
+        if (!n) { put(tally, "Your list is empty. Add one."); return; }
         if (s.max) {
           n = all.filter(function (r) { return r.f.some(function (f) { return val(f); }); }).length;
-          rich(tally, !n ? "Nothing written yet." : n > s.max ? n + " is too many. " + (s.over || "Cut " + (n - s.max) + ".") : s.fits); return;
+          put(tally, !n ? "Nothing written yet." : n > s.max ? n + " is too many. " + (s.over || "Cut " + (n - s.max) + ".") : s.fits); return;
         }
-        if (s.ticked) { rich(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked); return; }
+        if (s.ticked) { put(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked); return; }
         var nums = all.map(function (r) { return [val(r.f[0]), number(r.f[s.share])]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
         var sum = nums.reduce(function (t, x) { return t + x[1]; }, 0);
-        if (nums.length < 3) { rich(tally, "Add numbers to at least three to see who carries the load."); return; }
+        if (nums.length < 3) { put(tally, "Add numbers to at least three to see who carries the load."); return; }
         var part = 0, k = 0; while (part < sum * 0.7) part += nums[k++][1];
-        rich(tally, k + " of " + nums.length + (k === 1 ? " brings" : " bring") + " in " + Math.round(part / sum * 100) + "% of the total: " + nums.slice(0, k).map(function (x) { return x[0] || "(no name)"; }).join(", ") + ".");
+        put(tally, k + " of " + nums.length + (k === 1 ? " brings" : " bring") + " in " + Math.round(part / sum * 100) + "% of the total: " + nums.slice(0, k).map(function (x) { return x[0] || "(no name)"; }).join(", ") + ".");
       }
       function add(values) {
         var r = { box: el("div", "work-row") }, top = r.box.appendChild(el("div", "top"));
@@ -384,11 +370,11 @@
         });
         r = bad || c.work(v);
         bad = typeof r === "string" ? r : "";
-        rich(err, bad); panel.hidden = !!bad;
+        put(err, bad); panel.hidden = !!bad;
         if (bad) { text = ""; return; }
         big.textContent = "";
         r.out.forEach(function (o) { var d = big.appendChild(el("div")); d.appendChild(el("dt", "", o[0])); d.appendChild(el("dd", o[1].length > 9 ? "long" : "", o[1])); });
-        rich(says, r.say.join(" "));
+        put(says, r.say.join(" "));
         if (dots) each(dots.children, function (d, n) { d.className = n < r.dots ? "on" : ""; });
         text = c.fields.map(function (x) { return x[1] + " " + (val(f[x[0]]) || "(blank)"); }).concat([""], r.out.map(function (o) { return o[0] + ": " + o[1]; }), r.say).join("\n");
       }
@@ -412,9 +398,9 @@
         if (!s.cues.length) { cue.hidden = true; return; }
         while (i < s.cues.length - 1 && at >= s.cues[i][1]) at -= s.cues[i++][1];
         var words = left === total ? "Ready when you are." : left <= 0 ? "Done." : s.cues[i][0];
-        if (cue.textContent !== words) rich(cue, words);
+        if (cue.textContent !== words) put(cue, words);
       }
-      function run() { left = Math.max(0, (until - Date.now()) / 1000); draw(); if (left <= 0) { done = true; stop(); rich(say, s.after || "Time's up."); } }
+      function run() { left = Math.max(0, (until - Date.now()) / 1000); draw(); if (left <= 0) { done = true; stop(); put(say, s.after || "Time's up."); } }
       reset();
       return function () { return ""; };
     },
@@ -448,7 +434,7 @@
           node("rect", { x: x - 82, y: y - 16 - g.length * 11, width: 164, height: 32 + g.length * 22, rx: 6, "class": i === slowAt ? "part slow" : "part" });
           g.forEach(function (l, k) { node("text", { x: x, y: y + 6 + (k - (g.length - 1) / 2) * 22, "text-anchor": "middle" }).textContent = l; });
         });
-        rich(say, n < 3 ? "A loop needs at least three parts." : closes.checked ? (slowAt < 0 ? "The loop closes. Now pick the part that turns slowest." : "Push here: " + p[slowAt] + ".") : "Read it out loud: this leads to that. Tick the box when the end leads back to the start.");
+        put(say, n < 3 ? "A loop needs at least three parts." : closes.checked ? (slowAt < 0 ? "The loop closes. Now pick the part that turns slowest." : "Push here: " + p[slowAt] + ".") : "Read it out loud: this leads to that. Tick the box when the end leads back to the start.");
       }
       box.addEventListener("input", run); box.addEventListener("change", run); run();
       return function () { var p = parts(); return p.length ? p.map(function (t, i) { return i + 1 + ". " + t; }).join("\n") + (closes.checked ? "\nBack to 1." : "\nThe loop doesn't close yet.") + (slowAt < 0 ? "" : "\nPush here: " + p[slowAt]) : ""; };
