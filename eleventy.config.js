@@ -80,6 +80,8 @@ export default function (eleventyConfig) {
     ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice.map(italics), q: italics(x.q), fit: x.fit, why: italics(x.why), turn: italics(x.turn), fit2: x.fit2, why2: italics(x.why2), keep: italics(x.keep),
     tool: [x.tool.slug, x.tool.name], note: x.tool.note || "",
   })));
+  // Every kind of working part, for the Toolbox filter.
+  eleventyConfig.addFilter("formats", (deep) => [...new Set(Object.values(deep).map((t) => t.kind))].sort());
   eleventyConfig.addFilter("ideasWith", (list, slug) => list.filter((x) => x.stops.some((s) => s.tool.slug === slug)));
   eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));
   eleventyConfig.addFilter("weeklyPicks", (list, tools) => list.map(([book, author, ch, use, teach]) => {

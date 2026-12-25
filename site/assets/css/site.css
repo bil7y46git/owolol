@@ -624,3 +624,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .game .why + .which { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
 .why .keep { border-left: 4px solid var(--accent); padding-left: 1rem; font: 800 1.3rem/1.35 var(--head); }
 .why .keep span { display: block; font: 600 0.95rem/1.4 var(--body); color: var(--muted); }
+/* Toolbox filters */
+.filters { max-width: 48rem; margin: 0 0 1.6rem; }
+.page .filters-title { font-weight: 600; margin: 0 0 0.4rem; }
+.filters [role="group"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.filters label { font-size: 0.9rem; color: var(--muted); min-width: 0; }
+.filters select { display: block; width: 100%; margin-top: 0.2rem; font: 1rem/1.4 var(--body); color: var(--text); background: var(--surface); border: 1.5px solid var(--muted); border-radius: 4px; padding: 0.6rem 0.6rem; min-height: 48px; }
+.filters select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.filters-end { display: flex; align-items: center; gap: 1rem; margin-top: 0.9rem; }
+.page .filters-count { font-weight: 600; margin: 0; }
+.filters-count:empty { display: none; }
+.filtered .symbols { display: none; }
+@media (max-width: 40rem) { .filters [role="group"] { grid-template-columns: 1fr; gap: 0.6rem; } }
+/* Practice rounds on tool pages */
+.page .talk .why p { margin: 0 0 0.8rem; }
+.talk h3:focus, .talk p:focus { outline: 0; }
+.page .talk .answers { padding: 0; }
+.talk .why .btn { margin-top: 0.4rem; }

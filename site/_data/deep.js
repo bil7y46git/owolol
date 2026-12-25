@@ -10,6 +10,16 @@ import e from "../../content/tools/ch14-15.js";
 import f from "../../content/tools/ch16-17.js";
 import g from "../../content/tools/ch18-19.js";
 import h from "../../content/tools/ch20-21.js";
+import practice from "../../content/tools/practice.js";
+
+// The time filter. "15 minutes to plan" is 15. Time that isn't a sitting ("Any conversation") is 0 and gets its own choice.
+const WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, five: 5 };
+function minutes(time) {
+  const m = time.toLowerCase().match(/^(a few|an?|one|two|three|five|\d+) (seconds?|minutes?|hours?)\b(.*)/);
+  if (!m) return 0;
+  const n = m[1] === "a few" ? 5 : WORDS[m[1]] || Number(m[1]), then = m[3].match(/(\d+) to talk|a few (hours)/);
+  return Math.ceil(m[2][0] === "s" ? n / 60 : m[2][0] === "h" ? n * 60 : n) + (then ? (then[2] ? 180 : Number(then[1])) : 0);
+}
 
 const all = {};
 for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entries(part)) {
@@ -17,7 +27,7 @@ for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entr
   all[slug] = t;
 }
 // What the tool gives you to work with, most distinctive first.
-const KINDS = [["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["pick", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
+const KINDS = [["talk", "Practice"], ["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["pick", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
 
 const shelf = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const tools = shelf.map((t) => t.slug);
@@ -28,6 +38,7 @@ for (const t of shelf) for (const r of t.related) {
   const to = shelf.find((x) => x.slug === r);
   if (!to || to.ch.some((n) => t.ch.includes(n))) throw new Error(`Use next: ${t.slug} can't lead to ${r}`);
 }
+for (const slug of Object.keys(practice)) if (!tools.includes(slug)) throw new Error(`Practice: no tool called ${slug}`);
 for (const slug of Object.keys(all)) if (!tools.includes(slug)) throw new Error(`Tool pages: no tool called ${slug}`);
 for (const slug of tools) {
   const t = all[slug], bad = (m) => { throw new Error(`Tool pages: ${slug} ${m}`); };
@@ -37,7 +48,9 @@ for (const slug of tools) {
   if (t.dose && t.dose.length !== 3) bad("needs three doses");
   if (t.law && !laws[t.law]) bad(`points to a law that isn't there: ${t.law}`);
   if (t.read && !books[t.read]) bad(`points to a book that isn't there: ${t.read}`);
-  t.turn = [].concat(t.turn);
+  t.turn = [].concat(practice[slug] || [], t.turn);
+  for (const w of t.turn.filter((x) => x.type === "talk")) if (w.rounds.length !== 3 || w.rounds.some((r) => r.length !== 4 || r.slice(1).some((x) => x.length !== 2))) bad("needs three practice rounds with three replies each");
+  t.mins = minutes(t.time);
   for (const w of t.turn.filter((x) => x.type === "pick")) {
     const next = Object.values(w.nodes).filter(Array.isArray).flatMap((n) => n.slice(1).map((x) => x[1]));
     for (const n of next) if (!w.nodes[n]) bad(`has an answer that leads nowhere: ${n}`);

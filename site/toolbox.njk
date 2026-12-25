@@ -10,6 +10,15 @@ permalink: /toolbox/
   <label for="filter">Search {{ tools.length }} tools</label>
   <div><input id="filter" name="q" type="search" autocomplete="off"><button type="submit" class="btn">Search</button></div>
 </form>
+<form class="filters" id="filters" hidden>
+  <p class="filters-title" id="filters-title">Or narrow it down</p>
+  <div role="group" aria-labelledby="filters-title">
+    <label>Need <select name="need"><option value="">Any need</option>{% for n in needs %}<option value="{{ n[0] }}">{{ n[1] }}</option>{% endfor %}</select></label>
+    <label>Time <select name="time"><option value="">Any amount</option><option value="5">5 minutes or less</option><option value="15">15 minutes or less</option><option value="30">30 minutes or less</option><option value="more">Longer, or as you go</option></select></label>
+    <label>Format <select name="format"><option value="">Any format</option>{% for k in deep | formats %}<option>{{ k }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="filters-end"><p class="filters-count" role="status"></p> <button type="reset" class="btn quiet" hidden>Clear</button></div>
+</form>
 <section class="symbols" id="symbols"><h2>The symbols</h2>
   <p>These are the same three symbols you see in the book.</p>
   {% for k in marks.kinds %}<details>
@@ -25,8 +34,9 @@ permalink: /toolbox/
     {% for c in p.chapters %}{% set list = tools | inChapter(c.n) %}
     <details id="chapter-{{ c.n }}">
       <summary><h3><b>{{ c.n }}</b> {{ c.title }}</h3> <span>{{ list.length }} tools</span></summary>
-      <ul class="links">{% for t in list %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+      <ul class="links">{% for t in list %}<li data-need="{{ t.tags | join(" ") }}" data-mins="{{ deep[t.slug].mins }}" data-format="{{ deep[t.slug].kind }}"><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | math | safe }}</span></li>{% endfor %}</ul>
     </details>{% endfor %}
   </section>
 {% endfor %}
 </div>
+<script src="/assets/js/toolbox.js?v={{ site.assetVersion.toolbox }}" defer></script>

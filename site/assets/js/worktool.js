@@ -247,6 +247,41 @@
       return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + say.textContent : ""; };
     },
 
+    // Practice: a moment and three replies, one round at a time. The first reply in the data is the one that fits.
+    talk: function (box, s) {
+      var area = box.appendChild(el("div", "talk"));
+      function round(n, focus) {
+        var r = s.rounds[n], replies = r.slice(1), shift = (r[0].length + n) % 3, order = [0, 1, 2].map(function (i) { return (i + shift) % 3; });
+        area.textContent = "";
+        area.appendChild(el("p", "count", (n + 1) + " of " + s.rounds.length));
+        var h = area.appendChild(el("h3", "", r[0])); h.tabIndex = -1;
+        var ul = area.appendChild(el("ul", "answers")), all = order.map(function (i) {
+          var b = ul.appendChild(el("li")).appendChild(button("", "", function () {
+            all.forEach(function (o, k) {
+              o.disabled = true;
+              if (order[k] === 0) { o.className = "right"; o.appendChild(el("span", "mark", i ? "Try this" : "That's it")); }
+              else if (order[k] === i) { o.className = "picked"; o.appendChild(el("span", "mark", "Your pick")); }
+            });
+            var why = area.appendChild(el("div", "why")), p = why.appendChild(el("p", "", replies[i][1])); p.tabIndex = -1;
+            if (i) { var q = why.appendChild(el("p")); q.appendChild(el("b", "", "Try this. ")); q.appendChild(el("span", "", replies[0][1])); }
+            var last = n === s.rounds.length - 1;
+            why.appendChild(button(last ? "Finish" : "Next one", "btn", function () { if (last) end(); else round(n + 1, true); }));
+            p.focus();
+          }));
+          b.appendChild(el("span", "", replies[i][0]));
+          return b;
+        });
+        if (focus) h.focus();
+      }
+      function end() {
+        area.textContent = "";
+        var h = area.appendChild(el("h3", "", "Now try it with your own.")); h.tabIndex = -1;
+        area.appendChild(button("Practice again", "btn quiet", function () { round(0, true); }));
+        h.focus();
+      }
+      round(0);
+      return function () { return ""; };
+    },
     pick: function (box, s) {
       var keys = Object.keys(s.nodes), path = [], area = box.appendChild(el("div", "guide")), end = null;
       function show(id, focus) {

@@ -199,3 +199,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - The pairs match the book's "When good advice collides" boxes. The situations and reasons are new, so the site doesn't give the book away.
 - In 5 of the 21 the right answer stays the same after the change, so switching every time doesn't work.
 - No score, nothing saved. Add more only after David has read these.
+
+## D-035. Toolbox filters and practice rounds (Dec 24, 2026, same message from David)
+- The Toolbox has three filters: need, time and format. They use what each tool already had, so there are no new labels to keep up. Choices that would leave nothing are greyed out. Experience level and desired outcome were left out, and so was Outwork, Outlearn and Outlast, because many tools belong to more than one.
+- 15 tools that are about what you say or think in the moment now open with three practice rounds, above the worksheet they already had: Say it back, Swap the pronouns, Yes and, Go in curious, The specific thank-you, Ask for the next step, Ask why, Have the conversation, Educate then stop, Thank the messenger, Say I don't know, A reputation to live up to, The window and the mirror, Check the story and Neutral thinking.
+- The words are in `content/tools/practice.js`. Not yet read by David.

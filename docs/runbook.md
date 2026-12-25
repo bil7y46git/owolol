@@ -75,4 +75,7 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - Search reads the steps in `content/tools`. Never put the book's toolkit wording in `tools.json`. The build stops if a "how" field comes back.
 - Steps, example, right dose and "Your turn": `content/tools/ch*.js`. The parts you can use are listed in `content/tools/kit.js`.
 - Laws and books: `content/tools/shelf.js`.
+- Practice rounds: `content/tools/practice.js`. The reply that fits is always written first. The page moves it.
+- The time filter reads the Time line on each tool. Start it with a length, such as "10 minutes to plan." Anything else counts as "Longer, or as you go."
+- Scenarios for When Good Advice Collides: `site/_data/collide.js`. Keep the count a multiple of three.
 - Then run `npm run build` and `npm run check`.

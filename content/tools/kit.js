@@ -17,3 +17,5 @@ export const calc = (kind, opts = {}) => ({ type: "calc", kind, ...opts });
 export const timer = (title, minutes, cues = [], opts = {}) => ({ type: "timer", title, minutes, cues, ...opts });
 // A drawing of a loop, built from the parts typed in.
 export const loop = (title, start, opts = {}) => ({ type: "loop", title, start, ...opts });
+// Practice rounds. rounds: [the moment, [reply, what it does]...]. The reply that fits comes first, and the page moves it around.
+export const talk = (title, rounds) => ({ type: "talk", title, rounds });
