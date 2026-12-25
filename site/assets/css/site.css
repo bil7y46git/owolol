@@ -383,6 +383,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .badge .see { border: 1px solid var(--text); border-radius: 4px; padding: 0.3rem 0.8rem; font-size: 0.9rem; font-weight: 600; }
 .badge summary:hover .see { background: var(--text); color: var(--bg); }
 .badge[open] .see { display: none; }
+.play .wide { grid-column: 1 / -1; background: var(--sand); }
 @media (max-width: 48rem) { .play { grid-template-columns: 1fr; } }
 @media (max-width: 36rem) { .play-card.patches { display: flex; } .nav-help { display: none; } }
 

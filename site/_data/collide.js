@@ -1,91 +1,116 @@
 // When Good Advice Collides (D-034). Two pieces of good advice, one situation. Then one fact changes.
-// One scenario per chapter. The date picks three, and the sets repeat every 7 days.
-// The pairs come from the book's boxes of the same name. The situations and reasons are new, so the book's own words stay in the book.
-// [chapter, advice A, advice B, the situation, which fits (0 A, 1 B), why, the one thing that changes, which fits now, why, the question to keep, tool slug]
+// Two scenarios per chapter. The date picks three, and the sets repeat every 14 days.
+// Days 1 to 7 use the pairs from the book's boxes of the same name. David read them on Dec 25, 2026: "the first 21 are great." Days 8 to 14 use new pairs.
+// The situations and reasons are new, so the book's own words stay in the book.
+// [chapter, advice A, advice B, the situation, which fits (0 A, 1 B), why, the one thing that changes, which fits now, why, the question to keep, how to use both, tool slug]
 // Sometimes the change shouldn't change the answer. Those are marked "stays".
 import { readFileSync } from "node:fs";
 const list = [
   // Day 1
   [14, "Speak your mind.", "Pick your battles.", "A coworker loads the break room dishwasher in a way that drives you crazy.", 1, "It's a habit, and it costs you nothing but a little irritation. Save your voice for something bigger.",
-    "It isn't the dishwasher anymore. The same coworker has talked over you in four meetings, and you've started to stay quiet.", 0, "Now it's costing you, and it keeps happening. Tell them privately, and give them one clear example.", "Does this bother me, or does it cost me?", "have-the-conversation"],
+    "It isn't the dishwasher anymore. The same coworker has talked over you in four meetings, and you've started to stay quiet.", 0, "Now it's costing you, and it keeps happening. Tell them privately, and give them one clear example.", "Does this bother me, or does it cost me?", "Let the small things go, so people listen when you bring up a big one.", "have-the-conversation"],
   [8, "Done is better than perfect.", "Good is the enemy of great.", "Your team is waiting for notes from today's meeting. You've spent an hour on the wording.", 0, "They need to know what was decided and who does what. Send them.",
-    "Your boss is one of the people who will read them.", 0, "The reader changed. The job didn't. Clear notes today still beat perfect ones on Friday.", "Will another hour change what happens next?", "good-or-great"], // stays
+    "Your boss is one of the people who will read them.", 0, "The reader changed. The job didn't. Clear notes today still beat perfect ones on Friday.", "Will another hour change what happens next?", "Send the rough version today. Save the polish for the few things people will use for years.", "good-or-great"], // stays
   [7, "Master one thing.", "Keep your options open.", "You're 19. You've had one summer job, in an office, and it was fine. An adviser says it's time to pick a specialty.", 1, "One job isn't enough to choose from. Try a few different kinds of work first.",
-    "You're 24. You've tried four kinds of work, and one of them makes you lose track of time.", 0, "You did the looking. Now give the one that pulls you a few serious years.", "Have I tried enough to know?", "build-your-stack-then-master-it"],
+    "You're 24. You've tried four kinds of work, and one of them makes you lose track of time.", 0, "You did the looking. Now give the one that pulls you a few serious years.", "Have I tried enough to know?", "Try several things for a short time each. Then pick one and go deep.", "build-your-stack-then-master-it"],
   // Day 2
   [10, "Do whatever it takes.", "Mind how you get there.", "Your team is just short of its number for the quarter. You could hit it by getting customers to order early and return things later.", 1, "That isn't a result. It's next quarter's problem, and the customers know it.",
-    "Everyone on the team gets a bonus if you hit the number.", 1, "A bigger prize makes it more tempting. It doesn't make it right.", "Would I be fine if the customer saw how I did it?", "score-the-how"], // stays
+    "Everyone on the team gets a bonus if you hit the number.", 1, "A bigger prize makes it more tempting. It doesn't make it right.", "Would I be fine if the customer saw how I did it?", "Chase the number as hard as you can, inside lines you drew before you started.", "score-the-how"], // stays
   [2, "You make your own luck.", "Sometimes it's just the dice.", "You applied for three jobs this month and heard nothing. You're starting to think you're unlucky.", 0, "Three is a small number of tries. Send more, and make each one a little better.",
-    "You've sent 60, had 12 interviews and made two final rounds. The last job went to the owner's cousin.", 1, "You did the work and you took the shots. That one wasn't about you. Keep going.", "Have I taken enough shots to blame the dice?", "run-a-luck-or-skill-review"],
+    "You've sent 60, had 12 interviews and made two final rounds. The last job went to the owner's cousin.", 1, "You did the work and you took the shots. That one wasn't about you. Keep going.", "Have I taken enough shots to blame the dice?", "Take more shots than feels comfortable. Then judge yourself on the shots, not the bounces.", "run-a-luck-or-skill-review"],
   [20, "Accept people as they are.", "Expect more of them.", "Your partner is quiet at parties and likes to leave early. You wish they were more outgoing.", 0, "That's who they are, and it isn't hurting anyone. Go together, and agree on a time to leave.",
-    "The quiet one is your 12-year-old, who has stopped doing homework and hopes you won't ask.", 1, "This isn't a personality. It's something they're still learning. Ask, help them make a plan and expect them to keep it.", "Is this who they are, or something they're still learning?", "expect-more"],
+    "The quiet one is your 12-year-old, who has stopped doing homework and hopes you won't ask.", 1, "This isn't a personality. It's something they're still learning. Ask, help them make a plan and expect them to keep it.", "Is this who they are, or something they're still learning?", "Accept who they are, and expect more of what they do.", "expect-more"],
   // Day 3
   [16, "Follow your passion.", "Follow the money.", "You love fixing old bikes and want to quit your job to do it full time. You haven't sold one yet.", 1, "You don't know yet if anyone will pay enough. Sell a few on weekends before you give up the paycheck.",
-    "You've sold 14 on weekends, made money on every one and have a waiting list.", 0, "People want what you love to make, and the numbers work. Now it's worth planning the jump.", "Is anyone paying for it yet?", "purpose-then-model"],
+    "You've sold 14 on weekends, made money on every one and have a waiting list.", 0, "People want what you love to make, and the numbers work. Now it's worth planning the jump.", "Is anyone paying for it yet?", "Let the work that pays now cover the cost of testing the work you love.", "purpose-then-model"],
   [4, "Look for the good in it.", "Let yourself grieve.", "Your flight is canceled, and you're stuck in a strange city for the night.", 0, "It's a hassle, and by next month it's a story. Find a good dinner.",
-    "You were flying to say goodbye to your grandfather, and you won't make it in time.", 1, "This is a real loss. Don't hunt for a bright side. Call someone who loved him too.", "Is this a hassle or a loss?", "grieve-first"],
+    "You were flying to say goodbye to your grandfather, and you won't make it in time.", 1, "This is a real loss. Don't hunt for a bright side. Call someone who loved him too.", "Is this a hassle or a loss?", "Grieve first. Look for the good when you're ready, and not on anyone else's schedule.", "grieve-first"],
   [5, "Believe in yourself.", "Confront the brutal facts.", "You're opening a cafe in the spring. You've worked in one for two years, saved the money and checked every cost. A friend says it won't work.", 0, "You've already looked hard at the facts. One opinion doesn't undo that work.",
-    "The same friend says it again, twice, and still hasn't looked at your numbers.", 0, "It's the same doubt, said louder. If they point to a number you missed, then listen.", "Do I have a new fact, or only a new doubt?", "the-stockdale-check"], // stays
+    "The same friend says it again, twice, and still hasn't looked at your numbers.", 0, "It's the same doubt, said louder. If they point to a number you missed, then listen.", "Do I have a new fact, or only a new doubt?", "Believe you'll get there, and check the facts every week on the way.", "the-stockdale-check"], // stays
   // Day 4
   [18, "Lead from the front.", "Get out of the way.", "Your team is about to open its tenth store. They know the plan by heart, and you want to be there for all of it.", 1, "They've got this. Tell them so, and stay close to your phone.",
-    "The power is out, the doors open in an hour and two people are close to tears.", 0, "Now they need you in it with them. Show up, take a job and stay calm.", "Do they need my hands, or my trust?", "make-a-rasci-card-then-walk-around"],
+    "The power is out, the doors open in an hour and two people are close to tears.", 0, "Now they need you in it with them. Show up, take a job and stay calm.", "Do they need my hands, or my trust?", "Go first so they can see how it's done. Step back as they learn it, and stay close enough to help.", "make-a-rasci-card-then-walk-around"],
   [17, "The early bird gets the worm.", "The second mouse gets the cheese.", "A new kind of payment machine just came out for shops like yours. It costs twice what yours did, and nobody you know has used one.", 1, "Going first gets you the price and the problems. You can buy one next year.",
-    "A shop down the street buys one and tells everybody about it.", 1, "Their head start is something you can buy later. Watch how it goes for them.", "What does going first get me that I can't get later?", "judge-the-new-tool-at-its-best"], // stays
+    "A shop down the street buys one and tells everybody about it.", 1, "Their head start is something you can buy later. Watch how it goes for them.", "What does going first get me that I can't get later?", "Let someone else go first, and watch closely so you're ready to go second.", "judge-the-new-tool-at-its-best"], // stays
   [13, "No pain, no gain.", "Listen to your body.", "You're 20 minutes into a run. Your legs are heavy and you want to stop. You felt like this last week, and it passed.", 0, "That's ordinary fatigue. Slow down a little and keep going.",
-    "There's a sharp pain in one shin, and it gets worse with every step.", 1, "Sharp, in one spot and getting worse is a reason to stop. Walk home, and get it checked if it doesn't settle.", "Am I tired, or is something wrong?", "respect-the-pain-wall"],
+    "There's a sharp pain in one shin, and it gets worse with every step.", 1, "Sharp, in one spot and getting worse is a reason to stop. Walk home, and get it checked if it doesn't settle.", "Am I tired, or is something wrong?", "Push through tired and stop for pain. Ask which one it is before you decide.", "respect-the-pain-wall"],
   // Day 5
   [12, "Never give up.", "Know when to quit.", "You're eight months into a small online shop. It's hard, and each month you sell a little more than the month before.", 0, "It's slow, and it's working. Keep going.",
-    "Sales have been flat for a year. You've changed the price, the product and the ads, and you've passed the limit you set on day one.", 1, "You gave it a fair try and you set that limit with a clear head. Close it, and take what you learned with you.", "Is more effort still making it better?", "set-your-quit-point-before-you-start"],
+    "Sales have been flat for a year. You've changed the price, the product and the ads, and you've passed the limit you set on day one.", 1, "You gave it a fair try and you set that limit with a clear head. Close it, and take what you learned with you.", "Is more effort still making it better?", "Decide ahead of time what would make you quit. Until then, give it all you have.", "set-your-quit-point-before-you-start"],
   [21, "Give quietly.", "Let people see you give.", "You paid a coworker's electric bill after a hard month. A friend says you should post about it to inspire people.", 0, "Posting it would tell everyone about your coworker's hard month. Let it stay between you.",
-    "It's a neighborhood food drive. It has six volunteers and needs 30 by Saturday.", 1, "Nobody can help with something they don't know about. Post it, and ask for hands.", "Who gains if people know?", "take-the-scorekeeping-test"],
+    "It's a neighborhood food drive. It has six volunteers and needs 30 by Saturday.", 1, "Nobody can help with something they don't know about. Post it, and ask for hands.", "Who gains if people know?", "Tell people about the cause. Keep quiet about the person you helped.", "take-the-scorekeeping-test"],
   [19, "Don't put all your eggs in one basket.", "Bet big on what you know.", "You run a small design business. One client is most of your income, and they want all of your time.", 0, "If they leave, you're left with nothing. Keep room for other clients, even small ones.",
-    "They offer to pay you a little more.", 0, "Better pay doesn't change what happens to you if they leave.", "What happens to me if this goes to zero?", "flub-or-knievel"], // stays
+    "They offer to pay you a little more.", 0, "Better pay doesn't change what happens to you if they leave.", "What happens to me if this goes to zero?", "Put most of your effort where you're strong. Keep enough elsewhere that losing one piece doesn't sink you.", "flub-or-knievel"], // stays
   // Day 6
   [6, "Go easy on yourself.", "Hold yourself accountable.", "A storm grounded your flight, and you missed your daughter's recital. You feel terrible.", 0, "You planned to be there, and you don't run the weather. Ask her to play it for you at home.",
-    "There was no storm. You stayed for a late meeting you could have moved.", 1, "That one was your choice. Say so to her, without excuses, and block the next date on your calendar now.", "Could I have changed it?", "get-an-outside-view"],
+    "There was no storm. You stayed for a late meeting you could have moved.", 1, "That one was your choice. Say so to her, without excuses, and block the next date on your calendar now.", "Could I have changed it?", "Own the part that was yours and fix it. Let go of the rest.", "get-an-outside-view"],
   [11, "Trust your experience.", "Question what you know.", "You've run the same restaurant kitchen for 12 years. A new cook wants to change your Friday night setup and has never worked a Friday.", 0, "Same menu, same room, same crowd. Your setup has earned its place. Ask them to work one first, then talk.",
-    "Half your Friday orders now come from an app for pickup, and they're going out late.", 1, "It's the same kitchen with a different job to do. The person without your habits may see it first.", "Is this still the same game?", "run-an-unlearning-audit"],
+    "Half your Friday orders now come from an app for pickup, and they're going out late.", 1, "It's the same kitchen with a different job to do. The person without your habits may see it first.", "Is this still the same game?", "Start from your experience, and ask the newest person what they see.", "run-an-unlearning-audit"],
   [3, "Give more than you take.", "Put your own mask on first.", "Your neighbor just had surgery and needs a hand on Saturday. You're free and well rested.", 0, "You have it to give, and it will matter to them. Go.",
-    "It's the fifth Saturday in a row. You're behind at work, and you snapped at your kids this morning.", 1, "You're running on empty, and it's landing on the people at home. Help find someone else for this one.", "Do I have it to give today?", "make-one-deposit-a-day"],
+    "It's the fifth Saturday in a row. You're behind at work, and you snapped at your kids this morning.", 1, "You're running on empty, and it's landing on the people at home. Help find someone else for this one.", "Do I have it to give today?", "Take care of yourself every week, so you still have something to give in the tenth week.", "make-one-deposit-a-day"],
   // Day 7
   [1, "Be content with what you have.", "Keep reaching for more.", "You got the job you wanted for years. You like the work, and your evenings are your own. A recruiter calls about a bigger title with a lot of travel.", 0, "You'd be giving up things you like for something that's only bigger. Enjoy what you built.",
-    "It's three years later. You could do the job in your sleep, and you haven't learned anything new in a year.", 1, "Nothing is wrong, and nothing is growing. Go find something you're not good at yet.", "Am I enjoying this, or hiding in it?", "keep-growing"],
+    "It's three years later. You could do the job in your sleep, and you haven't learned anything new in a year.", 1, "Nothing is wrong, and nothing is growing. Go find something you're not good at yet.", "Am I enjoying this, or hiding in it?", "Enjoy what you have today, and pick one thing to get better at.", "keep-growing"],
   [9, "Give it everything you've got.", "Leave something in the tank.", "You're in week two of a six-month class project. You feel great, and you want to work until 3 a.m.", 1, "There are 24 weeks to go. Stop while you still want to come back tomorrow.",
-    "It's due at noon tomorrow, and you have three good hours of work left.", 0, "There's nothing left to save it for. Finish it, then sleep.", "Do I have to do this again tomorrow?", "set-your-20-mile-march"],
+    "It's due at noon tomorrow, and you have three good hours of work left.", 0, "There's nothing left to save it for. Finish it, then sleep.", "Do I have to do this again tomorrow?", "Set a floor and a ceiling for most days. Save the all-out day for the one that needs it.", "set-your-20-mile-march"],
   [15, "Never be pushy.", "Always ask for the sale.", "A couple has tried two mattresses. They say they need to go home and measure the room.", 0, "They told you what they need. Write down both names and prices, and let them go.",
-    "They measured, came back and picked one. Now they're standing there with nothing left to ask.", 1, "They're ready, and saying nothing doesn't help them. Ask if they'd like it delivered this week.", "Do they need more time, or just the question?", "ask-for-the-next-step"],
+    "They measured, came back and picked one. Now they're standing there with nothing left to ask.", 1, "They're ready, and saying nothing doesn't help them. Ask if they'd like it delivered this week.", "Do they need more time, or just the question?", "Ask once, clearly and kindly. Then give them the time they need.", "ask-for-the-next-step"],
+  // Day 8
+  [18, "Delegate.", "Lead by example.", "The break room is always a mess. You're the manager, and you're about to put up another sign asking people to clean it.", 1, "They've read the signs. Pick up a sponge where people can see you do it.",
+    "It's a month later. The room is clean, and you're the only one who ever cleans it.", 0, "You've shown them. Now they're watching you do it. Set up turns, and keep one for yourself.", "Am I showing them, or doing it for them?", "Do it first where they can see it. Then share the job, with your own name on the list.", "write-your-job-down"],
+  [8, "Move fast.", "Measure twice, cut once.", "You're painting the spare room. You've spent a week choosing between two whites that look the same.", 0, "It's paint. If you don't like it, you can change it next weekend. Pick one and open the can.",
+    "The room is done. Now you're cutting the new kitchen counter, and you have one slab.", 1, "There's no undo on this one. Measure it again, and have someone check you.", "How hard is this to undo?", "Go fast where you can undo it, and slow where you can't.", "the-quick-check"],
+  [1, "Enjoy the moment.", "Keep your eye on the goal.", "You're hiking with friends. The view is great, the trail is easy, and you're 20 minutes behind the plan.", 0, "Twenty minutes costs you nothing today. This is what you came for.",
+    "Clouds are building, and you hear thunder. You're an hour from the car.", 1, "The moment just got expensive. Head down now, and enjoy the story later.", "What does staying here cost me?", "Set your turnaround time before you leave. Until then, look around.", "find-the-bite"],
+  // Day 9
+  [10, "Trust your instincts.", "Trust the evidence.", "You're picking an ad for your shop, and you love the blue one. You ran both for a month, and twice as many people called about the plain one.", 1, "You like blue. Your customers called about plain. Go with the calls.",
+    "Your business partner loves the blue one too.", 1, "Now it's two opinions. The calls still say more than either of you.", "What would change my mind?", "Use your gut to pick what to test, and the numbers to pick the winner.", "ask-three-questions-of-any-number"], // stays
+  [13, "Eat what you love.", "Eat what's good for you.", "It's your mother's birthday, and she made the cake you grew up on.", 0, "It's one slice, once a year, with people you love. Sit down and enjoy it.",
+    "It's a Tuesday night. You're eating the leftovers at the counter for the third night in a row, and you aren't hungry.", 1, "The cake is the same. Now it's a habit, and you're barely tasting it. Freeze the rest or give it away.", "Is this a treat or a habit?", "Eat well on most days, so the treat stays a treat.", "earn-the-sundae"],
+  [20, "Give them space.", "Stay close.", "Your teenager comes home from school, says \"fine\" and shuts the bedroom door.", 0, "Everyone needs a door to close after a long day. Give it an hour, then call them for dinner.",
+    "It's been two weeks. They've stopped eating with you, and they've stopped seeing their friends.", 1, "This is a change, not a mood. Knock, sit down and tell them what you've noticed. If you're worried, call their doctor or a counselor.", "Is this a mood, or a change?", "Give them room, and keep letting them know you're there.", "wait-for-the-window"],
+  // Day 10
+  [16, "Watch every penny.", "Spend money to make money.", "You're starting a lawn care business. You have one customer, and you want to buy a $9,000 mower.", 0, "One lawn won't pay for it. Use what you have, or rent, until there's work for it to do.",
+    "You have 25 customers. Your old mower breaks down every week, and you've had to cancel jobs.", 1, "Now the old mower is the expensive one. Work out how many jobs pay for the new one, then buy it.", "What will it earn back, and how soon?", "Spend on the one thing that's holding you back, and stay cheap everywhere else.", "check-the-gauges-every-week"],
+  [4, "Let it go.", "Get to the bottom of it.", "A coworker walked right past you this morning and didn't say hello.", 0, "There are a hundred reasons for that, and most have nothing to do with you. Say hello next time.",
+    "It's been three weeks. They still don't speak to you, and you've been left out of two meetings.", 1, "Now it's a pattern. You still don't know the reason, so ask them.", "Is this one moment, or a pattern?", "Assume the best the first time. Ask about it when it repeats.", "check-the-story"],
+  [2, "Play it safe.", "Take a chance.", "It's the last question of trivia night, and your team is well ahead. You can bet as many of your points as you like.", 0, "You only need to not lose. Bet nothing and make them catch you.",
+    "Same question, but your team is far behind.", 1, "Safe loses for sure from here. Bet big. It's your one way to win.", "Am I ahead or behind?", "Know the score before you choose. Protect a lead, and swing when you're behind.", "flyer-or-cover"],
+  // Day 11
+  [5, "Be honest.", "Be kind.", "A friend walks in with a new haircut and a big smile. You liked the old one better.", 1, "It's done, they're happy, and nobody asked for a review. Tell them they look happy.",
+    "The same friend shows you a plan to open a store with their savings. You see a big hole in it, and they ask what you think.", 0, "They can still fix this one. Tell them what you see, and help them work on it.", "Can they still do something about it?", "Say the true thing in the kindest way you can, while it can still help.", "the-spinach-rule"],
+  [17, "Embrace the new.", "If it isn't broken, don't fix it.", "Your family keeps its schedule on a paper calendar on the fridge. Everyone uses it. An ad says a new app will change your life.", 1, "The paper is doing the job. A new tool needs a problem to solve.",
+    "Everyone at work is using the app now.", 1, "It may solve a problem they have. You still don't have one.", "What would this fix for us?", "Keep what works, and try the new thing on one small job first.", "find-the-reason"], // stays
+  [9, "Stick to the plan.", "Be flexible.", "You're in week three of a running plan. It's drizzling, and you don't feel like going.", 0, "It's a little rain. Go. This is the kind of day the plan is for.",
+    "You woke up with a fever.", 1, "A plan made for healthy days doesn't cover this. Rest, and start again when you're well.", "Is this a reason, or an excuse?", "Decide ahead of time what counts as a day off. Then you don't have to argue with yourself at 6 a.m.", "tie-yourself-to-the-mast"],
+  // Day 12
+  [12, "Get right back on the horse.", "Take time to recover.", "You lost your place in a talk at work and turned bright red. There's an open spot to speak again next week.", 0, "It stung, and nothing is broken. Take the spot before the fear has time to grow.",
+    "It's been a hard month. You lost a parent, you aren't sleeping, and they're asking for a speaker again.", 1, "You're worn down, not scared. Let someone else take this one.", "Am I avoiding it, or am I healing?", "Rest when you need it. When you're ready, pick the day you'll try again.", "take-stress-in-doses"],
+  [21, "Be generous.", "Protect your boundaries.", "Your cousin wants to borrow money for the third time. You haven't been paid back for the first two.", 1, "Another loan will cost you the money, and maybe the cousin. Say no kindly, and don't leave it open.",
+    "They promise this is the last time, and they sound like they mean it.", 1, "They may well mean it, but nothing has changed. Offer something besides money, like an evening working on a budget together.", "Will this help, or only put it off?", "Decide what you can give without resenting it. Then give that freely.", "give-your-skill"], // stays
+  [7, "Dream big.", "Start small.", "You want to write a 600-page novel. You've never finished a short story.", 1, "Finish something first. Three pages with an ending will teach you more than chapter one of a giant.",
+    "You've finished nine stories, and two have been published. You still tell people it's only a hobby.", 0, "You've built the skill. Give it something big enough to fill.", "What have I finished so far?", "Keep the big dream on the wall, and a small piece of it on today's list.", "grow-it-before-you-judge-it"],
+  // Day 13
+  [6, "Be grateful for what you have.", "Ask for what you need.", "Your boss hands you a thank-you card and a coffee gift card after a long week.", 0, "It was a kind thing to do. Say thanks, and mean it.",
+    "You've been doing two people's jobs for a year. Your boss hands you another gift card.", 1, "You can be thankful for the card and still need the help. Ask for a time to talk about the workload.", "Is this about manners, or about what's fair?", "Say thanks for what you got, and ask plainly for what you need.", "water-your-own-grass"],
+  [11, "Learn by doing.", "Read the instructions first.", "You got a new camera. The manual is 200 pages long.", 0, "Take a hundred bad pictures. You'll find out which ten pages you need.",
+    "It isn't a camera. It's a table saw.", 1, "A mistake here can't be deleted. Read it all, and have someone who knows the saw show you.", "What does a mistake cost here?", "Read enough to stay safe, then learn the rest with your hands.", "borrow-a-mistake"],
+  [19, "Live for today.", "Save for tomorrow.", "You want to take a big trip. You'd put it on a credit card that already has a balance.", 1, "You'd be paying for that week for years. Clear the card first, and start a trip fund.",
+    "The card is paid off, and you have six months of expenses saved. Your dad is 80, and he wants to go with you.", 0, "You can pay for it, and you can't put it off forever. Book it.", "Can I pay for it without borrowing from later?", "Pay yourself first. Then spend some of what's left on things you'll remember.", "draw-your-line"],
+  // Day 14
+  [3, "Ride it while it's good.", "Get ready for the dip.", "Your toy store had its busiest month ever, in December. You want to rent the bigger space next door.", 1, "December is always the big wave. Put some of the money away, and see what March looks like.",
+    "For 18 months, every month has beaten the same month a year before. People leave because the line is out the door.", 0, "That's the tide coming in, not one wave. Go price the bigger space.", "Is this one wave, or the tide?", "Enjoy the good months, and put part of each one away for the slow ones.", "read-the-trend-line-not-the-day"],
+  [14, "Be yourself.", "Know your audience.", "You're giving a toast at a close friend's wedding. You found a funny one online, and you're thinking of reading it.", 0, "Anyone could read that one. Tell a true story only you could tell.",
+    "The true story you picked is from a wild weekend in college, and the grandparents are in the front row.", 1, "It's yours, but it doesn't fit this room. Pick another true one.", "Who is this for?", "Keep your own voice, and pick the story that fits the room.", "build-your-story"],
+  [15, "Stand your ground.", "Be willing to bend.", "You gave a customer a fair price to paint their house. They say it's too high, and they don't say why.", 0, "You haven't heard a reason yet. Hold the price, and ask what they were expecting.",
+    "They say somebody else will do it for less. They won't say who, or what's included.", 0, "That's pressure, not a reason. Explain what your price covers, and let them choose.", "Did the job change, or only the pressure?", "Hold firm on what the work is worth, and stay open about how much work they need.", "know-your-walk-away"], // stays
 ];
-// The last step: one line on how to use both pieces of advice at once (David, Dec 25, 2026). By chapter.
-const both = {
-  1: "Enjoy what you have today, and pick one thing to get better at.",
-  2: "Take more shots than feels comfortable. Then judge yourself on the shots, not the bounces.",
-  3: "Take care of yourself every week, so you still have something to give in the tenth week.",
-  4: "Grieve first. Look for the good when you're ready, and not on anyone else's schedule.",
-  5: "Believe you'll get there, and check the facts every week on the way.",
-  6: "Own the part that was yours and fix it. Let go of the rest.",
-  7: "Try several things for a short time each. Then pick one and go deep.",
-  8: "Send the rough version today. Save the polish for the few things people will use for years.",
-  9: "Set a floor and a ceiling for most days. Save the all-out day for the one that needs it.",
-  10: "Chase the number as hard as you can, inside lines you drew before you started.",
-  11: "Start from your experience, and ask the newest person what they see.",
-  12: "Decide ahead of time what would make you quit. Until then, give it all you have.",
-  13: "Push through tired and stop for pain. Ask which one it is before you decide.",
-  14: "Let the small things go, so people listen when you bring up a big one.",
-  15: "Ask once, clearly and kindly. Then give them the time they need.",
-  16: "Let the work that pays now cover the cost of testing the work you love.",
-  17: "Let someone else go first, and watch closely so you're ready to go second.",
-  18: "Go first so they can see how it's done. Step back as they learn it, and stay close enough to help.",
-  19: "Put most of your effort where you're strong. Keep enough elsewhere that losing one piece doesn't sink you.",
-  20: "Accept who they are, and expect more of what they do.",
-  21: "Tell people about the cause. Keep quiet about the person you helped.",
-};
 const EACH = 3, tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const stop = (m) => { throw new Error(`When Good Advice Collides: ${m}`); };
 if (list.length % EACH) stop("needs three scenarios for every day");
 for (let n = 1; n <= 21; n++) if (!list.some((x) => x[0] === n)) stop(`has nothing from Chapter ${n}`);
 export default list.map((x) => {
-  if (x.length !== 11 || ![0, 1].includes(x[4]) || ![0, 1].includes(x[7])) stop(`Chapter ${x[0]} is missing a part`);
-  if (!both[x[0]]) stop(`Chapter ${x[0]} has no line that uses both`);
-  const tool = tools.find((t) => t.slug === x[10]) || stop(`no tool called ${x[10]}`);
-  return { ch: x[0], advice: [x[1], x[2]], q: x[3], fit: x[4], why: x[5], turn: x[6], fit2: x[7], why2: x[8], keep: x[9], both: both[x[0]], tool };
+  if (x.length !== 12 || ![0, 1].includes(x[4]) || ![0, 1].includes(x[7])) stop(`Chapter ${x[0]} is missing a part`);
+  const tool = tools.find((t) => t.slug === x[11]) || stop(`no tool called ${x[11]}`);
+  return { ch: x[0], advice: [x[1], x[2]], q: x[3], fit: x[4], why: x[5], turn: x[6], fit2: x[7], why2: x[8], keep: x[9], both: x[10], tool };
 });

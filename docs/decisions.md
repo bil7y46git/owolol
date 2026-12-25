@@ -291,3 +291,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - **Waiting:** more scenarios for When Good Advice Collides, until David has read the first 21.
 - **Parked for the next version:** clues in Dip or Dead End, a second question for each miss and more editions of the Big 3-0, how sure are you and missed ideas in Three-O, picking a chapter to practice, and comparing two plans in Stack the Odds.
 - **Out:** changing surf, other versions of Stack the Odds, a shared scenario library and a twelfth stamp.
+
+## D-049. Twenty-one more scenarios, and the game goes on the home page (Dec 25, 2026, David: "the first 21 are great.")
+- When Good Advice Collides has 42 scenarios, two for each chapter, over 14 days. The new pairs are common sayings, not the book's boxes. Four of the new ones don't switch when the fact changes, on purpose.
+- The game has a full-width card on the home page, above Three-O. This lifts the hold from Dec 24. The new wording is a proposal until David has read it.
