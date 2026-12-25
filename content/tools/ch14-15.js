@@ -186,15 +186,14 @@ export default {
   },
   "persuade-without-pushing": {
     gain: "Which style they are, and how to talk to them", time: "10 minutes",
-    steps: [["Read the style.", "Do they want the bottom line, some energy, some reassurance or the data?"], ["Adjust to them, not to you.", "You already like your own style."], ["Swap \"but\" for \"and.\"", "\"It costs more, and it lasts twice as long.\""], ["Give the honest drawback.", "They'll trust the rest of what you say."], ["Use feel, felt, found.", "\"I understand how you feel. Others felt the same. Here's what they found.\" Only if it's true."]],
+    steps: [["Read the style.", "Do they want the bottom line, or do they want the data?"], ["Adjust to them, not to you.", "You already like your own style."], ["Swap \"but\" for \"and.\"", "\"It costs more, and it lasts twice as long.\""], ["Give the honest drawback.", "They'll trust the rest of what you say."], ["Use feel, felt, found.", "\"I understand how you feel. Others felt the same. Here's what they found.\" Only if it's true."]],
     eg: ["You love detail, so you give everyone detail. This buyer looks at her watch after one minute. She's a director.", "You stop. \"Two options. This one's cheaper and this one's faster. Which matters more?\" She picks in ten seconds. Next time you'll start there."],
     dose: ["You give up at the first \"hmm.\"", "You match their style, tell the truth and leave them room.", "You win the argument and lose the person."],
     turn: pick("What style are they?", {
-      a: ["What do they seem to want first?", ["The bottom line, fast", "dir"], ["A fun conversation", "soc"], ["To feel sure they won't regret it", "rel"], ["The facts, all of them", "thi"]],
+      a: ["What do they seem to want first?", ["The bottom line, fast", "dir"], ["The facts, all of them", "thi"], ["Something else", "ask"]],
       dir: { t: "A director.", p: "Keep it short. Give them two options and let them choose. Don't tell the long story." },
-      soc: { t: "A socializer.", p: "Bring some energy. Tell them who else is using it, and let them get excited." },
-      rel: { t: "A relater.", p: "Slow down. Give them your personal guarantee and time to talk it over with someone." },
       thi: { t: "A thinker.", p: "Bring the data and the worst case. Send it ahead of time, and don't rush the answer." },
+      ask: { t: "Ask them.", p: "\"What would help you decide?\" Then slow down and follow their lead. Directors and thinkers are two of Tony Alessandra's four styles. The Platinum Rule has the rest." },
     }),
     law: "platinum", read: "To Sell Is Human",
   },
@@ -262,10 +261,10 @@ export default {
     law: "interests", read: "To Sell Is Human",
   },
   "have-your-four-stories-ready": {
-    gain: "Four short stories, one for each question people ask", time: "10 minutes each",
-    steps: [["Write the value story.", "How what you do helps someone."], ["Write the founder story.", "How this got started."], ["Write the purpose story.", "Why the people here care."], ["Write the customer story.", "In a real customer's words, with their permission."], ["Give each one three parts.", "A normal, an explosion and a new normal. Keep each one under two minutes."]],
+    gain: "Two short stories to start with", time: "10 minutes each",
+    steps: [["Write the value story.", "How what you do helps someone."], ["Write the founder story.", "How this got started."], ["Add the other two when you're ready.", "They're in Stories That Stick, by Kindra Hall."], ["Give each one three parts.", "A normal, an explosion and a new normal. Keep each one under two minutes."]],
     eg: ["Someone at a party asks, \"So how did you get into dog walking?\" You used to shrug.", "Now you say, \"I had a desk job and a dog who ate my couch. I started walking her at lunch, and by the end of the month I was walking five. The couch is fine now.\" Two people ask for your number."],
-    turn: ask("My four stories", [["Value story", "The normal, the explosion, the new normal."], "Founder story", "Purpose story", "Customer story", "-Which one do I need most this week?"]),
+    turn: ask("My first two stories", [["Value story", "The normal, the explosion, the new normal."], "Founder story", "-Which one do I need most this week?"]),
     law: "cow", read: "Stories That Stick",
   },
   "greeaatt": {

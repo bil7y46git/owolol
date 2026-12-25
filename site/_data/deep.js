@@ -1,7 +1,8 @@
 // What each tool page says and does. The writing is in content/tools, one file per group of chapters.
 // This file joins it up and stops the build if something doesn't fit together.
 import { readFileSync } from "node:fs";
-import { laws, books } from "../../content/tools/shelf.js";
+import { books } from "../../content/tools/shelf.js";
+import laws from "./laws.js";
 import a from "../../content/tools/ch01-03.js";
 import b from "../../content/tools/ch04-07.js";
 import c from "../../content/tools/ch08-10.js";
@@ -46,7 +47,7 @@ for (const slug of tools) {
   if (!t.gain || !t.time || !(t.steps?.length > 1) || !t.eg?.length || !t.turn) bad("is missing a part");
   if (t.steps.some((s) => s.length !== 2)) bad("has a step without two parts");
   if (t.dose && t.dose.length !== 3) bad("needs three doses");
-  if (t.law && !laws[t.law]) bad(`points to a law that isn't there: ${t.law}`);
+  if (t.law && !laws.some((x) => x.id === t.law)) bad(`points to a law that isn't there: ${t.law}`);
   if (t.read && !books[t.read]) bad(`points to a book that isn't there: ${t.read}`);
   t.turn = [].concat(practice[slug] || [], t.turn);
   for (const w of t.turn.filter((x) => x.type === "talk")) if (w.rounds.length !== 3 || w.rounds.some((r) => r.length !== 4 || r.slice(1).some((x) => x.length !== 2))) bad("needs three practice rounds with three replies each");
@@ -57,7 +58,8 @@ for (const slug of tools) {
     for (const id of Object.keys(w.nodes).slice(1)) if (!next.includes(id)) bad(`has a result nobody can reach: ${id}`);
   }
   t.kind = KINDS.find(([k]) => t.turn.some((w) => w.type === k))[1];
-  if (t.law) t.law = laws[t.law];
+  if (t.law) t.law = laws.find((x) => x.id === t.law);
+  t.also = laws.filter((x) => x.also === slug);
   if (t.read) t.read = [t.read, books[t.read]];
 }
 export default all;

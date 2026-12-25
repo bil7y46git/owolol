@@ -257,3 +257,13 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-044. The Learning list sends readers to the books (Dec 25, 2026, David: "I agree with the change on the learning lists. Make it happen in book and website.")
 - The page opens with the line from the Introduction: "This is not a cheat sheet for skipping the books. It's a guide for finding the right book in an ocean of books." Each chapter's list opens with "Go to the source." to match the book. Chapter 13 has no list, so it doesn't get the line.
 - David changed "a sea of books" to "ocean" in the live Introduction the same day, so the site says "an ocean of books" in both places. The free Introduction and How to Read This Book are refreshed from the live docs.
+
+## D-045. The knowledge framework, first part, and the copyright calls (Dec 25, 2026)
+David: "list all the quotes and any other material you have copyright issues with and lets decision strategies for them. After that lets build the knowledge framework." He made the calls in Copyright and Permissions - Decisions and picked "Do it" on the rules for the website.
+- **The rules.** Laws and theories get our own one or two lines, the author's name and the book, never the author's wording or a full list of steps. One quote per tool at most, 25 words or fewer, with its credit. Tolkien, Yoda, Kent Keith and Martin Luther King Jr. stay off the site. Teachers get a name and a line on what they teach, with no photos. No covers, blurbs or copied descriptions on the Learning list.
+- **Laws and theories** is a page at /laws/, by chapter. The writing is in `content/tools/laws.js`. Lines that sat close to an author's own wording were rewritten.
+- **Links run both ways** between a tool, a law and a book. Each link is written once and drawn at both ends, and the build fails if one is missing or only runs one way.
+- **Practice this** is one game link on a tool that a game asks about. **See also** is a second law, where no tool has it as the main idea.
+- **Cut back** to two of four: Covey's leadership roles, Tony Alessandra's styles and Kindra Hall's stories. Kent Keith's line is gone.
+- **Terms and privacy:** the sentence about a lawyer is off both pages (his pick). Terms now cover company, product and program names, and say the Creative Commons license doesn't cover GREEAATT. The GREEAATT page is untouched, because it's on hold.
+- Still to come, after David sees the lists: teachers and quotes.

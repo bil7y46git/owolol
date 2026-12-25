@@ -1,0 +1,19 @@
+---
+layout: layouts/page.njk
+title: Laws and theories
+lead: The ideas behind the tools, chapter by chapter.
+permalink: /laws/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>Each one is a line or two in plain words, with the person it came from. Use a tool to try it, or go read the book.</p>
+<nav class="to-chapter" aria-label="Go to a chapter">{% for c in chapters %}<a href="#chapter-{{ c.n }}"><span class="visually-hidden">Chapter </span>{{ c.n }}</a>{% endfor %}</nav>
+{% for c in chapters %}
+<section class="part learning" id="chapter-{{ c.n }}"><h2><span>Chapter {{ c.n }}</span> <a href="/chapters/{{ c.n }}/">{{ c.title }}</a></h2>
+  <ul class="links">{% for x in laws | lawsIn(c.n) %}<li id="{{ x.slug }}"><b class="title">{{ x.name }}</b> <span class="law">{{ x.line }}{% if x.from %} From {{ x.from | endStop }}{% endif %}</span>
+    <span class="uses">Try it: {% for t in x | lawTools(deep, tools) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
+    {% if x.book %}<span class="uses">Read: <a href="{{ learning | onLearningList(x.book, [x.ch]) }}"><cite>{{ x.book }}</cite></a></span>{% endif %}
+    {% if x.idea %}<span class="uses">Follow the idea: <a href="/ideas/#{{ x.idea.id }}">{{ x.idea.name | safe }}</a></span>{% endif %}</li>{% endfor %}</ul>
+  {% if c.n == 13 %}<p class="note">This is not medical advice. Use it at your own risk.</p>{% endif %}
+  {% if c.n == 19 %}<p class="note">This is not financial advice.</p>{% endif %}
+</section>
+{% endfor %}

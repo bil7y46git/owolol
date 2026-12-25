@@ -18,7 +18,7 @@ permalink: /learning-list/
   <p class="note">This is not medical advice. Use it at your own risk.</p>{% endif %}
   {% if c.items.length %}<p class="source">Go to the source.</p>{% endif %}
   {% for g in c.items | listGroups %}<h3>{{ g.name }}</h3>
-  <ul class="links">{% for x in g.items %}<li id="{{ ("c" if x[0] == "Book" else "v") + c.n + "-" + (x[1] | slugify) }}"><b class="title">{{ x[1] }}</b> <span>{{ x[2] }}</span></li>{% endfor %}</ul>{% endfor %}
+  <ul class="links">{% for x in g.items %}<li id="{{ ("c" if x[0] == "Book" else "v") + c.n + "-" + (x[1] | slugify) }}"><b class="title">{{ x[1] }}</b> <span>{{ x[2] }}</span>{% if x[0] == "Book" %}{% set p = x[1] | pointToBook(c.n, learning, tools, deep, laws) %}{% if p.tools.length %}<span class="uses">Try it: {% for t in p.tools %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}{% if p.laws.length %}<span class="uses">The idea: {% for l in p.laws %}<a href="/laws/#{{ l.slug }}">{{ l.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}{% endif %}</li>{% endfor %}</ul>{% endfor %}
   {% if c.n == 19 %}<p class="note">This is not financial advice.</p>{% endif %}
 </section>
 {% endfor %}

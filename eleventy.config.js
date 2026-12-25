@@ -37,13 +37,15 @@ export default function (eleventyConfig) {
   // Plain words people may search for that the tool's own page doesn't use.
   const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "mirror-with-care": "emotion", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning, laws) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),
     ...ideas.map((x) => [`/ideas/#${x.id}`, x.name, x.line, x.stops.map((s) => s.tool.name).join(" "), "Idea"]),
+    ...laws.map((x) => [`/laws/#${x.slug}`, x.name, x.line, x.from || "", "Law or theory"]),
+    ["/laws/", "Laws and theories", "The ideas behind the tools, chapter by chapter.", "law theory principle effect research science", "Page"],
     ["/ideas/", "Ideas that travel", "Follow one idea across the book.", "connections across chapters", "Page"],
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
@@ -104,6 +106,21 @@ export default function (eleventyConfig) {
     if (!c) throw new Error(`Learning list: no book called ${title}`);
     return `/learning-list/#c${c.n}-${eleventyConfig.getFilter("slugify")(title)}`;
   });
+  // The knowledge framework (D-045): each link between a tool, a law and a book is written once and drawn at both ends.
+  const usesLaw = (deep, tools, law) => tools.filter((t) => deep[t.slug].law?.id === law.id || law.also === t.slug);
+  eleventyConfig.addFilter("lawTools", (law, deep, tools) => usesLaw(deep, tools, law));
+  eleventyConfig.addFilter("lawsIn", (laws, n) => laws.filter((x) => x.ch === n));
+  // The tools and laws that point to a book, shown where their link lands on the Learning list.
+  eleventyConfig.addFilter("pointToBook", (title, n, learning, tools, deep, laws) => {
+    const lands = (ch) => eleventyConfig.getFilter("onLearningList")(learning, title, ch).startsWith(`/learning-list/#c${n}-`);
+    return { tools: tools.filter((t) => deep[t.slug].read?.[0] === title && lands(t.ch)), laws: laws.filter((x) => x.book === title && lands([x.ch])) };
+  });
+  // One game to practice a tool in, if a game asks about it. The judgment games come before the quiz.
+  eleventyConfig.addFilter("practiceIn", (slug, collide, judgment, threeo) =>
+    collide.some((x) => x.tool.slug === slug) ? ["/collide/", "When Good Advice Collides"]
+      : judgment.dose.some((x) => x.at(-1) === slug) ? ["/right-dose/", "The Right Dose"]
+      : judgment.dip.some((x) => x.at(-1) === slug) ? ["/dip-or-dead-end/", "Dip or Dead End"]
+      : threeo.days.flat().some((x) => x.tool === slug) ? ["/big-3-0/", "The Big 3-0"] : null);
   // Every kind of working part, for the Toolbox filter.
   eleventyConfig.addFilter("formats", (deep) => [...new Set(Object.values(deep).map((t) => t.kind))].sort());
   eleventyConfig.addFilter("ideasWith", (list, slug) => list.filter((x) => x.stops.some((s) => s.tool.slug === slug)));

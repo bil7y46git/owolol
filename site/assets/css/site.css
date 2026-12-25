@@ -700,6 +700,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .learning { scroll-margin-top: 1rem; }
 .learning h2 a { color: inherit; }
 .page .sea { font: 800 1.35rem/1.4 var(--head); max-width: 40rem; margin: 1.2rem 0; }
+.links .uses a { font-weight: 400; }
+.learning .links .law { color: var(--text); font-size: 1rem; }
+.learning .links li:target a { color: var(--navy); }
 .learning .source { font-weight: 700; margin: 0.4rem 0 0; }
 .learning h3 { font-size: 1.1rem; margin: 1.2rem 0 0.2rem; }
 .learning .links { max-width: 46rem; }

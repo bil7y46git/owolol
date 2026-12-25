@@ -84,7 +84,7 @@ export default {
     eg: ["There's a wrapper on the sidewalk. The person ahead of you stepped over it. So did the one before them.", "You pick it up. It took four seconds. A kid across the street saw you do it."],
     dose: ["You walk past, because someone else will get it.", "A little better than you found it.", "You're so busy tidying the world that you forget your own house."],
     turn: check("Today I", ["Picked up something I didn't drop", "Left a table, sink or room better than I found it", "Helped someone who didn't ask", "Didn't complain about who made the mess"], "The place is better because you were in it."),
-    law: "paradox",
+    law: "community",
   },
   "take-the-scorekeeping-test": {
     gain: "Whether it's a gift or a trade", time: "30 seconds",
@@ -127,14 +127,14 @@ export default {
     steps: [["Pick the person.", "You thought of someone already."], ["Write the question you'd regret never asking.", "How did you two meet? What were you afraid of at my age?"], ["Call this week.", "Not at the holidays."], ["Say \"tell me more.\"", "Then don't talk."], ["Keep it.", "Ask if you can record it, or write it down that night."]],
     eg: ["You've heard your grandfather's jokes a hundred times. You've never asked him what his mother was like.", "You call on Sunday. \"What was your mom like?\" There's a long pause. Then he talks for an hour, and you write down everything you can remember."],
     turn: ask("The question", ["-Who?", "The question I'd regret never asking", "-Two more, in case it goes well", "-When will I call?", "What did they say?"]),
-    law: "paradox", read: "From Strength to Strength",
+    law: "relate", read: "From Strength to Strength",
   },
   "give-while-you-live": {
     gain: "One good thing you'll stop saving for later", time: "10 minutes",
     steps: [["Name what you're saving.", "The thank-you, the good dishes, the trip or the money you've set aside for them."], ["Ask what you're waiting for.", "Is it a real reason?"], ["Give some of it now.", "While they can enjoy it, and you can watch."], ["Use a few of today's 86,400 seconds.", "It only takes about 600 to write a letter."]],
     eg: ["You wrote a beautiful toast about your friend. It's for his 60th birthday, four years from now.", "You call him tonight and read it to him. He doesn't say anything for a while. You can write another one."],
     turn: ask("Now, not later", ["-What good thing am I saving?", "-Who is it for?", "-What am I waiting for?", "-What will I give this week?"]),
-    law: "paradox", read: "The Billionaire Who Wasn't",
+    law: "spend", read: "The Billionaire Who Wasn't",
   },
   "trojan-horse-marketing": {
     gain: "Something free and real to lead with", time: "20 minutes",

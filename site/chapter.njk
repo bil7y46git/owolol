@@ -28,6 +28,7 @@
     <dl class="further">
       <div><dt>Play</dt><dd><a href="{{ c.game[0] }}">{{ c.game[1] }}</a></dd></div>
       {% set list = learning[c.n - 1].items | withoutAuthors %}{% if list.length %}<div><dt>Learn more</dt><dd><a href="/learning-list/#chapter-{{ c.n }}">{{ list.length }} books and videos from this chapter</a></dd></div>{% endif %}
+      <div><dt>The ideas behind it</dt><dd><a href="/laws/#chapter-{{ c.n }}">{{ (laws | lawsIn(c.n)).length }} laws and theories from this chapter</a></dd></div>
       {% if c.badges.length %}<div><dt>Earn</dt><dd>{% for b in c.badges %}<a href="/stamps/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
       {% if c.ideas.length %}<div><dt>Follow the idea</dt><dd>{% for x in c.ideas %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
       {% for f in free %}{% if f.chapter == c.n %}<div><dt>Read free</dt><dd><a href="/read/{{ f.slug }}/">The whole chapter</a></dd></div>{% endif %}{% endfor %}
