@@ -10,11 +10,11 @@ export default {
     know: "No clock and no score. Tomorrow brings three different questions.",
   },
   big30: {
-    goal: "Get all 30 questions right and earn the Big 3-0 merit badge.",
+    goal: "Get all 30 questions right and earn the Big 3-0 stamp.",
     steps: [
       ["Press Start, then tap an answer.", "You find out right away if you got it, and why."],
       ["If you miss one, keep going.", "It comes back later until you get it right."],
-      ["Fill the bar.", "At 30 right, the badge is yours and you can print the patch."],
+      ["Fill the bar.", "At 30 right, the stamp is yours and you can print it."],
     ],
     know: "No clock. Your place is saved in this browser, so you can stop and come back.",
   },

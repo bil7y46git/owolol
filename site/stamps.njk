@@ -1,17 +1,17 @@
 ---
 layout: layouts/page.njk
-title: Merit badges
-lead: Do it for real. Write down what you did. Print the patch.
-permalink: /badges/
+title: Stamps
+lead: Earn your stamp. Do it for real, write down what you did and print it.
+permalink: /stamps/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 <ol class="steps">
-  <li><b>Pick a badge.</b> Click a patch below to see its task.</li>
+  <li><b>Pick a stamp.</b> Click one below to see its task.</li>
   <li><b>Do the task.</b> Take as long as you need. Press "I'm working on this" to keep it on your list.</li>
-  <li><b>Write down what you did.</b> Then print your patch.</li>
+  <li><b>Write down what you did.</b> Then print your stamp.</li>
 </ol>
-<p>Nobody checks your work, so this only means something if you did it. Everything on owolol is open to you with or without a badge.</p>
-<p>Three badges make you <b>{{ badges.titles[0].name }}</b>. All eleven make you <b>{{ badges.titles[1].name }}</b>.</p>
+<p>Nobody checks your work, so this only means something if you did it. Everything on owolol is open to you with or without a stamp.</p>
+<p>Three stamps make you <b>{{ badges.titles[0].name }}</b>. All eleven make you <b>{{ badges.titles[1].name }}</b>.</p>
 <p id="badge-count" class="badge-count" role="status"></p>
 <p id="badge-now" class="badge-now"></p>
 <noscript><p>You need JavaScript to save notes here. You can still do every task on paper.</p></noscript>
@@ -27,7 +27,7 @@ permalink: /badges/
         <textarea id="{{ b.id }}-{{ loop.index }}" rows="3" maxlength="2000"></textarea>{% endfor %}
         <p class="saved" role="status"></p>
         {% if b.game %}<a class="btn play-link" href="{{ b.game }}">Play {{ b.name }}</a>{% else %}<button type="submit" class="btn">I did it</button> <button type="button" class="btn quiet work-on">I'm working on this</button>{% endif %}
-        <button type="button" class="btn print" hidden>Print the patch</button>
+        <button type="button" class="btn print" hidden>Print the stamp</button>
       </form>
     </div>
   </details>
@@ -36,7 +36,7 @@ permalink: /badges/
 <section class="notes-box" aria-labelledby="notes-title">
   <h2 id="notes-title">Your notes</h2>
   <p>Your notes are saved in this browser only. owolol never sees them. Clearing your browser data deletes them, so save a copy if you want to keep them.</p>
-  <label for="badge-who">Name for the printed patch (optional)</label>
+  <label for="badge-who">Name for the printed stamp (optional)</label>
   <input id="badge-who" type="text" maxlength="60" autocomplete="off">
   <div class="row">
     <button type="button" class="btn" id="badge-save">Save a copy</button>

@@ -60,7 +60,7 @@
     set.forEach(function (x) { add(list, "li", '<a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a> <span>" + x.o + "</span>"); });
     var n = add(box, "div", "", "nudge");
     add(n, "p", "<b>" + nudge[0] + "</b> " + nudge[1]);
-    add(box, "p", 'Did one for real? <a href="/badges/">Earn a merit badge</a>.');
+    add(box, "p", 'Did one for real? <a href="/stamps/">Earn a stamp</a>.');
     h.focus();
   }
 

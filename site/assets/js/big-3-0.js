@@ -1,5 +1,5 @@
 // The Big 3-0. Thirty questions, ten for each O. A missed question goes to the back of the line until it's right.
-// The place in the game and the badge are kept in this browser only.
+// The place in the game and the stamp are kept in this browser only.
 (function () {
   var KEY = "owolol-big30", BADGES = "owolol-badges", TOTAL = 30;
   var box = document.getElementById("big30"), raw = document.getElementById("big30-data").textContent, data = JSON.parse(raw);
@@ -94,7 +94,7 @@
     p.focus();
   }
 
-  // Adds the badge to the same notes the badges page keeps.
+  // Adds the stamp to the same notes the Stamps page keeps.
   function win() {
     var b = read(BADGES), d = new Date();
     if (!b || typeof b !== "object" || Array.isArray(b)) b = { name: "", badges: {} };
@@ -109,8 +109,8 @@
     box.textContent = "";
     var h = add(box, "h2", "That's all 30. You earned the Big 3-0.");
     h.tabIndex = -1;
-    if (saves) add(box, "p", '<a class="btn" href="/badges/#big-3-0">See and print your patch</a>');
-    else add(box, "p", "Your browser isn't saving anything for this site, so the badge can't be kept.");
+    if (saves) add(box, "p", '<a class="btn" href="/stamps/#big-3-0">See and print your stamp</a>');
+    else add(box, "p", "Your browser isn't saving anything for this site, so the stamp can't be kept.");
     var n = add(box, "div", "", "nudge"), nudge = data.nudges[Math.floor(Math.random() * data.nudges.length)];
     add(n, "p", "That's enough for today. <b>" + nudge[0] + ".</b> " + nudge[1]);
     h.focus();

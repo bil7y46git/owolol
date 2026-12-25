@@ -1,9 +1,9 @@
-// Merit badges (David, Dec 24, 2026): do a real task, write what you did, get the patch to print.
-// Self-reported. Notes stay in the reader's browser. Badges never lock or unlock anything on the site.
+// Stamps, called merit badges until Dec 25, 2026 (D-042): do a real task, write what you did, print the stamp.
+// Self-reported. Notes stay in the reader's browser. Stamps never lock or unlock anything on the site.
 export default {
-  // Titles David picked on Dec 24, 2026. "at" is the number of badges.
+  // Titles David picked on Dec 24, 2026. "at" is the number of stamps.
   titles: [{ at: 3, name: "Crew" }, { at: 11, name: "Skipper" }],
-  // The Big 3-0 is the one badge earned in a game (David, Dec 24). It has no notes to write.
+  // The Big 3-0 is the one stamp earned in a game (David, Dec 24). It has no notes to write.
   list: [
     { id: "grinder", name: "The Grinder", task: "Hold a pace you can sustain for 20 days. Set a floor for your worst day and a ceiling for your best day, and stay between them. The days don't have to be in a row.",
       ask: ["What were your floor and ceiling?", "What got done in the 20 days?"], tools: ["set-your-20-mile-march"], alt: "a paddler climbing a wave" },
