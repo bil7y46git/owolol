@@ -92,6 +92,10 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 ## The contact address
 `happy@owolol.com` is printed on the About, Help, Privacy and Terms pages. Make the mailbox before launch in SiteGround Site Tools > Email > Accounts, on owolol.com, then send it a test note. To change the address, edit `contact` in `site/_data/site.js`.
 
+## Learning list
+- The page is built from `site/_data/learning.json`, which comes from the learning lists in the live Toolkits doc.
+- To refresh it: export the Toolkits doc as markdown and run `python3 -I learning.py <repo> <file.md>` (kept with the other source scripts in the project's website folder). Then build and check. The build stops if a tool names a book that isn't on any list.
+
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
 - **After launch, test the preview:** Facebook and X can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger and into a draft post on X, and check the picture and the words.

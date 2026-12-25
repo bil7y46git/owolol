@@ -695,3 +695,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero .mixed + h1 + .hero-search { margin-top: 0.7rem; }
 .spectrum .start-here { --btn-bg: #F8ECD2; --btn-text: #14284C; }
 .spectrum .also { color: var(--cream); }
+/* Learning list */
+.to-chapter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0 2rem; }
+.to-chapter a { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; font-weight: 600; text-decoration: none; }
+.to-chapter a:hover { border-color: var(--text); }
+.learning { scroll-margin-top: 1rem; }
+.learning h2 a { color: inherit; }
+.learning h3 { font-size: 1.1rem; margin: 1.2rem 0 0.2rem; }
+.learning .links { max-width: 46rem; }
+.part.learning .links li { padding: 0.5rem 0.4rem; }
+.part.learning .links b { color: var(--text); }
+.learning li:target { background: var(--sand); color: var(--navy); }
+.part.learning .links li:target :is(b, span) { color: var(--navy); }

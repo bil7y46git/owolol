@@ -236,3 +236,9 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Every page, game, worksheet and the formula page. The three free pieces too, though they're book text. The refresh script strips the italics.
 - The printed book keeps its math italics. How to Read This Book has a section explaining them, so the site adds one line under that heading saying the math words are plain here.
 - Titles of books and chapters stay in italics, and so do the cover's script lines ("The ingredients for happiness," "when mixed with"). The build fails if a word goes back into italics.
+
+## D-041. The full learning lists go online (Dec 25, 2026, David: "Put the full lists on.")
+- One page, /learning-list/, with every chapter's books and videos from the Toolkits at the back of the book. Chapter pages link to their list and tool pages link to their book.
+- Titles and search words, no links out, the same as the book. Bookshop.org links stay off until David asks for them.
+- Titles on three or more lists sit at the top in A to Z order, not ranked. Two personal asides in Chapter 20's list stay in the book. Chapter 13 has no list, by David's choice in the book.
+- The rest of the knowledge map plan waits for his calls: laws page, teachers page, quotes on tools, practice links.
