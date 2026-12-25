@@ -9,6 +9,8 @@ const hashOf = (f) => createHash("sha1").update(readFileSync(new URL(`../assets/
 export default {
   name: "owolol",
   tagline: "Outwork. Outlearn. Outlast.",
+  // Public contact address (David, Dec 25, 2026).
+  contact: "happy@owolol.com",
   env: process.env.SITE_ENV || "staging",
   // Ads and affiliate links were approved in principle on Dec 7, 2026.
   // No ads at launch (D-018), so slots render nothing until this is true.

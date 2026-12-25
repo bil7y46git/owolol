@@ -88,3 +88,6 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - The time filter reads the Time line on each tool. Start it with a length, such as "10 minutes to plan." Anything else counts as "Longer, or as you go."
 - Scenarios for When Good Advice Collides: `site/_data/collide.js`. Keep the count a multiple of three.
 - Then run `npm run build` and `npm run check`.
+
+## The contact address
+`happy@owolol.com` is printed on the About, Help, Privacy and Terms pages. Make the mailbox before launch in SiteGround Site Tools > Email > Accounts, on owolol.com, then send it a test note. To change the address, edit `contact` in `site/_data/site.js`.

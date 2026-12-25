@@ -214,3 +214,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - Parking lot: causes behind a problem, four-week learning paths, a Teach It section, comparing two plans in Stack the Odds, scenarios to share. Out: three kinds of links, a "why owolol exists" section, watching first-time visitors.
 - The Navigator badge is in (David's card). He picked the art with two signs on one post. There are now eleven badges, and Skipper takes all eleven.
 - The new words are a proposal until David has read them.
+
+## D-037. The final cover's words, an About page and a contact address (Dec 25, 2026, David: "go on 1 to 5 / public contact will be happy@owolol.com")
+- The home page follows the final cover: "The ingredients for happiness" under the title, "when mixed with" in place of "and when to", a larger "A user guide for advice", and the back cover's "The ingredients are here. The recipe is yours." at the end of the spectrum. "When good advice is bad advice" stays the headline.
+- `/about/` carries the short bio from the back cover, word for word. The longer bio, the awards list and the note on Hokusai stay in the book.
+- `happy@owolol.com` is on the About, Help, Privacy and Terms pages, set once as `contact` in `site/_data/site.js`. The site still sends no email. The privacy page says what happens when someone writes. The mailbox has to exist before launch.

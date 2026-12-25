@@ -4,12 +4,13 @@ description: What do you want to get better at today? Free tools for a successfu
 ---
 <section class="hero" aria-labelledby="hero-title">
   <picture>
-    <source media="(min-width: 1000px)" srcset="/assets/img/wave-wide.webp" width="2400" height="1250">
+    <source media="(min-width: 1200px)" srcset="/assets/img/wave-wide.webp" width="2400" height="1250">
     <img src="/assets/img/wave-tall.webp" alt="Hokusai's Great Wave, cresting over Mount Fuji" width="1200" height="1164" fetchpriority="high">
   </picture>
   <div class="hero-text">
     <p class="cover-line">A user guide for advice</p>
     <p class="motto"><span>Outwork</span> <span>Outlearn</span> <span>Outlast</span></p>
+    <p class="happy">The ingredients for happiness</p>
     <h1 id="hero-title">When good advice is bad advice.</h1>
     <p class="hero-line">What to use, when to use it and how much.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
@@ -40,10 +41,11 @@ description: What do you want to get better at today? Free tools for a successfu
       <li>
         <p class="push"><b>{{ s.push }}</b><span>{{ s.pushMeans }}</span></p>
         <i class="line" aria-hidden="true"></i>
-        <p class="ease"><em>and when to</em><b>{{ s.ease }}</b><span>{{ s.easeMeans }}</span></p>
+        <p class="ease"><em>when mixed with</em><b>{{ s.ease }}</b><span>{{ s.easeMeans }}</span></p>
       </li>
       {% endfor %}
     </ul>
+    <p class="recipe">The ingredients are here. The recipe is yours.</p>
   </div>
 </section>
 
