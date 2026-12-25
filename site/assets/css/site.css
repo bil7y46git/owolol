@@ -65,9 +65,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero { position: relative; background: var(--sand); color: var(--navy); display: flex; flex-direction: column-reverse; --btn-bg: #14284C; --btn-text: #F8ECD2; --focus: #B93A22; }
 .hero picture img { width: 100%; height: clamp(19rem, 62vw, 34rem); object-fit: cover; object-position: 50% 0; }
 .hero-text { width: 100%; max-width: 40rem; margin: 0 auto; padding: 1.4rem 1.3rem 0.6rem; }
-.motto { margin: 0; font-size: clamp(2.2rem, 14vw, 5.4rem); line-height: 1; text-transform: uppercase; }
+.motto { margin: 0; font-size: clamp(2rem, 11.5vw, 4.6rem); line-height: 1; text-transform: uppercase; }
 .motto span { display: block; }
-.happy { margin: 0.35rem 0 0; font: italic 700 clamp(1.45rem, 2.2vw, 2.1rem)/1.15 "Cormorant Garamond", Georgia, serif; }
+.happy { margin: 0.35rem 0 0; font: italic 700 clamp(1.75rem, 8vw, 2.9rem)/1.1 "Cormorant Garamond", Georgia, serif; }
 .cover-line { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.5rem; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.18em; text-transform: uppercase; }
 .cover-line::before { content: ""; width: 2.2rem; height: 3px; background: var(--red); }
 .hero h1 { font-size: clamp(1.45rem, 2.3vw, 2.1rem); margin: 0.9rem 0 0.3rem; }
@@ -81,9 +81,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero { display: block; }
   .hero picture img { height: auto; max-height: max(46rem, 45.8vw); min-height: 32rem; object-position: 50% 33%; }
   .hero-text { position: absolute; left: 60.5%; top: 3.2%; width: 36.5%; max-width: 36rem; margin: 0; padding: 0; }
-  .motto { font-size: clamp(3rem, 5.4vw, 6.4rem); }
+  .motto { font-size: clamp(2.8rem, 4.5vw, 5.4rem); }
   .cover-line { font-size: clamp(0.9rem, 1.15vw, 1.15rem); margin-bottom: 0.3rem; }
-  .happy { margin-top: 0.1rem; }
+  .happy { margin-top: 0.1rem; font-size: clamp(2rem, 2.9vw, 3.4rem); }
   .hero h1 { margin: 0.5rem 0 0.1rem; }
   .hero-line { margin-bottom: 0.6rem; }
   .hero-search label { margin-bottom: 0.3rem; }
@@ -685,3 +685,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .share .note { margin: 0.4rem 0 0; overflow-wrap: anywhere; }
 .follow li { padding: 0.3rem 0; } .follow li a { padding: 0; }
 @media print { .share { display: none; } }
+
+/* The other half of the recipe, on the cover art */
+.mixed { margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1.1rem; }
+.mixed em { flex: 1 0 100%; font: italic 700 1.3rem/1.1 "Cormorant Garamond", Georgia, serif; }
+.mixed b { font: 400 clamp(1.15rem, 5.6vw, 1.7rem)/1.2 var(--fun); }
+@media (min-width: 1200px) { .mixed b { font-size: clamp(1.3rem, 1.75vw, 2rem); } }
+.spectrum .start-here { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.8rem 1.6rem; padding-top: 1.4rem; }
+.hero .mixed + h1 + .hero-search { margin-top: 0.7rem; }
+.spectrum .start-here { --btn-bg: #F8ECD2; --btn-text: #14284C; }
+.spectrum .also { color: var(--cream); }
