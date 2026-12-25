@@ -5,6 +5,7 @@ lead: Books and videos, chapter by chapter, straight from the back of the book.
 permalink: /learning-list/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p class="sea">This is not a cheat sheet for skipping the books. It's a guide for finding the right book in a sea of books.</p>
 <p>Pick one that fits what you're working on. There are no links to click, because links go dead. Search for the title and the name next to it, and you'll find it.</p>
 <nav class="to-chapter" aria-label="Go to a chapter">{% for c in learning %}<a href="#chapter-{{ c.n }}"><span class="visually-hidden">Chapter </span>{{ c.n }}</a>{% endfor %}</nav>
 <section class="part learning" id="again"><h2>On three or more lists</h2>
@@ -15,6 +16,7 @@ permalink: /learning-list/
 <section class="part learning" id="chapter-{{ c.n }}"><h2><span>Chapter {{ c.n }}</span> <a href="/chapters/{{ c.n }}/">{{ book.titles[c.n] }}</a></h2>
   {% if c.n == 13 %}<p>The book leaves this list to you. Health is personal, so build the list that fits your own plan.</p>
   <p class="note">This is not medical advice. Use it at your own risk.</p>{% endif %}
+  {% if c.items.length %}<p class="source">Go to the source.</p>{% endif %}
   {% for g in c.items | listGroups %}<h3>{{ g.name }}</h3>
   <ul class="links">{% for x in g.items %}<li id="{{ ("c" if x[0] == "Book" else "v") + c.n + "-" + (x[1] | slugify) }}"><b class="title">{{ x[1] }}</b> <span>{{ x[2] }}</span></li>{% endfor %}</ul>{% endfor %}
   {% if c.n == 19 %}<p class="note">This is not financial advice.</p>{% endif %}
