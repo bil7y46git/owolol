@@ -76,7 +76,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-search input::placeholder { color: #55637D; opacity: 1; }
 @media (min-width: 1000px) {
   .hero { display: block; }
-  .hero picture img { height: auto; max-height: 46rem; min-height: 32rem; object-position: 50% 68%; }
+  .hero picture img { height: auto; max-height: max(46rem, 45.8vw); min-height: 32rem; object-position: 50% 33%; }
   .hero-text { position: absolute; left: 60.5%; top: 6.5%; width: 36.5%; max-width: 36rem; margin: 0; padding: 0; }
   .motto { font-size: clamp(3rem, 5.8vw, 6.4rem); }
 }
