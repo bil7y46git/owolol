@@ -53,6 +53,7 @@ export default function (eleventyConfig) {
     ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a badge.", "game quiz play train brain thirty", "Page"],
     ["/right-dose/", "The Right Dose", "Five situations a day. Too little, the right dose or too much?", "game play spectrum balance", "Page"],
     ["/dip-or-dead-end/", "Dip or Dead End", "Five situations a day. Push through, adapt or quit smartly?", "game play quit persistence", "Page"],
+    ["/collide/", "When Good Advice Collides", "Three scenarios a day. Two pieces of good advice. Which one fits?", "game play conflict judgment decide spectrum", "Page"],
     ["/stack-the-odds/", "Stack the Odds", "Thirty turns in the water. How much was luck?", "game play chance luck probability waves", "Page"],
     ["/badges/", "Merit badges", "Do it, write it down, print the patch.", "patch certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
@@ -75,6 +76,10 @@ export default function (eleventyConfig) {
     if (!t) throw new Error(`Judgment games: no tool called ${slug}`);
     return { what, q: italics(q), right, why: italics(why), tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
   }));
+  eleventyConfig.addFilter("collideData", (list, titles) => list.map((x) => ({
+    ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice.map(italics), q: italics(x.q), fit: x.fit, why: italics(x.why), turn: italics(x.turn), fit2: x.fit2, why2: italics(x.why2), keep: italics(x.keep),
+    tool: [x.tool.slug, x.tool.name], note: x.tool.note || "",
+  })));
   eleventyConfig.addFilter("ideasWith", (list, slug) => list.filter((x) => x.stops.some((s) => s.tool.slug === slug)));
   eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));
   eleventyConfig.addFilter("weeklyPicks", (list, tools) => list.map(([book, author, ch, use, teach]) => {

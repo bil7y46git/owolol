@@ -193,3 +193,9 @@ An outside review of staging came in, written before the D-020 build. David chos
 - It is the first PHP on the server (`site/suggestion-box/send.php`). No database, no sign-in and no new dependency. A sign-in page to read ideas would need the second factor, so for now David reads them in SiteGround's File Manager.
 - Guards: a signed token tied to a cookie, a check page before sending, a hidden field for robots, five ideas an hour from one address, 200 a day in all, and a 20 MB limit on the box.
 - The draft Privacy and Terms pages cover it. Both still need the lawyer's read, above all the line that lets an idea be printed in the book.
+
+## D-034. Scenarios where good advice conflicts (Dec 24, 2026, David: "The phase two scenarios where good advice conflicts, then the filters, then upgrade about 15 tools, not 20 to 30.")
+- `/collide/`, When Good Advice Collides, is the sixth game. Three scenarios a day, 21 in all, one for each chapter. Pick between two good pieces of advice, then one fact changes and you decide again.
+- The pairs match the book's "When good advice collides" boxes. The situations and reasons are new, so the site doesn't give the book away.
+- In 5 of the 21 the right answer stays the same after the change, so switching every time doesn't work.
+- No score, nothing saved. Add more only after David has read these.

@@ -27,6 +27,16 @@ export default {
     ],
     know: "Five situations a day. No clock and no score.",
   },
+  collide: {
+    goal: "Pick the advice that fits, then see if one new fact changes your answer.",
+    steps: [
+      ["Read the situation.", "You get two pieces of advice. Both are good, but one fits better here."],
+      ["Pick one.", "You see why it fits, or why the other one does."],
+      ["Press Change one thing.", "One fact is different now. Stay with your answer or switch. Sometimes it shouldn't change."],
+      ["Keep the question.", "Each scenario ends with one question you can ask yourself next time."],
+    ],
+    know: "Three scenarios a day. No clock and no score.",
+  },
   dip: {
     goal: "Decide if you should push through, adapt or quit smartly.",
     steps: [

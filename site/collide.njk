@@ -1,0 +1,12 @@
+---
+layout: layouts/page.njk
+title: When Good Advice Collides
+lead: Two pieces of good advice. One situation. Which one fits?
+permalink: /collide/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+{% set how = howto.collide %}{% include "how-to-play.njk" %}
+<div id="collide" class="game" hidden></div>
+<noscript><p>This game needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
+<script type="application/json" id="collide-data">{{ collide | collideData(book.titles) | json | safe }}</script>
+<script src="/assets/js/collide.js?v={{ site.assetVersion.collide }}" defer></script>

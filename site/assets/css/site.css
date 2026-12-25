@@ -620,3 +620,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .box-check .words { white-space: pre-line; }
 .box-problem { max-width: 40rem; border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-weight: 600; }
 .suggest { padding-block: 0 3.5rem; }
+/* When Good Advice Collides */
+.game .why + .which { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.why .keep { border-left: 4px solid var(--accent); padding-left: 1rem; font: 800 1.3rem/1.35 var(--head); }
+.why .keep span { display: block; font: 600 0.95rem/1.4 var(--body); color: var(--muted); }
