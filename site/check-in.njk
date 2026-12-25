@@ -6,7 +6,7 @@ permalink: /check-in/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 <p>Rate each one from 1 (needs attention) to 5 (doing well). Skip any you like. This is not a score for your life. It shows where your attention might be most useful right now.</p>
-<p>Your answers aren't saved or sent anywhere. They're gone when you leave the page.</p>
+<p>Your answers aren't saved or sent anywhere. They're gone when you leave the page. At the end you can print one thing to work on.</p>
 <form id="check-in">
 {% for q in book.checkin %}{% set t = tools | toolBy(q[2]) %}
   <fieldset data-area="{{ q[0] }}" data-tool="{{ t.slug }}" data-name="{{ t.name }}">
@@ -17,6 +17,7 @@ permalink: /check-in/
   <button type="submit" class="btn">Show me where to look</button>
 </form>
 <section id="check-in-result" class="result" tabindex="-1" hidden></section>
+<div id="certificate" class="certificate plan-card" aria-hidden="true"></div>
 <noscript><p>The result needs JavaScript. You can rate yourself on paper, then look up your lowest area in the <a href="/toolbox/">Toolbox</a>.</p></noscript>
 <p class="note">This is not a medical or mental health test.</p>
 <script src="/assets/js/check-in.js?v={{ site.assetVersion.checkin }}" defer></script>

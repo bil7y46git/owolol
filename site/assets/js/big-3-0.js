@@ -105,6 +105,7 @@
   }
 
   function done() {
+    if (window.owololCount) window.owololCount("finished");
     box.textContent = "";
     var h = add(box, "h2", "That's all 30. You earned the Big 3-0.");
     h.tabIndex = -1;

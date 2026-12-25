@@ -130,7 +130,7 @@ export default {
     law: "mentors", read: "Strategize to Win",
   },
   "the-specific-thank-you": {
-    gain: "A thank-you they'll remember", time: "Three minutes",
+    gain: "A thank-you that says exactly what they did", time: "Three minutes",
     steps: [["Pick the person.", "Someone from this week is easiest. Someone from ten years ago is even better."], ["Say what they did.", "Exactly."], ["Say what it made possible.", "This is the part people leave out."], ["Say it out loud, or send it today.", "Nothing extra. No favor attached."]],
     eg: ["\"Thanks for everything!\" It's nice, and it's gone by the time they put the phone down.", "\"You stayed late on Thursday to check my slides. I walked in calm, and I got the job.\" That one gets saved."],
     turn: ask("My thank-you", ["-Who?", "-What exactly did they do?", "-What did it make possible?", ["The whole thing, ready to say or send"], "-When will I say it?"]),

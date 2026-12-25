@@ -25,6 +25,9 @@
       .sort(function (a, b) { return b.score - a.score || a.i - b.i; }).slice(0, 30);
   }
 
+  // Counts that a finished search came up empty. The words stay here.
+  function countEmpty() { if (input.value.trim() && !list.children.length && window.owololCount) window.owololCount("no-results"); }
+
   function show() {
     var q = input.value.trim(), found = find(q);
     list.textContent = "";
@@ -40,10 +43,10 @@
   status.textContent = "Loading";
   fetch("/search.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (rows) {
     index = rows.map(function (r) { return { raw: r, name: words(r[1]).map(stem), line: words(r[2]).map(stem), more: words(r[3]).map(stem) }; });
-    show();
+    show(); countEmpty();
     input.addEventListener("input", show);
     input.form.addEventListener("submit", function (e) {
-      e.preventDefault(); show();
+      e.preventDefault(); show(); countEmpty();
       history.replaceState(null, "", "?q=" + encodeURIComponent(input.value.trim()));
     });
   }).catch(function () { status.textContent = "Search didn't load. Try again, or browse the Toolbox."; });

@@ -24,6 +24,7 @@ permalink: /toolbox/
   {% for k in marks.kinds %}<details>
     <summary><img src="{{ ("mark-" + k.id) | drawing }}" alt="" width="96" height="96"><span><b>{{ k.name }}.</b> {{ k.says }} <span class="see">See the {{ k.slugs.length }} tools</span></span></summary>
     <ul class="links">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | math | safe }}</span></li>{% endfor %}</ul>
+    {% if k.id == "mine" %}<p><a href="/campsite/">See them on one page</a></p>{% endif %}
   </details>{% endfor %}
   <p class="mark"><img src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96"><span><b>Go deeper.</b> The idea behind a tool and what to read next, at the bottom of its page.</span></p>
 </section>

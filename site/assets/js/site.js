@@ -36,3 +36,17 @@
   card.querySelector("strong").textContent = t[1];
   card.querySelector("strong + span").textContent = t[2];
 })();
+
+// Counts how the site is used, in monthly totals. No cookie, no address, nothing about who (see /privacy/).
+(function () {
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl || navigator.webdriver) return;
+  var sent = {};
+  window.owololCount = function (what) {
+    if (sent[what]) return;  // Once for each page opened.
+    sent[what] = true;
+    try { fetch("/count/add.php", { method: "POST", body: new URLSearchParams({ what: what, page: location.pathname }), credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+  window.owololCount("visit");
+  var turn = document.querySelector(".turn");
+  if (turn) ["input", "click"].forEach(function (e) { turn.addEventListener(e, function (ev) { if (ev.target.closest("button, input, textarea, select")) window.owololCount("used"); }); });
+})();

@@ -63,7 +63,8 @@ for (const f of ["index.html", "send.php", "view.php", "thanks/index.html"]) {
   if (!statSync(p, { throwIfNoEntry: false })) fail(`the suggestion box is missing ${f}`);
   else if (readFileSync(p, "utf8").includes("\u2014")) fail(`${p} contains an em dash`);
 }
-if (walk(out).filter((f) => f.endsWith(".php")).length !== 2) fail("there is PHP outside the suggestion box");
+if (walk(out).filter((f) => f.endsWith(".php")).length !== 3) fail("there is PHP outside the suggestion box and the usage count");
+if (!statSync(join(out, "count/add.php"), { throwIfNoEntry: false })) fail("the usage count is missing");
 
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");

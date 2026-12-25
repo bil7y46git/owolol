@@ -39,7 +39,7 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 - Every staging page carries a noindex tag, an orange "Staging site" banner, and robots.txt blocks all crawlers. `SITE_ENV=production` removes these at launch only.
 
 ## Not set up yet
-- PHP API, database, backups and cron jobs (Phase 3). The suggestion box is the only PHP so far, and its files are not backed up beyond SiteGround's own backups.
+- PHP API, database, backups and cron jobs (Phase 3). The suggestion box and the usage count are the only PHP so far, and their files are not backed up beyond SiteGround's own backups.
 - Ads (see docs/decisions.md D-006).
 - Donation button: set `donateUrl` in `site/_data/site.js` to the provider's hosted checkout link (D-007).
 
@@ -51,6 +51,14 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 
 ## Updating the free pieces
 The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
+
+## The usage count
+- **Read it:** SiteGround Site Tools > Site > File Manager. Open the site's folder, then `owolol-private`, then `counts`. There is one table a month, such as `counts-2027-02.csv`, and it opens in Excel. Each line is what happened, the page and how many times.
+- `visit` is a page opened, `used` is a tool someone started, `finished` is a game played to the end and `no-results` is a search that found nothing.
+- It can't tell people apart, so 100 visits could be 100 people or one. Robots that run a browser can add a few.
+- Your own visits count too. Turn on "Do Not Track" or "Global Privacy Control" in your browser to stay out of it.
+- Every deploy asks `/count/add.php?check=1` if it can save. If it can't, check that the site's folder lets PHP make `owolol-private/counts`.
+- To turn it off, take the last block out of `site/assets/js/site.js`, and update `/privacy/` and the home page line.
 
 ## The suggestion box
 - **Read the ideas:** SiteGround Site Tools > Site > File Manager. Open the site's folder (`staging.owolol.com` or `owolol.com`), then `owolol-private`, then `suggestions`. There is one text file a month. Staging and the live site have separate boxes.
@@ -75,6 +83,7 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - Search reads the steps in `content/tools`. Never put the book's toolkit wording in `tools.json`. The build stops if a "how" field comes back.
 - Steps, example, right dose and "Your turn": `content/tools/ch*.js`. The parts you can use are listed in `content/tools/kit.js`.
 - Laws and books: `content/tools/shelf.js`.
+- Starting points on Toolbox by need: `site/_data/starts.js`.
 - Practice rounds: `content/tools/practice.js`. The reply that fits is always written first. The page moves it.
 - The time filter reads the Time line on each tool. Start it with a length, such as "10 minutes to plan." Anything else counts as "Longer, or as you go."
 - Scenarios for When Good Advice Collides: `site/_data/collide.js`. Keep the count a multiple of three.

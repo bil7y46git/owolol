@@ -6,6 +6,17 @@ permalink: /stack-the-odds/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 {% set how = stackodds.how %}{% include "how-to-play.njk" %}
+{% set r = stackodds.rules %}<details class="how">
+  <summary><h2>The <i>odds</i> behind the game</h2></summary>
+  <ul class="points">
+    <li>You start with a {{ r.chance }}% chance on each wave and {{ r.energy }} energy. The most you can hold is {{ r.most }}.</li>
+    <li>Each practice turn adds {{ r.better }} points to your chance, up to {{ r.top }}%.</li>
+    <li>Each paddle uses {{ r.cost }} energy.</li>
+    <li>When you miss, there's a {{ r.wipeout }}% chance it's a wipeout, which costs {{ r.fall }} energy instead.</li>
+    <li>Each rest adds {{ r.rest }} energy.</li>
+  </ul>
+  <p>Every wave is a fresh roll. A run of misses doesn't mean you're due. These numbers are made up for the game. Real life won't tell you yours.</p>
+</details>
 <div id="odds" class="game" hidden></div>
 <noscript><p>Stack the Odds needs JavaScript. The <a href="/tools/run-a-luck-or-skill-review/">luck-or-skill review</a> works without it.</p></noscript>
 <script type="application/json" id="odds-rules">{{ stackodds.rules | json | safe }}</script>

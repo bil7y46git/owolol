@@ -1,4 +1,4 @@
-# Apache settings for SiteGround. Static pages, plus one PHP page: the suggestion box.
+# Apache settings for SiteGround. Static pages, plus two PHP files: the suggestion box and the usage count.
 ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_headers.c>

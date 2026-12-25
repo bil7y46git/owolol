@@ -52,6 +52,7 @@
   }
 
   function done() {
+    if (window.owololCount) window.owololCount("finished");
     box.textContent = "";
     var h = add(box, "h2", "That's enough for today. Go use one.");
     h.tabIndex = -1;

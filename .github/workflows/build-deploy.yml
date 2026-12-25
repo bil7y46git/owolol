@@ -188,6 +188,15 @@ jobs:
             '{"ready":false'*) echo "::error::The suggestion box can't save ideas. See The suggestion box in docs/runbook.md."; exit 1 ;;
             *) echo "::warning::The suggestion box gave no clear answer: $(printf '%s' "$got" | tr -d '\r\n' | head -c 120)" ;;
           esac
+      - name: Check the usage count can save
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          got="$(curl -s "https://staging.owolol.com/count/add.php?check=1" | head -c 200)"
+          case "$got" in
+            '{"ready":true}') echo "The usage count can save." ;;
+            '{"ready":false'*) echo "::error::The usage count can't save. See The usage count in docs/runbook.md."; exit 1 ;;
+            *) echo "::warning::The usage count gave no clear answer. SiteGround's robot check may have stepped in." ;;
+          esac
       - name: Send a test idea
         if: steps.secrets.outputs.ready == 'true' && inputs.test_idea
         run: |

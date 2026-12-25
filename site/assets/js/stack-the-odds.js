@@ -109,6 +109,7 @@
   }
 
   function done() {
+    if (window.owololCount) window.owololCount("finished");
     var trail = ui.trail, key = ui.key;
     box.textContent = "";
     var h = add(box, "h2", "You caught " + waves(s.caught) + ".");

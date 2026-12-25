@@ -10,11 +10,12 @@ description: What do you want to get better at today? Free tools for a successfu
   <div class="hero-text">
     <p class="cover-line">A user guide for advice</p>
     <p class="motto"><span>Outwork</span> <span>Outlearn</span> <span>Outlast</span></p>
-    <h1 id="hero-title">What do you want to get better at today?</h1>
+    <h1 id="hero-title">When good advice is bad advice.</h1>
+    <p class="hero-line">What to use, when to use it and how much.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
-      <label for="q" class="visually-hidden">What do you want help with?</label>
-      <input id="q" name="q" type="search" placeholder="Help me with..." autocomplete="off">
-      <button type="submit" class="btn">Find my tools</button>
+      <label for="q">What do you want to get better at today?</label>
+      <div><input id="q" name="q" type="search" placeholder="Help me with..." autocomplete="off">
+      <button type="submit" class="btn">Find my tools</button></div>
     </form>
   </div>
 </section>
@@ -27,20 +28,7 @@ description: What do you want to get better at today? Free tools for a successfu
     <li><a href="/toolbox/"><strong>Build your toolbox</strong><span>Learn. Try. Practice.</span></a></li>
     <li><a href="/explore/"><strong>Explore and learn</strong><span>Chapters, paths and nuggets</span></a></li>
   </ul>
-</section>
-
-<section class="wrap play" aria-label="Play and earn">
-  <div class="play-card">
-    <h2>Play today's Three-O</h2>
-    <p>Three quick questions. One for Outwork, one for Outlearn, one for Outlast.</p>
-    <p><a class="btn" href="/three-o/">Play now</a> <a class="also" href="/play/">See all six games</a></p>
-  </div>
-  <div class="play-card patches">
-    <h2>Earn a merit badge</h2>
-    <p>Pick one, do the task for real, write down what you did and print the patch.</p>
-    <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["grinder", "smart-quitter", "unlearner"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
-    <p><a class="btn" href="/badges/">Pick a badge</a></p>
-  </div>
+  <p class="no-data"><b>Free, with no account. We don't want your personal data.</b> <a href="/privacy/">See what we count</a></p>
 </section>
 
 <section class="spectrum" aria-labelledby="spectrum-title">
@@ -57,6 +45,26 @@ description: What do you want to get better at today? Free tools for a successfu
       {% endfor %}
     </ul>
   </div>
+</section>
+
+<section class="wrap play" aria-label="Play and earn">
+  <div class="play-card">
+    <h2>Play today's Three-O</h2>
+    <p>Three quick questions. One for Outwork, one for Outlearn, one for Outlast.</p>
+    <p><a class="btn" href="/three-o/">Play now</a> <a class="also" href="/play/">See all six games</a></p>
+  </div>
+  <div class="play-card patches">
+    <h2>Earn a merit badge</h2>
+    <p>Pick one, do the task for real, write down what you did and print the patch.</p>
+    <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["grinder", "smart-quitter", "unlearner"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
+    <p><a class="btn" href="/badges/">Pick a badge</a></p>
+  </div>
+</section>
+
+<section class="wrap travel" aria-labelledby="travel-title">
+  <h2 id="travel-title">Ideas that travel</h2>
+  <p>One idea can work in your job, your money and your family. Pick one and follow it across the book.</p>
+  <ul>{% for x in ideas %}<li><a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a></li>{% endfor %}</ul>
 </section>
 
 <section class="wrap practice" aria-labelledby="practice-title">

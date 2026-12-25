@@ -2,6 +2,33 @@
 (function () {
   var form = document.getElementById("check-in"), out = document.getElementById("check-in-result");
   function add(parent, tag, text) { var el = document.createElement(tag); el.textContent = text; parent.appendChild(el); return el; }
+  // One focus, one tool, one action, to print or copy by hand. Gone when the page closes.
+  function plan(list) {
+    var box = document.createElement("div"), said, card = document.getElementById("certificate");
+    box.className = "quarter";
+    add(box, "h3", "Pick one for the next three months");
+    var l = add(box, "label", "My focus"), pick = add(box, "select", "");
+    l.htmlFor = pick.id = "focus";
+    list.forEach(function (x, i) { add(pick, "option", x.area).value = i; });
+    var tool = add(box, "p", "");
+    function show() { var x = list[pick.value]; tool.textContent = "Start with "; var a = add(tool, "a", x.name); a.href = "/tools/" + x.tool + "/"; tool.append("."); }
+    pick.addEventListener("change", show); show();
+    l = add(box, "label", "One thing I'll do this week"); var act = add(box, "input", ""); act.type = "text"; act.maxLength = 160; act.autocomplete = "off";
+    l.htmlFor = act.id = "action";
+    var b = add(box, "button", "Print it"); b.type = "button"; b.className = "btn";
+    said = add(box, "p", ""); said.setAttribute("role", "status");
+    b.addEventListener("click", function () {
+      if (!act.value.trim()) { said.textContent = "Write one thing you'll do first."; act.focus(); return; }
+      said.textContent = "";
+      var x = list[pick.value], next = new Date(); next.setDate(1); next.setMonth(next.getMonth() + 3);
+      card.textContent = "";
+      add(card, "h2", "My next three months");
+      [["My focus", x.area], ["My tool", x.name + ", owolol.com/tools/" + x.tool], ["This week I'll", act.value.trim()], ["I'll check in again in", next.toLocaleDateString(undefined, { month: "long", year: "numeric" })], ["What changed?", ""]].forEach(function (r) { var p = add(card, "p", ""); add(p, "b", r[0]); add(p, "span", r[1]); });
+      window.print();
+    });
+    add(box, "p", "Put it where you'll see it. Bring it to your next check-in and write down what changed.");
+    out.appendChild(box);
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var rated = Array.prototype.slice.call(form.querySelectorAll("fieldset")).map(function (f) {
@@ -27,8 +54,8 @@
         var li = add(list, "li", x.area + ": "), a = add(li, "a", x.name);
         a.href = "/tools/" + x.tool + "/";
       });
-      add(out, "p", "Pick one tool and try it this week. Come back in about three months.");
     }
+    if (rated.length) plan(low.length ? low : rated);
     out.focus();
   });
 })();

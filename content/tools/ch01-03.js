@@ -213,7 +213,7 @@ export default {
     law: "swirl", read: "Antifragile",
   },
   "tune-it": {
-    gain: "The one part that's out of step", time: "Five minutes",
+    gain: "The part to look at first", time: "Five minutes",
     steps: [["Score the four parts.", "Work, health, people and habits."], ["Find the one that's off.", "It may not be the one you've been working on."], ["Bring that one back in step.", "Do it before you add more effort anywhere else."]],
     eg: ["You're snapping at people and you can't focus, so you work longer hours. It gets worse.", "You run through the four. Work is fine. People are fine. You've been going to bed at one in the morning for three weeks. You fix the bedtime, and the rest settles."],
     turn: score("What's out of rhythm?", [["Work", "Look at your week. Drop, move or hand off one thing."], ["Health", "Start with sleep. Go to bed at the same time for five nights."], ["People", "Make one plan with someone you've been missing, or have the talk you've put off."], ["Habits", "Pick the habit that slipped most recently and do a five-minute version today."]], { scale: "1 is badly out of step, 10 is running smoothly." }),

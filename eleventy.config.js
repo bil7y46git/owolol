@@ -6,8 +6,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "site/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "site/.htaccess": ".htaccess" });
-  // The one page that runs on the server: the suggestion box (D-033).
+  // Two things run on the server: the suggestion box (D-033) and the usage count (D-036).
   eleventyConfig.addPassthroughCopy({ "site/suggestion-box/send.php": "suggestion-box/send.php" });
+  eleventyConfig.addPassthroughCopy({ "site/count/add.php": "count/add.php" });
 
   // Math words are in italics on every page (see CLAUDE.md). Idioms, titles and the % sign stay plain.
   const MATH = /(at odds with)|\b(math|mathematics|percent|percentage|compounding|compounds?|odds|average|probability|statistics|formulas?|ratio|fractions?)\b/gi;
@@ -47,6 +48,7 @@ export default function (eleventyConfig) {
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
+    ["/campsite/", "From My Campsite", "Ideas David Wells worked out, or put a name on, along the way.", "author tent symbol david wells own ideas", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],

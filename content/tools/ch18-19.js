@@ -112,7 +112,7 @@ export default {
     law: "cpr", read: "Crucial Accountability",
   },
   "ask-and-then-what": {
-    gain: "How people will really respond to your rule", time: "15 minutes",
+    gain: "A guess at how people will respond to your rule", time: "15 minutes",
     steps: [["Write the rule.", "And the problem it's meant to fix."], ["Ask, \"And then what?\"", "What will people really do?"], ["Ask it again.", "What will that lead to?"], ["Picture the clever person having a bad day.", "How do they get around it?"], ["Look for a rule to take away.", "Before you add this one."]],
     eg: ["People come late to meetings. The new rule is that late people pay five dollars. And then what? They pay it. And then what? Now being late costs five dollars, and nobody feels bad about it.", "You drop the rule. You start on time with the most interesting item, and you don't repeat it for people who come in late."],
     dose: ["No rules, and everyone guesses.", "A few rules that earn their place.", "A rule for everything one person did once."],

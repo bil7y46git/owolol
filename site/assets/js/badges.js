@@ -16,6 +16,7 @@
       if (!b || !Array.isArray(b.notes)) return;
       out.badges[c.id] = {
         notes: Array.prototype.map.call(c.querySelectorAll("textarea"), function (t, i) { return typeof b.notes[i] === "string" ? b.notes[i].slice(0, 2000) : ""; }),
+        doing: b.doing === true,
         done: /^\d{4}-\d{2}-\d{2}$/.test(b.done) ? b.done : ""
       };
     });
@@ -32,10 +33,20 @@
   function draw() {
     var n = count(), t = title(n);
     document.getElementById("badge-count").textContent = n + " of " + cards.length + " badges." + (t ? " You're " + t + "." : "");
+    var now = document.getElementById("badge-now"), doing = cards.filter(function (c) { var b = state.badges[c.id]; return b && b.doing && !b.done; });
+    now.textContent = doing.length ? "You're working on " : "";
+    doing.forEach(function (c, i) {
+      var a = document.createElement("a");
+      a.href = "#" + c.id; a.textContent = c.dataset.name;
+      now.append(i ? (i === doing.length - 1 ? " and " : ", ") : "", a);
+    });
+    if (doing.length) now.append(".");
     cards.forEach(function (c) {
       var b = state.badges[c.id], done = !!(b && b.done), started = b && b.notes.some(function (x) { return x.trim(); });
       c.classList.toggle("earned", done);
-      c.querySelector(".state").textContent = done ? "Earned" : started ? "Started" : "";
+      c.querySelector(".state").textContent = done ? "Earned" : b && b.doing ? "In progress" : started ? "Started" : "";
+      var on = c.querySelector(".work-on");
+      if (on) { on.hidden = done; on.textContent = b && b.doing ? "Stop working on this" : "I'm working on this"; }
       c.querySelector(".print").hidden = !done;
       c.querySelector("[type=submit], .play-link").hidden = done;
     });
@@ -56,6 +67,14 @@
       b.notes = areas.map(function (t) { return t.value; });
       state.badges[c.id] = b;
       saved.textContent = store() ? "Saved in this browser." : "Not saved.";
+      draw();
+    });
+    var on = c.querySelector(".work-on");
+    if (on) on.addEventListener("click", function () {
+      var b = state.badges[c.id] || { notes: areas.map(function (t) { return t.value; }), done: "" };
+      b.doing = !b.doing;
+      state.badges[c.id] = b;
+      saved.textContent = !store() ? "Not saved." : b.doing ? "It's on your list at the top of this page." : "It's off your list. Your notes are still here.";
       draw();
     });
     c.querySelector("form").addEventListener("submit", function (e) {

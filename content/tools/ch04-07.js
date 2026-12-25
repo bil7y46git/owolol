@@ -3,7 +3,7 @@ import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
 export default {
   // Chapter 4
   "run-the-maybe-test": {
-    gain: "A calmer head and an open mind", time: "One minute",
+    gain: "A way to wait before you decide what it means", time: "One minute",
     steps: [["Say \"maybe\" out loud.", "Do it when your gut says \"disaster\" and when it says \"jackpot.\""], ["Ask the farmer's question.", "\"How could I know whether this is good or bad yet?\""], ["List one way it could turn.", "If it feels bad, one way it could help you. If it feels great, one way it could cost you."], ["Do the next useful thing.", "You can act without knowing how the story ends."]],
     eg: ["Your flight is canceled and you miss a meeting. Disaster. Maybe.", "You take the call from the airport instead, and it's shorter and clearer than the meeting would have been. Or it isn't. Either way, you didn't spend an hour being furious about something you couldn't judge yet."],
     dose: ["Every piece of news is a catastrophe or a miracle.", "You wait to judge and still act.", "You say \"maybe\" to everything and never decide."],
@@ -119,7 +119,7 @@ export default {
     law: "ruinous", read: "Radical Candor",
   },
   "name-it-to-tame-it": {
-    gain: "One word, and a cooler answer", time: "10 seconds",
+    gain: "One word, and a little time before you answer", time: "10 seconds",
     steps: [["Stop before you answer.", "Close your mouth or lift your hands off the keyboard."], ["Name the feeling in one word.", "Say it to yourself. \"Embarrassed.\""], ["Get more exact.", "Under \"angry\" there's often something else, like hurt, scared or tired."], ["Then answer.", "You're talking about the feeling now, not from inside it."]],
     eg: ["Your boss questions your numbers in front of the team. Heat goes up your neck. You name it. Angry. No, embarrassed.", "That's a different problem. You say, \"Let me check that and get back to you this afternoon.\" You mean it, and nobody has to clean up after you."],
     turn: ask("What is it really?", [["-The first word that came to mind"], ["-What's underneath it?", "Some to try: hurt, scared, tired, embarrassed, jealous, lonely, disappointed, rushed."], "-What set it off?", "-What would a calm answer sound like?"]),
@@ -133,7 +133,7 @@ export default {
     law: "waiter", read: "How to Win Friends and Influence People",
   },
   "five-minutes-early-voice-down-first": {
-    gain: "Two small habits people feel right away", time: "Five minutes",
+    gain: "Two small habits that show respect", time: "Five minutes",
     steps: [["Work backward from five minutes early.", "Add the parking, the elevator and the bad traffic."], ["Use the five minutes.", "Breathe, read your notes or greet the first person in."], ["Bring your voice down first.", "When a talk heats up, go lower and slower. The other person usually follows."]],
     eg: ["The meeting is at 9:00. You used to leave at 8:40 and walk in at 9:03 with an apology. Now you leave at 8:30.", "At 8:55 you're in your seat, saying hello by name. Later someone raises their voice about the budget. You lower yours. Within a minute the room is quieter."],
     turn: [ask("My next meeting", ["-What time does it start?", "-How long does it really take to get there?", "-So what time do I leave?"]), check("When it heats up", ["I noticed my own volume", "I went lower and slower before they did", "I let them finish"], "That's how you take the heat out.")],
@@ -155,7 +155,7 @@ export default {
     law: "belong", read: "How to Win Friends and Influence People",
   },
   "be-approachable": {
-    gain: "Three habits that make you easier to talk to", time: "Practice for a week",
+    gain: "Three habits that can make you easier to talk to", time: "Practice for a week",
     steps: [["Look up and smile.", "People decide whether to talk to you before you say a word."], ["Say hello first.", "Everyone is waiting for someone else to do it."], ["Bring the new person in.", "\"This is Sam. Sam just moved here. We were talking about the trail.\""]],
     eg: ["At the school pickup line you usually look at your phone. This week you put it in your pocket and say hello to whoever is closest.", "By Friday you know four names, and a parent who just moved to town has someone to ask about the bus."],
     turn: check("This week I", ["Kept my phone in my pocket while I waited somewhere", "Said hello first to someone I see often", "Learned a new name and used it", "Invited a new person into a conversation", "Remembered something and asked about it later"], "People feel it. Keep going."),
@@ -164,9 +164,9 @@ export default {
 
   // Chapter 6
   "redirect-the-autopilot": {
-    gain: "A calmer body in about a minute", time: "One minute",
-    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "Nobody yawns when they're about to be eaten."], ["Grimace, then let go.", "Scrunch up your whole face, hold it and release."], ["Now talk.", "Calm the body and the mind follows."]],
-    eg: ["You're next to speak and your heart is pounding. Trying to think your way out of it isn't working.", "You breathe out slowly, wiggle your toes and yawn behind your hand. The pounding eases. You still have nerves. Now you also have your first sentence."],
+    gain: "A way to settle your body in about a minute", time: "One minute",
+    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "Nobody yawns when they're about to be eaten."], ["Grimace, then let go.", "Scrunch up your whole face, hold it and release."], ["Now talk.", "Calm the body first. The mind often follows."]],
+    eg: ["You're next to speak and your heart is pounding. Trying to think your way out of it isn't working.", "You breathe out slowly, wiggle your toes and yawn behind your hand. The pounding eases a little. You still have nerves. Now you also have your first sentence."],
     turn: timer("The flight-response kit", 1, [["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Wiggle your toes", 10], ["Yawn on purpose", 8], ["Scrunch up your face", 5], ["Let it go", 5], ["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Look around the room", 8]], { after: "That's it. Go say your first line.", intro: "Press Start and follow along." }),
     law: "flight",
   },

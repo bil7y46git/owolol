@@ -146,7 +146,7 @@ export default {
     law: "hummingbird", read: "How We Got to Now",
   },
   "find-the-reason": {
-    gain: "Why nobody's done the obvious thing", time: "30 minutes",
+    gain: "A better guess at why nobody's done the obvious thing", time: "30 minutes",
     steps: [["Write the easy fix.", "The one you can't believe nobody's done."], ["Assume someone thought of it.", "Smart people have been here before you."], ["Ask three people why not.", "Include the one who's been there the longest."], ["Decide if the reason still holds.", "Some reasons expired years ago."], ["Then build, or don't.", "Now you know which."]],
     eg: ["You can't believe the shop has no online booking. You're ready to spend $2,000 on it. You ask why first.", "\"We had it. Half the people never showed up.\" So you build it with a $20 deposit. You'd have paid $2,000 to learn that the hard way."],
     dose: ["You build it and find out why nobody else did.", "You ask, you learn the reason, you decide.", "\"But why?\" becomes the reason nothing ever gets built."],

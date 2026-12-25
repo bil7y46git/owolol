@@ -65,7 +65,7 @@ export default {
     law: "knowledge",
   },
   "find-your-surfskis": {
-    gain: "One group or person who'll pull you along", time: "15 minutes",
+    gain: "One group or person to learn from", time: "15 minutes",
     steps: [["Ask if you're the fastest one there.", "If you are, it's time to visit another group."], ["Find people a step ahead.", "A faster running group, a stronger team or a tougher class."], ["Show up and hang on.", "You'll be last. That's the reason you came."], ["Watch the gap.", "It should make you work, not make you quit."]],
     eg: ["You win your Thursday chess game every week, and you haven't improved in a year.", "You start going to a club across town, where you lose for two months. Then you win one. You go back to the Thursday game, and it feels slow."],
     dose: ["You're always the fastest in the group.", "A step or two behind people who pull you along.", "So far behind that you stop going."],
@@ -102,7 +102,7 @@ export default {
     law: "unlearn", read: "Mindset",
   },
   "check-your-heading": {
-    gain: "How far you've drifted, and one correction", time: "15 minutes, once a season",
+    gain: "A look at how far you've drifted, and one correction", time: "15 minutes, once a season",
     steps: [["Find your fixed mark.", "The goal or the reason you wrote down before you got busy."], ["Look at where you're pointed.", "Go by your calendar and your bank statement, not your intentions."], ["Measure the drift.", "Is it a little or a lot?"], ["Turn a few degrees.", "Small corrections, made often, beat one big one."]],
     eg: ["You started a business so you could be home by three. You look at last month's calendar. You were home by three twice.", "The current was good clients and bigger jobs. You didn't notice, because you were going fast. You turn down the next one."],
     dose: ["You put your head down and don't look up for a year.", "A look up each season, and a small correction.", "You stare at the mark so much that you stop paddling."],
@@ -142,7 +142,7 @@ export default {
     law: "fear", read: "How to Stop Worrying and Start Living",
   },
   "flub-or-knievel": {
-    gain: "The real size of the fall", time: "Five minutes",
+    gain: "A clearer look at the size of the fall", time: "Five minutes",
     steps: [["Picture it going wrong.", "All the way."], ["List what it would really cost.", "Your body, your money, your business or the people who count on you."], ["List what people would think.", "Keep that on a separate line. It feels bigger than it is."], ["If it's a flub, go.", "You'd be embarrassed for a day."], ["If it's a Knievel, slow down.", "Prepare harder, make the bet smaller and set your quit point."]],
     eg: ["You're scared to sing at a friend's party. The worst case is a cracked note and some teasing. That's a flub. Go.", "You're thinking about putting your house up to fund a restaurant. If that goes wrong, your family has to move. That's a Knievel. Start with a food stall."],
     turn: pick("How bad is the fall?", {
@@ -171,7 +171,7 @@ export default {
   },
   "dip-or-dead-end": {
     gain: "Push, change something or stop", time: "10 minutes",
-    steps: [["Ask if more effort makes it better.", "Look at the last few months, not the last few days."], ["Ask if anyone gets through this.", "If people ahead of you did, it's more likely a dip."], ["Ask if you still want what's on the other side.", "Pride isn't a reason."], ["Push or quit.", "Both are fine answers. Standing still isn't."]],
+    steps: [["Ask if more effort makes it better.", "Look at the last few months, not the last few days."], ["Ask if anyone gets through this.", "If people ahead of you did, it's more likely a dip."], ["Ask if you still want what's on the other side.", "Pride isn't a reason."], ["Make the call.", "Push, change something or quit. All three are fine answers. Standing still isn't."]],
     eg: ["You've been learning to code for five months and it's awful. But you can build things now that you couldn't in month two, and most people say month six is where it turns. That's a dip. Push.", "You've been in the same job for six years, and nobody above you is leaving. No amount of effort changes that. That's a dead end. Point the effort somewhere else."],
     dose: ["You quit the first week it's hard.", "You push through dips and walk away from dead ends.", "Pride keeps you at a dead end for years."],
     turn: pick("Dip or dead end?", {
@@ -308,7 +308,7 @@ export default {
     law: "water",
   },
   "run-a-sleep-audit": {
-    gain: "The one or two things to fix tonight", time: "Five minutes",
+    gain: "One or two things to try tonight", time: "Five minutes",
     steps: [["Go through the list.", "Tick what's already true on a normal night."], ["Pick one empty box.", "The easiest, not the most important."], ["Fix it for a week.", "Then add another."], ["Ask for help if it doesn't work.", "If you snore hard, stop breathing or can't sleep for weeks, see a doctor."]],
     eg: ["You wake up tired and blame the mattress. You go through the list. The room is dark and cool. You go to bed at 10 on weekdays and at 1 on weekends, with the phone in your hand.", "You start with the phone. It charges in the kitchen now. Next week you'll work on Saturday."],
     dose: ["You sleep when there's nothing left to watch.", "Same time, dark, cool and quiet, most nights.", "You track it so closely that you lie awake worrying about the score."],

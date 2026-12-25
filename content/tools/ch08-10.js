@@ -58,7 +58,7 @@ export default {
     law: "parkinson", read: "The 4-Hour Workweek",
   },
   "the-quick-check": {
-    gain: "Your rhythm back", time: "One minute",
+    gain: "A short pause, and a slower next step", time: "One minute",
     steps: [["Slow your hands down.", "Whatever they're doing, do it at half speed."], ["Ask who's deciding.", "Did you choose this, or is the day choosing for you?"], ["Pick the next thing.", "One. Finish it before you start another."], ["Then speed up.", "Quick is fine. You're in rhythm now."]],
     eg: ["It's 4:40. You're answering a text while looking for your keys while reheating lunch. You've picked up the same envelope three times.", "You stop. Slow hands. What's next is the keys. Then the envelope, then the car. You leave at 4:48 with everything you need."],
     turn: timer("Slow your hands", 1, [["Hands still", 10], ["One slow breath", 10], ["What have you decided to do next?", 20], ["Pick one thing", 20]], { after: "Now go, quick but not hurried." }),
@@ -250,7 +250,7 @@ export default {
     steps: [["Pick one thing to count.", "Calls, applications, pitches. One kind of try, and one clear definition of a yes."], ["Mark every try.", "A tally on paper is enough. Count the tries that went nowhere too."], ["Work out your ratio.", "Once a week, divide your tries by your yeses. That's about how many tries a yes takes you."], ["Change one thing.", "Try a new opening line, a better list or a different time of day. See if the ratio moves."]],
     eg: ["You make 50 sales calls and get 5 yeses. That's 10 calls for each yes.", "The next no isn't a verdict on you. It's one of the calls a yes costs. Now you try a shorter opening. If the next 50 calls bring 7 yeses, keep it and test it again."],
     dose: ["You remember the no's and forget how many times you tried.", "You log every try, check the ratio weekly and change one thing.", "You chase more tries and never work on getting better."],
-    turn: [calc("rate"), ask("Next", ["-What will I change next?"])],
+    turn: [calc("rate"), calc("batches"), ask("Next", ["-What will I change next?"])],
     law: "measured", read: "Moneyball",
   },
   "show-up": {
@@ -276,7 +276,7 @@ export default {
     law: "feedback", read: "Talent Is Overrated",
   },
   "ask-three-questions-of-any-number": {
-    gain: "What the number really says", time: "Five minutes",
+    gain: "Three questions that show what a number leaves out", time: "Five minutes",
     steps: [["What's on top, and what's on the bottom?", "Every percentage is a fraction in disguise. Whoever picks the two numbers picks the answer."], ["How many, and who?", "Four people or four thousand? Which ones were left out?"], ["What else could explain it?", "Two things that move together may both be moved by a third."], ["Then decide how much it should move you.", "Maybe a lot. Maybe not at all."]],
     eg: ["A headline says a food doubles your risk of a rare illness. You find the numbers. It went from 2 people in 10,000 to 4 in 10,000.", "\"Doubled\" is true. So is \"two more people in ten thousand.\" You still get to decide, and now you know what you're deciding about."],
     dose: ["You believe any number with a decimal point.", "Three questions, then you make up your mind.", "You trust no number at all, including the good ones."],

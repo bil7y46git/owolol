@@ -69,6 +69,24 @@
         };
       },
     },
+    batches: {
+      title: "Did the change help?",
+      fields: [["t1", "Tries before the change", 50, "", 1, 1e6], ["w1", "Yeses before", 5, "", 0, 1e6], ["t2", "Tries after the change", 50, "", 1, 1e6], ["w2", "Yeses after", 7, "", 0, 1e6]],
+      note: "Change one thing at a time, or you won't know which one did it.",
+      work: function (v) {
+        if (v.t1 % 1 || v.w1 % 1 || v.t2 % 1 || v.w2 % 1) return "Use whole numbers.";
+        if (v.w1 > v.t1 || v.w2 > v.t2) return "You can't have more yeses than tries. Check the numbers.";
+        var a = v.w1 / v.t1, b = v.w2 / v.t2, all = (v.w1 + v.w2) / (v.t1 + v.t2), spread = Math.sqrt(all * (1 - all) * (1 / v.t1 + 1 / v.t2));
+        // Few results, or a gap under two standard errors, is what luck alone often does.
+        var few = Math.min(v.w1 + v.w2, v.t1 + v.t2 - v.w1 - v.w2) < 10, clear = !few && Math.abs(b - a) >= 2 * spread;
+        return {
+          out: [["Before", plain(a * 100) + "%"], ["After", plain(b * 100) + "%"]],
+          say: [a === b ? "No difference yet." : b > a ? "The second batch did better." : "The second batch did worse.",
+            clear ? (b > a ? "The gap is bigger than luck usually makes. Keep the change and keep counting." : "The gap is bigger than luck usually makes. Go back to the old way, or try something else.")
+              : a === b ? "Keep counting, or change something else." : "A gap this size could still be luck. Run another batch before you decide."],
+        };
+      },
+    },
     stack: {
       title: "My stack",
       fields: [["n", "How many small edges?", 30, "", 1, 500], ["size", "How much is each one worth, in %?", 1, "", 0, 100]],
@@ -406,26 +424,34 @@
       function node(tag, at, parent) { var n = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); }); (parent || svg).appendChild(n); return n; }
       for (var i = 0; i < 6; i++) list.push(field(left, "Part " + (i + 1) + (i > 2 ? " (if you need it)" : ""), "", "text", s.start[i] || ""));
       var closes = field(left, s.closes || "The last part really does lead back to the first", "", "tick");
+      // The part to push. Its choices follow what's typed above.
+      var pushId = "t" + (++ids), pushLabel = left.appendChild(el("label", "", "Which part turns slowest?")), slow = left.appendChild(document.createElement("select")), slowAt = -1;
+      pushLabel.htmlFor = slow.id = pushId;
+      slow.addEventListener("input", function () { slowAt = Number(slow.value); });  // Before the drawing hears it.
       svg.setAttribute("viewBox", "0 0 520 480"); svg.setAttribute("role", "img"); wrap.appendChild(svg); box.appendChild(wrap);
       var say = box.appendChild(live("say"));
       function lines(t) { var out = [""]; t.split(/\s+/).forEach(function (w) { var l = out[out.length - 1]; if (l && (l + " " + w).length > 17) out.push(w); else out[out.length - 1] = l ? l + " " + w : w; }); return out.slice(0, 4).map(function (l) { return l.length > 19 ? l.slice(0, 18) + "…" : l; }); }
       function parts() { return list.map(val).filter(Boolean); }
       function run() {
         var p = parts(), n = p.length, R = 158, cx = 260, cy = 240;
-        svg.textContent = ""; svg.setAttribute("aria-label", n ? "A loop: " + p.join(", then ") + (closes.checked ? ", then back to the start." : ".") : "An empty loop");
+        if (slowAt >= n) slowAt = -1;
+        slow.textContent = "";
+        [["Not sure yet", -1]].concat(p.map(function (t, i) { return [t, i]; })).forEach(function (o) { var x = slow.appendChild(document.createElement("option")); x.textContent = o[0]; x.value = o[1]; });
+        slow.value = slowAt;
+        svg.textContent = ""; svg.setAttribute("aria-label", n ? "A loop: " + p.join(", then ") + (closes.checked ? ", then back to the start." : ".") + (slowAt < 0 ? "" : " The slow part is " + p[slowAt] + ".") : "An empty loop");
         node("circle", { cx: cx, cy: cy, r: R, "class": "ring" + (closes.checked ? "" : " open") });
         p.forEach(function (t, i) {
           var a = -Math.PI / 2 + i * 2 * Math.PI / n, m = a + Math.PI / n, x = cx + R * Math.cos(m), y = cy + R * Math.sin(m), g;
           if (n > 1 && (i < n - 1 || closes.checked)) node("path", { d: "M-9 -11 L11 0 L-9 11 Z", "class": "tip", transform: "translate(" + x + " " + y + ") rotate(" + (m * 180 / Math.PI + 90) + ")" });
           x = cx + R * Math.cos(a); y = cy + R * Math.sin(a);
           g = lines(t);
-          node("rect", { x: x - 82, y: y - 16 - g.length * 11, width: 164, height: 32 + g.length * 22, rx: 6, "class": "part" });
+          node("rect", { x: x - 82, y: y - 16 - g.length * 11, width: 164, height: 32 + g.length * 22, rx: 6, "class": i === slowAt ? "part slow" : "part" });
           g.forEach(function (l, k) { node("text", { x: x, y: y + 6 + (k - (g.length - 1) / 2) * 22, "text-anchor": "middle" }).textContent = l; });
         });
-        rich(say, n < 3 ? "A loop needs at least three parts." : closes.checked ? "The loop closes. Now find the part that's turning slowest and push there." : "Read it out loud: this leads to that. Tick the box when the end leads back to the start.");
+        rich(say, n < 3 ? "A loop needs at least three parts." : closes.checked ? (slowAt < 0 ? "The loop closes. Now pick the part that turns slowest." : "Push here: " + p[slowAt] + ".") : "Read it out loud: this leads to that. Tick the box when the end leads back to the start.");
       }
       box.addEventListener("input", run); box.addEventListener("change", run); run();
-      return function () { var p = parts(); return p.length ? p.map(function (t, i) { return i + 1 + ". " + t; }).join("\n") + (closes.checked ? "\nBack to 1." : "\nThe loop doesn't close yet.") : ""; };
+      return function () { var p = parts(); return p.length ? p.map(function (t, i) { return i + 1 + ". " + t; }).join("\n") + (closes.checked ? "\nBack to 1." : "\nThe loop doesn't close yet.") + (slowAt < 0 ? "" : "\nPush here: " + p[slowAt]) : ""; };
     },
   };
 
