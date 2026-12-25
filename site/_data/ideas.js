@@ -132,10 +132,22 @@ const list = [
     "tool": "pick-a-daily-number"
    },
    {
+    "ch": 13,
+    "where": "Health",
+    "says": "Sleep well and you have the legs to play. Play hard and you sleep better.",
+    "tool": "learn-one-new-thing-every-month"
+   },
+   {
     "ch": 19,
     "where": "Money",
     "says": "Your money earns money, and then that money earns money too.",
     "tool": "start-the-clock"
+   },
+   {
+    "ch": 20,
+    "where": "Love and family",
+    "says": "One kind word won't change much. Years of them build trust that can carry you through a bad month.",
+    "tool": "protect-the-play"
    },
    {
     "ch": 21,
