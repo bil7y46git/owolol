@@ -212,5 +212,5 @@ An outside review of staging came in, written before the D-020 build. David chos
 - David said there will be no targeted ads. Before any ad goes live, check that the network can run without personal data or tracking cookies. AdSense (D-008, set aside in D-018) uses cookies even for ads that aren't personalized. If it can't, the home page line and the privacy page would no longer be true.
 - When Good Advice Collides goes on the home page after David has read the scenarios.
 - Parking lot: causes behind a problem, four-week learning paths, a Teach It section, comparing two plans in Stack the Odds, scenarios to share. Out: three kinds of links, a "why owolol exists" section, watching first-time visitors.
-- The Navigator badge is in (David's card). It gets built after he picks the art, and Skipper then takes all eleven.
+- The Navigator badge is in (David's card). He picked the art with two signs on one post. There are now eleven badges, and Skipper takes all eleven.
 - The new words are a proposal until David has read them.

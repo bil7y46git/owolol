@@ -66,5 +66,10 @@ for (const f of ["index.html", "send.php", "view.php", "thanks/index.html"]) {
 if (walk(out).filter((f) => f.endsWith(".php")).length !== 3) fail("there is PHP outside the suggestion box and the usage count");
 if (!statSync(join(out, "count/add.php"), { throwIfNoEntry: false })) fail("the usage count is missing");
 
+// 7. Skipper takes every badge, and the page says the right number.
+const badges = readFileSync(join(out, "badges/index.html"), "utf8"), many = (badges.match(/class="badge"/g) || []).length;
+const titles = JSON.parse(badges.match(/id="badge-titles">(.*?)<\/script>/s)[1]);
+if (titles.at(-1).at !== many) fail(`Skipper takes ${titles.at(-1).at} badges, but there are ${many}`);
+
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");
