@@ -1,7 +1,7 @@
 // The Right Dose and Dip or Dead End. The date picks five situations. Nothing is scored, saved or sent.
 (function () {
   var box = document.getElementById("judge"), list = JSON.parse(document.getElementById("judge-data").textContent);
-  var dose = box.dataset.game === "dose", EACH = 5, at = 0;
+  var dose = box.dataset.game === "dose", EACH = 5, at = 0, missed = null;
   var calls = dose ? ["Too little", "The right dose", "Too much"] : ["Push through", "Adapt", "Quit smartly"];
   var hints = ["More effort is making it better.", "The goal still makes sense. The way you're doing it doesn't.", "More effort won't change it."];
   var now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
@@ -15,13 +15,15 @@
     return el;
   }
 
-  function ask(focus) {
-    var x = set[at];
+  // The Right Dose asks twice: once as it stands, then with one thing changed.
+  function ask(focus, turned) {
+    var one = set[at], x = turned ? { q: one.turn, right: one.right2, why: one.why2, tool: one.tool, ch: one.ch, note: one.note, what: one.what, turned: true } : one;
     box.textContent = "";
-    add(box, "p", (x.what || "The judgment call") + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
+    if (turned) add(box, "p", "Before: " + one.q, "note");
+    add(box, "p", (turned ? "Now one thing is different" : x.what || "The judgment call") + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
-    add(box, "p", dose ? "Is that too little, the right dose or too much? Move the red dot." : "What's your judgment call?", "ask");
+    add(box, "p", dose ? (turned ? "Did the right dose move? Move the red dot." : "Is that too little, the right dose or too much? Move the red dot.") : "What's your judgment call?", "ask");
     if (dose) slider(x); else buttons(x);
     if (focus) h.focus();
   }
@@ -82,25 +84,25 @@
   }
 
   function why(x, i) {
-    var w = add(box, "div", "", "why");
+    var w = add(box, "div", "", "why"), more = !x.turned && x.turn;
+    if (i !== x.right) missed = missed || x;
     var p = add(w, "p", (i === x.right ? "<b>Yes, " + calls[i].toLowerCase() + ".</b> " : "<b>Look again. It's " + (dose ? calls[x.right].toLowerCase() : "time to " + calls[x.right].toLowerCase()) + ".</b> ") + x.why);
     p.tabIndex = -1;
-    add(w, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a><br>From " + x.ch);
-    if (x.note) add(w, "p", x.note, "note");
-    var next = add(w, "button", at < EACH - 1 ? "Next one" : "Finish", "btn");
+    if (!more) add(w, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a><br>From " + x.ch);
+    if (x.note && !more) add(w, "p", x.note, "note");
+    var next = add(w, "button", more ? "Change one thing" : at < EACH - 1 ? "Next one" : "Finish", "btn");
     next.type = "button";
-    next.addEventListener("click", function () { at += 1; if (at < EACH) ask(true); else done(); });
+    next.addEventListener("click", function () { if (more) return ask(true, true); at += 1; if (at < EACH) ask(true); else done(); });
     p.focus();
   }
 
   function done() {
     if (window.owololCount) window.owololCount("finished");
     box.textContent = "";
-    var h = add(box, "h2", "That's enough for today. Go use one.");
+    var h = add(box, "h2", "That's enough for today.");
     h.tabIndex = -1;
-    var ul = add(box, "ul", "", "links");
-    set.forEach(function (x) { add(ul, "li", '<a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a>" + (x.what ? " <span>" + x.what + "</span>" : "")); });
-    add(box, "p", '<a href="/play/">All the games</a>');
+    var x = missed || set[day % EACH];
+    window.owololEnd(box, { remember: x.why, tool: x.tool, ch: x.ch, note: x.note });
     h.focus();
   }
 

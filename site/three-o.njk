@@ -8,5 +8,5 @@ permalink: /three-o/
 {% set how = howto.threeo %}{% include "how-to-play.njk" %}
 <div id="three-o" class="game" hidden></div>
 <noscript><p>Three-O needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
-<script type="application/json" id="three-o-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>
+{% include "game-end.njk" %}<script type="application/json" id="three-o-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>
 <script src="/assets/js/three-o.js?v={{ site.assetVersion.threeo }}" defer></script>

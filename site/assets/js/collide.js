@@ -1,7 +1,7 @@
 // When Good Advice Collides. The date picks three scenarios. Nothing is scored, saved or sent.
 (function () {
   var box = document.getElementById("collide"), list = JSON.parse(document.getElementById("collide-data").textContent);
-  var EACH = 3, at = 0, now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  var EACH = 3, at = 0, missed = null, now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
   var from = day % (list.length / EACH) * EACH, set = list.slice(from, from + EACH);
 
   function add(parent, tag, html, cls) {
@@ -24,6 +24,7 @@
           if (n === fit) { o.className = "right"; add(o, "span", n === i ? "Your pick fits" : "Fits better", "mark"); }
           else if (n === i) { o.className = "picked"; add(o, "span", "Your pick", "mark"); }
         });
+        if (i !== fit) missed = missed || x;
         then(i);
       });
     });
@@ -57,13 +58,18 @@
     h.tabIndex = -1;
     add(box, "p", "Does your judgment call change?", "ask");
     choose(x, x.fit2, function (i) { return i === x.fit ? "Stay with it" : "Switch"; }, function () {
-      var w = why((x.fit2 === x.fit ? "<b>The judgment call stays the same.</b> " : "<b>The judgment call changes.</b> ") + x.why2, at < EACH - 1 ? "Next one" : "Finish", function () { at += 1; if (at < EACH) start(true); else done(); });
-      var last = w.lastChild;
-      w.insertBefore(add(w, "p", "<span>Ask yourself</span> " + x.keep, "keep"), last);
-      w.insertBefore(add(w, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a>"), last);
-      if (x.note) w.insertBefore(add(w, "p", x.note, "note"), last);
+      why((x.fit2 === x.fit ? "<b>The judgment call stays the same.</b> " : "<b>The judgment call changes.</b> ") + x.why2, "Use both", function () { both(x); });
     });
     h.focus();
+  }
+
+  // The last step: how the two pieces of advice work together.
+  function both(x) {
+    var w = why("<b>Use both.</b> " + x.both, at < EACH - 1 ? "Next one" : "Finish", function () { at += 1; if (at < EACH) start(true); else done(); });
+    var last = w.lastChild;
+    w.insertBefore(add(w, "p", "<span>Ask yourself</span> " + x.keep, "keep"), last);
+    w.insertBefore(add(w, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a>"), last);
+    if (x.note) w.insertBefore(add(w, "p", x.note, "note"), last);
   }
 
   function done() {
@@ -73,8 +79,9 @@
     h.tabIndex = -1;
     add(box, "p", "Three questions to keep:");
     var ul = add(box, "ul", "", "links");
-    set.forEach(function (x) { add(ul, "li", "<b>" + x.keep + '</b> <span><a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a></span>"); });
-    add(box, "p", '<a href="/play/">All the games</a>');
+    set.forEach(function (x) { add(ul, "li", "<b>" + x.keep + "</b>"); });
+    var x = missed || set[day % EACH];
+    window.owololEnd(box, { remember: x.both, tool: x.tool, ch: x.ch, note: x.note });
     h.focus();
   }
 

@@ -8,5 +8,5 @@ permalink: /collide/
 {% set how = howto.collide %}{% include "how-to-play.njk" %}
 <div id="collide" class="game" hidden></div>
 <noscript><p>This game needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
-<script type="application/json" id="collide-data">{{ collide | collideData(book.titles) | json | safe }}</script>
+{% include "game-end.njk" %}<script type="application/json" id="collide-data">{{ collide | collideData(book.titles) | json | safe }}</script>
 <script src="/assets/js/collide.js?v={{ site.assetVersion.collide }}" defer></script>

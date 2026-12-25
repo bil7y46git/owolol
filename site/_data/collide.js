@@ -55,12 +55,37 @@ const list = [
   [15, "Never be pushy.", "Always ask for the sale.", "A couple has tried two mattresses. They say they need to go home and measure the room.", 0, "They told you what they need. Write down both names and prices, and let them go.",
     "They measured, came back and picked one. Now they're standing there with nothing left to ask.", 1, "They're ready, and saying nothing doesn't help them. Ask if they'd like it delivered this week.", "Do they need more time, or just the question?", "ask-for-the-next-step"],
 ];
+// The last step: one line on how to use both pieces of advice at once (David, Dec 25, 2026). By chapter.
+const both = {
+  1: "Enjoy what you have today, and pick one thing to get better at.",
+  2: "Take more shots than feels comfortable. Then judge yourself on the shots, not the bounces.",
+  3: "Take care of yourself every week, so you still have something to give in the tenth week.",
+  4: "Grieve first. Look for the good when you're ready, and not on anyone else's schedule.",
+  5: "Believe you'll get there, and check the facts every week on the way.",
+  6: "Own the part that was yours and fix it. Let go of the rest.",
+  7: "Try several things for a short time each. Then pick one and go deep.",
+  8: "Send the rough version today. Save the polish for the few things people will use for years.",
+  9: "Set a floor and a ceiling for most days. Save the all-out day for the one that needs it.",
+  10: "Chase the number as hard as you can, inside lines you drew before you started.",
+  11: "Start from your experience, and ask the newest person what they see.",
+  12: "Decide ahead of time what would make you quit. Until then, give it all you have.",
+  13: "Push through tired and stop for pain. Ask which one it is before you decide.",
+  14: "Let the small things go, so people listen when you bring up a big one.",
+  15: "Ask once, clearly and kindly. Then give them the time they need.",
+  16: "Let the work that pays now cover the cost of testing the work you love.",
+  17: "Let someone else go first, and watch closely so you're ready to go second.",
+  18: "Go first so they can see how it's done. Step back as they learn it, and stay close enough to help.",
+  19: "Put most of your effort where you're strong. Keep enough elsewhere that losing one piece doesn't sink you.",
+  20: "Accept who they are, and expect more of what they do.",
+  21: "Tell people about the cause. Keep quiet about the person you helped.",
+};
 const EACH = 3, tools = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const stop = (m) => { throw new Error(`When Good Advice Collides: ${m}`); };
 if (list.length % EACH) stop("needs three scenarios for every day");
 for (let n = 1; n <= 21; n++) if (!list.some((x) => x[0] === n)) stop(`has nothing from Chapter ${n}`);
 export default list.map((x) => {
   if (x.length !== 11 || ![0, 1].includes(x[4]) || ![0, 1].includes(x[7])) stop(`Chapter ${x[0]} is missing a part`);
+  if (!both[x[0]]) stop(`Chapter ${x[0]} has no line that uses both`);
   const tool = tools.find((t) => t.slug === x[10]) || stop(`no tool called ${x[10]}`);
-  return { ch: x[0], advice: [x[1], x[2]], q: x[3], fit: x[4], why: x[5], turn: x[6], fit2: x[7], why2: x[8], keep: x[9], tool };
+  return { ch: x[0], advice: [x[1], x[2]], q: x[3], fit: x[4], why: x[5], turn: x[6], fit2: x[7], why2: x[8], keep: x[9], both: both[x[0]], tool };
 });

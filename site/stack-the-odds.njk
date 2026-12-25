@@ -17,7 +17,7 @@ permalink: /stack-the-odds/
   </ul>
   <p>Every wave is a fresh roll. A run of misses doesn't mean you're due. These numbers are made up for the game. Real life won't tell you yours.</p>
 </details>
-<div id="odds" class="game" hidden></div>
+<div id="odds" class="game" data-ch="Chapter 2, {{ book.titles[2] }}" hidden></div>
 <noscript><p>Stack the Odds needs JavaScript. The <a href="/tools/run-a-luck-or-skill-review/">luck-or-skill review</a> works without it.</p></noscript>
-<script type="application/json" id="odds-rules">{{ stackodds.rules | json | safe }}</script>
+{% include "game-end.njk" %}<script type="application/json" id="odds-rules">{{ stackodds.rules | json | safe }}</script>
 <script src="/assets/js/stack-the-odds.js?v={{ site.assetVersion.odds }}" defer></script>

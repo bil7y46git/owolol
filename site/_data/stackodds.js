@@ -9,7 +9,7 @@ export default {
       ["Pick one thing each turn.", "Paddle for a wave, practice or rest."],
       ["Watch your energy.", "Paddling uses it and rest brings it back. At zero, you're out of the water."],
       ["Watch your chance.", "Practice raises it, a little less each time. A better chance means more of your paddling pays off."],
-      ["See what was luck.", "At the end you get your waves, what the odds said, and the same plan run 1,000 times."],
+      ["See if it was the plan or the luck.", "At the end, your same choices run 1,000 times. That shows how good the plan was, whatever happened today."],
     ],
     know: "No clock, and nothing is saved.",
   },

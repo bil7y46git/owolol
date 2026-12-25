@@ -5,8 +5,7 @@
   var now = new Date();
   var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
   var set = data.days[day % data.days.length];
-  var nudge = data.nudges[day % data.nudges.length];
-  var at = 0;
+  var at = 0, missed = null;
 
   // The questions come from this site's own build, so they're safe to use as HTML.
   function add(parent, tag, html, cls) {
@@ -43,6 +42,7 @@
       if (n === x.right) { b.className = "right"; add(b, "span", "Good answer", "mark"); }
       else if (n === i) { b.className = "picked"; add(b, "span", "Your answer", "mark"); }
     });
+    if (i !== x.right) missed = missed || x;
     var why = add(box, "div", "", "why");
     var p = add(why, "p", (i === x.right ? "<b>Yes.</b> " : "<b>Not quite.</b> ") + x.why);
     p.tabIndex = -1;
@@ -57,13 +57,10 @@
   function done() {
     if (window.owololCount) window.owololCount("finished");
     box.textContent = "";
-    var h = add(box, "h2", "That's enough for today. Go use one.");
+    var h = add(box, "h2", "That's enough for today.");
     h.tabIndex = -1;
-    var list = add(box, "ul", "", "links");
-    set.forEach(function (x) { add(list, "li", '<a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a> <span>" + x.o + "</span>"); });
-    var n = add(box, "div", "", "nudge");
-    add(n, "p", "<b>" + nudge[0] + "</b> " + nudge[1]);
-    add(box, "p", 'Did one for real? <a href="/stamps/">Earn a stamp</a>.');
+    var x = missed || set[day % 3];
+    window.owololEnd(box, { remember: x.why, tool: x.tool, ch: x.ch, note: x.note });
     h.focus();
   }
 

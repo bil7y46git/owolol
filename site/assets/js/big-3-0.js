@@ -5,7 +5,7 @@
   var box = document.getElementById("big30"), raw = document.getElementById("big30-data").textContent, data = JSON.parse(raw);
   var all = [].concat.apply([], data.days);
   var stamp = raw.length;  // If the questions change, a half-played game starts over.
-  var game = null, saves = true;
+  var game = null, saves = true, missed = null, last = null;
 
   function add(parent, tag, html, cls) {
     var el = document.createElement(tag);
@@ -73,7 +73,8 @@
 
   function answer(x, i, picked, buttons) {
     var ok = i === x.right, id = game.left.shift();
-    if (!ok) game.left.push(id);
+    last = x;
+    if (!ok) { game.left.push(id); missed = missed || x; }
     if (game.left.length) saves = write(KEY, game);
     else win();
     buttons.forEach(function (b) {
@@ -111,8 +112,8 @@
     h.tabIndex = -1;
     if (saves) add(box, "p", '<a class="btn" href="/stamps/#big-3-0">See and print your stamp</a>');
     else add(box, "p", "Your browser isn't saving anything for this site, so the stamp can't be kept.");
-    var n = add(box, "div", "", "nudge"), nudge = data.nudges[Math.floor(Math.random() * data.nudges.length)];
-    add(n, "p", "That's enough for today. <b>" + nudge[0] + ".</b> " + nudge[1]);
+    var x = missed || last;
+    window.owololEnd(box, { remember: x.why, tool: x.tool, ch: x.ch, note: x.note, enough: true });
     h.focus();
   }
 

@@ -7,6 +7,7 @@
     ["practice", "Practice", ""],
     ["rest", "Rest", "Outlast. Adds " + R.rest + " energy."]
   ];
+  var GOOD = 5.5;  // Waves a plan averages before it counts as a good one. The strongest plans average about 7.
   var MARKS = { caught: ["●", "caught a wave"], miss: ["○", "missed"], wipeout: ["×", "wiped out"], practice: ["P", "practiced"], rest: ["R", "rested"] };
   var s, ui;
 
@@ -19,7 +20,7 @@
   }
   // Each practice helps a little less than the one before, so there is a right dose of it.
   function gain(g) { return Math.max(0, R.better - g.drills); }
-  function fresh() { return { turn: 0, drills: 0, energy: R.energy, chance: R.chance, caught: 0, tries: 0, expected: 0, plan: [], log: [] }; }
+  function fresh() { return { turn: 0, drills: 0, energy: R.energy, chance: R.chance, caught: 0, tries: 0, plan: [], log: [] }; }
   // One turn. Returns what happened.
   function step(g, move) {
     var out = move;
@@ -29,7 +30,6 @@
     else if (move === "rest") g.energy = Math.min(R.most, g.energy + R.rest);
     else {
       g.tries += 1;
-      g.expected += g.chance / 100;
       if (Math.random() * 100 < g.chance) { g.caught += 1; out = "caught"; }
       else out = Math.random() * 100 < R.wipeout ? "wipeout" : "miss";
       g.energy = Math.max(0, g.energy - (out === "wipeout" ? R.fall : R.cost));
@@ -117,26 +117,20 @@
     box.textContent = "";
     var h = add(box, "h2", "You caught " + waves(s.caught) + ".");
     h.tabIndex = -1;
-    add(box, "p", light());
+    // The plan is judged on 1,000 runs of the same choices, and never on this one.
+    var r = again(), plan = Math.round(r[0] * 10) / 10, luck = Math.round((s.caught - plan) * 10) / 10, good = plan >= GOOD;
+    add(box, "p", "<b>" + (good
+      ? luck >= 1 ? "A good plan and a lucky day." : luck <= -1 ? "A good plan and an unlucky day." : "A good plan, and luck stayed out of it."
+      : luck >= 1 ? "A lucky day. The plan still needs work." : luck <= -1 ? "An unlucky day, and the plan needs work too." : "The plan needs work.") + "</b> " + (good && luck <= -1 ? "Don't throw out a good plan because it had one bad day." : light()));
     var dl = add(box, "dl", "", "stats");
-    [["Waves tried", s.tries], ["Final chance", s.chance + "%"], ["What the odds said", s.expected.toFixed(1)]].forEach(function (x) { var d = add(dl, "div"); add(d, "dt", x[0]); add(d, "dd", String(x[1])); });
-    var gap = s.caught - s.expected;
-    add(box, "p", "On the waves you tried, the odds said about " + s.expected.toFixed(1) + ". You caught " + s.caught + ". " + (Math.abs(gap) < 0.05 ? "No luck in it either way." : "The rest was luck, " + (gap > 0 ? "good this time." : "bad this time.")));
+    [["You caught", s.caught], ["This plan's average", plan.toFixed(1)], ["Luck", (luck > 0 ? "+" : luck < 0 ? "\u2212" : "") + Math.abs(luck).toFixed(1)]].forEach(function (x) { var d = add(dl, "div"); add(d, "dt", x[0]); add(d, "dd", String(x[1])); });
+    add(box, "p", "The average comes from running your same choices 1,000 times. " + (r[1] === r[2] ? "Most runs caught " + r[1] + "." : "Eight runs in ten caught between " + r[1] + " and " + r[2] + ".") + " Your chance on each wave ended at " + s.chance + "%.");
     box.appendChild(trail);
     box.appendChild(key);
-    var row = add(box, "div", "", "row"), result = add(box, "p", "", "ask");
-    result.setAttribute("aria-live", "polite");
-    var sim = add(row, "button", "Run this plan 1,000 times", "btn");
-    sim.type = "button";
-    sim.addEventListener("click", function () {
-      var r = again();
-      result.innerHTML = "The same choices, 1,000 times. The average is " + r[0].toFixed(1) + " waves. " + (r[1] === r[2] ? "Most runs caught " + r[1] + "." : "Eight runs in ten caught between " + r[1] + " and " + r[2] + ".");
-    });
-    var re = add(row, "button", "Play again", "btn quiet");
+    var re = add(add(box, "div", "", "row"), "button", "Play again", "btn");
     re.type = "button";
     re.addEventListener("click", function () { start(true); });
-    var n = add(box, "div", "", "nudge");
-    add(n, "p", "<b>That's enough for today.</b> Look at something real with <a href=\"/tools/run-a-luck-or-skill-review/\">Run a luck-or-skill review</a>, or see <a href=\"/chapters/2/\">Chapter 2</a>.");
+    window.owololEnd(box, { remember: "A good plan can have a bad day, and a bad plan can have a good one. Judge the plan apart from the result.", tool: ["run-a-luck-or-skill-review", "Run a luck-or-skill review"], ch: box.dataset.ch, enough: true });
     h.focus();
   }
 

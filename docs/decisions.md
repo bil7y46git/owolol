@@ -281,3 +281,13 @@ David: "list all the quotes and any other material you have copyright issues wit
 - **Fixed: one plan always won Stack the Odds.** Practicing to the top first was as good as any plan could be. Each practice now adds one point less than the one before (8, 7, 6 and so on), so six or seven is about right and too much costs you waves.
 - **Fixed:** links in the sand box at the end of a game could not be read in dark mode.
 - The review's new features are a list for David to call in, out or parking lot. None are built.
+
+## D-048. Five game features from the outside review (Dec 25, 2026, David: "Implement all your suggestions on the list of 17")
+- **The Right Dose** asks twice. After the first answer, one thing changes and the reader calls it again. Two of the 20 stay the same on purpose. The words are in `site/_data/judgment.js`.
+- **When Good Advice Collides** has a third step, Use both: one line on how the two pieces of advice work together. The lines are in `both` in `site/_data/collide.js`.
+- **Stack the Odds** ends with your waves, your plan's average over 1,000 runs and the luck between them. A plan that averages 5.5 waves or more counts as good. The strongest ones average about 7.
+- **Every game ends the same way** (`site/assets/js/game-end.js`): one thing to remember, one tool, one chapter, and Chill Out, Zone Out or Check Out. If the reader missed one, the ending uses it.
+- **The Play page** has three groups: daily workout, exercise your judgment, take on a challenge.
+- **Waiting:** more scenarios for When Good Advice Collides, until David has read the first 21.
+- **Parked for the next version:** clues in Dip or Dead End, a second question for each miss and more editions of the Big 3-0, how sure are you and missed ideas in Three-O, picking a chapter to practice, and comparing two plans in Stack the Odds.
+- **Out:** changing surf, other versions of Stack the Odds, a shared scenario library and a twelfth stamp.

@@ -8,5 +8,5 @@ permalink: /big-3-0/
 {% set how = howto.big30 %}{% include "how-to-play.njk" %}
 <div id="big30" class="game" hidden></div>
 <noscript><p>The Big 3-0 needs JavaScript. The <a href="/toolbox/">Toolbox</a> works without it.</p></noscript>
-<script type="application/json" id="big30-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>
+{% include "game-end.njk" %}<script type="application/json" id="big30-data">{{ threeo | threeoData(tools, book.titles) | json | safe }}</script>
 <script src="/assets/js/big-3-0.js?v={{ site.assetVersion.big30 }}" defer></script>

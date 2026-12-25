@@ -79,13 +79,14 @@ export default function (eleventyConfig) {
     })),
   }));
   eleventyConfig.addFilter("judgmentData", (list, tools, titles) => list.map((row) => {
-    const [what, q, right, why, slug] = row.length === 5 ? row : ["", ...row];
+    // Right Dose rows carry one change of situation. Dip rows start with the situation and have none.
+    const [what, q, right, why, turn, right2, why2] = row.length === 8 ? row : ["", ...row.slice(0, 3)], slug = row.at(-1);
     const t = tools.find((x) => x.slug === slug);
     if (!t) throw new Error(`Judgment games: no tool called ${slug}`);
-    return { what, q: q, right, why: why, tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
+    return { what, q, right, why, turn, right2, why2, tool: [t.slug, t.name], ch: `Chapter ${t.ch[0]}, ${titles[t.ch[0]]}`, note: t.note || "" };
   }));
   eleventyConfig.addFilter("collideData", (list, titles) => list.map((x) => ({
-    ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice, q: x.q, fit: x.fit, why: x.why, turn: x.turn, fit2: x.fit2, why2: x.why2, keep: x.keep,
+    ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice, q: x.q, fit: x.fit, why: x.why, turn: x.turn, fit2: x.fit2, why2: x.why2, keep: x.keep, both: x.both,
     tool: [x.tool.slug, x.tool.name], note: x.tool.note || "",
   })));
   // The learning lists (site/_data/learning.json, from the Toolkits at the back of the book).
