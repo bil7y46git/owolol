@@ -18,10 +18,10 @@
   function ask(focus) {
     var x = set[at];
     box.textContent = "";
-    add(box, "p", (x.what || "The call") + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
+    add(box, "p", (x.what || "The judgment call") + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
-    add(box, "p", dose ? "Is that too little, the right dose or too much? Move the red dot." : "What's your call?", "ask");
+    add(box, "p", dose ? "Is that too little, the right dose or too much? Move the red dot." : "What's your judgment call?", "ask");
     if (dose) slider(x); else buttons(x);
     if (focus) h.focus();
   }
@@ -59,7 +59,7 @@
       var v = Number(range.value), z = zone(v);
       dot.style.left = v + "%"; dot.style.top = crest(v) + "%";
       range.setAttribute("aria-valuetext", calls[z]);
-      go.textContent = "My call: " + calls[z].toLowerCase();
+      go.textContent = "My judgment call: " + calls[z].toLowerCase();
       Array.prototype.forEach.call(names.children, function (s, i) { s.className = i === z ? "on" : ""; });
     }
     range.addEventListener("input", move);

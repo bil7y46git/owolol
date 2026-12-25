@@ -23,7 +23,7 @@ export default {
     steps: [
       ["Read the situation.", "The word above it says what to judge, such as rules or exercise."],
       ["Move the red dot along the wave.", "Left is too little, the top is the right dose and right is too much. You can also use the slider."],
-      ["Press the My call button.", "You see why. If you missed, a second dot shows where the answer was."],
+      ["Press the My judgment call button.", "You see why. If you missed, a second dot shows where the answer was."],
     ],
     know: "Five situations a day. No clock and no score.",
   },
@@ -31,7 +31,7 @@ export default {
     goal: "Pick the advice that fits, then see if one new fact changes your answer.",
     steps: [
       ["Read the situation.", "You get two pieces of advice. Both are good, but one fits better here."],
-      ["Pick one.", "You see why it fits, or why the other one does."],
+      ["Make the judgment call.", "Pick one. You see why it fits, or why the other one does."],
       ["Press Change one thing.", "One fact is different now. Stay with your answer or switch. Sometimes it shouldn't change."],
       ["Keep the question.", "Each scenario ends with one question you can ask yourself next time."],
     ],
@@ -41,7 +41,7 @@ export default {
     goal: "Decide if you should push through, adapt or quit smartly.",
     steps: [
       ["Read the situation.", "Ask yourself if more effort is making it better."],
-      ["Make the call.", "Push through if it is. Adapt if the goal makes sense but the way you're doing it doesn't. Quit smartly if more effort won't change it."],
+      ["Make the judgment call.", "Push through if it is. Adapt if the goal makes sense but the way you're doing it doesn't. Quit smartly if more effort won't change it."],
       ["See why.", "You get the reason, the tool and the chapter. Then press Next one."],
     ],
     know: "Five situations a day. No clock and no score.",

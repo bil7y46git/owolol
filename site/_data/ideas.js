@@ -197,7 +197,7 @@ const list = [
  {
   "id": "spectrum",
   "name": "The spectrum",
-  "line": "Most answers sit somewhere between two ends.",
+  "line": "Most answers sit somewhere between two ends. Finding your spot is judgment.",
   "stops": [
    {
     "ch": 1,
@@ -214,7 +214,7 @@ const list = [
    {
     "ch": 8,
     "where": "Good or great",
-    "says": "Both. The trick is knowing where on the line each job sits.",
+    "says": "Both. Judgment is knowing where on the line each job sits.",
     "tool": "good-or-great"
    },
    {
@@ -226,7 +226,7 @@ const list = [
    {
     "ch": 15,
     "where": "Selling",
-    "says": "At one end is the salesperson who bullies you into something you don't need.",
+    "says": "At one end is the salesperson who bullies you into something you don't need. Where you should stand is a judgment call.",
     "tool": "persuade-without-pushing"
    },
    {

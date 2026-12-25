@@ -45,8 +45,8 @@
     add(box, "p", x.ch + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
-    add(box, "p", "Both are good advice. Which one fits here?", "ask");
-    choose(x, x.fit, function () { return ""; }, function () { why(x.why, "Change one thing", function () { turn(x); }); });
+    add(box, "p", "Both are good advice. What's your judgment call?", "ask");
+    choose(x, x.fit, function () { return ""; }, function () { why("<b>The judgment call.</b> " + x.why, "Change one thing", function () { turn(x); }); });
     if (focus) h.focus();
   }
 
@@ -54,9 +54,9 @@
     add(box, "p", "Now one thing is different", "which");
     var h = add(box, "h2", x.turn);
     h.tabIndex = -1;
-    add(box, "p", "Does your answer change?", "ask");
+    add(box, "p", "Does your judgment call change?", "ask");
     choose(x, x.fit2, function (i) { return i === x.fit ? "Stay with it" : "Switch"; }, function () {
-      var w = why((x.fit2 === x.fit ? "<b>The answer stays the same.</b> " : "<b>The answer changes.</b> ") + x.why2, at < EACH - 1 ? "Next one" : "Finish", function () { at += 1; if (at < EACH) start(true); else done(); });
+      var w = why((x.fit2 === x.fit ? "<b>The judgment call stays the same.</b> " : "<b>The judgment call changes.</b> ") + x.why2, at < EACH - 1 ? "Next one" : "Finish", function () { at += 1; if (at < EACH) start(true); else done(); });
       var last = w.lastChild;
       w.insertBefore(add(w, "p", "<span>Ask yourself</span> " + x.keep, "keep"), last);
       w.insertBefore(add(w, "p", 'Tool: <a href="/tools/' + x.tool[0] + '/">' + x.tool[1] + "</a>"), last);

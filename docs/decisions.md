@@ -219,3 +219,8 @@ An outside review of staging came in, written before the D-020 build. David chos
 - The home page follows the final cover: "The ingredients for happiness" under the title, "when mixed with" in place of "and when to", a larger "A user guide for advice", and the back cover's "The ingredients are here. The recipe is yours." at the end of the spectrum. "When good advice is bad advice" stays the headline.
 - `/about/` carries the short bio from the back cover, word for word. The longer bio, the awards list and the note on Hokusai stay in the book.
 - `happy@owolol.com` is on the About, Help, Privacy and Terms pages, set once as `contact` in `site/_data/site.js`. The site still sends no email. The privacy page says what happens when someone writes. The mailbox has to exist before launch.
+
+## D-038. Judgment, next to the spectrum (Dec 25, 2026, David: "Make sure the judgment changes come to the website too")
+- The book now pairs judgment with the spectrum, and its boxes end with "The judgment call." The site uses the same words: "The spectrum shows you the choices. Judgment makes the call." on the home page and Help, and "judgment call" in The Right Dose, Dip or Dead End and When Good Advice Collides.
+- The spectrum trail in Ideas that travel follows the new lines in Chapters 8 and 15. The spelling is "judgment."
+- The three free pieces are refreshed from the live docs, which also brings in smaller edits made in the Introduction since Dec 24.
