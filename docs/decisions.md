@@ -246,5 +246,5 @@ An outside review of staging came in, written before the D-020 build. David chos
 ## D-042. Merit badges are now Stamps (Dec 25, 2026, David: "stamps it is. update it.")
 - "Merit badge" is a Scouting America trademark, so the site uses Stamps, after the red woodblock seal on the cover. The line is "Earn your stamp." The page is /stamps/, and /badges/ leads there.
 - Names, tasks, Crew and Skipper are the same. Notes already saved in a browser still open, and so do saved copies, because the storage name didn't change.
-- The pictures stay until David picks from the red seal art.
+- The pictures are square red seals, like the owolol stamp on the cover (David picked style 3 of three, Dec 25). They're cut from the earlier color pictures. A stamp not yet earned shows faded.
 - The tool Run the merit badge test and the law Merit badges vs. knowledge are the book's words for degrees and licenses (Chapter 11), not the site's awards. They stay unless David changes the book.

@@ -301,13 +301,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nudge p { margin: 0; }
 .nudge b { display: block; font: 400 1.7rem/1.3 var(--fun); }
 
-/* Merit badges */
+/* Stamps */
 .badge-count { font: 800 1.3rem/1.3 var(--head); }
 .badge-count:empty { display: none; }
 .page .badges { max-width: 62rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.6rem 1.4rem; margin: 1.6rem 0 2.6rem; }
 .badge summary { display: grid; justify-items: center; gap: 0.3rem; text-align: center; cursor: pointer; list-style: none; padding: 0.4rem; }
 .badge summary::-webkit-details-marker { display: none; }
-.badge .patch { width: min(100%, 13rem); height: auto; }
+.badge .patch { width: min(100%, 11rem); height: auto; }
 .badge:not(.earned) .patch { opacity: 0.8; filter: saturate(0.25); }
 .badge summary:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); }
 .badge h2 { font-size: clamp(1rem, 4.6vw, 1.2rem); }
@@ -317,8 +317,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .badge-body { max-width: 42rem; margin: 0 auto; }
 .badge-body label, .notes-box label { display: block; font-weight: 600; margin: 1rem 0 0.3rem; }
 .badge-body .saved { min-height: 1.6em; font-size: 0.92rem; color: var(--muted); }
-.patch-name { font: 800 19px var(--head); fill: #F8ECD2; }
-.patch-foot { font: 800 15px var(--head); letter-spacing: 2px; fill: #F8ECD2; }
 .notes-box { border-top: 2px solid var(--text); padding-top: 1.2rem; }
 .page .badges > * { min-width: 0; }
 .notes-box .row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
@@ -328,7 +326,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media print {
   body:has(.certificate:not(:empty)) :is(.site-header, .site-footer, .env-banner, .page-top, .skip-link, .page > :not(.certificate)) { display: none; }
   .certificate:not(:empty) { display: grid; justify-items: center; gap: 0.4rem; max-width: none; padding-top: 1in; color: #14284C; text-align: center; }
-  .certificate .patch { width: 5in; height: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .certificate .patch { width: 4in; height: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .certificate h2 { font-size: 2.2rem; margin: 0.3in 0 0; } .certificate p { font-size: 1.2rem; margin: 0; }
 }
 
@@ -373,9 +371,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .play-card > p:last-child { margin-top: auto; padding-top: 0.5rem; }
 .play-card .btn { background: #14284C; color: #F8ECD2; }
 .play-card.patches { background: var(--sand); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 0.7rem 1.4rem; }
-.patch-row { display: flex; grid-area: 1 / 2 / 4 / 3; align-items: center; }
-.patch-row .patch { width: 7rem; height: auto; }
-.patch-row .patch + .patch { margin-left: -1.6rem; }
+.patch-row { display: flex; gap: 0.5rem; grid-area: 1 / 2 / 4 / 3; align-items: center; }
+.patch-row { max-width: 100%; }
+.patch-row .patch { flex: 0 1 5.4rem; width: 5.4rem; min-width: 0; height: auto; }
 .steps { counter-reset: step; margin: 0 0 1.4rem; }
 .page .steps li { display: block; counter-increment: step; position: relative; padding: 0.25rem 0 0.25rem 2.3rem; }
 .steps b { display: inline; }
@@ -385,7 +383,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .badge summary:hover .see { background: var(--text); color: var(--bg); }
 .badge[open] .see { display: none; }
 @media (max-width: 48rem) { .play { grid-template-columns: 1fr; } }
-@media (max-width: 36rem) { .play-card.patches { display: flex; } .patch-row .patch { width: 5.4rem; } .patch-row .patch + .patch { margin-left: -1.8rem; } .nav-help { display: none; } }
+@media (max-width: 36rem) { .play-card.patches { display: flex; } .nav-help { display: none; } }
 
 /* Footer links */
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0 0 0.6rem; }
