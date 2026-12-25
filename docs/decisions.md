@@ -274,3 +274,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - **Quotes** are in `content/tools/quotes.js`, one on a tool page above Go deeper. The credit carries the status, the way How to Read This Book explains: a plain name is confirmed, "Often credited to" is not. The build stops on more than 25 words or a name on the keep-off list.
 - **Search** finds teachers and each book. Teachers is linked from Chapters. The menu and home page stay as they are.
 - The five C's audit keeps all five words, because the name depends on them. Story pointers were dropped, because every tool already links to its chapter.
+
+## D-047. The six games are tested (Dec 25, 2026, David: "I just added a games testing document to the context. Go do it.")
+- The 16-point test list in the outside review was run in a real browser: every question, answer, date, refresh, missed question, slider, link, printout, time zone, dark mode, phone width, screen reader rule and blocked storage. The script is `gameqa.mjs` in the project's website/source folder.
+- **Fixed: answers gave themselves away.** Three-O and When Good Advice Collides now show answers in a random order. In Three-O and the Big 3-0 the right answer was the longest 45 times out of 84. After rewording 33 questions it's 12.
+- **Fixed: one plan always won Stack the Odds.** Practicing to the top first was as good as any plan could be. Each practice now adds one point less than the one before (8, 7, 6 and so on), so six or seven is about right and too much costs you waves.
+- **Fixed:** links in the sand box at the end of a game could not be read in dark mode.
+- The review's new features are a list for David to call in, out or parking lot. None are built.

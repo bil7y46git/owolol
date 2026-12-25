@@ -298,6 +298,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .answers .mark { flex: none; font-size: 0.85rem; font-weight: 700; }
 .why .btn { margin-top: 0.4rem; }
 .nudge { margin-top: 1.8rem; background: var(--sand); color: var(--navy); border-radius: 4px; padding: 1.1rem 1.3rem; }
+.nudge a { color: var(--navy); } /* The box stays sand in dark mode, so its links stay navy. */
 .nudge p { margin: 0; }
 .nudge b { display: block; font: 400 1.7rem/1.3 var(--fun); }
 

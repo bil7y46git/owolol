@@ -14,8 +14,9 @@
 
   // Two pieces of advice to pick from. label(i) is the small line under each one.
   function choose(x, fit, label, then) {
-    var ul = add(box, "ul", "", "answers"), all = x.advice.map(function (a, i) {
-      var small = label(i), b = add(add(ul, "li"), "button", "<span><b>" + a + "</b>" + (small ? "<br>" + small : "") + "</span>");
+    var ul = add(box, "ul", "", "answers"), all = [];
+    x.order.forEach(function (i) {
+      var a = x.advice[i], small = label(i), b = all[i] = add(add(ul, "li"), "button", "<span><b>" + a + "</b>" + (small ? "<br>" + small : "") + "</span>");
       b.type = "button";
       b.addEventListener("click", function () {
         all.forEach(function (o, n) {
@@ -25,7 +26,6 @@
         });
         then(i);
       });
-      return b;
     });
   }
 
@@ -41,6 +41,7 @@
 
   function start(focus) {
     var x = set[at];
+    x.order = Math.random() < 0.5 ? [0, 1] : [1, 0];  // Which advice comes first is a coin flip, and it stays put for the second question.
     box.textContent = "";
     add(box, "p", x.ch + " <span>" + (at + 1) + " of " + EACH + "</span>", "which");
     var h = add(box, "h2", x.q);

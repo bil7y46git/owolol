@@ -4,7 +4,7 @@
   var box = document.getElementById("odds"), R = JSON.parse(document.getElementById("odds-rules").textContent);
   var MOVES = [
     ["paddle", "Paddle for a wave", "Outwork. Uses " + R.cost + " energy."],
-    ["practice", "Practice", "Outlearn. Adds " + R.better + " points to your chance."],
+    ["practice", "Practice", ""],
     ["rest", "Rest", "Outlast. Adds " + R.rest + " energy."]
   ];
   var MARKS = { caught: ["●", "caught a wave"], miss: ["○", "missed"], wipeout: ["×", "wiped out"], practice: ["P", "practiced"], rest: ["R", "rested"] };
@@ -17,13 +17,15 @@
     parent.appendChild(el);
     return el;
   }
-  function fresh() { return { turn: 0, energy: R.energy, chance: R.chance, caught: 0, tries: 0, expected: 0, plan: [], log: [] }; }
+  // Each practice helps a little less than the one before, so there is a right dose of it.
+  function gain(g) { return Math.max(0, R.better - g.drills); }
+  function fresh() { return { turn: 0, drills: 0, energy: R.energy, chance: R.chance, caught: 0, tries: 0, expected: 0, plan: [], log: [] }; }
   // One turn. Returns what happened.
   function step(g, move) {
     var out = move;
     g.turn += 1;
     g.plan.push(move);
-    if (move === "practice") g.chance = Math.min(R.top, g.chance + R.better);
+    if (move === "practice") { g.chance += gain(g); g.drills += 1; }
     else if (move === "rest") g.energy = Math.min(R.most, g.energy + R.rest);
     else {
       g.tries += 1;
@@ -69,7 +71,7 @@
     ui.stats.energy.textContent = s.energy + " of " + R.most;
     ui.stats.chance.textContent = s.chance + "%";
     ui.stats.caught.textContent = s.caught;
-    ui.buttons.practice.querySelector("span span").textContent = s.chance >= R.top ? "You're at " + R.top + "%. More practice won't raise it." : MOVES[1][2];
+    ui.buttons.practice.querySelector("span span").textContent = gain(s) ? "Outlearn. Adds " + gain(s) + (gain(s) === 1 ? " point" : " points") + " to your chance." : "You're at " + s.chance + "%. More practice won't raise it.";
     var full = { rest: s.energy >= R.most && "Your energy is full." };
     MOVES.forEach(function (m) {
       var b = ui.buttons[m[0]], why = full[m[0]], had = document.activeElement === b;
@@ -92,6 +94,7 @@
     if (!s.tries) return "You never paddled. You can't catch a wave from the beach.";
     if (!n("practice")) return "You never practiced, so every wave was a long shot.";
     if (s.tries < 8) return "You left little time to paddle. A good chance only helps if you use it.";
+    if (n("practice") > R.better) return "You kept practicing after it stopped helping. At some point you have to paddle.";
     if (!n("rest")) return "You never rested. This time you got away with it.";
     return "You used all three. That's how you stack the odds.";
   }

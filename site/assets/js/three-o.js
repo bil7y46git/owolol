@@ -24,11 +24,14 @@
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
     var list = add(box, "ul", "", "answers");
-    var buttons = x.answers.map(function (a, i) {
-      var b = add(add(list, "li"), "button", a);
+    // The answers go up in a different order each time, so the place never gives it away.
+    var order = x.answers.map(function (a, i) { return i; });
+    for (var n = order.length - 1; n > 0; n--) { var j = Math.floor(Math.random() * (n + 1)), t = order[n]; order[n] = order[j]; order[j] = t; }
+    var buttons = [];
+    order.forEach(function (i) {
+      var b = buttons[i] = add(add(list, "li"), "button", x.answers[i]);
       b.type = "button";
       b.addEventListener("click", function () { answer(i, buttons); });
-      return b;
     });
     if (focus) h.focus();
   }
