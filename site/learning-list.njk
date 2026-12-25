@@ -1,0 +1,22 @@
+---
+layout: layouts/page.njk
+title: Learning list
+lead: Books and videos, chapter by chapter, straight from the back of the book.
+permalink: /learning-list/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>Pick one that fits what you're working on. There are no links to click, because links go dead. Search for the title and the name next to it, and you'll find it.</p>
+<nav class="to-chapter" aria-label="Go to a chapter">{% for c in learning %}<a href="#chapter-{{ c.n }}"><span class="visually-hidden">Chapter </span>{{ c.n }}</a>{% endfor %}</nav>
+<section class="part learning" id="again"><h2>On three or more lists</h2>
+  <p>These come up again and again, so they're a good place to start.</p>
+  <ul class="links">{% for x in learning | onLists(3) %}<li><b class="title">{{ x.title }}</b> <span>{{ x.by }}. {% if x.kind != "Book" %}{{ x.kind }}. {% endif %}Chapters {{ x.ch | join(", ") }}.</span></li>{% endfor %}</ul>
+</section>
+{% for c in learning %}
+<section class="part learning" id="chapter-{{ c.n }}"><h2><span>Chapter {{ c.n }}</span> <a href="/chapters/{{ c.n }}/">{{ book.titles[c.n] }}</a></h2>
+  {% if c.n == 13 %}<p>The book leaves this list to you. Health is personal, so build the list that fits your own plan.</p>
+  <p class="note">This is not medical advice. Use it at your own risk.</p>{% endif %}
+  {% for g in c.items | listGroups %}<h3>{{ g.name }}</h3>
+  <ul class="links">{% for x in g.items %}<li id="{{ ("c" if x[0] == "Book" else "v") + c.n + "-" + (x[1] | slugify) }}"><b class="title">{{ x[1] }}</b> <span>{{ x[2] }}</span></li>{% endfor %}</ul>{% endfor %}
+  {% if c.n == 19 %}<p class="note">This is not financial advice.</p>{% endif %}
+</section>
+{% endfor %}

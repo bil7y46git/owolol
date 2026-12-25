@@ -37,7 +37,7 @@ export default function (eleventyConfig) {
   // Plain words people may search for that the tool's own page doesn't use.
   const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "mirror-with-care": "emotion", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
   // What the search page looks through: [address, name, line under it, extra words, kind].
-  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep) => [
+  eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
@@ -48,6 +48,7 @@ export default function (eleventyConfig) {
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
+    ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.flatMap((x) => [x[1], x[2]])).join(" "), "Page"],
     ["/campsite/", "From My Campsite", "Ideas David Wells worked out, or put a name on, along the way.", "author tent symbol david wells own ideas", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
@@ -82,6 +83,27 @@ export default function (eleventyConfig) {
     ch: `Chapter ${x.ch}, ${titles[x.ch]}`, advice: x.advice, q: x.q, fit: x.fit, why: x.why, turn: x.turn, fit2: x.fit2, why2: x.why2, keep: x.keep,
     tool: [x.tool.slug, x.tool.name], note: x.tool.note || "",
   })));
+  // The learning lists (site/_data/learning.json, from the Toolkits at the back of the book).
+  const groupName = (x) => x[3] || (x[0] === "Video" ? "Videos" : x[0] === "Book" ? "Books" : "Also worth a look");
+  eleventyConfig.addFilter("listGroups", (items) => ["Books", "Videos", "Also worth a look", ...new Set(items.map((x) => x[3]).filter(Boolean))]
+    .map((name) => ({ name, items: items.filter((x) => groupName(x) === name) })).filter((g) => g.items.length));
+  eleventyConfig.addFilter("withoutAuthors", (items) => items.filter((x) => x[0] !== "Author"));
+  // Titles on at least this many lists, in A to Z order, so nothing reads as a ranking.
+  eleventyConfig.addFilter("onLists", (learning, least) => {
+    const seen = new Map();
+    for (const c of learning) for (const [kind, title, by] of c.items) {
+      if (!seen.has(kind + title)) seen.set(kind + title, { kind, title, by, ch: [] });
+      seen.get(kind + title).ch.push(c.n);
+    }
+    return [...seen.values()].filter((x) => x.ch.length >= least).sort((a, b) => a.title.replace(/^The /, "").localeCompare(b.title.replace(/^The /, "")));
+  });
+  // Where a book sits on the Learning list: the tool's own chapter if it's there, or the first list that has it.
+  eleventyConfig.addFilter("onLearningList", (learning, title, chapters) => {
+    const has = (c) => c.items.some((x) => x[0] === "Book" && x[1] === title);
+    const c = learning.find((x) => chapters.includes(x.n) && has(x)) || learning.find(has);
+    if (!c) throw new Error(`Learning list: no book called ${title}`);
+    return `/learning-list/#c${c.n}-${eleventyConfig.getFilter("slugify")(title)}`;
+  });
   // Every kind of working part, for the Toolbox filter.
   eleventyConfig.addFilter("formats", (deep) => [...new Set(Object.values(deep).map((t) => t.kind))].sort());
   eleventyConfig.addFilter("ideasWith", (list, slug) => list.filter((x) => x.stops.some((s) => s.tool.slug === slug)));
