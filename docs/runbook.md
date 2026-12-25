@@ -98,4 +98,4 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
-- **After launch, test the preview:** Facebook and X can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger and into a draft post on X, and check the picture and the words.
+- **After launch, test the preview:** Facebook, X and LinkedIn can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger, LinkedIn's Post Inspector and a draft post on X, and check the picture and the words.

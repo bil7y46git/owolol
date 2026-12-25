@@ -20,6 +20,7 @@ export default {
     { name: "Instagram", url: "" },
     { name: "YouTube", url: "" },
     { name: "TikTok", url: "" },
+    { name: "LinkedIn", url: "" },
   ],
   env: process.env.SITE_ENV || "staging",
   // Ads and affiliate links were approved in principle on Dec 7, 2026.

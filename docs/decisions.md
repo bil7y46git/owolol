@@ -295,3 +295,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-049. Twenty-one more scenarios, and the game goes on the home page (Dec 25, 2026, David: "the first 21 are great.")
 - When Good Advice Collides has 42 scenarios, two for each chapter, over 14 days. The new pairs are common sayings, not the book's boxes. Four of the new ones don't switch when the fact changes, on purpose.
 - The game has a full-width card on the home page, above Three-O. This lifts the hold from Dec 24. The new wording is a proposal until David has read it.
+
+## D-050. LinkedIn joins Share and Follow (Dec 25, 2026, David: "We'll have our own page and we'll want content sharing to that Platform.")
+- LinkedIn is in the Share list on every page that has one, and in the Follow list. This replaces the line in D-039 that left it out. The Follow link stays hidden on the live site until the page's address is in `site/_data/site.js`.
+- Still a plain link with no LinkedIn code. LinkedIn takes only the page's address and builds the preview itself.

@@ -5,6 +5,7 @@
   <ul>
     <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ link }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
     <li><a href="https://x.com/intent/post?text={{ words | urlencode }}&amp;url={{ link }}" target="_blank" rel="noopener noreferrer">X</a></li>
+    <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
     <li><a href="mailto:?subject={{ title | striptags | urlencode }}&amp;body={{ (words + "\n\n" + site.url + page.url) | urlencode }}">Email</a></li>
     <li><button type="button" class="copy-link" hidden>Copy link</button></li>
   </ul>
