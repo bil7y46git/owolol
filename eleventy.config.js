@@ -18,6 +18,10 @@ export default function (eleventyConfig) {
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
+  // Pages with a Share button: tools, chapters, free pieces, games and badges.
+  eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|badges)\/$/.test(url || ""));
+  eleventyConfig.addFilter("endStop", (s) => (/[.?!]$/.test(s) ? s : s + "."));
+  eleventyConfig.addFilter("withLink", (list) => list.filter((f) => f.url));
   // Finds a tool by its slug or its name.
   eleventyConfig.addFilter("toolBy", (tools, key) => {
     const tool = tools.find((t) => t.slug === key || t.name.toLowerCase() === String(key).toLowerCase());

@@ -1,0 +1,12 @@
+{# Share this page. Plain links only: no script, button or picture from any other company, so nothing is sent until the reader picks one (D-039). #}
+{% set link = (site.url + page.url) | urlencode %}{% set words = (title | striptags | endStop) + " " + ((lead or description or "") | striptags) %}
+<details class="share" data-url="{{ site.url }}{{ page.url }}" data-title="{{ title | striptags }}" data-text="{{ words }}">
+  <summary>Share this</summary>
+  <ul>
+    <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ link }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+    <li><a href="https://x.com/intent/post?text={{ words | urlencode }}&amp;url={{ link }}" target="_blank" rel="noopener noreferrer">X</a></li>
+    <li><a href="mailto:?subject={{ title | striptags | urlencode }}&amp;body={{ (words + "\n\n" + site.url + page.url) | urlencode }}">Email</a></li>
+    <li><button type="button" class="copy-link" hidden>Copy link</button></li>
+  </ul>
+  <p class="note" role="status"></p>
+</details>

@@ -673,3 +673,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .plan-card:not(:empty) { justify-items: start; text-align: left; gap: 0.3in; }
   .plan-card p b, .plan-card p span { display: block; } .plan-card p:last-child { min-height: 1.5in; }
 }
+
+/* Share this, and the Follow links */
+.share { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.share summary { display: inline-block; padding: 0.7rem 1.3rem; border: 2px solid var(--text); border-radius: 6px; font-weight: 600; cursor: pointer; list-style: none; }
+.share summary::-webkit-details-marker { display: none; }
+.share ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.share :is(a, .copy-link) { display: inline-block; padding: 0.6rem 0; font: inherit; }
+.share .copy-link { border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.share .copy-link[hidden] { display: none; }
+.share .note { margin: 0.4rem 0 0; overflow-wrap: anywhere; }
+.follow li { padding: 0.3rem 0; } .follow li a { padding: 0; }
+@media print { .share { display: none; } }

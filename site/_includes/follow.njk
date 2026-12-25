@@ -1,0 +1,3 @@
+{# Follow links, from site/_data/site.js. Staging also names the accounts that aren't set up yet. #}
+{% set ready = site.follow | withLink %}
+{% if ready.length or site.env != "production" %}<ul class="footer-links follow"><li><b>Follow owolol</b></li>{% for f in site.follow %}{% if f.url %}<li><a href="{{ f.url }}" target="_blank" rel="me noopener noreferrer">{{ f.name }}</a></li>{% elif site.env != "production" %}<li>{{ f.name }} (coming)</li>{% endif %}{% endfor %}</ul>{% endif %}

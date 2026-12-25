@@ -71,5 +71,14 @@ const badges = readFileSync(join(out, "badges/index.html"), "utf8"), many = (bad
 const titles = JSON.parse(badges.match(/id="badge-titles">(.*?)<\/script>/s)[1]);
 if (titles.at(-1).at !== many) fail(`Skipper takes ${titles.at(-1).at} badges, but there are ${many}`);
 
+// 8. Sharing: every page a reader can share has the button and a preview picture, and no page runs another company's script.
+if (!statSync(join(out, "assets/img/share.jpg"), { throwIfNoEntry: false })) fail("the picture for shared links is missing");
+for (const file of walk(out).filter((f) => f.endsWith("index.html"))) {
+  const html = readFileSync(file, "utf8");
+  if (/^_site\/(tools|chapters|read)\/[^/]+\/index/.test(file) && !html.includes('class="share"')) fail(`${file} has no Share button`);
+  if (/<(script|iframe|img)[^>]+src="(https?:)?\/\//.test(html)) fail(`${file} loads something from another site`);
+  if (html.includes('href=""')) fail(`${file} has an empty link`);
+}
+
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log("All build checks passed.");

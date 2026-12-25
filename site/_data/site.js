@@ -11,6 +11,16 @@ export default {
   tagline: "Outwork. Outlearn. Outlast.",
   // Public contact address (David, Dec 25, 2026).
   contact: "happy@owolol.com",
+  // Where shared links lead. Staging shares its own address, so a test link works before launch.
+  url: process.env.SITE_ENV === "production" ? "https://owolol.com" : "https://staging.owolol.com",
+  // Follow links. Paste each account's full address here when it exists. On the live site an empty one doesn't show.
+  follow: [
+    { name: "Facebook", url: "" },
+    { name: "X", url: "" },
+    { name: "Instagram", url: "" },
+    { name: "YouTube", url: "" },
+    { name: "TikTok", url: "" },
+  ],
   env: process.env.SITE_ENV || "staging",
   // Ads and affiliate links were approved in principle on Dec 7, 2026.
   // No ads at launch (D-018), so slots render nothing until this is true.
@@ -18,5 +28,5 @@ export default {
   // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),
-  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js"), search: hashOf("js/search.js"), threeo: hashOf("js/three-o.js"), badges: hashOf("js/badges.js"), checkin: hashOf("js/check-in.js"), judge: hashOf("js/judge.js"), worktool: hashOf("js/worktool.js"), big30: hashOf("js/big-3-0.js"), odds: hashOf("js/stack-the-odds.js"), toolbox: hashOf("js/toolbox.js"), collide: hashOf("js/collide.js"), nugget: hashOf("js/nugget.js"), weekly: hashOf("js/weekly.js"), foiler: hashOf("img/foiler.webp") },
+  assetVersion: { css: hashOf("css/site.css"), js: hashOf("js/site.js"), search: hashOf("js/search.js"), threeo: hashOf("js/three-o.js"), badges: hashOf("js/badges.js"), checkin: hashOf("js/check-in.js"), judge: hashOf("js/judge.js"), worktool: hashOf("js/worktool.js"), big30: hashOf("js/big-3-0.js"), odds: hashOf("js/stack-the-odds.js"), toolbox: hashOf("js/toolbox.js"), collide: hashOf("js/collide.js"), nugget: hashOf("js/nugget.js"), weekly: hashOf("js/weekly.js"), foiler: hashOf("img/foiler.webp"), share: hashOf("img/share.jpg") },
 };

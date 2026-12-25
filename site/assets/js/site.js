@@ -50,3 +50,23 @@
   var turn = document.querySelector(".turn");
   if (turn) ["input", "click"].forEach(function (e) { turn.addEventListener(e, function (ev) { if (ev.target.closest("button, input, textarea, select")) window.owololCount("used"); }); });
 })();
+
+// Share this. A phone opens its own share menu. Anywhere else the links open, and Copy link works.
+(function () {
+  var box = document.querySelector(".share");
+  if (!box) return;
+  var d = box.dataset, copy = box.querySelector(".copy-link"), said = box.querySelector("[role=status]");
+  if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+    box.querySelector("summary").addEventListener("click", function (e) {
+      if (box.open) return;
+      e.preventDefault();
+      navigator.share({ title: d.title, text: d.text, url: d.url }).catch(function (err) { if (err.name !== "AbortError") box.open = true; });
+    });
+  }
+  function byHand() { said.textContent = "Copy this address: " + d.url; }
+  copy.hidden = false;
+  copy.addEventListener("click", function () {
+    if (!navigator.clipboard) return byHand();
+    navigator.clipboard.writeText(d.url).then(function () { said.textContent = "Copied. Paste it anywhere."; }, byHand);
+  });
+})();

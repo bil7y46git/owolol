@@ -224,3 +224,10 @@ An outside review of staging came in, written before the D-020 build. David chos
 - The book now pairs judgment with the spectrum, and its boxes end with "The judgment call." The site uses the same words: "The spectrum shows you the choices. Judgment makes the call." on the home page and Help, and "judgment call" in The Right Dose, Dip or Dead End and When Good Advice Collides.
 - The spectrum trail in Ideas that travel follows the new lines in Chapters 8 and 15. The spelling is "judgment."
 - The three free pieces are refreshed from the live docs, which also brings in smaller edits made in the Introduction since Dec 24.
+
+## D-039. Share and Follow (Dec 25, 2026, David: "Lets also add social media integration to the website with 2 features," then "Go ahead on the social links")
+- Share this: at the bottom of every tool, chapter page, free piece and game, and the badges page. A phone opens its own share menu. A computer gets Facebook, X, Email and Copy link. Instagram, TikTok and YouTube don't take a web link from another site, so Copy link covers them.
+- What goes out is the address, the page's name and one line about it. Never book text beyond that, and never a reader's notes or answers.
+- Follow owolol: Facebook, X, Instagram, YouTube and TikTok, in the footer and on About. The addresses go in `follow` in `site/_data/site.js`. An empty one doesn't show on the live site. LinkedIn was in the Dec 8 social plan and isn't in David's Dec 25 list, so it's left out.
+- Plain links only, with no code from the social networks. That keeps the promise about personal data. The build fails if a page loads anything from another site.
+- Shared links show the cover art (`site/assets/img/share.jpg`).

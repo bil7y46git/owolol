@@ -12,4 +12,5 @@ layout: layouts/base.njk
 {% if sample %}<p><span class="sample-tag">SAMPLE</span></p>
 <p>This page is a placeholder. It will be built in a later phase.</p>{% endif %}
 {{ content | safe }}
+{% if page.url | canShare %}{% include "share.njk" %}{% endif %}
 </div>

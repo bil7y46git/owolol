@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description or 'Free tools for a successful and happy life.' }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ (title or "When good advice is bad advice") | striptags }}">
+  <meta property="og:description" content="{{ (lead or description or "Free tools for a successful and happy life.") | striptags }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/share.jpg?v={{ site.assetVersion.share }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hokusai's Great Wave with the words Outwork, Outlearn, Outlast. The ingredients for happiness.">
+  <meta name="twitter:card" content="summary_large_image">
   {% if site.env != "production" %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/assets/img/owl.svg" type="image/svg+xml">
@@ -49,6 +60,7 @@
       <div>
         <p>owolol is the free companion to the book <cite>Outwork, Outlearn, Outlast: A User Guide for Advice</cite>.</p>
         <ul class="footer-links"><li><a href="/about/">About</a></li><li><a href="/help/">Help</a></li><li><a href="/suggestion-box/">Suggestion box</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/support/">Support owolol</a></li></ul>
+        {% include "follow.njk" %}
         <p class="small">Nothing here is medical, financial or legal advice.</p>
         <p class="small">Art adapted, with respect and thanks, from <cite>Under the Wave off Kanagawa</cite>, also known as <cite>The Great Wave</cite>, by Katsushika Hokusai, about 1830 to 1832. The fisherman is from his <cite>Kajikazawa in Kai Province</cite>, from the same series.</p>
         <p class="small">Build {{ site.buildTime }} · {{ site.env }}</p>
