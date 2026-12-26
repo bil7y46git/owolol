@@ -116,7 +116,7 @@ export default {
   },
   "know-your-value": {
     gain: "What you bring, in dollars and in plain words", time: "20 minutes",
-    steps: [["List what you bring.", "Results, not duties."], ["Put a dollar figure on it where you can.", "Money made, money saved or hours given back."], ["Look up what others charge or earn.", "So you know the range."], ["Pick your number before you talk.", "Write it down."], ["Say it in dollars, then stop.", "\"I saved the team $40,000.\" It lands harder than a percentage."]],
+    steps: [["List what you bring.", "Results, not duties."], ["Put a dollar figure on it where you can.", "Money made, money saved or hours given back. Be ready to show how you got the figure."], ["Look up what others charge or earn.", "So you know the range."], ["Pick your number before you talk.", "Write it down."], ["Say it in dollars, then stop.", "\"I saved the team $40,000.\" It lands harder than a percentage."]],
     eg: ["\"I'm a hard worker and a team player.\" So is everyone.", "\"I rebuilt the ordering system. It saves two people five hours a week. At their pay, that's about $18,000 a year.\" Now you're talking about what you're worth, not what you cost."],
     law: "usp", read: "Getting to Yes",
   },

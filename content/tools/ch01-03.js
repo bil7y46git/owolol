@@ -31,7 +31,7 @@ export default {
   },
   "check-your-comparison": {
     gain: "A fairer way to look at the result", time: "Five minutes",
-    steps: [["Say what happened, in numbers.", "Leave the feeling out for a moment."], ["Name what you're comparing it to.", "There's always something. Someone else, last year, or a perfect version in your head."], ["Try two other comparisons.", "Where you started. Or what would have happened if you hadn't tried."], ["Pick the one that helps you move.", "All three are true. You get to choose which one you carry."]],
+    steps: [["Say what happened, in numbers.", "Leave the feeling out for a moment."], ["Name what you're comparing it to.", "There's always something. Someone else, last year, or a perfect version in your head."], ["Try two other comparisons.", "Where you started. Or what would have happened if you hadn't tried."], ["Pick one that's honest and helps you move.", "You get to choose which one you carry."]],
     eg: ["You finish second for a job you wanted. Next to the person who got it, that's a loss.", "Next to where you were a year ago, when nobody called you back, it's progress. You were one person away. That comparison sends you to the next interview."],
     dose: ["You never compare, so you never learn where you stand.", "You look up to learn and look back to be grateful.", "You measure every day against someone else's highlight."],
     law: "compare", read: "Stumbling on Happiness",
@@ -59,7 +59,7 @@ export default {
   },
   "the-four-part-happiness-check": {
     gain: "The weak spot in your week, and one thing to move it", time: "Five minutes",
-    steps: [["Score the four parts.", "Control, progress, connection and meaning. Think about this week, not your whole life."], ["Find the lowest.", "That's usually where the bad week came from."], ["Do one thing to move it.", "One small thing, this week."], ["Score it again next week.", "If the same part stays low for a month, it needs a bigger change."]],
+    steps: [["Score the four parts.", "Control, progress, connection and meaning. Think about this week, not your whole life."], ["Find the lowest.", "It may not be the whole reason, but it's a good place to start looking."], ["Do one thing to move it.", "One small thing, this week."], ["Score it again next week.", "If the same part stays low for a month, it needs a bigger change."]],
     eg: ["The week felt terrible and you can't say why. You score it. Control 6, progress 7, meaning 7, connection 2.", "You worked alone at home for five days. The job isn't the problem. You ask someone to lunch on Tuesday."],
     turn: score("My week in four parts", [
       ["Control: I had a say in what I did", "Pick one thing this week that you get to decide, like when you do it, how you do it or what goes first. If it isn't yours to decide, ask for it.", "first-things-first-and-the-end-in-mind"],

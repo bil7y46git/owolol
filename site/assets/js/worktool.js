@@ -262,7 +262,7 @@
         if (s.high && even) { say.appendChild(el("p", "lead", "It's a tie at " + end + ". Give it a day and score it again.")); return; }
         if (!s.high && least >= 8) { say.appendChild(el("p", "lead", s.good || "Nothing is low right now. Keep doing what you're doing.")); return; }
         if (!s.high && most <= 3 && s.low) { say.appendChild(el("p", "lead", s.low)); list.forEach(function (x) { advise(x, true); }); return; }
-        say.appendChild(el("p", "lead", even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : s.first ? "The lower one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
+        say.appendChild(el("p", "lead", even && s.both && end <= 4 ? "Both are low, at " + end + ". " + s.both : even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : s.first ? "The lower one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
         if (s.first && !several) say.appendChild(el("p", "", s.first));
         first.forEach(function (x) { advise(x, several); });
         if (!s.high && !several && !s.first) say.appendChild(el("p", "", "If a different one matters more to you right now, start there."));

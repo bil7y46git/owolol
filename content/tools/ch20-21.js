@@ -32,7 +32,7 @@ export default {
   },
   "wait-for-the-window": {
     gain: "What you'll save for later, and how you'll stay close", time: "10 minutes",
-    steps: [["Write the advice down.", "Get it out of your mouth and onto paper."], ["Ask if they've asked.", "If they haven't, it'll bounce off."], ["Back what they're into.", "Go to the show, learn the game or listen to the band."], ["Be around.", "Windows open in cars, in kitchens and late at night."], ["When they ask, keep it short.", "One thing."]],
+    steps: [["Write the advice down.", "Get it out of your mouth and onto paper."], ["Ask if they've asked.", "If they haven't, it'll bounce off. If it's about safety, don't wait. Say it now."], ["Back what they're into.", "Go to the show, learn the game or listen to the band."], ["Be around.", "Windows open in cars, in kitchens and late at night."], ["When they ask, keep it short.", "One thing."]],
     eg: ["Your son is about to buy a terrible car. You've said so twice. You stop. You ask him to show you how the engine works.", "Two weeks later, in the driveway, he says, \"Do you think I should get it checked first?\" There's your window. \"Yeah. I know a guy.\""],
     dose: ["You never say it, even when they ask.", "You stay close, wait, then say one thing.", "You say it every day until they stop hearing you."],
     law: "timing",

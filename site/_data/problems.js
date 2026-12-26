@@ -51,7 +51,7 @@ export default [
     today: "Write down your three priorities. Then look at last week's calendar and mark the hours that went to them." },
   { id: "habit", say: "I can't stick to a habit.", read: [9],
     tools: [
-      ["Five minutes, every day", "Shrink the habit until it's too small to skip.", 9, "five minutes never grows"],
+      ["Five minutes, every day", "Shrink the habit until it's too small to skip.", 9, "five minutes isn't moving you toward what you want"],
       ["Set your 20 mile march", "Pick a floor you can hit on your worst day and a ceiling you won't pass on your best. Write both down.", 9],
       ["Piggybacking", "Hang the new habit on one you already do.", 9],
     ],

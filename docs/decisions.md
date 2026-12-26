@@ -416,3 +416,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The dose check and Dip or dead end? ask what it's costing you first, so harm comes before every other answer.
 - Give it your rules moves the privacy check to before anything is shared.
 - Skipped: a way back in The burn-the-ships test (the tool already says to keep a ship when a miss could sink you), and changes to Draw your flywheel (it already works the way they asked).
+
+## D-071. Round 3 review, section 5 (Dec 26, 2026, David: "Make the ten")
+- Five minutes, every day no longer says the habit has to grow. Five minutes can be the right dose for good.
+- Set your 20 mile march says to rest when sick or hurt. Wait for the window says not to wait on safety. Bundle it lets a slip be a slip.
+- Find your 20 asks for one measure on every line. Run a balance check says so when both sides are low.
+- Check your comparison, The four-part happiness check, Do the regret math and Know your value each promise a little less, so they stay true.
+- Left as they are: The five C's audit, Keep it to two pizzas, Weigh both sides, Pour gasoline on it.

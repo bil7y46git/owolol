@@ -19,10 +19,10 @@ export default {
   },
   "find-your-20": {
     gain: "The few things carrying the load", time: "20 minutes",
-    steps: [["List your tasks, customers or products.", "Ten or so is enough."], ["Put a number on each one.", "What does it produce? Dollars, results or thank-yous."], ["Circle the few carrying the load.", "It's often a short list."], ["Feed the few.", "Give them your freshest hours."], ["Deal with the rest.", "Cut it, shrink it or hand it off."]],
+    steps: [["List your tasks, customers or products.", "Ten or so is enough."], ["Put a number on each one.", "What does it produce? Dollars, results or thank-yous. Pick one measure and use it for every line."], ["Circle the few carrying the load.", "It's often a short list."], ["Feed the few.", "Give them your freshest hours."], ["Deal with the rest.", "Cut it, shrink it or hand it off."]],
     eg: ["You run a landscaping business with 20 customers. You add up last year. Four of them brought in most of the money. Three of the smallest made most of the angry calls.", "You call the four to ask what else they need. You raise the price for the three. Two of them leave, and you get your Fridays back."],
     dose: ["Every task gets the same hour.", "The few get your freshest hours, and the rest gets less.", "You skip small things that matter, like the last lines of a safety check."],
-    turn: rows("What each one produces", "Item", [["Task, customer or product", "text"], ["What it produces (a number)", "num"]], { share: 1, start: [["Customer A", 9000], ["Customer B", 5200], ["Customer C", 1100], ["Customer D", 800], ["Customer E", 400]], intro: "These are samples. Type over them with yours." }),
+    turn: rows("What each one produces", "Item", [["Task, customer or product", "text"], ["What it produces (same measure for all)", "num"]], { share: 1, start: [["Customer A", 9000], ["Customer B", 5200], ["Customer C", 1100], ["Customer D", 800], ["Customer E", 400]], intro: "These are samples. Type over them with yours." }),
     law: "pareto", read: "The 4-Hour Workweek",
   },
   "good-or-great": {
@@ -66,7 +66,7 @@ export default {
     steps: [["Score both sides.", "Work and life, for the last month."], ["Ask how long the low one has been low.", "A busy week is normal. A busy season is a warning."], ["Tip it back on purpose.", "One real change, with a date on it."], ["Expect to overshoot.", "Then correct again. That's how it works."], ["Check it next month.", "Same day each month."]],
     eg: ["Work gets a 9 and life gets a 3, and it's been that way since September. You've been telling yourself it'll settle down.", "You put three dinners at home on the calendar, and you tell your team you're offline after six on those nights. In January you overdo it and miss a deadline. You correct again."],
     dose: ["You don't notice until someone at home tells you.", "A look each month, and a real correction when one side stays low.", "You measure it every day and never enjoy either side."],
-    turn: [score("This month", [["Work", "Give it a real push for the next few weeks. Pick the project that matters and clear time for it."], ["Life", "Put three things with your people on the calendar this month, and protect them like a client meeting."]], { scale: "1 has been neglected, 10 has had plenty." }), pick("How long has the low side been low?", {
+    turn: [score("This month", [["Work", "Give it a real push for the next few weeks. Pick the project that matters and clear time for it."], ["Life", "Put three things with your people on the calendar this month, and protect them like a client meeting."]], { scale: "1 has been neglected, 10 has had plenty.", both: "Even isn't the same as balanced. Pick the one that would help the most and start there." }), pick("How long has the low side been low?", {
       a: ["How long?", ["A week or two", "ok"], ["About a month", "watch"], ["A season or more", "tip"]],
       ok: { t: "That's life.", p: "It moves around. Look again next month." },
       watch: { t: "Keep an eye on it.", p: "Make one small correction now, while it's easy." },
@@ -78,7 +78,7 @@ export default {
   // Chapter 9
   "set-your-20-mile-march": {
     gain: "A floor, a ceiling and a plan you can print", time: "10 minutes",
-    steps: [["Pick one thing to march on.", "Pages, miles, calls, dollars saved or minutes of practice."], ["Set the floor.", "What you can hit on your worst day, sick, busy and tired. If you're not sure, go lower."], ["Set the ceiling.", "The most you'll allow on a great day, so you have something left for tomorrow."], ["Write both down.", "Print the plan and tape it up."], ["March.", "Every scheduled day, somewhere between the two."]],
+    steps: [["Pick one thing to march on.", "Pages, miles, calls, dollars saved or minutes of practice."], ["Set the floor.", "What you can hit on your worst day, busy and tired. If you're not sure, go lower."], ["Set the ceiling.", "The most you'll allow on a great day, so you have something left for tomorrow."], ["Write both down.", "Print the plan and tape it up."], ["March.", "Every scheduled day, somewhere between the two. If you're sick or hurt, rest. Start again at the floor."]],
     eg: ["You want to write a book. Last time you wrote ten pages on a Saturday and nothing for a month. Now your floor is 200 words and your ceiling is 1,000.", "On a bad day you write 200 in the parking lot. On a great day you stop at 1,000 even though you could keep going. Five days a week, even the floor alone gives you 52,000 words in a year."],
     dose: ["You go when you feel like it.", "Between the floor and the ceiling, in any weather.", "You go as hard as you can on the good days and need a week to recover."],
     turn: [calc("march"), ask("The rest of my plan", ["-When and where will I do it?", "-What will I do on the worst day?", "-Who will I show this to?"])],
@@ -99,7 +99,7 @@ export default {
   },
   "bundle-it": {
     gain: "One should tied to one want", time: "Five minutes",
-    steps: [["Name the thing you should do.", "The one you keep skipping."], ["Name a treat you'd look forward to.", "A show, a podcast or a good coffee."], ["Tie them together.", "You only get the treat while you do the thing."], ["Keep the deal.", "If you cheat once, the treat stops working."]],
+    steps: [["Name the thing you should do.", "The one you keep skipping."], ["Name a treat you'd look forward to.", "A show, a podcast or a good coffee."], ["Tie them together.", "You only get the treat while you do the thing."], ["Keep the deal.", "The treat only works if you save it. If you slip, start again tomorrow."]],
     eg: ["You should fold the laundry and you never want to. You love a certain podcast.", "New rule. That podcast only plays when you're folding. By Wednesday you're checking whether there's enough laundry for an episode."],
     law: "bundling", read: "Atomic Habits",
   },
@@ -124,10 +124,10 @@ export default {
   },
   "five-minutes-every-day": {
     gain: "A version of the habit too small to skip", time: "Five minutes a day",
-    steps: [["Take the habit you keep dropping.", "Name the size you've been trying."], ["Shrink it to five minutes.", "If you'd still skip that, go to two."], ["Do it every day for two weeks.", "The point is showing up."], ["Then let it grow.", "Add a little when you find yourself wanting more."]],
+    steps: [["Take the habit you keep dropping.", "Name the size you've been trying."], ["Shrink it to five minutes.", "If you'd still skip that, go to two."], ["Do it every day for two weeks.", "The point is showing up."], ["Then check the size.", "If five minutes gives you what you want, keep it there. If you want more, add a little."]],
     eg: ["You planned to practice piano for an hour a day. You did it twice in March.", "Now it's five minutes, right after dinner. Most days it stays five. Some days it turns into thirty. In April you've played every day, and you know a song."],
-    dose: ["An hour a day that never happens.", "Five minutes, every day, and growing.", "Five minutes a year from now, and still nothing new."],
-    turn: [timer("Start now", 5, [], { after: "That counts. Same time tomorrow?" }), ask("My five minutes", ["-The habit", "-When will I do it each day?", "-When will I let it grow?"])],
+    dose: ["An hour a day that never happens.", "Five minutes, every day, and more only if the goal needs it.", "You want to play the concert, and you're still at five minutes a year from now."],
+    turn: [timer("Start now", 5, [], { after: "That counts. Same time tomorrow?" }), ask("My five minutes", ["-The habit", "-When will I do it each day?", "-Is five minutes enough for what I want?"])],
     law: "gradual", read: "Atomic Habits",
   },
 

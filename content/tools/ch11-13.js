@@ -129,7 +129,7 @@ export default {
     law: "antifragile", read: "Antifragile",
   },
   "do-the-regret-math": {
-    gain: "The answer from ten years out", time: "Five minutes",
+    gain: "A look at the choice from ten years out", time: "Five minutes",
     steps: [["Picture yourself ten years from now.", "Looking back at this week."], ["Picture that you tried and it failed.", "How much does it still sting?"], ["Picture that you never tried.", "How often do you wonder?"], ["Check that you'd survive the miss.", "If you would, lean toward trying."]],
     eg: ["You want to ask someone out, and you've been putting it off since spring. You try, and they say no. In ten years, that's a funny story.", "You never ask. In ten years, you're still wondering. You pick up the phone."],
     turn: [score("In ten years, how much would I regret it?", [["Trying and failing", "Never trying looks easier to live with. Is that caution, or is it fear?"], ["Never trying", "Then lean toward trying, as long as you'd survive the miss."]], { high: true, scale: "1 is hardly at all, 10 is every day." }), ask("My answer", ["-What am I deciding?", "-Could I survive the miss?", "-What will I do, and by when?"])],
