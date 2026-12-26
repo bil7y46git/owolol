@@ -1,4 +1,4 @@
-import { check, score, pick } from "./kit.js";
+import { check, pick } from "./kit.js";
 
 export default {
   // Chapter 11
@@ -109,13 +109,6 @@ export default {
     gain: "A clearer look at the size of the fall", time: "Five minutes",
     steps: [["Picture it going wrong.", "All the way."], ["List what it would really cost.", "Your body, your money, your business or the people who count on you."], ["List what people would think.", "Keep that on a separate line. It feels bigger than it is."], ["If it's a flub, go.", "You'd be embarrassed for a day."], ["If it's a Knievel, slow down.", "Prepare harder, make the bet smaller and set your quit point."]],
     eg: ["You're scared to sing at a friend's party. The worst case is a cracked note and some teasing. That's a flub. Go.", "You're thinking about putting your house up to fund a restaurant. If that goes wrong, your family has to move. That's a Knievel. Start with a food stall."],
-    turn: pick("How bad is the fall?", {
-      a: ["If it goes wrong, could you be badly hurt, or could someone else?", ["Yes", "kn"], ["No", "b"]],
-      b: ["Could it cost money or a job you can't afford to lose?", ["Yes", "kn"], ["No", "c"]],
-      c: ["Would it hurt people who count on you?", ["Yes", "kn"], ["No", "flub"]],
-      kn: { t: "It's a Knievel.", p: "Respect it. Prepare harder, shrink the bet until you could survive the fall, and decide now what would make you stop." },
-      flub: { t: "It's a flub.", p: "The cost is a red face. Go do it, and do it again until it stops scaring you." },
-    }, { flips: "Learning the real cost. If you haven't checked what a miss would cost, find out first." }),
     law: "antifragile", read: "Antifragile",
   },
   "do-the-regret-math": {
@@ -184,23 +177,6 @@ export default {
     gain: "The leg that's short, and what to add", time: "Five minutes",
     steps: [["Look at a normal week.", "What did you really do?"], ["Check your engine.", "Heart and lungs. Did you breathe hard for a while?"], ["Check your frame.", "Muscles, bones and joints. Did you lift, balance or stretch?"], ["Check your fuel.", "Mostly whole food, enough of it and not too much?"], ["Add to the short leg.", "One session or one meal this week."]],
     eg: ["You ran four times last week and felt proud of it. Engine, strong. Frame, nothing. You can't touch your toes, and the stairs hurt your knees.", "You trade one run for 30 minutes of strength and stretching. The other three runs feel better."],
-    turn: score("My three legs this week", [["Engine: I got my heart and lungs working", "Add one session that gets you breathing harder, like a brisk walk with a hill in it."], ["Frame: I did strength, balance or stretching", "Add 20 minutes of strength work, balance or stretching."], ["Fuel: I ate mostly whole food, in the right amount", "Plan two meals this week around food that looks like it came from a farm."]]),
-    law: "eustress",
-  },
-  "respect-the-pain-wall": {
-    gain: "Whether to push, ease off or stop", time: "10 seconds, mid-workout",
-    steps: [["Ask what kind of pain it is.", "Heavy legs and burning lungs are the wall."], ["Keep going through ordinary fatigue, if you feel able to.", "Take one more step, then another. It often passes. Ease off if it doesn't."], ["Stop for the other kind.", "Sharp pain, joint pain, dizziness, or anything new, unusual or getting worse. If you aren't sure which kind it is, stop."], ["Get help right away for chest pain, fainting or trouble breathing.", "Call emergency services. Don't wait it out."], ["Rest when more starts to hurt.", "Rest days are part of the plan."]],
-    eg: ["You're two miles into a three-mile run and your legs feel like wet sand. That's the wall. You slow down a little and keep going, and by the next corner it's lifted.", "The week after, there's a sharp stab in your knee. That isn't the wall. You walk home."],
-    dose: ["You stop the moment it's uncomfortable.", "Through fatigue, and never through injury.", "You run on a bad knee and lose three months."],
-    turn: pick("What does it feel like?", {
-      a: ["What are you feeling?", ["Chest pain, fainting or trouble breathing", "er"], ["Sharp pain, joint pain, dizziness or something unusual for me", "stop"], ["Heavy legs, burning lungs, tired", "b"], ["I'm not sure", "stop2"]],
-      b: ["Has it been getting worse for several workouts in a row?", ["Yes", "rest"], ["No, just today", "push"]],
-      er: { t: "Stop and get medical help now.", p: "Call emergency services. This page can't tell you what it is, and it isn't something to push through." },
-      stop: { t: "Stop for today.", p: "That isn't the wall. Rest it, and see a doctor if it doesn't settle or it comes back." },
-      stop2: { t: "Stop for today.", p: "When you can't tell, resting costs you one workout. If it comes back or worries you, ask a doctor before you train again." },
-      push: { t: "That sounds like the wall.", p: "Ease off a little and keep moving if you feel able to. If it turns sharp, gets worse or feels unusual, stop." },
-      rest: { t: "Back off.", p: "When more starts to hurt, you need recovery. Take a couple of easy days and start again lower." },
-    }),
     law: "eustress",
   },
   "master-your-gas-tank": {
@@ -222,7 +198,21 @@ export default {
     steps: [["Go through the list.", "Tick what's already true on a normal night."], ["Pick one empty box.", "The easiest, not the most important."], ["Fix it for a week.", "Then add another."], ["Ask for help if it doesn't work.", "If you snore hard, stop breathing or can't sleep for weeks, see a doctor."]],
     eg: ["You wake up tired and blame the mattress. You go through the list. The room is dark and cool. You go to bed at 10 on weekdays and at 1 on weekends, with the phone in your hand.", "You start with the phone. It charges in the kitchen now. Next week you'll work on Saturday."],
     dose: ["You sleep when there's nothing left to watch.", "Same time, dark, cool and quiet, most nights.", "You track it so closely that you lie awake worrying about the score."],
-    turn: check("On a normal night", [["I go to bed and get up at about the same time, weekends too", "Pick one time to get up and keep it for a week, weekend included."], ["The room is dark", "Cover the window and anything that glows. An eye mask works too."], ["The room is cool", "Turn the heat down a little tonight, or take off a blanket."], ["Screens are off well before bed", "Charge your phone in another room tonight."], ["I have a wind-down routine", "Do the same quiet thing for the last 20 minutes before bed, like a few pages of a book."], ["I get daylight soon after I wake up", "Go outside for 10 minutes soon after you get up tomorrow."]], "All six. If you're still tired, talk to a doctor."),
+    turn: check("On a normal night", [
+      ["I go to bed and get up at about the same time, weekends too", "Pick one time to get up and keep it for a week, weekend included."],
+      ["I leave time for at least seven hours", "Count back from when you have to get up. Make that your bedtime tonight."],
+      ["The room is dark", "Cover the window and anything that glows. An eye mask works too."],
+      ["The room is cool", "Turn the heat down a little tonight, or take off a blanket."],
+      ["The room is quiet", "Try earplugs or a fan tonight."],
+      ["Screens are off well before bed", "Set an alarm for 30 minutes before bed. When it rings, turn everything off."],
+      ["My phone sleeps in another room", "Charge it in the kitchen tonight. If it's your alarm, a cheap clock will do."],
+      ["I have a wind-down routine", "Do the same quiet thing before bed each night this week, like a few pages of a book or a warm shower."],
+      ["I skip caffeine in the afternoon and evening", "Have your last cup before lunch tomorrow. Tea, soda and energy drinks count too."],
+      ["I skip alcohol before bed", "Go without it tonight, and notice how you feel in the morning."],
+      ["I don't eat a big meal right before bed", "Move dinner earlier tomorrow, or make it smaller."],
+      ["I move during the day", "Take a walk tomorrow. Even a short one counts."],
+      ["I get daylight soon after I wake up", "Go outside for 10 minutes soon after you get up tomorrow."],
+    ], "All of them. If you're still tired, talk to a doctor."),
   },
   "practice-mental-hygiene": {
     gain: "A few quiet minutes, today", time: "Three minutes",

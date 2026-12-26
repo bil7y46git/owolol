@@ -80,7 +80,7 @@ const list = [
     "ch": 13,
     "where": "Health",
     "says": "A body gets stronger from small doses it can recover from. Even water has a dose.",
-    "tool": "respect-the-pain-wall"
+    "tool": "master-your-gas-tank"
    },
    {
     "ch": 14,

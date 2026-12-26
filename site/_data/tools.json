@@ -1583,7 +1583,7 @@
   "breaks": "you skip the recovery.",
   "related": [
    "run-a-sleep-audit",
-   "respect-the-pain-wall",
+   "the-fear-stairway",
    "master-your-gas-tank"
   ],
   "credit": "Nassim Nicholas Taleb",
@@ -1628,24 +1628,6 @@
    "take-stress-in-doses",
    "run-a-balance-check",
    "check-the-tube"
-  ],
-  "note": "This is not medical advice. Use it at your own risk."
- },
- {
-  "slug": "respect-the-pain-wall",
-  "name": "Respect the pain wall",
-  "ch": [
-   13
-  ],
-  "tags": [
-   "health"
-  ],
-  "when": "A workout starts to hurt.",
-  "idea": "Fatigue and injury feel different, and they call for different answers.",
-  "related": [
-   "take-stress-in-doses",
-   "set-your-20-mile-march",
-   "dip-or-dead-end"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },

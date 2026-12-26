@@ -1,4 +1,4 @@
-import { ask, check, calc, loop } from "./kit.js";
+import { ask, check, loop } from "./kit.js";
 
 export default {
   // Chapter 16
@@ -19,7 +19,6 @@ export default {
     gain: "A smaller team, and how much talking it saves", time: "10 minutes",
     steps: [["Count the people in the meeting.", "Could two pizzas feed them?"], ["If not, look for the split.", "Where does the work divide on its own?"], ["Give each team one clear job.", "Something it can finish without asking the other."], ["Pick one person on each side to stay in touch.", "Two people talking is better than twelve listening."]],
     eg: ["Your Monday meeting has 14 people, and it lasts 90 minutes. Four of them talk.", "You split it. One team for the store and one for the website, seven each. Both meetings take 25 minutes, and people who never said a word have started to."],
-    turn: calc("links"),
     law: "pizza", read: "The Personal MBA",
   },
   "draw-your-flywheel": {

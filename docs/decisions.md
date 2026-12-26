@@ -535,3 +535,11 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-092. Three more exercises from Chapter 12 (Dec 26, 2026, David: "27 excercise / 28 keep / 29 excercise / 30 excercise")
 - Do the regret math, Keep the hobby a hobby and Check the tube are exercises now. Dip or dead end? stays.
 - The site now has 51 tools and 115 exercises.
+
+## D-093. Respect the pain wall comes off, and Claude makes the exercise calls (Dec 26, 2026, David: "32 delete - liability scares me" and "From here on out if you think it should be an excercise than make it so. Just review the keeps here.")
+- Respect the pain wall is cut and its address leads to Chapter 13. The Three-O question about knee pain is now one about sleep, and the Chapter 13 round of When Good Advice Collides is about being tired after work and needing a rest day. Nothing on the site sorts out pain any more. Don't bring it back.
+- David's calls: Flub or Knievel?, Check all three legs and Yes, and are exercises. Go in curious, Say it back, Swap the pronouns, Have the conversation and Weigh both sides stay.
+- Claude's calls under his rule: Keep it to two pizzas, The hallway check, Once a mistake and Say "I don't know" are exercises. The name or the steps already give the answer.
+- Run a sleep audit has 13 checks, up from six ("Enhance this by add more to the checks"). They follow the book's list and the American Academy of Sleep Medicine's healthy sleep habits.
+- The specific thank-you has six practice rounds, up from three, three before-and-after examples and shorter text ("can we add more examples and clean up the text"). A practice can have three rounds or more now.
+- The site now has 43 tools and 122 exercises.

@@ -73,6 +73,7 @@ export default {
   "check-your-heading": "Open last month's calendar and count the hours that went to what you say matters most. Move one hour this week.",
   // Chapter 12
   "diagnose-the-fall": "Pick one thing that failed this year and name which kind it was. Then ask someone who saw it happen if they agree.",
+  "flub-or-knievel": "Name one thing you're scared to do this week. If the worst that can happen is a red face, do it before Friday.",
   "do-the-regret-math": "Name one thing you've been putting off out of nerves. If you'd survive the miss, take the first small step before Friday.",
   "keep-the-hobby-a-hobby": "Do the thing you love for one hour this week with no pay, no post and no score. Notice how it feels.",
   "check-the-tube": "Name the one nick you've been ignoring in your health, money, work or relationships. Fix it, or book the fix, before the week is out.",
@@ -81,6 +82,7 @@ export default {
   "set-your-quit-point-before-you-start": "Write your line down before you begin, with a date or a number in it. Give it to a friend and ask them to hold you to it.",
   "take-stress-in-doses": "Pick one hard thing for this week and put it on the calendar. Put the rest day next to it before you do anything else.",
   // Chapter 13
+  "check-all-three-legs": "Look back at last week and pick the leg that got the least. Put one session or one good meal for it on your calendar.",
   "come-out-and-play": "Call a friend and ask, \"Can you come out and play this week?\" Pick the day before you hang up.",
   "master-your-gas-tank": "On your next walk, run or ride, go out easier than you want to. Try to make the second half a little faster than the first.",
   "earn-the-sundae": "Pick a treat you love and the hard thing you'll finish first. Put both on the calendar, and invite someone to the treat.",
@@ -89,6 +91,7 @@ export default {
   "learn-one-new-thing-every-month": "Pick something you've never done and spend the first 20 minutes on it today. Being bad at it is the point.",
   "the-fear-stairway": "Do the lowest step today, the one that's so easy it's almost silly. Do it again tomorrow before you think about the next one.",
   // Chapter 14
+  "yes-and": "The next time someone brings you an idea, say what you like about it and add one thing with \"and.\" Watch what they do next.",
   "build-your-story": "Tell one short story out loud today, in under two minutes. Start with how things were, then what changed, then how things are now.",
   "one-reason-then-stop": "The next time you ask for something, give one reason and stop talking. Count to five before you say anything else.",
   "know-your-sponsors-and-be-one": "Think of someone who's earned more notice than they get. Say their name, and what they did, in the next meeting they're not in.",
@@ -101,6 +104,7 @@ export default {
   "prepare-for-objections": "Have a friend play the customer and say the objection you hear most. Answer it out loud until it sounds like you and not a script.",
   "have-your-four-stories-ready": "Tell a friend how you got started, in under two minutes. Ask which part they'd repeat to someone else.",
   // Chapter 16
+  "keep-it-to-two-pizzas": "Take your biggest meeting and invite half as many people next time. Send everyone else three lines about what got decided.",
   "draw-your-system": "Draw your business on one sheet of paper today and explain it to someone who doesn't work there. Circle the part you couldn't explain.",
   "who-before-what": "Before you work on the plan again, name the one job that matters most and who's in it. If nobody fits, start looking today.",
   "own-your-list": "Ask one customer this week if they'd like to hear from you, and write down their answer. That's the start of your list.",
@@ -114,6 +118,9 @@ export default {
   "judge-the-new-tool-at-its-best": "Ask someone who's good with the tool to show you their best trick with it. Watch for 10 minutes before you say anything.",
   "find-the-reason": "Pick one thing everybody complains about. Ask the person who's been there the longest why it hasn't been fixed.",
   // Chapter 18
+  "the-hallway-check": "In your next meeting, give your opinion last. Afterward, ask one person you trust what people said in the hall.",
+  "once-a-mistake-twice-a-talk-three-times-a-pattern": "Think of someone who's slipped up lately and count the times. Do only what that number calls for.",
+  "say-i-dont-know": "Say it out loud once today when it's true. Then say when you'll find out, and do it.",
   "the-after-he-makes-it-huddle": "Before your next big moment, get everyone together and start a sentence with \"After we win this.\" Give each person a job for the minute that follows.",
   "eat-last": "Take the worst slot this week, like the early shift or the last pick of days off. Don't say why.",
   "ask-and-then-what": "Take the next rule you're about to make and ask the person most likely to get around it how they'd do it.",

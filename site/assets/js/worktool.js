@@ -107,11 +107,6 @@
       note: "Your guess about how many will use it is the weak spot. Test it small first.",
       work: function (v) { var c = v.s * v.u / 100 * v.c, net = v.p - v.u / 100 * v.c, more = c ? net > 0 ? Math.ceil(c / net - 1e-9) : 0 : 0; return { out: [["Cost each month", money(c)], ["Extra sales to cover it", c && !more ? "It can't" : plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: [c && !more ? "On these numbers the promise costs more than you make on each sale, so extra sales can't cover it. Make it smaller, or find out why so many would use it." : c ? "If the promise brings at least " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?" : "On this guess, the promise costs you nothing. Try a higher guess and see if you could still keep it."] }; },
     },
-    links: {
-      title: "How many connections",
-      fields: [["n", "People on the team", 12, "", 2, 10000]],
-      work: function (v) { if (v.n % 1) return "Use a whole number of people."; var f = function (n) { return n * (n - 1) / 2; }, teams = Math.ceil(v.n / 7), lo = Math.floor(v.n / teams), hi = Math.ceil(v.n / teams); return { out: [["People", plain(v.n)], ["Pairs to keep in the loop", plain(f(v.n))]], say: [v.n < 8 ? "That's a small team. Keep it that way." : "Split into " + plain(teams) + " teams of " + (lo === hi ? lo : lo + " or " + hi) + ", and each one has " + (lo === hi ? "" : "at most ") + plain(f(hi)) + " pairs to keep in the loop."] }; },
-    },
     march: {
       title: "My 20-mile march",
       fields: [["what", "What are you counting?", "minutes of guitar", "text"], ["lo", "The least you'll do on your worst day", 10, "", 0.01, 1e6], ["hi", "The most you'll do on your best day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7]],

@@ -11,7 +11,7 @@ const days = [
   [
     ["The talk with a customer is going well. What do people often forget?", "To ask for the next step", "To go through every feature", "To lower the price", "Many people do all the work and never ask. Say what the next step is and when it happens.", "ask-for-the-next-step"],
     ["You're about to meet someone new. What's a good goal?", "Learn something about them", "Tell them your most impressive story", "Make them laugh", "People open up to someone who wants to know. Go in curious and let them do the talking.", "go-in-curious"],
-    ["Halfway through a workout you feel a sharp pain in your knee. What do you do?", "Stop", "Push through, because pain means progress", "Speed up so you finish sooner", "Fatigue and injury feel different. Push through ordinary fatigue, and stop for sharp pain.", "respect-the-pain-wall"],
+    ["You keep waking up tired. What do you look at first?", "What you do before bed", "Which mattress to buy", "How much coffee you need", "Good sleep comes from a routine more than from luck. If a good routine doesn't help, talk to a doctor.", "run-a-sleep-audit"],
   ],
   [
     ["You're about to start something big. What's the first minute for?", "Asking whether it's the right thing to do", "Getting an early win", "Telling people, so you have to follow through", "One minute of thought can save weeks of effort. Think first, then do it hard.", "the-think-pause"],

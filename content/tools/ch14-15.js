@@ -30,7 +30,6 @@ export default {
     steps: [["Find the part you like.", "There's almost always one."], ["Say yes to that part.", "\"Yes, getting customers in on a Monday would help.\""], ["Add to it with \"and.\"", "\"And we could start with ten we already know.\""], ["If it's a real no, say no.", "Don't hide it behind \"and.\""]],
     eg: ["Your coworker wants to throw a huge launch party. Your first thought is, \"Yes, but we can't afford it.\"", "You try, \"Yes, and what if the customers brought the food?\" In five minutes it's a potluck, it costs $80, and people are excited about it."],
     dose: ["\"Yes, but\" kills every idea by lunch.", "You build on what's good and stay honest.", "You say \"yes, and\" to something you'll never do."],
-    turn: ask("Yes, and", ["-The idea they brought me", "-What do I like about it?", "-Yes, and", "-Is there a real no in here? Then I'll say it plainly:"]),
     law: "seek", read: "Tools of Titans",
   },
   "build-your-story": {
@@ -71,9 +70,9 @@ export default {
   },
   "the-specific-thank-you": {
     gain: "A thank-you that says exactly what they did", time: "Three minutes",
-    steps: [["Pick the person.", "Someone from this week is easiest. Someone from ten years ago is even better."], ["Say what they did.", "Exactly."], ["Say what it made possible.", "This is the part people leave out."], ["Say it out loud, or send it today.", "Nothing extra. No favor attached."]],
-    eg: ["\"Thanks for everything!\" It's nice, and it's gone by the time they put the phone down.", "\"You stayed late on Thursday to check my slides. I walked in calm, and I got the job.\" That one gets saved."],
-    turn: ask("My thank-you", ["-Who?", "-What exactly did they do?", "-What did it make possible?", ["The whole thing, ready to say or send"], "-When will I say it?"]),
+    steps: [["Pick one person.", "Someone who helped you this week, or someone from years ago who never heard how it turned out."], ["Say exactly what they did.", "\"You stayed late on Thursday to check my slides.\""], ["Say what it made possible.", "\"I walked in calm, and I got the job.\" Most people leave this part out."], ["Stop there.", "Don't add a favor or an apology. Say it in person, or send it today."]],
+    eg: ["Instead of \"Thanks for the ride,\" try \"You picked me up at four in the morning. I made it to my sister's wedding.\"", "Instead of \"Great dinner,\" try \"You cooked for us the week the baby came. It was the only time I sat down all week.\"", "Instead of \"Thanks for your help,\" try \"You showed me how to read the report. I ran the meeting without calling you once.\""],
+    turn: ask("My thank-you", ["-Who?", "-What exactly did they do?", "-What did it make possible?", ["Put it together, ready to say or send"]]),
     law: "authentic", read: "How to Win Friends and Influence People",
   },
 

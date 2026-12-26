@@ -1,4 +1,4 @@
-import { ask, check, score, pick, calc } from "./kit.js";
+import { ask, pick, calc } from "./kit.js";
 
 export default {
   // Chapter 18
@@ -68,22 +68,12 @@ export default {
     gain: "An honest read on your meetings, and one fix", time: "10 minutes",
     steps: [["Listen after the meeting.", "Who talks once the door is open?"], ["Ask what they said out there.", "One person you trust will tell you."], ["Find what stopped them.", "Was it your face, the clock or what happened to the last person who spoke up?"], ["Change one thing.", "Then thank the first person who says something hard."]],
     eg: ["The meeting ends in 20 minutes with no questions. You think it went well. In the hallway four people are saying the plan won't work.", "Next time you go last. You say, \"Tell me what's wrong with this. I'll start.\" It takes an hour, and the plan gets fixed in the room."],
-    turn: score("How honest are our meetings?", [["People disagree with me out loud", "Next meeting, give your opinion last."], ["I hear bad news early", "Thank the next messenger in front of everyone."], ["Quiet people get heard", "Go around the table, and start with the quietest."], ["What's said in the hall gets said in the room", "Open with \"What are we not saying?\" Then wait."]]),
     law: "culture", read: "Leading with the Heart",
   },
   "once-a-mistake-twice-a-talk-three-times-a-pattern": {
     gain: "What to do about it this time", time: "Five minutes",
     steps: [["Once, let it go.", "Fix it together and move on."], ["Twice, talk.", "Privately. Talk about the pattern, not only what happened today."], ["Before three, check the system.", "Did they have the time, the training and the tools?"], ["Three times, talk about trust.", "\"I need to be able to count on you. Can I?\""]],
     eg: ["Lee is late on Monday. You say nothing. Lee is late on Thursday. \"That's twice this week. What's up?\" The bus schedule changed.", "You move the start time by 15 minutes. If Lee is late again after that, it isn't about the bus."],
-    turn: pick("Which time is this?", {
-      a: ["How many times has this happened?", ["Once", "one"], ["Twice", "two"], ["Three or more", "b"]],
-      b: ["Have you talked with them about it already?", ["Yes", "c"], ["No", "two"]],
-      c: ["Did they have the training, time and tools to get it right?", ["Yes", "three"], ["Not really", "sys"]],
-      one: { t: "Let it go.", p: "Help fix it and move on. Everybody gets one." },
-      two: { t: "Have the talk.", p: "In private. Name each time it happened, ask what's going on and agree on what changes." },
-      sys: { t: "Fix the system first.", p: "You can't call it a pattern until they've had a fair shot. Fix what's missing and tell them the count starts fresh." },
-      three: { t: "It's a pattern.", p: "Now it's about whether you can count on them. Say so plainly, say what happens next, and mean it." },
-    }),
     law: "cpr", read: "Crucial Accountability",
   },
   "ask-and-then-what": {
@@ -109,7 +99,6 @@ export default {
     gain: "Three words, and what to say right after", time: "10 seconds",
     steps: [["Say it.", "\"I don't know.\" Then stop explaining."], ["Ask who does.", "\"Who here has seen this before?\""], ["Say when you'll find out.", "And do it."], ["Watch what happens.", "Other people start saying it too."]],
     eg: ["A customer asks if it works with a system you've never heard of. You could say, \"I believe so.\"", "\"I don't know. I'll find out and call you by three.\" At 2:40 you call. It doesn't work with it. They buy something else from you, because now they know you'll tell them the truth."],
-    turn: ask("I don't know", ["-What am I pretending to know?", "-Who could I ask?", "-What will I say, and when will I follow up?"]),
     law: "servant",
   },
 
