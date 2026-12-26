@@ -8,11 +8,20 @@
 ---
 {% set d = deep[tool.slug] %}{% set earns = badges.list | badgesWith(tool.slug) %}
 {% from "mark.njk" import mark %}
+{# The working part. A tool with top: true shows it first, right under the idea. #}
+{% set turn %}{% if d.turn.length %}<section class="turn" id="your-turn"><h2>Your turn</h2>
+    <div class="works"></div>
+    <noscript><p>This part needs JavaScript. You can do the steps on paper.</p></noscript>
+    <p class="note">Nothing you type here is saved or sent. Copy it or print the page before you leave.</p>
+    <script type="application/json" id="turn-data">{{ d.turn | json | safe }}</script>
+    <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
+  </section>{% endif %}{% endset %}
 <div class="tool deep">
   {{ mark(marks.of[tool.slug]) }}
   {% if tool.plain %}<p class="plain">{{ tool.plain }}</p>{% endif %}
   <p class="idea">{{ tool.idea | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
+  {% if d.top %}{{ turn | safe }}{% endif %}
   <dl class="glance">
     <div><dt>Use it when</dt><dd>{{ tool.when | safe }}</dd></div>
     <div><dt>You leave with</dt><dd>{{ d.gain | safe }}</dd></div>
@@ -20,7 +29,7 @@
     <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <a href="/chapters/{{ n }}/"><cite>{{ book.titles[n] }}</cite></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
   </dl>
   {% if tool.care %}<p class="care">{{ tool.care | safe }}</p>{% endif %}
-  {% if d.turn.length %}<p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>{% endif %}
+  {% if d.turn.length and not d.top %}<p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>{% endif %}
   <section><h2>{% if d.go %}The steps{% else %}Do it{% endif %}</h2>
     <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | safe }}</b> {{ x[1] | safe }}</li>{% endfor %}</ol>
     {% if tool.slug == "greeaatt" %}<p><a href="/greeaatt/">See the eight steps on one page</a></p>{% endif %}
@@ -44,13 +53,7 @@
     {% if tool.breaks and not d.go %}<p><b>Breaks down when</b> {{ tool.breaks | safe }}</p>{% endif %}
   </section>{% endif %}
   {% if d.go %}</details>{% endif %}
-  {% if d.turn.length %}<section class="turn" id="your-turn"><h2>Your turn</h2>
-    <div class="works"></div>
-    <noscript><p>This part needs JavaScript. You can do the steps above on paper.</p></noscript>
-    <p class="note">Nothing you type here is saved or sent. Copy it or print the page before you leave.</p>
-    <script type="application/json" id="turn-data">{{ d.turn | json | safe }}</script>
-    <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
-  </section>{% endif %}
+  {% if not d.top %}{{ turn | safe }}{% endif %}
   {% if d.folds %}<section class="folds"><h2>Other ways to use it</h2>
     {% for f in d.folds %}<div id="{{ f.at }}"><h3>{{ f.name }}</h3>
       {{ mark(marks.of[f.at]) }}
