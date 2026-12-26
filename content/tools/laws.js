@@ -56,7 +56,7 @@ export const laws = {
   hijack: { name: "Amygdala hijack", line: "The alarm takes over before you can think. When you're angry, wait a beat before you answer.", ch: 6, from: "Daniel Goleman", by: ["Daniel Goleman"], also: "redirect-the-autopilot" },
   planner: { name: "Stress takes the planner offline", line: "Under stress, control shifts to older parts of the brain. Hold off on big decisions.", ch: 6, from: "Amy Arnsten", by: ["Amy Arnsten"], also: "learn-to-breathe" },
   body: { name: "The body is the way in", line: "A slow, deep breath counteracts fight or flight. When your head won't settle, start with your breath.", ch: 6 },
-  sigh: { name: "Cyclic sighing", line: "In one small study, five minutes a day of a double inhale and a long exhale lifted mood more than mindfulness meditation. The breath on this site is a simpler version.", ch: 6 },
+  sigh: { name: "Long-exhale breathing", line: "In one small study, five minutes a day of a double inhale and a long exhale lifted mood more than mindfulness meditation. The breath here is a simpler version, with one inhale.", ch: 6 },
   // Chapter 7
   logo: { name: "Logotherapy", line: "We are driven most by a will to find meaning.", ch: 7, from: "Viktor Frankl", by: ["Viktor Frankl"], book: "Man's Search for Meaning" },
   hedgehog: { name: "The hedgehog concept", line: "Look for the work you love, could be great at and can earn a living from.", ch: 7, from: "Jim Collins", by: ["Jim Collins"], book: "Good to Great" },

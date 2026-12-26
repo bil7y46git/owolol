@@ -443,3 +443,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Five more plain subtitles: Brace, Shorten the distance, Score the how, Find your 20 and Master your gas tank.
 - Run a balance check takes the place of Weigh the detour against the distance in the "Start here" row.
 - This closes the Round 3 review. The one open item is a medical review of Respect the pain wall.
+
+## D-076. Two last checks before v1.0 (Dec 26, 2026, David)
+- Dip or dead end? asks each question once. The list for reviewers showed one question twice because two branches use it. The list now names each question once and counts the most a reader can be asked.
+- The idea behind Learn to breathe is now called Long-exhale breathing, not Cyclic sighing. The page teaches one inhale and a long exhale.
