@@ -307,6 +307,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nudge b { display: block; font: 400 1.7rem/1.3 var(--fun); }
 
 /* Stamps */
+.page .panel { max-width: 62rem; margin: 1.4rem 0 2.2rem; padding: 1.1rem 1.2rem 1.3rem; border: 2px solid var(--text); border-radius: 6px; background: var(--surface); }
+.panel h2 { margin-top: 0; }
+.panel-rows { display: flex; flex-wrap: wrap; gap: 1.1rem 1.5rem; margin: 1rem 0 1.1rem; }
+.page .panel-group ol { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; max-width: none; }
+.page .panel .slot { width: clamp(3.2rem, 6.6vw, 4.2rem); aspect-ratio: 1; margin: 0; padding: 0; border: 2px dashed var(--muted); border-radius: 4px; display: grid; place-items: center; color: var(--muted); font: 700 1rem var(--head); }
+.page .panel .slot::before, .page .panel .slot::marker { content: none; }
+.panel .slot.filled { border: 0; }
+.panel .slot a { display: block; }
+.panel .slot img { display: block; width: 100%; height: auto; }
+.panel-group p { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.panel-group.reached p { color: var(--accent); }
+.panel-group.reached b { color: var(--text); }
+.keep { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.9rem; }
+.keep p { margin: 0 0 0.7rem; }
+@media print { .panel { display: none; } }
 .badge-count { font: 800 1.3rem/1.3 var(--head); }
 .badge-count:empty { display: none; }
 .page .badges { max-width: 62rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.6rem 1.4rem; margin: 1.6rem 0 2.6rem; }

@@ -1,7 +1,9 @@
 // The Big 3-0. Thirty questions, ten for each O. A missed question goes to the back of the line until it's right.
-// The place in the game and the stamp are kept in this browser only.
+// The place in the game and the stamp are kept only if the reader has pressed "Remember my stamps", and then in this browser only.
 (function () {
-  var KEY = "owolol-big30", BADGES = "owolol-badges", TOTAL = 30;
+  var KEY = "owolol-big30", BADGES = "owolol-badges", KEEP = "owolol-keep", TOTAL = 30;
+  var keep = false;
+  try { keep = localStorage.getItem(KEEP) === "1" || !!localStorage.getItem(BADGES); } catch (e) {}
   var box = document.getElementById("big30"), raw = document.getElementById("big30-data").textContent, data = JSON.parse(raw);
   var all = [].concat.apply([], data.days);
   var stamp = raw.length;  // If the questions change, a half-played game starts over.
@@ -27,7 +29,7 @@
     return { stamp: stamp, left: left };
   }
   function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
-  function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function write(key, v) { if (!keep) return false; try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function saved() {
     var g = read(KEY);
     return g && g.stamp === stamp && Array.isArray(g.left) && g.left.length > 0 && g.left.length <= TOTAL && g.left.every(function (i) { return all[i]; }) ? g : null;
@@ -57,7 +59,7 @@
     var x = all[game.left[0]];
     box.textContent = "";
     bar();
-    if (!saves) add(box, "p", "Your browser isn't saving your place, so finish in one sitting.", "note");
+    if (!saves) add(box, "p", keep ? "Your browser isn't saving your place, so finish in one sitting." : "Your place isn't being remembered, so finish in one sitting.", "note");
     var h = add(box, "h2", x.q);
     h.tabIndex = -1;
     var list = add(box, "ul", "", "answers");
@@ -110,8 +112,24 @@
     box.textContent = "";
     var h = add(box, "h2", "That's all 30. You earned the Big 3-0.");
     h.tabIndex = -1;
-    if (saves) add(box, "p", '<a class="btn" href="/stamps/#big-3-0">See and print your stamp</a>');
-    else add(box, "p", "Your browser isn't saving anything for this site, so the stamp can't be kept.");
+    var link = '<a class="btn" href="/stamps/#big-3-0">See and print your stamp</a>', cant = "Your browser isn't saving anything for this site, so the stamp can't be kept.";
+    if (saves) add(box, "p", link);
+    else if (keep) add(box, "p", cant);
+    else {
+      // The reader hasn't asked owolol to remember anything. Offer it here, once, where the stamp was earned.
+      var ask = add(box, "div", "", "keep");
+      add(ask, "p", "Your stamp isn't being remembered yet. If you'd like to keep it, owolol can remember your stamps in this browser. They're never sent to us.");
+      var yes = add(ask, "button", "Remember my stamps", "btn");
+      yes.type = "button";
+      yes.addEventListener("click", function () {
+        keep = true;
+        try { localStorage.setItem(KEEP, "1"); } catch (e) {}
+        win();
+        ask.textContent = "";
+        if (saves) { add(ask, "p", "Done. Your stamp is in your panel."); add(ask, "p", link).querySelector("a").focus(); }
+        else { keep = false; var p = add(ask, "p", cant); p.tabIndex = -1; p.focus(); }
+      });
+    }
     var x = missed || last;
     window.owololEnd(box, { remember: x.why, tool: x.tool, ch: x.ch, note: x.note, enough: true });
     h.focus();

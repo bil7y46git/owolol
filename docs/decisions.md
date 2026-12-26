@@ -560,3 +560,11 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Cover the people who count on you and Let them fall are exercises. The insurance page no longer works out a number. It has you write down what your family would need and take it to a licensed professional.
 - Every tool on the site has now been called by David, or moved to an exercise under his standing rule (D-093). GREEAATT is still on hold.
 - The site has 39 tools and 125 exercises.
+
+## D-098. Stamps are remembered only if you ask, a panel that fills in, and levels at 6 and 9 (Dec 26, 2026, David: "can we create a way to keep the stamps on a browser cookie if the user opts in. Then build the full panel as they go. Lets also create levels for 6 and 9 badges.")
+- Nothing about stamps is kept until the reader presses "Remember my stamps" on the Stamps page or at the end of the Big 3-0. Before that, stamps, notes, the name and the Big 3-0 place last only until they leave the page. "Stop remembering" clears what was kept.
+- It uses the browser's own storage and not a real cookie. A cookie would be sent to the server with every page, which breaks "never sent to owolol," and it's too small for the notes. To the reader it works the same way.
+- Stamps kept before this switch existed count as a yes, so nobody testing on staging loses theirs.
+- The Stamps page has "Your panel": eleven squares that fill in the order the stamps were earned, in four groups that end at each level.
+- Levels are Crew at 3, Mate at 6, First Mate at 9 and Skipper at 11. Mate and First Mate are Claude's placeholders, picked with the coordinator. David hasn't named them. They live in site/_data/badges.js.
+- Privacy and Help say how it works now. Test: keepqa.mjs in website/source.

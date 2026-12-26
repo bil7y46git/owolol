@@ -17,6 +17,7 @@ export default function (eleventyConfig) {
   // Address of a book drawing or a badge picture, with a short hash so browsers fetch the new file when it changes.
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
+  eleventyConfig.addFilter("numberWord", (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n));
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
   // Pages with a Share button: tools, chapters, free pieces, games and stamps.
   eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps|shape-of-a-life)\/$/.test(url || ""));

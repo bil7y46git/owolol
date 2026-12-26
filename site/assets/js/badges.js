@@ -1,6 +1,8 @@
-// Stamps. They were called merit badges until Dec 25, 2026, and the saved notes keep that name so nobody loses theirs. Notes are kept in this browser only and are never sent anywhere.
+// Stamps. They were called merit badges until Dec 25, 2026, and the saved notes keep that name so nobody loses theirs.
+// Nothing is kept unless the reader presses "Remember my stamps" (David, Dec 26, 2026). Then it stays in this browser and is never sent anywhere.
 (function () {
-  var KEY = "owolol-badges";
+  var KEY = "owolol-badges", KEEP = "owolol-keep", WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven"];
+  var keep = false, panel = document.getElementById("panel"), slots = Array.prototype.slice.call(panel.querySelectorAll(".slot")), keepSay = document.getElementById("keep-say"), keepBtn = document.getElementById("badge-keep");
   var titles = JSON.parse(document.getElementById("badge-titles").textContent);
   var cards = Array.prototype.slice.call(document.querySelectorAll(".badge"));
   var status = document.getElementById("notes-status"), who = document.getElementById("badge-who");
@@ -22,7 +24,9 @@
     });
     return out;
   }
+  // Writes only when the reader has asked owolol to remember.
   function store() {
+    if (!keep) return false;
     try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
     catch (e) { status.textContent = "Your browser isn't saving notes. Save a copy before you leave."; return false; }
   }
@@ -32,7 +36,26 @@
 
   function draw() {
     var n = count(), t = title(n);
-    document.getElementById("badge-count").textContent = n + " of " + cards.length + " stamps." + (t ? " You're " + t + "." : "");
+    var next = titles.filter(function (x) { return x.at > n; })[0], more = next ? next.at - n : 0;
+    document.getElementById("badge-count").textContent = n + " of " + cards.length + " stamps." + (t ? " You're " + t + "." : "") + (next ? " " + (WORDS[more] || more) + " more " + (more === 1 ? "makes" : "make") + " you " + next.name + "." : "");
+    // The panel fills in the order the stamps were earned.
+    var earned = cards.filter(function (c) { return state.badges[c.id] && state.badges[c.id].done; }).sort(function (a, b) { return state.badges[a.id].done < state.badges[b.id].done ? -1 : state.badges[a.id].done > state.badges[b.id].done ? 1 : 0; });
+    slots.forEach(function (s, i) {
+      var c = earned[i], at = s.dataset.id || "";
+      if ((c ? c.id : "") === at && s.firstChild) return;
+      s.textContent = ""; s.dataset.id = c ? c.id : ""; s.classList.toggle("filled", !!c);
+      if (!c) { var num = document.createElement("span"); num.textContent = i + 1; s.appendChild(num); return; }
+      var a = document.createElement("a"), img = c.querySelector(".patch").cloneNode(true);
+      a.href = "#" + c.id; img.alt = c.dataset.name + " stamp"; a.appendChild(img); s.appendChild(a);
+    });
+    Array.prototype.forEach.call(panel.querySelectorAll(".panel-group"), function (g) {
+      var at = Number(g.dataset.at), got = n >= at;
+      g.classList.toggle("reached", got);
+      g.querySelector(".at").textContent = got ? "reached" : "at " + at;
+    });
+    keepSay.textContent = keep ? "owolol is remembering your stamps and notes in this browser. They're never sent to us." : "Your panel isn't being remembered yet. If you leave this page, it starts over.";
+    keepBtn.textContent = keep ? "Stop remembering" : "Remember my stamps";
+    keepBtn.className = keep ? "btn quiet" : "btn";
     var now = document.getElementById("badge-now"), doing = cards.filter(function (c) { var b = state.badges[c.id]; return b && b.doing && !b.done; });
     now.textContent = doing.length ? "You're working on " : "";
     doing.forEach(function (c, i) {
@@ -60,13 +83,28 @@
     draw();
   }
 
+  var NOT = "It isn't being remembered. Press \"Remember my stamps\" in your panel, or save a copy before you leave.";
+  keepBtn.addEventListener("click", function () {
+    if (!keep) {
+      keep = true;
+      try { localStorage.setItem(KEEP, "1"); } catch (e) {}
+      if (!store()) { keep = false; draw(); status.textContent = ""; keepSay.textContent = "Your browser won't let this site remember anything. Save a copy before you leave."; return; }
+      draw(); keepSay.textContent = "Done. " + keepSay.textContent;
+    } else {
+      keep = false;
+      try { localStorage.removeItem(KEY); localStorage.removeItem(KEEP); localStorage.removeItem("owolol-big30"); } catch (e) {}
+      draw(); keepSay.textContent = "owolol has stopped remembering and cleared what it kept. What's on this page stays until you leave.";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".badge .saved"), function (s) { s.textContent = ""; });
+  });
+
   cards.forEach(function (c) {
     var areas = Array.prototype.slice.call(c.querySelectorAll("textarea")), saved = c.querySelector(".saved");
     c.addEventListener("input", function () {
       var b = state.badges[c.id] || { notes: [], done: "" };
       b.notes = areas.map(function (t) { return t.value; });
       state.badges[c.id] = b;
-      saved.textContent = store() ? "Saved in this browser." : "Not saved.";
+      saved.textContent = store() ? "Saved in this browser." : keep ? "Not saved." : NOT;
       draw();
     });
     var on = c.querySelector(".work-on");
@@ -74,7 +112,8 @@
       var b = state.badges[c.id] || { notes: areas.map(function (t) { return t.value; }), done: "" };
       b.doing = !b.doing;
       state.badges[c.id] = b;
-      saved.textContent = !store() ? "Not saved." : b.doing ? "It's on your list at the top of this page." : "It's off your list. Your notes are still here.";
+      store();
+      saved.textContent = (b.doing ? "It's on your list at the top of this page." : "It's off your list. Your notes are still here.") + (keep ? "" : " " + NOT);
       draw();
     });
     c.querySelector("form").addEventListener("submit", function (e) {
@@ -85,7 +124,7 @@
       state.badges[c.id].done = today();
       store(); draw();
       var now = title(count());
-      saved.textContent = "You earned " + c.dataset.name + "." + (now !== before ? " That makes you " + now + "." : "");
+      saved.textContent = "You earned " + c.dataset.name + "." + (now !== before ? " That makes you " + now + "." : "") + (keep ? "" : " " + NOT);
       c.querySelector(".print").focus();
     });
     c.querySelector(".print").addEventListener("click", function () {
@@ -125,13 +164,19 @@
   var del = document.getElementById("badge-delete"), sure = false;
   del.addEventListener("click", function () {
     if (!sure) { sure = true; del.textContent = "Yes, delete them all"; status.textContent = "This can't be undone."; return; }
-    sure = false; del.textContent = "Delete my notes";
+    sure = false; del.textContent = "Delete my stamps and notes";
     try { localStorage.removeItem(KEY); localStorage.removeItem("owolol-big30"); } catch (e) {}
-    state = clean(null); fill(); status.textContent = "Your notes are deleted.";
+    state = clean(null); fill(); status.textContent = "Your stamps and notes are deleted.";
   });
-  del.addEventListener("blur", function () { if (sure) { sure = false; del.textContent = "Delete my notes"; status.textContent = ""; } });
+  del.addEventListener("blur", function () { if (sure) { sure = false; del.textContent = "Delete my stamps and notes"; status.textContent = ""; } });
 
-  try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+  // Stamps kept before the switch existed count as a yes, so nobody loses theirs.
+  try {
+    var had = localStorage.getItem(KEY);
+    keep = localStorage.getItem(KEEP) === "1" || !!had;
+    if (keep) { localStorage.setItem(KEEP, "1"); state = clean(JSON.parse(had)); }
+  } catch (e) {}
+  panel.hidden = false;
   fill();
 
   // A link such as /stamps/#grinder opens that stamp.

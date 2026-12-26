@@ -1,8 +1,9 @@
 // Stamps, called merit badges until Dec 25, 2026 (D-042): do a real task, write what you did, print the stamp.
-// Self-reported. Notes stay in the reader's browser. Stamps never lock or unlock anything on the site.
+// Self-reported. Nothing is remembered unless the reader turns it on, and then it stays in the reader's browser. Stamps never lock or unlock anything on the site.
 export default {
-  // Titles David picked on Dec 24, 2026. "at" is the number of stamps.
-  titles: [{ at: 3, name: "Crew" }, { at: 11, name: "Skipper" }],
+  // Levels. "at" is the number of stamps. David picked Crew and Skipper on Dec 24, 2026, and asked for levels at 6 and 9 on Dec 26.
+  // Mate and First Mate are placeholders until he names them.
+  titles: [{ at: 3, name: "Crew" }, { at: 6, name: "Mate" }, { at: 9, name: "First Mate" }, { at: 11, name: "Skipper" }],
   // The Big 3-0 is the one stamp earned in a game (David, Dec 24). It has no notes to write.
   list: [
     { id: "grinder", name: "The Grinder", task: "Hold a pace you can sustain for 20 days. Set a floor for your worst day and a ceiling for your best day, and stay between them. The days don't have to be in a row.",

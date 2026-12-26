@@ -121,3 +121,9 @@ The section is on `/tools/let-the-house-work-for-you/`. Its settings are `porchl
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
 - **After launch, test the preview:** Facebook, X and LinkedIn can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger, LinkedIn's Post Inspector and a draft post on X, and check the picture and the words.
+
+## Stamps and what the browser remembers
+- Nothing is kept until a reader presses "Remember my stamps" (D-098). The switch is the `owolol-keep` entry in the browser's storage. Stamps and notes are in `owolol-badges`, and the Big 3-0 place is in `owolol-big30`.
+- To rename a level or move it, change `titles` in `site/_data/badges.js`. The panel, the count line and the page text follow.
+- If you add anything else the browser remembers, put it behind the same switch and add it to the Privacy page first.
+- After a change, run `node keepqa.mjs` from the repo (the script is in the project's website/source folder).
