@@ -44,7 +44,7 @@ const days = [
     ["What does most of the work in long-term saving?", "Time", "Finding the right moment to start", "Checking on it every day", "Compounding needs years. Starting small and early gives it more of them.", "start-the-clock"],
   ],
   [
-    ["You have seven priorities. How many do you really have?", "None", "Seven", "The most urgent one", "If you have more than three priorities, you don't have any. Cut until there are three, then put them on your calendar.", "three-priorities"],
+    ["You have seven priorities. How many do you really have?", "None", "Seven", "The most urgent one", "When seven things come first, nothing does. Cut until there are three, then put them on your calendar.", "three-priorities"],
     ["You're about to try something big for the first time. Who do you ask?", "Someone who's already done it", "Someone who'll be excited for you", "Nobody, so you can find your own way", "Someone has already made the mistake you're about to make. Ask what they'd do differently.", "borrow-a-mistake"],
     ["You had a terrible day in a good year. What do you look at?", "The direction of the line", "The size of the drop", "What everyone else is doing", "One low point tells you little. The direction of the line tells you a lot.", "read-the-trend-line-not-the-day"],
   ],

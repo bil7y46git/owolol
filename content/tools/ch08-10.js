@@ -12,7 +12,7 @@ export default {
   },
   "three-priorities": {
     gain: "Three priorities with time on the calendar", time: "15 minutes",
-    steps: [["Write down everything that feels important.", "Get it all out of your head."], ["Cut until there are three.", "If you have more than three priorities, you don't have any."], ["Put them on the calendar.", "Real blocks of time, before anything urgent gets there."], ["Say no with the list.", "When something new shows up, ask which of the three it replaces."]],
+    steps: [["Write down everything that feels important.", "Get it all out of your head."], ["Cut until there are three.", "Cross it out, hand it off or save it for later."], ["Put them on the calendar.", "Real blocks of time, before anything urgent gets there."], ["Say no with the list.", "When something new shows up, ask which of the three it replaces."]],
     eg: ["You write down nine things. The new website, hiring, taxes, a sick parent, the marathon and four more. You cut to three. Hiring, your parent and the taxes.", "The website doesn't disappear. It waits. On Monday morning there's a two-hour block that says \"hiring,\" and when a meeting request lands on it, you say no."],
     dose: ["Everything matters, so whoever shouts loudest wins.", "Three, written down, with time set aside.", "You guard the three so hard that you ignore a real emergency."],
     law: "switching", read: "The Essential Drucker",

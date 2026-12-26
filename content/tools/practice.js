@@ -138,7 +138,7 @@ export default {
     ["In a meeting, the newest person says the plan has a hole in it. They're right, and it's your plan.",
       ["\"Thank you. That's a real problem, and I missed it. What else do you see?\"", "Everyone in the room just learned that it's safe to speak up."],
       ["\"Let's take that offline.\"", "The room hears that problems belong in private."],
-      ["\"Good point. We looked at that already.\"", "You said thanks and shut the door in one breath."]],
+      ["\"Good point. We looked at that already.\"", "You agreed and shut the door in one breath."]],
     ["Someone brings you bad news for the third time this month, and all three problems started with them.",
       ["\"Thanks for bringing it to me. Let's fix it, then sit down tomorrow and look at all three.\"", "You protected the honesty, and you didn't skip the pattern."],
       ["\"How does this keep happening?\"", "It's a fair question for tomorrow. Right now it sounds like blame, and the fourth one will get hidden from you."],

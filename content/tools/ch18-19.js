@@ -80,7 +80,7 @@ export default {
       b: ["Have you talked with them about it already?", ["Yes", "c"], ["No", "two"]],
       c: ["Did they have the training, time and tools to get it right?", ["Yes", "three"], ["Not really", "sys"]],
       one: { t: "Let it go.", p: "Help fix it and move on. Everybody gets one." },
-      two: { t: "Have the talk.", p: "In private. Name both times, ask what's going on and agree on what changes." },
+      two: { t: "Have the talk.", p: "In private. Name each time it happened, ask what's going on and agree on what changes." },
       sys: { t: "Fix the system first.", p: "You can't call it a pattern until they've had a fair shot. Fix what's missing and tell them the count starts fresh." },
       three: { t: "It's a pattern.", p: "Now it's about whether you can count on them. Say so plainly, say what happens next, and mean it." },
     }),

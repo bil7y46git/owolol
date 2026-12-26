@@ -454,3 +454,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Build a business in a box says where the passwords are kept, not the passwords. Let the house work for you says you owe less, which stays true when prices fall. Stack your 1%s says real life doesn't always multiply neatly.
 - Five more plain subtitles.
 - The scope is frozen for launch: 66 tools and 101 exercises. New ideas go to the version 2 list.
+
+## D-078. Eight fixes from the full review (Dec 26, 2026, David: "Fix the 8")
+- Every page was read again and every path through the decision guides walked. Eight small things were wrong or disagreed with themselves.
+- Three priorities now credits its best-known line as "Often credited to Jim Collins," once, as the page's quote. The page and the Three-O question say the rest in our own words. No original source was found.
+- Dip or dead end? has its own answer for something that's getting better but no longer wanted. It isn't called a dead end. Flyer or cover no longer tells an even player that following can't win.
+- Once a mistake says to name each time it happened. The dose check asks about cost in the steps too. Learn to breathe says which number is too long.
+- Get an outside view asks for as much as you're comfortable sharing, and no longer points at a next tool. Thank the messenger no longer says a reply said thanks when it didn't.

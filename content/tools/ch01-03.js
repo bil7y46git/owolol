@@ -98,7 +98,7 @@ export default {
       c: ["Has a rival made a move that could pass you?", ["Yes, one", "cover"], ["Yes, more than one", "threat"], ["No", "hold"]],
       e: ["Would you be happy to finish where you are?", ["Yes", "hold"], ["No", "b2"]],
       steady: { t: "Stay the course.", p: "You're gaining without extra risk. Keep going, and check your position again in a month." },
-      fly: { t: "Take the flyer.", p: "Following can't win, and you can survive a miss. Pick one bold move, decide what success looks like, and go." },
+      fly: { t: "Take the flyer.", p: "Playing it safe won't get you there, and you can survive a miss. Pick one bold move, decide what success looks like, and go." },
       small: { t: "Shrink it first.", p: "You need a risk, but this one could end the game. Find a smaller version you could lose and still be standing." },
       cover: { t: "Cover.", p: "Match the move. You're in front, so you don't need to be original. You need to make sure this doesn't pass you." },
       threat: { t: "Cover the real threat.", p: "You can't match everyone. Use what you know to pick the one most likely to work, and cover that one." },
@@ -147,7 +147,7 @@ export default {
   },
   "the-dose-check": {
     gain: "Whether to add, hold or cut back", time: "Five minutes",
-    steps: [["Name the good thing.", "Hours, giving, training, saving, helping your kids."], ["Ask what the last increase did.", "Did it help, do nothing or hurt?"], ["If it hurt, go the other way.", "Cut back for two weeks and watch."], ["Find your peak.", "It moves with your age, your season and your load, so check again."]],
+    steps: [["Name the good thing.", "Hours, giving, training, saving, helping your kids."], ["Ask what it's costing you.", "Sleep, health, money or people. If it costs too much, cut back, even if it's working."], ["Ask what the last increase did.", "Did it help, do nothing or hurt?"], ["If it hurt, go the other way.", "Cut back for two weeks and watch."], ["Find your peak.", "It moves with your age, your season and your load, so check again."]],
     eg: ["You ran three days a week and felt great. You went to five and felt better. You went to seven, and now you're slow, sore and grumpy.", "The answer isn't more grit. You go back to five and get faster."],
     dose: ["You barely try it and say it doesn't work.", "You add a little, watch, and stop where it peaks.", "It stopped working a while ago and you keep adding more."],
     turn: [pick("More, less or the same?", {

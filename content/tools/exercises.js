@@ -27,7 +27,7 @@ export default {
   "water-your-own-grass": "Put a pen and paper next to your toothbrush. Write three things that went right tonight, and do it again for the next six nights.",
   "pay-it-forward": "Think of the person who gave you your break. Give the same kind of break to one person this week, then tell the first person about it.",
   "find-your-water": "Block out one hour this week for the thing that makes you lose track of time. Leave your phone in another room.",
-  "get-an-outside-view": "Call a friend who tells you the truth. Tell them the whole story, then ask, \"Am I being fair to myself?\"",
+  "get-an-outside-view": "Call a friend who tells you the truth. Tell them what happened, as much as you're comfortable sharing, then ask, \"Am I being fair to myself?\"",
   // Chapter 7
   "write-your-why-in-one-sentence": "Write it on a sticky note. If it doesn't fit, keep cutting until it does. Put the note where you'll see it on a hard morning.",
   "run-the-three-circle-check": "Draw the three circles on a napkin and show them to someone who knows you well. Ask what they'd put in the middle.",

@@ -118,14 +118,14 @@ export default {
   },
   "learn-to-breathe": {
     gain: "A slower breath you can use anywhere", time: "Five minutes a day",
-    steps: [["Sit or stand tall.", "Drop your shoulders."], ["In through the nose.", "Count to three. Let your belly move."], ["Out through the mouth.", "Take about three times as long, up to nine. The long exhale does the calming."], ["Go for five minutes.", "If that's too long, use a count that feels easy. Keep the out-breath longer than the in-breath. If you feel dizzy, stop and breathe normally."]],
+    steps: [["Sit or stand tall.", "Drop your shoulders."], ["In through the nose.", "Count to three. Let your belly move."], ["Out through the mouth.", "Take about three times as long, up to nine. The long exhale does the calming."], ["Go for five minutes.", "If nine is too long, use a count that feels easy. Keep the out-breath longer than the in-breath. If you feel dizzy, stop and breathe normally."]],
     eg: ["You practice for five minutes each morning while the coffee brews. It feels like nothing.", "Two weeks later a call goes badly. You take three of those breaths before you answer. They work because your body already knows them."],
     turn: timer("Breathe with me", 5, [["Breathe in through your nose", 3], ["Breathe out through your mouth", 9]], { after: "Five minutes done.", intro: "In for three, out for nine. Stop any time." }),
     law: "sigh",
   },
   "get-an-outside-view": {
     gain: "A fair opinion from someone who isn't you", time: "One conversation",
-    steps: [["Notice who's judging.", "When you're hard on yourself, you're the worst judge in the room."], ["Pick a friend who tells the truth.", "Not one who only says what you want to hear."], ["Tell the story out loud.", "Include the hard part, if you trust them with it."], ["Ask the question.", "\"Am I being fair to myself?\""], ["Know when it's time for more help.", "If the same weight keeps coming back, or it gets in the way of your sleep, your work or the people you love, talk to a professional. It's the next tool."]],
+    steps: [["Notice who's judging.", "When you're hard on yourself, you're the worst judge in the room."], ["Pick a friend who tells the truth.", "Not one who only says what you want to hear."], ["Tell the story out loud.", "Include the hard part, if you trust them with it."], ["Ask the question.", "\"Am I being fair to myself?\""], ["Know when it's time for more help.", "If the same weight keeps coming back, or it gets in the way of your sleep, your work or the people you love, talk to a professional."]],
     eg: ["You lost your temper with your kid and you've decided you're a terrible parent. You tell a friend the whole thing.", "\"You yelled once this month and then you apologized,\" they say. \"Would you call me a terrible parent for that?\" You wouldn't."],
     law: "view",
   },
