@@ -48,7 +48,7 @@
   "when": "A meeting, a pitch, a test or a race is coming.",
   "idea": "Preparation is the half you control. Ask while there's still time to fix the answer.",
   "related": [
-   "review-every-result",
+   "run-a-luck-or-skill-review",
    "keep-a-numbers-notebook",
    "nothing-new-on-race-day"
   ]
@@ -70,28 +70,6 @@
    "water-your-own-grass",
    "run-the-maybe-test"
   ]
- },
- {
-  "slug": "keep-growing",
-  "name": "Keep growing",
-  "ch": [
-   1
-  ],
-  "tags": [
-   "learn",
-   "change"
-  ],
-  "when": "Life is comfortable and a little flat.",
-  "idea": "Contentedness needs growth, or it turns into standing still.",
-  "related": [
-   "test-it-like-a-scientist",
-   "run-an-unlearning-audit",
-   "learn-one-new-thing-every-month"
-  ],
-  "img": {
-   "file": "ambition-and-contentedness",
-   "alt": "A grid of ambition and contentedness. High on both is growing and content. High ambition alone is never enough."
-  }
  },
  {
   "slug": "shorten-the-distance",
@@ -190,18 +168,21 @@
   "slug": "get-more-at-bats",
   "name": "Get more at-bats",
   "ch": [
-   2
+   2,
+   10
   ],
   "tags": [
    "luck",
-   "risk"
+   "risk",
+   "pro",
+   "sell"
   ],
   "when": "You're waiting for the perfect chance.",
   "idea": "More tries give luck more chances to find you.",
   "related": [
    "stay-rigged",
-   "count-your-nos",
-   "show-up"
+   "ask-for-the-next-step",
+   "count-your-show-ups"
   ],
   "img": {
    "file": "stack-the-odds",
@@ -209,38 +190,22 @@
   }
  },
  {
-  "slug": "pay-attention",
-  "name": "Pay attention",
-  "ch": [
-   2
-  ],
-  "tags": [
-   "luck",
-   "learn"
-  ],
-  "when": "You're following along and hoping the leader is right.",
-  "idea": "The person who was listening is the one who can lead when the plan breaks.",
-  "related": [
-   "hunt-for-the-case-against",
-   "be-present",
-   "know-their-domain-before-you-direct-it"
-  ]
- },
- {
   "slug": "run-a-luck-or-skill-review",
   "name": "Run a luck-or-skill review",
   "ch": [
-   2
+   2,
+   10
   ],
   "tags": [
    "luck",
-   "review"
+   "review",
+   "pro"
   ],
   "when": "You just had a big win or a big loss.",
   "idea": "A good decision can lose and a bad one can win. Judge the decision apart from the result.",
   "related": [
    "stay-rigged",
-   "review-every-result",
+   "diagnose-the-fall",
    "play-the-hand-youre-dealt"
   ]
  },
@@ -297,7 +262,7 @@
   "related": [
    "shorten-the-distance",
    "police-the-campground",
-   "take-the-scorekeeping-test"
+   "give-while-you-live"
   ]
  },
  {
@@ -367,7 +332,7 @@
   "idea": "Small edges compound.",
   "related": [
    "set-your-20-mile-march",
-   "change-the-setting",
+   "nudges",
    "bundle-it"
   ]
  },
@@ -375,7 +340,9 @@
   "slug": "read-the-trend-line-not-the-day",
   "name": "Read the trend line, not the day",
   "ch": [
-   3
+   3,
+   4,
+   6
   ],
   "tags": [
    "reframe",
@@ -385,31 +352,13 @@
   "idea": "One low point tells you little. The direction of the line tells you a lot.",
   "related": [
    "the-stockdale-check",
-   "zoom-out",
-   "check-your-comparison"
+   "check-your-comparison",
+   "take-stress-in-doses"
   ],
   "img": {
    "file": "shape-of-a-life",
    "alt": "A life drawn as waves, from birth to death. Days spin up and down and seasons rise and fall, with deep dips after the death of a loved one and after being fired from a job. The long arc of growth climbs through them, then turns down near the end. Just an illustration, not to scale. Real life waves are far more complex."
   }
- },
- {
-  "slug": "read-the-wave",
-  "name": "Read the wave",
-  "ch": [
-   3
-  ],
-  "tags": [
-   "reframe",
-   "calm"
-  ],
-  "when": "Something in your life is rising or falling fast.",
-  "idea": "Most things move in patterns. Knowing how big and how often helps you choose what to do.",
-  "related": [
-   "run-the-maybe-test",
-   "flyer-or-cover",
-   "the-stockdale-check"
-  ]
  },
  {
   "slug": "brace",
@@ -430,24 +379,6 @@
   ]
  },
  {
-  "slug": "tune-it",
-  "name": "Tune it",
-  "ch": [
-   3
-  ],
-  "tags": [
-   "review",
-   "calm"
-  ],
-  "when": "Life wobbles and nothing is obviously wrong.",
-  "idea": "One part out of rhythm can throw off the rest. More effort won't fix that.",
-  "related": [
-   "have-i-done-the-work",
-   "run-a-balance-check",
-   "diagnose-the-fall"
-  ]
- },
- {
   "slug": "stay-rigged",
   "name": "Stay rigged",
   "ch": [
@@ -462,7 +393,7 @@
   "related": [
    "run-a-luck-or-skill-review",
    "get-more-at-bats",
-   "pay-attention"
+   "nothing-new-on-race-day"
   ]
  },
  {
@@ -481,32 +412,14 @@
   "when": "Something good has stopped working.",
   "idea": "More helps until it peaks. After that, more hurts.",
   "related": [
-   "run-a-balance-check",
    "check-the-gauges-every-week",
-   "respect-the-pain-wall"
+   "respect-the-pain-wall",
+   "nudges"
   ],
   "img": {
    "file": "right-dose",
    "alt": "More helps, up to a point. Too little is not enough to help. The right dose is where it works. Too much, and the same medicine starts to hurt."
   }
- },
- {
-  "slug": "the-karma-ledger",
-  "name": "The karma ledger",
-  "ch": [
-   3
-  ],
-  "tags": [
-   "give",
-   "char"
-  ],
-  "when": "You're wondering whether you'll get anything back.",
-  "idea": "Counting what you're owed turns a gift into a trade.",
-  "related": [
-   "police-the-campground",
-   "take-the-scorekeeping-test",
-   "pay-it-forward"
-  ]
  },
  {
   "slug": "run-the-maybe-test",
@@ -521,9 +434,9 @@
   "when": "Your gut says \"disaster\" or \"jackpot.\"",
   "idea": "You usually can't know yet whether an event is good or bad.",
   "related": [
-   "read-the-trend-line-not-the-day",
-   "read-the-wave",
-   "the-stockdale-check"
+   "the-stockdale-check",
+   "run-a-luck-or-skill-review",
+   "check-your-comparison"
   ]
  },
  {
@@ -540,29 +453,11 @@
   "when": "You're stuck and too close to the problem.",
   "idea": "A stranger isn't attached to the old story. You can borrow their eyes.",
   "related": [
-   "get-an-outside-view",
    "face-one-brutal-fact",
-   "run-an-unlearning-audit"
+   "run-an-unlearning-audit",
+   "find-your-on-base-percentage"
   ],
   "credit": "Andy Grove"
- },
- {
-  "slug": "give-the-lecture",
-  "name": "Give the lecture",
-  "ch": [
-   4
-  ],
-  "tags": [
-   "reframe",
-   "learn"
-  ],
-  "when": "You're in the middle of something hard.",
-  "idea": "Picturing the lesson gives you some distance from the pain.",
-  "related": [
-   "teach-it",
-   "zoom-out",
-   "read-the-trend-line-not-the-day"
-  ]
  },
  {
   "slug": "check-the-story",
@@ -584,42 +479,6 @@
   ]
  },
  {
-  "slug": "change-the-input",
-  "name": "Change the input",
-  "ch": [
-   4
-  ],
-  "tags": [
-   "calm",
-   "reframe"
-  ],
-  "when": "The headlines have you worried.",
-  "idea": "Headlines show the worst of one day. Long-term data shows the direction.",
-  "related": [
-   "turn-down-the-inputs",
-   "zoom-out",
-   "ask-three-questions-of-any-number"
-  ]
- },
- {
-  "slug": "trust-your-immune-system",
-  "name": "Trust your immune system",
-  "ch": [
-   4
-  ],
-  "tags": [
-   "reframe",
-   "calm"
-  ],
-  "when": "Something bad happened and it feels permanent.",
-  "idea": "People overestimate how long bad events will hurt.",
-  "related": [
-   "zoom-out",
-   "check-your-comparison",
-   "read-the-trend-line-not-the-day"
-  ]
- },
- {
   "slug": "run-the-no-upside-test",
   "name": "Run the no-upside test",
   "ch": [
@@ -633,7 +492,7 @@
   "idea": "Some reactions cost you and help nobody.",
   "related": [
    "redirect-the-autopilot",
-   "one-breath-before-you-speak",
+   "learn-to-breathe",
    "name-it-to-tame-it"
   ]
  },
@@ -652,7 +511,7 @@
   "related": [
    "invest-in-your-crew",
    "name-it-to-tame-it",
-   "get-an-outside-view"
+   "learn-to-breathe"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -669,29 +528,11 @@
   "when": "You're caught between fake cheer and gloom.",
   "idea": "You don't have to feel positive to make a good next move. Neutral is enough.",
   "related": [
-   "read-the-wave",
    "the-stockdale-check",
-   "zoom-out"
+   "water-your-own-grass",
+   "dip-or-dead-end"
   ],
   "credit": "Trevor Moawad"
- },
- {
-  "slug": "choose-to-belong-anyway",
-  "name": "Choose to belong anyway",
-  "ch": [
-   4
-  ],
-  "tags": [
-   "people",
-   "reframe"
-  ],
-  "when": "You walk into a room and feel like an outsider.",
-  "idea": "Feeling like you don't belong isn't proof that you don't.",
-  "related": [
-   "invest-in-your-crew",
-   "go-in-curious",
-   "stay-and-talk"
-  ]
  },
  {
   "slug": "the-stockdale-check",
@@ -766,7 +607,7 @@
   "related": [
    "redirect-the-autopilot",
    "check-the-story",
-   "one-breath-before-you-speak"
+   "learn-to-breathe"
   ],
   "credit": "Daniel J. Siegel and Tina Payne Bryson",
   "note": "This is not medical advice. Use it at your own risk."
@@ -805,7 +646,7 @@
   "idea": "Small habits tell people they matter.",
   "related": [
    "be-present",
-   "one-breath-before-you-speak",
+   "learn-to-breathe",
    "research-before-you-show"
   ]
  },
@@ -813,7 +654,8 @@
   "slug": "the-window-and-the-mirror",
   "name": "The window and the mirror",
   "ch": [
-   5
+   5,
+   8
   ],
   "tags": [
    "lead",
@@ -822,9 +664,9 @@
   "when": "Something just went very well or very badly.",
   "idea": "Look out the window to give credit. Look in the mirror to take blame.",
   "related": [
-   "give-the-credit-away",
    "say-i-dont-know",
-   "score-the-how"
+   "score-the-how",
+   "the-specific-thank-you"
   ],
   "credit": "Jim Collins"
  },
@@ -832,7 +674,8 @@
   "slug": "stay-and-talk",
   "name": "Stay and talk",
   "ch": [
-   5
+   5,
+   4
   ],
   "tags": [
    "people"
@@ -841,8 +684,8 @@
   "idea": "Contributing is how you come to feel you deserve the spot.",
   "related": [
    "go-in-curious",
-   "have-your-questions-ready",
-   "say-tell-me-more"
+   "invest-in-your-crew",
+   "ask-for-the-next-step"
   ]
  },
  {
@@ -857,7 +700,7 @@
   "when": "You want people to feel welcome around you.",
   "idea": "Being easy to talk to is a skill you can practice.",
   "related": [
-   "mirror-with-care",
+   "say-it-back-and-get-a-yes",
    "swap-the-pronouns",
    "thank-the-messenger"
   ]
@@ -876,8 +719,8 @@
   "idea": "The alarm goes off in the body, so go in through the body to turn it down.",
   "related": [
    "name-it-to-tame-it",
-   "one-breath-before-you-speak",
-   "practice-mental-hygiene"
+   "practice-mental-hygiene",
+   "brace"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -911,7 +754,7 @@
   "when": "Someone helped you and you can't repay them.",
   "idea": "A break you can't return can still be passed on.",
   "related": [
-   "the-karma-ledger",
+   "take-the-scorekeeping-test",
    "back-a-builder",
    "couple-it"
   ]
@@ -940,37 +783,20 @@
   "slug": "learn-to-breathe",
   "name": "Learn to breathe",
   "ch": [
-   6
+   6,
+   14
   ],
   "tags": [
    "calm",
-   "health"
+   "health",
+   "people"
   ],
   "when": "You're tense, or about to be.",
   "idea": "A long, slow exhale tells your body the danger has passed.",
   "related": [
-   "one-breath-before-you-speak",
    "brace",
+   "name-it-to-tame-it",
    "practice-mental-hygiene"
-  ],
-  "note": "This is not medical advice. Use it at your own risk."
- },
- {
-  "slug": "tune-up-your-other-autopilots",
-  "name": "Tune up your other autopilots",
-  "ch": [
-   6
-  ],
-  "tags": [
-   "health",
-   "habit"
-  ],
-  "when": "You do something every day and have never looked at how.",
-  "idea": "Walking, sleeping and chewing run on their own. A little attention can improve them.",
-  "related": [
-   "take-stress-in-doses",
-   "run-a-sleep-audit",
-   "nudges"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -978,7 +804,8 @@
   "slug": "get-an-outside-view",
   "name": "Get an outside view",
   "ch": [
-   6
+   6,
+   4
   ],
   "tags": [
    "people",
@@ -987,34 +814,17 @@
   "when": "You're being hard on yourself.",
   "idea": "You're a poor judge of your own case.",
   "related": [
-   "neutral-thinking",
-   "review-every-result",
-   "check-your-comparison"
-  ]
- },
- {
-  "slug": "zoom-out",
-  "name": "Zoom out",
-  "ch": [
-   6
-  ],
-  "tags": [
-   "reframe",
-   "calm"
-  ],
-  "when": "One bad day is taking up the whole picture.",
-  "idea": "From far enough back, a bad day is a dip in a longer curve.",
-  "related": [
-   "trust-your-immune-system",
-   "neutral-thinking",
-   "read-the-trend-line-not-the-day"
+   "run-a-luck-or-skill-review",
+   "check-your-comparison",
+   "be-your-own-advocate"
   ]
  },
  {
   "slug": "turn-down-the-inputs",
   "name": "Turn down the inputs",
   "ch": [
-   6
+   6,
+   4
   ],
   "tags": [
    "calm",
@@ -1024,25 +834,27 @@
   "idea": "What you take in sets your mood.",
   "related": [
    "label-reframe-picture-replace",
-   "change-the-setting",
-   "change-the-input"
+   "nudges",
+   "ask-three-questions-of-any-number"
   ]
  },
  {
   "slug": "write-your-why-in-one-sentence",
   "name": "Write your why in one sentence",
   "ch": [
-   7
+   7,
+   15
   ],
   "tags": [
-   "goal"
+   "goal",
+   "sell"
   ],
   "when": "You've lost the reason behind the work.",
   "idea": "A clear reason makes hard days easier to carry.",
   "related": [
    "write-it-down",
    "write-your-own-definitions",
-   "start-with-why"
+   "purpose-then-model"
   ]
  },
  {
@@ -1150,8 +962,8 @@
   "breaks": "the hours keep telling you no.",
   "related": [
    "write-a-learning-plan",
-   "keep-growing",
-   "learn-one-new-thing-every-month"
+   "learn-one-new-thing-every-month",
+   "judge-the-new-tool-at-its-best"
   ]
  },
  {
@@ -1169,7 +981,7 @@
   "related": [
    "nothing-new-on-race-day",
    "all-work-is-honorable",
-   "review-every-result"
+   "run-a-luck-or-skill-review"
   ]
  },
  {
@@ -1283,24 +1095,6 @@
   "credit": "C. Northcote Parkinson"
  },
  {
-  "slug": "the-quick-check",
-  "name": "The quick check",
-  "ch": [
-   8
-  ],
-  "tags": [
-   "calm",
-   "focus"
-  ],
-  "when": "You feel rushed.",
-  "idea": "Quick is a decision. Hurried is what happens when the day decides for you.",
-  "related": [
-   "master-your-gas-tank",
-   "turn-down-the-inputs",
-   "find-the-bite"
-  ]
- },
- {
   "slug": "weigh-the-detour-against-the-distance",
   "name": "Weigh the detour against the distance",
   "ch": [
@@ -1322,24 +1116,6 @@
    "file": "canal-bend",
    "alt": "A race around a canal bend. The outside path is longer but in deep, fast water, and it finishes first. The inside path is shorter but in shallow, slow water, where a back eddy pushes it back. Each number marks where both boats are at the same moment."
   }
- },
- {
-  "slug": "double-time",
-  "name": "Double time",
-  "ch": [
-   8
-  ],
-  "tags": [
-   "learn",
-   "focus"
-  ],
-  "when": "You have a commute, a line or a chore.",
-  "idea": "Dead time can hold something worth learning.",
-  "related": [
-   "design-the-practice",
-   "pick-a-daily-number",
-   "stack-the-channels"
-  ]
  },
  {
   "slug": "all-work-is-honorable",
@@ -1378,28 +1154,11 @@
   ]
  },
  {
-  "slug": "give-the-credit-away",
-  "name": "Give the credit away",
-  "ch": [
-   8
-  ],
-  "tags": [
-   "lead",
-   "char"
-  ],
-  "when": "A project went well.",
-  "idea": "People who get credit bring you more good work.",
-  "related": [
-   "the-window-and-the-mirror",
-   "say-i-dont-know",
-   "the-specific-thank-you"
-  ]
- },
- {
   "slug": "run-a-balance-check",
   "name": "Run a balance check",
   "ch": [
-   8
+   8,
+   3
   ],
   "tags": [
    "review",
@@ -1409,9 +1168,9 @@
   "when": "Work or life has been winning for a while.",
   "idea": "Balance is a correction you keep making.",
   "related": [
-   "the-dose-check",
    "check-all-three-legs",
-   "protect-the-play"
+   "protect-the-play",
+   "score-yourself-on-a-spectrum"
   ],
   "img": {
    "file": "tip-it-back",
@@ -1433,26 +1192,9 @@
   "related": [
    "master-your-gas-tank",
    "stack-your-1s",
-   "count-your-show-ups"
+   "build-your-plan"
   ],
   "credit": "Jim Collins and Morten Hansen"
- },
- {
-  "slug": "change-the-setting",
-  "name": "Change the setting",
-  "ch": [
-   9
-  ],
-  "tags": [
-   "habit"
-  ],
-  "when": "You keep falling into an old habit in the same place.",
-  "idea": "Habits are tied to where and when they happen. Move the cue and you weaken the habit.",
-  "related": [
-   "stack-your-1s",
-   "count-your-show-ups",
-   "turn-down-the-inputs"
-  ]
  },
  {
   "slug": "first-things-first-and-the-end-in-mind",
@@ -1508,7 +1250,7 @@
   "related": [
    "pick-a-daily-number",
    "disguise-the-hard-work",
-   "review-every-result"
+   "run-a-luck-or-skill-review"
   ],
   "credit": "Geoff Colvin",
   "img": {
@@ -1546,44 +1288,10 @@
   "idea": "Pairing a \"should\" with a \"want\" makes the should easier to start.",
   "related": [
    "stack-your-1s",
-   "double-time",
+   "pick-a-daily-number",
    "disguise-the-hard-work"
   ],
   "credit": "Katy Milkman"
- },
- {
-  "slug": "piggybacking",
-  "name": "Piggybacking",
-  "ch": [
-   9
-  ],
-  "tags": [
-   "habit"
-  ],
-  "when": "You keep forgetting the new habit.",
-  "idea": "A habit you already have is a ready-made reminder.",
-  "related": [
-   "double-time",
-   "stack-your-1s",
-   "count-your-show-ups"
-  ]
- },
- {
-  "slug": "charge-a-toll",
-  "name": "Charge a toll",
-  "ch": [
-   9
-  ],
-  "tags": [
-   "habit"
-  ],
-  "when": "The fun thing always wins.",
-  "idea": "Put the good habit in the doorway of the one you enjoy.",
-  "related": [
-   "count-your-show-ups",
-   "stack-your-1s",
-   "earn-the-sundae"
-  ]
  },
  {
   "slug": "nudges",
@@ -1638,25 +1346,6 @@
   ]
  },
  {
-  "slug": "keep-a-scorecard",
-  "name": "Keep a scorecard",
-  "ch": [
-   9
-  ],
-  "tags": [
-   "habit",
-   "review"
-  ],
-  "when": "You can't tell whether you're keeping up.",
-  "idea": "A visible mark each day keeps you honest.",
-  "breaks": "the streak matters more than the work.",
-  "related": [
-   "check-the-gauges-every-week",
-   "count-your-show-ups",
-   "stack-your-1s"
-  ]
- },
- {
   "slug": "five-minutes-every-day",
   "name": "Five minutes, every day",
   "ch": [
@@ -1669,7 +1358,7 @@
   "idea": "A habit too small to skip gets done.",
   "breaks": "five minutes never grows.",
   "related": [
-   "tune-up-your-other-autopilots",
+   "pick-a-daily-number",
    "stack-your-1s",
    "start-the-clock"
   ]
@@ -1712,42 +1401,6 @@
   ]
  },
  {
-  "slug": "inspect-dont-expect",
-  "name": "Inspect, don't expect",
-  "ch": [
-   10
-  ],
-  "tags": [
-   "pro",
-   "review"
-  ],
-  "when": "You set a goal and haven't looked at it since.",
-  "idea": "A goal you never check is a wish.",
-  "related": [
-   "make-a-rasci-card-then-walk-around",
-   "have-i-done-the-work",
-   "find-your-brown-m-m"
-  ]
- },
- {
-  "slug": "count-your-nos",
-  "name": "Count your no's",
-  "ch": [
-   10
-  ],
-  "tags": [
-   "pro",
-   "sell"
-  ],
-  "when": "You're facing a lot of rejection, like sales calls, job applications or fundraising.",
-  "idea": "If you know your ratio of tries to wins, each no is a step toward the next yes.",
-  "related": [
-   "ask-for-the-next-step",
-   "prepare-for-objections",
-   "get-more-at-bats"
-  ]
- },
- {
   "slug": "show-up",
   "name": "Show up",
   "ch": [
@@ -1768,44 +1421,6 @@
   ]
  },
  {
-  "slug": "pick-a-rival",
-  "name": "Pick a rival",
-  "ch": [
-   10
-  ],
-  "tags": [
-   "pro",
-   "learn"
-  ],
-  "when": "You've stopped pushing yourself.",
-  "idea": "Someone a little better than you shows you what's possible.",
-  "breaks": "the chase turns into envy.",
-  "related": [
-   "find-your-surfskis",
-   "design-the-practice",
-   "keep-growing"
-  ]
- },
- {
-  "slug": "review-every-result",
-  "name": "Review every result",
-  "ch": [
-   10
-  ],
-  "tags": [
-   "review",
-   "pro",
-   "learn"
-  ],
-  "when": "You just finished something, win or lose.",
-  "idea": "A result you learn from is worth more than one you only celebrate or mourn.",
-  "related": [
-   "diagnose-the-fall",
-   "have-i-done-the-work",
-   "run-a-luck-or-skill-review"
-  ]
- },
- {
   "slug": "ask-three-questions-of-any-number",
   "name": "Ask three questions of any number",
   "ch": [
@@ -1818,27 +1433,9 @@
   "when": "Someone shows you an impressive number.",
   "idea": "Numbers can mislead without lying.",
   "related": [
-   "change-the-input",
-   "run-a-luck-or-skill-review",
-   "check-the-fee"
-  ]
- },
- {
-  "slug": "do-the-homework",
-  "name": "Do the homework",
-  "ch": [
-   10
-  ],
-  "tags": [
-   "learn",
-   "pro"
-  ],
-  "when": "You're sure you already know the answer.",
-  "idea": "Writing your guess down first shows you how good your guesses are.",
-  "related": [
+   "turn-down-the-inputs",
    "hunt-for-the-case-against",
-   "know-their-domain-before-you-direct-it",
-   "research-before-you-show"
+   "check-the-fee"
   ]
  },
  {
@@ -1891,8 +1488,8 @@
   "idea": "A win that hurts the people around you isn't a clean win.",
   "related": [
    "the-window-and-the-mirror",
-   "give-the-credit-away",
-   "the-mail-it-back-test"
+   "the-mail-it-back-test",
+   "eat-last"
   ]
  },
  {
@@ -1928,14 +1525,15 @@
   "related": [
    "grow-it-before-you-judge-it",
    "build-your-stack-then-master-it",
-   "keep-growing"
+   "learn-one-new-thing-every-month"
   ]
  },
  {
   "slug": "pick-a-daily-number",
   "name": "Pick a daily number",
   "ch": [
-   11
+   11,
+   8
   ],
   "tags": [
    "learn",
@@ -1946,7 +1544,7 @@
   "related": [
    "five-minutes-every-day",
    "design-the-practice",
-   "double-time"
+   "start-the-clock"
   ]
  },
  {
@@ -1983,7 +1581,7 @@
   "related": [
    "design-the-practice",
    "learn-one-new-thing-every-month",
-   "double-time"
+   "build-your-story"
   ]
  },
  {
@@ -2027,7 +1625,8 @@
   "slug": "find-your-surfskis",
   "name": "Find your surfskis",
   "ch": [
-   11
+   11,
+   10
   ],
   "tags": [
    "learn",
@@ -2037,9 +1636,9 @@
   "idea": "People ahead of you pull you along.",
   "breaks": "the gap is so wide you quit.",
   "related": [
-   "pick-a-rival",
    "invest-in-your-crew",
-   "know-your-sponsors-and-be-one"
+   "know-your-sponsors-and-be-one",
+   "design-the-practice"
   ]
  },
  {
@@ -2082,7 +1681,8 @@
   "slug": "test-it-like-a-scientist",
   "name": "Test it like a scientist",
   "ch": [
-   11
+   11,
+   10
   ],
   "tags": [
    "learn",
@@ -2091,7 +1691,7 @@
   "when": "You hold a strong belief you've never checked.",
   "idea": "A belief is a guess until you test it.",
   "related": [
-   "keep-growing",
+   "learn-one-new-thing-every-month",
    "judge-the-new-tool-at-its-best",
    "find-the-reason"
   ]
@@ -2112,7 +1712,7 @@
   "related": [
    "take-the-new-ceo-test",
    "run-the-rhyme-check",
-   "keep-growing"
+   "learn-one-new-thing-every-month"
   ]
  },
  {
@@ -2167,8 +1767,8 @@
   "idea": "Different failures need different fixes.",
   "related": [
    "blame-the-system-first",
-   "review-every-result",
-   "tune-it"
+   "run-a-luck-or-skill-review",
+   "run-a-balance-check"
   ]
  },
  {
@@ -2272,7 +1872,8 @@
   "slug": "count-your-show-ups",
   "name": "Count your show-ups",
   "ch": [
-   12
+   12,
+   9
   ],
   "tags": [
    "habit",
@@ -2281,9 +1882,9 @@
   "when": "You keep missing days.",
   "idea": "Talent wins races. Showing up wins seasons.",
   "related": [
-   "piggybacking",
-   "charge-a-toll",
-   "nudges"
+   "stack-your-1s",
+   "pick-a-daily-number",
+   "build-your-plan"
   ]
  },
  {
@@ -2318,7 +1919,7 @@
   "idea": "A small nick, ignored, is where the break happens when the load comes.",
   "related": [
    "face-one-brutal-fact",
-   "tune-it",
+   "run-a-balance-check",
    "the-dose-check"
   ],
   "img": {
@@ -2342,7 +1943,7 @@
   "breaks": "you skip the recovery.",
   "related": [
    "run-a-sleep-audit",
-   "tune-up-your-other-autopilots",
+   "the-dose-check",
    "build-your-plan"
   ],
   "credit": "Nassim Nicholas Taleb",
@@ -2367,7 +1968,7 @@
   "related": [
    "find-your-water",
    "take-stress-in-doses",
-   "tune-up-your-other-autopilots"
+   "disguise-the-hard-work"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2385,7 +1986,7 @@
   "idea": "A workout on the calendar happens more often than one in your head.",
   "related": [
    "take-stress-in-doses",
-   "tune-up-your-other-autopilots",
+   "set-your-20-mile-march",
    "five-minutes-every-day"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -2405,7 +2006,7 @@
   "related": [
    "the-dose-check",
    "run-a-balance-check",
-   "tune-it"
+   "check-the-tube"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2441,7 +2042,7 @@
   "idea": "Pace is a decision you make from the distance.",
   "related": [
    "set-your-20-mile-march",
-   "the-quick-check",
+   "redirect-the-autopilot",
    "take-stress-in-doses"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -2479,7 +2080,7 @@
   "related": [
    "the-dose-check",
    "nudges",
-   "tune-up-your-other-autopilots"
+   "five-minutes-every-day"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2497,9 +2098,9 @@
   "idea": "A planned treat is a reward. An unplanned one is a habit.",
   "breaks": "every day is a reward day.",
   "related": [
-   "charge-a-toll",
-   "tune-up-your-other-autopilots",
-   "take-stress-in-doses"
+   "bundle-it",
+   "take-stress-in-doses",
+   "the-dose-check"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2516,8 +2117,8 @@
   "idea": "Color is an easy way to see whether you're drinking enough.",
   "related": [
    "the-dose-check",
-   "keep-a-scorecard",
-   "tune-up-your-other-autopilots"
+   "count-your-show-ups",
+   "find-your-water"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2535,8 +2136,8 @@
   "idea": "Good sleep comes from a routine more than from luck.",
   "related": [
    "nudges",
-   "change-the-setting",
-   "turn-down-the-inputs"
+   "turn-down-the-inputs",
+   "find-your-water"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },
@@ -2591,7 +2192,7 @@
   "idea": "You know your body and your life. Your doctor needs to hear both.",
   "related": [
    "say-it-back-and-get-a-yes",
-   "write-it-down-first",
+   "have-the-conversation",
    "ask-why"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -2600,20 +2201,26 @@
   "slug": "learn-one-new-thing-every-month",
   "name": "Learn one new thing every month",
   "ch": [
-   13
+   13,
+   1
   ],
   "tags": [
    "learn",
-   "health"
+   "health",
+   "change"
   ],
   "when": "You haven't been a beginner in years.",
   "idea": "Curiosity keeps a mind active.",
   "related": [
-   "keep-growing",
    "stack-the-channels",
-   "quiet-the-teller"
+   "quiet-the-teller",
+   "grow-it-before-you-judge-it"
   ],
-  "note": "This is not medical advice. Use it at your own risk."
+  "note": "This is not medical advice. Use it at your own risk.",
+  "img": {
+   "file": "ambition-and-contentedness",
+   "alt": "A grid of ambition and contentedness. High on both is growing and content. High ambition alone is never enough."
+  }
  },
  {
   "slug": "the-fear-stairway",
@@ -2647,26 +2254,8 @@
   "idea": "People open up to someone who wants to know.",
   "related": [
    "research-before-you-show",
-   "choose-to-belong-anyway",
-   "stay-and-talk"
-  ]
- },
- {
-  "slug": "have-your-questions-ready",
-  "name": "Have your questions ready",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "people",
-   "sell"
-  ],
-  "when": "You have an interview, a first date or a sales call.",
-  "idea": "Your questions show how much you've thought about the other person.",
-  "related": [
-   "build-a-visualization-question",
-   "do-the-homework",
-   "research-before-you-show"
+   "stay-and-talk",
+   "be-approachable"
   ]
  },
  {
@@ -2684,7 +2273,7 @@
   "related": [
    "ask-why",
    "wait-for-the-window",
-   "expect-more"
+   "a-reputation-to-live-up-to"
   ]
  },
  {
@@ -2724,25 +2313,6 @@
   "credit": "Stephen Covey"
  },
  {
-  "slug": "mirror-with-care",
-  "name": "Mirror with care",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "people",
-   "sell"
-  ],
-  "when": "You want someone to feel heard.",
-  "idea": "Matching someone's pace shows you're with them.",
-  "breaks": "it turns into a trick. People can tell.",
-  "related": [
-   "greeaatt",
-   "the-face-check",
-   "be-approachable"
-  ]
- },
- {
   "slug": "swap-the-pronouns",
   "name": "Swap the pronouns",
   "ch": [
@@ -2758,24 +2328,6 @@
    "a-reputation-to-live-up-to",
    "disagree-then-commit",
    "thank-the-messenger"
-  ]
- },
- {
-  "slug": "define-your-terms",
-  "name": "Define your terms",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "people",
-   "lead"
-  ],
-  "when": "Someone uses a word half the room doesn't know.",
-  "idea": "Clear words let everyone take part.",
-  "related": [
-   "design-for-the-newest-person",
-   "the-hallway-check",
-   "educate-then-stop"
   ]
  },
  {
@@ -2797,24 +2349,6 @@
   ]
  },
  {
-  "slug": "one-breath-before-you-speak",
-  "name": "One breath before you speak",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "calm",
-   "people"
-  ],
-  "when": "A comment just tipped you sideways.",
-  "idea": "One breath is often enough to stop the thing you can't take back.",
-  "related": [
-   "the-face-check",
-   "redirect-the-autopilot",
-   "name-it-to-tame-it"
-  ]
- },
- {
   "slug": "build-your-story",
   "name": "Build your story",
   "ch": [
@@ -2828,25 +2362,8 @@
   "idea": "A story carries a point further than a list of facts.",
   "related": [
    "have-your-four-stories-ready",
-   "start-with-why",
+   "write-your-why-in-one-sentence",
    "teach-it"
-  ]
- },
- {
-  "slug": "write-it-down-first",
-  "name": "Write it down first",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "people"
-  ],
-  "when": "You have a big conversation coming.",
-  "idea": "If you can't write it in a paragraph, you're not ready to say it.",
-  "related": [
-   "write-it-down",
-   "the-think-pause",
-   "research-before-you-show"
   ]
  },
  {
@@ -2917,7 +2434,7 @@
   "when": "You want to move up, or help someone who does.",
   "idea": "Careers turn on what people say about you when you're not there.",
   "related": [
-   "give-the-credit-away",
+   "the-window-and-the-mirror",
    "get-an-outside-view",
    "know-your-value"
   ]
@@ -2941,25 +2458,6 @@
   ]
  },
  {
-  "slug": "start-with-why",
-  "name": "Start with why",
-  "ch": [
-   15
-  ],
-  "tags": [
-   "sell",
-   "goal"
-  ],
-  "when": "You have a pitch or an interview.",
-  "idea": "People care more about why you do it than what you do.",
-  "related": [
-   "write-your-why-in-one-sentence",
-   "purpose-then-model",
-   "build-your-story"
-  ],
-  "credit": "Simon Sinek"
- },
- {
   "slug": "research-before-you-show",
   "name": "Research before you show",
   "ch": [
@@ -2973,8 +2471,8 @@
   "idea": "You can't match a solution to a need you haven't heard.",
   "related": [
    "go-in-curious",
-   "have-your-questions-ready",
-   "do-the-homework"
+   "test-it-like-a-scientist",
+   "have-i-done-the-work"
   ]
  },
  {
@@ -2990,9 +2488,9 @@
   "when": "Someone is interested but unsure.",
   "idea": "A good question helps people picture the outcome.",
   "related": [
-   "have-your-questions-ready",
    "go-in-curious",
-   "say-tell-me-more"
+   "say-tell-me-more",
+   "make-a-vision-board"
   ]
  },
  {
@@ -3010,7 +2508,7 @@
   "related": [
    "one-reason-then-stop",
    "design-for-the-newest-person",
-   "define-your-terms"
+   "teach-it"
   ]
  },
  {
@@ -3027,7 +2525,7 @@
   "related": [
    "one-reason-then-stop",
    "design-for-the-newest-person",
-   "define-your-terms"
+   "nudges"
   ]
  },
  {
@@ -3044,8 +2542,8 @@
   "idea": "Many people do all the work and never ask.",
   "related": [
    "get-more-at-bats",
-   "count-your-nos",
-   "have-the-conversation"
+   "have-the-conversation",
+   "show-up"
   ]
  },
  {
@@ -3174,9 +2672,9 @@
   "when": "You'll deal with this person again.",
   "idea": "Being fair first, firm second and quick to forgive works over the long run.",
   "related": [
-   "the-karma-ledger",
+   "take-the-scorekeeping-test",
    "once-a-mistake-twice-a-talk-three-times-a-pattern",
-   "take-the-scorekeeping-test"
+   "weigh-both-sides"
   ],
   "credit": "Anatol Rapoport and Robert Axelrod"
  },
@@ -3195,7 +2693,7 @@
   "breaks": "the answer turns into a script and you stop listening.",
   "related": [
    "run-the-worst-case-drill",
-   "count-your-nos",
+   "get-more-at-bats",
    "hunt-for-the-case-against"
   ]
  },
@@ -3230,8 +2728,8 @@
   "idea": "Selling goes better as a series of steps, each one about the other person.",
   "related": [
    "say-it-back-and-get-a-yes",
-   "mirror-with-care",
-   "have-your-questions-ready"
+   "go-in-curious",
+   "have-i-done-the-work"
   ],
   "credit": "Rick Segel and Matthew Hudson"
  },
@@ -3285,8 +2783,8 @@
   "idea": "A few numbers, checked often, warn you early.",
   "related": [
    "keep-a-numbers-notebook",
-   "inspect-dont-expect",
-   "ask-and-then-what"
+   "ask-and-then-what",
+   "check-the-tube"
   ]
  },
  {
@@ -3347,24 +2845,6 @@
   "credit": "Amazon"
  },
  {
-  "slug": "hire-your-20-consultant",
-  "name": "Hire your $20 consultant",
-  "ch": [
-   16
-  ],
-  "tags": [
-   "biz",
-   "change"
-  ],
-  "when": "You need a first draft or a second opinion.",
-  "idea": "AI is a low-cost helper, and you still have to check its work.",
-  "related": [
-   "take-the-kodak-test",
-   "ask-the-hummingbird-question",
-   "write-your-job-down"
-  ]
- },
- {
   "slug": "draw-your-flywheel",
   "name": "Draw your flywheel",
   "ch": [
@@ -3399,9 +2879,9 @@
   "when": "You know why the business exists but not how it pays.",
   "idea": "A purpose needs a business model to keep it alive.",
   "related": [
-   "start-with-why",
    "write-your-why-in-one-sentence",
-   "offer-good-better-best"
+   "offer-good-better-best",
+   "pour-gasoline-on-it"
   ]
  },
  {
@@ -3438,7 +2918,7 @@
   "related": [
    "check-the-tube",
    "ask-and-then-what",
-   "inspect-dont-expect"
+   "keep-a-numbers-notebook"
   ]
  },
  {
@@ -3454,7 +2934,7 @@
   "idea": "If someone else can run it from your notes, you have a system.",
   "related": [
    "write-your-job-down",
-   "inspect-dont-expect",
+   "keep-a-numbers-notebook",
    "make-a-rasci-card-then-walk-around"
   ]
  },
@@ -3472,7 +2952,7 @@
   "idea": "A simple process works for everyone. A clever one works for its author.",
   "related": [
    "nudges",
-   "define-your-terms",
+   "educate-then-stop",
    "make-a-rasci-card-then-walk-around"
   ]
  },
@@ -3510,9 +2990,9 @@
   "when": "You're changing how people work.",
   "idea": "Shortcuts are loans. Sooner or later you pay them back.",
   "related": [
-   "start-with-why",
-   "steer-it",
-   "the-hallway-check"
+   "write-your-why-in-one-sentence",
+   "the-hallway-check",
+   "take-the-kodak-test"
   ]
  },
  {
@@ -3529,8 +3009,8 @@
   "idea": "New technology tends to follow old patterns.",
   "related": [
    "borrow-a-mistake",
-   "read-the-wave",
-   "change-the-input"
+   "read-the-trend-line-not-the-day",
+   "turn-down-the-inputs"
   ]
  },
  {
@@ -3565,28 +3045,9 @@
   "idea": "New tools start out weak. Their best use usually comes later.",
   "related": [
    "grow-it-before-you-judge-it",
-   "hire-your-20-consultant",
-   "test-it-like-a-scientist"
+   "test-it-like-a-scientist",
+   "learn-one-new-thing-every-month"
   ]
- },
- {
-  "slug": "ask-the-hummingbird-question",
-  "name": "Ask the hummingbird question",
-  "ch": [
-   17
-  ],
-  "tags": [
-   "change",
-   "biz"
-  ],
-  "when": "A change is coming to someone else's industry.",
-  "idea": "Changes spill over into places nobody planned.",
-  "related": [
-   "ask-and-then-what",
-   "hire-your-20-consultant",
-   "lead-the-change-and-keep-a-debt-ledger"
-  ],
-  "credit": "Steven Johnson"
  },
  {
   "slug": "find-the-reason",
@@ -3608,28 +3069,11 @@
   ]
  },
  {
-  "slug": "steer-it",
-  "name": "Steer it",
-  "ch": [
-   17
-  ],
-  "tags": [
-   "change",
-   "learn"
-  ],
-  "when": "AI makes you nervous.",
-  "idea": "You can't stop a wave of change, but you can choose how you use it.",
-  "related": [
-   "test-it-like-a-scientist",
-   "hire-your-20-consultant",
-   "learn-one-new-thing-every-month"
-  ]
- },
- {
   "slug": "give-it-your-rules-and-verify-everything",
   "name": "Give it your rules, and verify everything",
   "ch": [
-   17
+   17,
+   16
   ],
   "tags": [
    "change",
@@ -3638,9 +3082,9 @@
   "when": "You're using AI for real work.",
   "idea": "AI can be wrong and sound sure. The understanding has to stay with you.",
   "related": [
-   "inspect-dont-expect",
-   "hire-your-20-consultant",
-   "test-it-like-a-scientist"
+   "ask-three-questions-of-any-number",
+   "test-it-like-a-scientist",
+   "write-your-job-down"
   ]
  },
  {
@@ -3656,7 +3100,7 @@
   "idea": "Planning past the win tells people you expect it.",
   "related": [
    "keep-a-list-of-what-you-cant-count",
-   "call-your-team-a-team",
+   "who-before-what",
    "the-window-and-the-mirror"
   ]
  },
@@ -3675,9 +3119,9 @@
   "when": "You want more of something good from someone.",
   "idea": "People grow toward what you tell them you see.",
   "related": [
-   "give-the-credit-away",
+   "the-window-and-the-mirror",
    "the-specific-thank-you",
-   "the-window-and-the-mirror"
+   "be-approachable"
   ]
  },
  {
@@ -3693,7 +3137,7 @@
   "when": "You lead people who know more than you.",
   "idea": "You don't need to be the expert, but you need to follow the conversation.",
   "related": [
-   "do-the-homework",
+   "test-it-like-a-scientist",
    "keep-a-list-of-what-you-cant-count",
    "go-in-curious"
   ]
@@ -3711,7 +3155,7 @@
   "when": "Something just went wrong in front of your team.",
   "idea": "People read your face before they hear your words.",
   "related": [
-   "one-breath-before-you-speak",
+   "learn-to-breathe",
    "redirect-the-autopilot",
    "be-approachable"
   ]
@@ -3731,7 +3175,7 @@
   "related": [
    "the-waiter-test",
    "mask-first",
-   "give-the-credit-away"
+   "the-window-and-the-mirror"
   ]
  },
  {
@@ -3786,7 +3230,7 @@
   "related": [
    "be-approachable",
    "face-one-brutal-fact",
-   "review-every-result"
+   "run-a-luck-or-skill-review"
   ]
  },
  {
@@ -3822,7 +3266,7 @@
   "related": [
    "who-before-what",
    "keep-it-to-two-pizzas",
-   "have-your-questions-ready"
+   "go-in-curious"
   ],
   "credit": "Richard Hackman"
  },
@@ -3847,12 +3291,14 @@
   "slug": "ask-and-then-what",
   "name": "Ask \"and then what?\"",
   "ch": [
-   18
+   18,
+   17
   ],
   "tags": [
    "lead",
    "review",
-   "biz"
+   "biz",
+   "change"
   ],
   "when": "You're about to add a rule.",
   "idea": "People respond to rules, and not always the way you meant.",
@@ -3912,7 +3358,7 @@
   "when": "You don't have the answer.",
   "idea": "When the leader admits it, everyone else can.",
   "related": [
-   "do-the-homework",
+   "test-it-like-a-scientist",
    "the-window-and-the-mirror",
    "go-in-curious"
   ]
@@ -3989,7 +3435,7 @@
   "related": [
    "set-your-20-mile-march",
    "cut-one-negative-first",
-   "change-the-setting"
+   "nudges"
   ],
   "note": "This is not financial advice."
  },
@@ -4048,24 +3494,6 @@
    "stack-your-1s",
    "ask-three-questions-of-any-number",
    "run-the-incentive-check"
-  ],
-  "note": "This is not financial advice."
- },
- {
-  "slug": "know-your-style",
-  "name": "Know your style",
-  "ch": [
-   19
-  ],
-  "tags": [
-   "money"
-  ],
-  "when": "You keep switching strategies.",
-  "idea": "A plan you can stick with beats one you abandon.",
-  "related": [
-   "set-your-20-mile-march",
-   "brace",
-   "set-your-quit-point-before-you-start"
   ],
   "note": "This is not financial advice."
  },
@@ -4141,26 +3569,7 @@
   "related": [
    "run-the-incentive-check",
    "get-an-outside-view",
-   "have-your-questions-ready"
-  ],
-  "note": "This is not financial advice."
- },
- {
-  "slug": "ask-whats-priced-in",
-  "name": "Ask what's priced in",
-  "ch": [
-   19
-  ],
-  "tags": [
-   "money",
-   "learn"
-  ],
-  "when": "You heard good news about a company.",
-  "idea": "A price already includes what most people expect.",
-  "related": [
-   "ask-three-questions-of-any-number",
-   "run-a-luck-or-skill-review",
-   "hunt-for-the-case-against"
+   "go-in-curious"
   ],
   "note": "This is not financial advice."
  },
@@ -4206,25 +3615,6 @@
   }
  },
  {
-  "slug": "expect-more",
-  "name": "Expect more",
-  "ch": [
-   20
-  ],
-  "tags": [
-   "family",
-   "people"
-  ],
-  "when": "You've started to expect less.",
-  "idea": "People tend to rise, or sink, to what you expect.",
-  "breaks": "it turns into pressure to be someone they're not.",
-  "related": [
-   "know-your-sponsors-and-be-one",
-   "be-a-pro-at-whats-in-front-of-you",
-   "say-tell-me-more"
-  ]
- },
- {
   "slug": "take-the-eisenhower-test-at-home",
   "name": "Take the Eisenhower test at home",
   "ch": [
@@ -4238,7 +3628,7 @@
   "idea": "Leading means they want to do it.",
   "related": [
    "persuade-without-pushing",
-   "start-with-why",
+   "write-your-why-in-one-sentence",
    "disguise-the-hard-work"
   ]
  },
@@ -4301,24 +3691,6 @@
   }
  },
  {
-  "slug": "call-your-team-a-team",
-  "name": "Call your team a team",
-  "ch": [
-   20
-  ],
-  "tags": [
-   "lead",
-   "family"
-  ],
-  "when": "You call the people at work your family.",
-  "idea": "A team and a family make different promises.",
-  "related": [
-   "who-before-what",
-   "the-face-check",
-   "eat-last"
-  ]
- },
- {
   "slug": "protect-the-play",
   "name": "Protect the play",
   "ch": [
@@ -4350,9 +3722,9 @@
   "when": "You see a small mess that isn't yours.",
   "idea": "If everyone leaves a place a little better, it stays good for everyone.",
   "related": [
-   "the-karma-ledger",
    "make-one-deposit-a-day",
-   "the-waiter-test"
+   "the-waiter-test",
+   "all-work-is-honorable"
   ],
   "img": {
    "file": "expanding-campground",
@@ -4363,7 +3735,8 @@
   "slug": "take-the-scorekeeping-test",
   "name": "Take the scorekeeping test",
   "ch": [
-   21
+   21,
+   3
   ],
   "tags": [
    "give",
@@ -4372,9 +3745,9 @@
   "when": "You're about to do something for someone.",
   "idea": "A gift with a score attached is a trade.",
   "related": [
-   "the-karma-ledger",
    "run-the-no-upside-test",
-   "make-one-deposit-a-day"
+   "the-specific-thank-you",
+   "play-tit-for-tat"
   ]
  },
  {
@@ -4430,7 +3803,7 @@
   "related": [
    "teach-it",
    "shorten-the-distance",
-   "the-karma-ledger"
+   "make-one-deposit-a-day"
   ]
  },
  {
@@ -4448,7 +3821,7 @@
   "idea": "Some questions can only be asked while there's time.",
   "related": [
    "invest-in-your-crew",
-   "expect-more",
+   "a-reputation-to-live-up-to",
    "wait-for-the-window"
   ]
  },

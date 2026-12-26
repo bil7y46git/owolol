@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import folds from "./content/tools/folds.js";
+
+const folded = Object.entries(folds).flatMap(([slug, list]) => list.map(([at, name, ch, when, idea]) => ({ slug, at, name, ch, when, idea })));
 
 // Build-time only. Nothing in this file runs on SiteGround.
 export default function (eleventyConfig) {
@@ -18,12 +21,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps|shape-of-a-life)\/$/.test(url || ""));
   eleventyConfig.addFilter("endStop", (s) => (/[.?!]$/.test(s) ? s : s + "."));
   eleventyConfig.addFilter("withLink", (list) => list.filter((f) => f.url));
-  // Finds a tool by its slug or its name.
+  // Finds a tool by its slug or its name. A name that was folded into another tool leads to its part of that page.
   eleventyConfig.addFilter("toolBy", (tools, key) => {
-    const tool = tools.find((t) => t.slug === key || t.name.toLowerCase() === String(key).toLowerCase());
+    const same = (slug, name) => slug === key || name.toLowerCase() === String(key).toLowerCase();
+    const tool = tools.find((t) => same(t.slug, t.name)) || folded.find((t) => same(t.at, t.name));
     if (!tool) throw new Error(`No tool called ${key}`);
     return tool;
   });
+  eleventyConfig.addFilter("toolUrl", (t) => `/tools/${t.slug}/${t.at ? `#${t.at}` : ""}`);
   eleventyConfig.addFilter("tagged", (tools, tag) => {
     const list = tools.filter((t) => t.tags.includes(tag));
     if (!list.length) throw new Error(`No tools tagged ${tag}`);
@@ -33,13 +38,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("mentions", (tools, n) => tools.filter((t) => t.ch.includes(n)));
   // Every fourth tool, for "Today's tool" on the home page. Health and money tools are left out because they need their note.
   eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
+  eleventyConfig.addFilter("lowFirst", (s) => s.charAt(0).toLowerCase() + s.slice(1));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
   // Plain words people may search for that the tool's own page doesn't use.
-  const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "mirror-with-care": "emotion", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
+  const alsoFinds = { "show-up": "client", "give-it-your-rules-and-verify-everything": "delegate", "bundle-it": "audiobook podcast", "the-dose-check": "spending", "check-all-three-legs": "stretching", "police-the-campground": "tidy clean", "build-a-business-in-a-box": "procedure", "do-the-regret-math": "failing", "label-reframe-picture-replace": "distract" };
   // What the search page looks through: [address, name, line under it, extra words, kind].
   eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning, laws, teachers) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
     ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
+    ...folded.map((t) => [`/tools/${t.slug}/#${t.at}`, t.name, t.when, t.idea, "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
     ...paths.list.map((p) => [`/paths/#${p.id}`, p.who, `A reading path. ${p.after}.`, "path read order start", "Reading path"]),

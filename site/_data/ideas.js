@@ -43,7 +43,7 @@ const list = [
     "ch": 17,
     "where": "New technology",
     "says": "Pick one process, try the new tool there and fix what breaks.",
-    "tool": "steer-it"
+    "tool": "give-it-your-rules-and-verify-everything"
    },
    {
     "ch": 21,
@@ -239,7 +239,7 @@ const list = [
     "ch": 20,
     "where": "Raising kids",
     "says": "Between too little structure and too much protection, there's room to fall.",
-    "tool": "expect-more"
+    "tool": "a-reputation-to-live-up-to"
    },
    {
     "ch": 21,
@@ -326,7 +326,7 @@ const list = [
     "ch": 3,
     "where": "The ledger",
     "says": "It fills slowly and empties fast.",
-    "tool": "the-karma-ledger"
+    "tool": "make-one-deposit-a-day"
    },
    {
     "ch": 5,
@@ -338,7 +338,7 @@ const list = [
     "ch": 8,
     "where": "Credit",
     "says": "Give someone the credit they earned, and you make a deposit in a goodwill account.",
-    "tool": "give-the-credit-away"
+    "tool": "the-window-and-the-mirror"
    },
    {
     "ch": 14,
@@ -381,7 +381,7 @@ const list = [
     "ch": 6,
     "where": "Perspective",
     "says": "Days spin up and down inside months that trend up.",
-    "tool": "zoom-out"
+    "tool": "water-your-own-grass"
    },
    {
     "ch": 12,
@@ -443,7 +443,7 @@ const list = [
     "ch": 10,
     "where": "Losing",
     "says": "Feed every result back into your preparation. That's how a loss turns into a win.",
-    "tool": "review-every-result"
+    "tool": "run-a-luck-or-skill-review"
    },
    {
     "ch": 18,

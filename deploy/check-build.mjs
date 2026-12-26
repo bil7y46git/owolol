@@ -108,6 +108,14 @@ if (links < 1400) fail(`the knowledge framework has only ${links} links`);
 // The laws page never leaves a law without a tool.
 for (const [, block] of load("/laws/").matchAll(/<li id="(.*?)<\/li>/gs)) if (!block.includes('href="/tools/')) fail(`the law ${block.split('"')[0]} has no tool`);
 
+// Tools that were cut or folded in still lead somewhere (D-060, D-061).
+const moved = [...readFileSync(join(out, ".htaccess"), "utf8").matchAll(/"\^\/tools\/\(?([^)/]+)\)?\/\?\$" "([^"#]+)(?:#([^"]+))?"/g)];
+if (moved.length < 30) fail(`only ${moved.length} old tool addresses lead somewhere`);
+for (const [, old, to, id] of moved) {
+  for (const slug of old.split("|")) if (load(`/tools/${slug}/`)) fail(`/tools/${slug}/ is a page and an old address`);
+  if (!load(to) || (id && !load(to).includes(`id="${id}"`))) fail(`/tools/${old}/ leads to ${to}#${id || ""}, which isn't there`);
+}
+
 // One quote per tool at most, each with its credit (D-046).
 const quoted = walk(join(out, "tools")).filter((x) => x.endsWith("index.html")).map((f) => [f, readFileSync(f, "utf8").split('<figure class="quote">').slice(1)]).filter(([, q]) => q.length);
 for (const [f, q] of quoted) if (q.length > 1 || !/<figcaption>[^<]/.test(q[0])) fail(`${f} needs exactly one quote with a credit`);

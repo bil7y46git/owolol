@@ -18,13 +18,6 @@ export default {
     turn: ask("Day one", ["What would a stranger notice first?", "-What would they stop?", "-What would they start?", "What am I protecting that they wouldn't?", "-What will I do today, before I sit back down?"]),
     law: "unlearn", read: "Only the Paranoid Survive",
   },
-  "give-the-lecture": {
-    gain: "The lesson, while you're still in it", time: "10 minutes",
-    steps: [["Picture a room a few years from now.", "People have come to hear how you got through this."], ["Tell them what happened.", "Two sentences, no blame."], ["Tell them what you learned.", "If you don't know yet, say what you hope you'll have learned."], ["Do what the person on stage did.", "They took some next step. Take it."]],
-    eg: ["Your business partner leaves and you're running everything alone. You picture the talk. \"That was the year I learned to write things down and ask for help.\"", "You aren't there yet. But you know the next slide. Today you write down one job and ask one person to take it."],
-    turn: ask("My lecture", ["-The title of my talk", "What was going on", "What I learned (or hope I will)", "What I did next"]),
-    law: "reappraise", read: "Lucky Man",
-  },
   "check-the-story": {
     gain: "Three possible stories in place of one angry one", time: "Five minutes",
     steps: [["Write the facts.", "Only what a camera would have seen."], ["Write the story you're telling.", "\"They ignored me because they don't respect me.\""], ["Write two more that could be true.", "You don't have to believe them. You have to admit you don't know."], ["Ask, or let it go.", "If it matters, ask them what happened."]],
@@ -32,21 +25,6 @@ export default {
     dose: ["You treat your first guess as a fact.", "You hold three stories and ask which is true.", "You explain away a pattern that has happened ten times."],
     turn: ask("Three stories", [["What would a camera have seen?", "Facts only. No reasons."], "The story I'm telling myself", "Another story that could be true", "And one more", "-What could I ask them?"]),
     law: "attribution", read: "Dare to Lead",
-  },
-  "change-the-input": {
-    gain: "The long view on something that's worrying you", time: "10 minutes",
-    steps: [["Write down the headline that got you.", "And how it made you feel."], ["Look up the long-term data.", "Find a chart that covers at least 20 years, from a source that doesn't sell worry."], ["Compare the day with the direction.", "Both can be true. A bad day can sit on a good line, or on a bad one."], ["Put your energy where you have some control.", "One thing in front of you, today."]],
-    eg: ["A headline says a disease is surging. You feel it in your stomach. You look up the last 30 years and see that it's up this year and far below where it was in the 1990s.", "You're still careful. You also get to sleep. And you book the checkup you've been putting off, which is the part you control."],
-    dose: ["You scroll first thing in the morning and carry it all day.", "Trends over headlines, once a day at most.", "You tune everything out and miss something you needed to know."],
-    turn: ask("Headline or trend?", ["-What did the headline say?", "What does the long-term data show?", "-What part of this can I control?", "-What will I do about that part today?"]),
-    law: "negativity", read: "Factfulness",
-  },
-  "trust-your-immune-system": {
-    gain: "A decision made with next year in mind", time: "Five minutes",
-    steps: [["Let it hurt.", "You're supposed to feel bad right now."], ["Look back at an old one.", "Think of something that felt permanent once and isn't anymore."], ["Guess when you'll feel better, then cut it.", "People usually guess too long."], ["Hold off on anything permanent.", "Decide as the person you'll be in a year."]],
-    eg: ["You don't get the promotion. Tonight you're sure you'll feel this way forever, and you start writing a resignation letter.", "You remember being just as sure after a breakup years ago. You save the letter and don't send it. In three weeks you'll know if you still want to."],
-    turn: ask("It won't always feel like this", ["-What happened?", "An old hurt that felt permanent and wasn't", "-How long did that one take?", ["-What big decision will I hold off on, and until when?"], "-One thing that will help this week"]),
-    law: "immune", read: "Stumbling on Happiness",
   },
   "run-the-no-upside-test": {
     gain: "A reason to answer, or permission to let it go", time: "30 seconds",
@@ -76,14 +54,6 @@ export default {
     eg: ["You forget your place in the middle of a speech. The cheerful voice says you're doing great. The gloomy one says it's over.", "Neutral says, \"I lost my place. My next point is on the card.\" You look down, find it and keep going."],
     turn: ask("Neutral", [["-What happened? (facts only)", "Leave out \"good,\" \"bad\" and \"always.\""], "-What do I have to work with?", "-What's the next play?"]),
     law: "reappraise",
-  },
-  "choose-to-belong-anyway": {
-    gain: "One small thing to do in the next room", time: "Two minutes before you walk in",
-    steps: [["Expect the feeling.", "It may show up every time. It isn't evidence."], ["Go as yourself.", "You're looking for the room where the real you works."], ["Do one visible thing early.", "Ask a question, raise your hand or introduce yourself."], ["Stay past the hard part.", "The first ten minutes are usually the worst ones."]],
-    eg: ["It's your first industry dinner, and everybody seems to know everybody. You want to leave after the salad.", "You turn to the person next to you and ask, \"What are you working on that you're excited about?\" Twenty minutes later someone asks you the same thing."],
-    dose: ["You stay home, or you stand by the wall.", "You show up as yourself and do one visible thing.", "You use \"that's just me\" as a reason not to grow."],
-    turn: ask("Before I walk in", ["-What room am I walking into?", "What do I bring that's real?", "-A question I'll ask", "-The one visible thing I'll do in the first ten minutes"]),
-    law: "belong", read: "Braving the Wilderness",
   },
 
   // Chapter 5
@@ -200,26 +170,12 @@ export default {
     turn: timer("Breathe with me", 5, [["Breathe in through your nose", 3], ["Breathe out through your mouth", 9]], { after: "Five minutes done.", intro: "In for three, out for nine. Stop any time." }),
     law: "sigh",
   },
-  "tune-up-your-other-autopilots": {
-    gain: "One thing you do every day, done a little better", time: "10 minutes, then a week",
-    steps: [["Pick one autopilot.", "Walking, sleeping, chewing, sitting or driving. Start with sleep."], ["Watch yourself do it.", "Don't change anything for a day. Just notice."], ["Break it into parts.", "When, where, how long, how fast?"], ["Change one part for a week.", "Keep it if it helps."]],
-    eg: ["You've never thought about how you eat lunch. You watch. It takes six minutes, standing up, with a phone in your hand.", "For a week you sit down and chew. Lunch takes 15 minutes now. You notice you aren't hungry at three o'clock."],
-    turn: ask("Tuning an autopilot", ["-Which one am I looking at?", "What do I notice when I watch it for a day?", "What are its parts?", "-The one part I'll change this week", "-How will I know it helped?"]),
-    law: "body",
-  },
   "get-an-outside-view": {
     gain: "A fair opinion from someone who isn't you", time: "One conversation",
     steps: [["Notice who's judging.", "When you're hard on yourself, you're the worst judge in the room."], ["Pick a friend who tells the truth.", "Not one who only says what you want to hear."], ["Tell the story out loud.", "All of it, including the part you're ashamed of."], ["Ask the question.", "\"Am I being fair to myself?\""], ["Know when it's time for more help.", "If the same weight keeps coming back, or it gets in the way of your sleep, your work or the people you love, talk to a professional. It's the next tool."]],
     eg: ["You lost your temper with your kid and you've decided you're a terrible parent. You tell a friend the whole thing.", "\"You yelled once this month and then you apologized,\" they say. \"Would you call me a terrible parent for that?\" You wouldn't."],
     turn: ask("Asking for a fair view", ["What am I telling myself?", "What would I say to a friend who told me the same story?", "-Who will tell me the truth?", "-When will I ask them, \"Am I being fair to myself?\""], { intro: "If you're thinking about hurting yourself, don't wait. Call a crisis line or emergency services now." }),
     law: "view",
-  },
-  "zoom-out": {
-    gain: "Everything else that's on the curve", time: "Five minutes",
-    steps: [["Put today on a long line.", "Your whole life so far, left to right."], ["Count what's on it.", "People, work you're proud of, hard things you got through."], ["Find today again.", "It's one point."], ["Go do one ordinary thing.", "Dishes, a walk or a shower. The curve keeps going."]],
-    eg: ["You bombed a presentation and it's taking up the whole sky.", "You draw the line. On it are two kids, a move across the country, a friend of 20 years, the year you thought you'd never get through and did. The presentation is on there too. It's a dot."],
-    turn: rows("What's on my curve", "Point", [["Something on the line", "text"]], { intro: "Good things, people, and hard things you came through.", start: [[""], [""], [""], [""], [""]] }),
-    law: "view", read: "Man's Search for Meaning",
   },
   "turn-down-the-inputs": {
     gain: "One input turned down for a week", time: "Five minutes, then a week",

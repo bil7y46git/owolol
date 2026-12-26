@@ -195,13 +195,6 @@ export default {
     turn: calc("fee"),
     law: "costs", read: "The Little Book of Common Sense Investing",
   },
-  "know-your-style": {
-    gain: "The style you could stick with in a bad year", time: "15 minutes",
-    steps: [["Learn the two styles.", "Value means paying less than you think it's worth. Growth means paying up for what you expect it to become."], ["Ask which one fits your nerves.", "Not which one won last year."], ["Picture the bad stretch.", "Each style has had years of looking foolish."], ["Pick one and write down why.", "Read it before you switch."]],
-    eg: ["Two years ago you switched to growth because it was winning. Last year you switched to value for the same reason. You were late both times.", "You sit down and write, \"I like a bargain, and I can wait.\" The next time growth is all over the news, you read that and stay put."],
-    turn: ask("My style", ["-Which sounds more like me, a bargain or a bet on what's coming?", "What would a bad stretch look like, and what would I do?", "-I'm staying with this because", "-Before I switch, I'll wait"]),
-    law: "valuegrowth", read: "The Intelligent Investor",
-  },
   "set-your-mix": {
     gain: "A mix chosen on purpose, and a date to check it", time: "30 minutes",
     steps: [["Write down when you'll need the money.", "Two years and thirty years are different jobs."], ["Ask how much swing you can take.", "If it dropped by a third, would you sell?"], ["Look at your mix today.", "Stocks, bonds, cash, real estate and anything else."], ["Choose on purpose.", "Write it down. This page won't tell you what it should be."], ["Check it once a year.", "Not every time the news gets loud."]],
@@ -230,12 +223,5 @@ export default {
     eg: ["You inherit $500,000 and feel out of your depth. An advisor charges 1 percent. That's $5,000 a year.", "You ask what you'd get. A tax plan, a will, and a call when the market drops. For you, this year, that's worth it. You put a reminder in the calendar to ask again next year."],
     turn: [calc("advice"), check("Before I hire them", ["They'll say in writing that they're a fiduciary, all the time", "I know every way they get paid", "I looked them up with the regulator", "They explained something hard in plain words", "I know how to leave"], "Good questions. Now trust your read of the person.")],
     law: "costs", read: "The Psychology of Money",
-  },
-  "ask-whats-priced-in": {
-    gain: "What the price already assumes", time: "15 minutes",
-    steps: [["Write down the news.", "The thing that makes you want to buy."], ["Ask who else knows.", "If it's in the headlines, everyone does."], ["Ask what the price already assumes.", "Good news you expected isn't news."], ["Ask what would surprise people.", "In both directions."], ["If you can't answer, wait.", "Most of the time, that's the honest place to be."]],
-    eg: ["A company reports record profits, and the price falls. You can't make sense of it.", "Then you see that everyone expected even more. The good news was already in the price. The surprise was that it wasn't better."],
-    turn: ask("Is it priced in?", ["-The news", "-Who already knows?", "What does the price already assume?", "What would surprise people, good or bad?", "-What do I know that they don't? (the honest answer is often \"nothing\")"]),
-    law: "priced", read: "A Random Walk Down Wall Street",
   },
 };

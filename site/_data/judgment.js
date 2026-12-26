@@ -51,7 +51,7 @@ export default {
   // [the situation, answer, why, tool slug]. Answer: 0 push through, 1 adapt, 2 quit smartly.
   dip: [
     ["You're six weeks into learning guitar. It's frustrating, but each week you can play something you couldn't before.", 0, "Your effort is still making it better. That's a dip.", "dip-or-dead-end"],
-    ["You've sent the same resume to 40 employers and had no interviews.", 1, "The goal is fine. The resume isn't working. Change it and count again.", "count-your-nos"],
+    ["You've sent the same resume to 40 employers and had no interviews.", 1, "The goal is fine. The resume isn't working. Change it and count again.", "get-more-at-bats"],
     ["You've spent two years trying to get promoted by a boss who has told you plainly it won't happen.", 2, "No amount of effort changes this one. Put the effort somewhere it can pay off.", "name-the-trap"],
     ["You're four months into training for a long race. You're tired of it, but your times keep dropping.", 0, "The work is working. Hold a pace you can sustain and keep going.", "set-your-20-mile-march"],
     ["Your shop did well for five years. Then customers started buying online, and working longer hours hasn't helped.", 1, "The rules changed. More hours won't bring the old way back. Go where the customers went.", "take-the-new-ceo-test"],
@@ -65,13 +65,13 @@ export default {
     ["Your team has used the same sales pitch for six years. It used to win half the time. Now it wins one time in ten.", 1, "Some of what you know has expired. The customers changed, so the pitch has to.", "run-an-unlearning-audit"],
     ["The committee has met every month for a year. It has never made a decision, and nobody can say what it's for.", 2, "Another meeting won't fix it. Say so out loud, and give everyone the hour back.", "face-one-brutal-fact"],
     ["You're new to managing people. The first hard conversation went badly. The second went a little better.", 0, "You're getting better at it. The next one will teach you more.", "have-the-conversation"],
-    ["Your evening walk worked all summer. Now it's dark when you get home, and you've missed two weeks.", 1, "The season changed, not the goal. Move the walk to lunch.", "change-the-setting"],
+    ["Your evening walk worked all summer. Now it's dark when you get home, and you've missed two weeks.", 1, "The season changed, not the goal. Move the walk to lunch.", "nudges"],
     ["You took a job for the pay. In 18 months you've tried a new project, a new team and a new boss, and you still dread every Monday.", 2, "You gave it a fair try from every side. Look for work where passion, skill and pay overlap.", "run-the-three-circle-check"],
 
     ["Your first garden lost half its plants. You found out why, and this year you've lost two.", 0, "You worked out what went wrong and it's paying off. Plant again.", "diagnose-the-fall"],
     ["Your child loved your Saturday outings at age 8. At 13, every one ends in an argument.", 1, "They changed, so the plan has to. Let them pick the next one.", "wait-for-the-window"],
     ["You run a side business you used to love. It's been two years, it still loses money, and now you dread it.", 2, "Not everything you're good at has to pay. Close the business and keep the hobby.", "keep-the-hobby-a-hobby"],
-    ["Since you changed your opening line, you've had 12 no's and 3 yeses. Before that, it was 15 no's and no yeses.", 0, "The change is working so far. Keep it and keep counting.", "count-your-nos"],
+    ["Since you changed your opening line, you've had 12 no's and 3 yeses. Before that, it was 15 no's and no yeses.", 0, "The change is working so far. Keep it and keep counting.", "get-more-at-bats"],
     ["Meetings by video worked when your team was five people. Now it's 25, and three people do all the talking.", 1, "What worked at five doesn't work at 25. Split into small groups.", "keep-it-to-two-pizzas"],
   ],
 };

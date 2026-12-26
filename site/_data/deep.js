@@ -12,6 +12,7 @@ import f from "../../content/tools/ch16-17.js";
 import g from "../../content/tools/ch18-19.js";
 import h from "../../content/tools/ch20-21.js";
 import practice from "../../content/tools/practice.js";
+import folds from "../../content/tools/folds.js";
 
 // The time filter. "15 minutes to plan" is 15. Time that isn't a sitting ("Any conversation") is 0 and gets its own choice.
 const WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, five: 5 };
@@ -41,6 +42,11 @@ for (const t of shelf) for (const r of t.related) {
 }
 for (const slug of Object.keys(practice)) if (!tools.includes(slug)) throw new Error(`Practice: no tool called ${slug}`);
 for (const slug of Object.keys(all)) if (!tools.includes(slug)) throw new Error(`Tool pages: no tool called ${slug}`);
+for (const [slug, list] of Object.entries(folds)) {
+  if (!all[slug]) throw new Error(`Folded tools: no tool called ${slug}`);
+  for (const x of list) if (x.length !== 5 || tools.includes(x[0]) || !shelf.find((t) => t.slug === slug).ch.includes(x[2])) throw new Error(`Folded tools: check ${x[0]}`);
+  all[slug].folds = list.map(([at, name, ch, when, how]) => ({ at, name, ch, when, how }));
+}
 for (const slug of tools) {
   const t = all[slug], bad = (m) => { throw new Error(`Tool pages: ${slug} ${m}`); };
   if (!t) bad("has no page");

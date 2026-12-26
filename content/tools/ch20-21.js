@@ -25,14 +25,6 @@ export default {
     }),
     law: "parentdose",
   },
-  "expect-more": {
-    gain: "One higher expectation, said with confidence", time: "10 minutes",
-    steps: [["Notice where you've lowered the bar.", "\"He'd never do that.\""], ["Picture who they could become.", "Them, not a better version of you."], ["Raise one expectation.", "And tell them you think they can do it."], ["Step back.", "Give them room to get there, or to miss and try again."]],
-    eg: ["You always order for your daughter at restaurants because she's shy. She's 11.", "\"I think you can do this one.\" You wait. It's a long ten seconds. She orders the fish. The next time, she asks the waiter a question."],
-    dose: ["You expect little, and you get it.", "You see what's possible, say so and step back.", "You push them to be someone they're not."],
-    turn: ask("Raising one bar", ["-Who?", "Where have I started to expect less?", "What are they capable of?", "-The one thing I'll expect now", "-How will I say it?", "-Is this about them, or about me?"]),
-    law: "parentdose", read: "The Boys in the Boat",
-  },
   "take-the-eisenhower-test-at-home": {
     gain: "One order you could turn into a want", time: "10 minutes",
     steps: [["List the orders you give in a day.", "Shoes. Teeth. Homework. Bed."], ["Pick one.", "Would they do it if you weren't there?"], ["Find a reason they'd care about.", "Theirs, not yours."], ["Let them have a say in it.", "When, how or in what order."], ["Keep some orders.", "\"Don't run into the street\" isn't up for a vote."]],
@@ -61,13 +53,6 @@ export default {
     eg: ["You've had the same fight about the thermostat for eight years. You make the lists. On one side you both want kids, a garden, early nights, a small house and your mothers at Christmas.", "On the other side is 68 or 71. You buy a blanket."],
     turn: ask("The two lists", ["What we agree on", "What we don't", ["-Is anything in the second list a deal-breaker, like safety or respect?"], "-Something from the first list we'll do this week"]),
     law: "ninety", read: "The Good Life",
-  },
-  "call-your-team-a-team": {
-    gain: "What you promise your team, in honest words", time: "10 minutes",
-    steps: [["Listen for the word \"family\" at work.", "Who says it, and when?"], ["Ask what it promises.", "You don't lay off your family."], ["Write what your team really promises.", "Honest feedback, fair pay, help when it's hard."], ["Say that.", "And keep it. Save the word family for family."]],
-    eg: ["\"We're a family here,\" your boss says, and then six people are let go on a Friday. It would have hurt either way. The word made it worse.", "When you lead a team, you say, \"We're a team. I'll be straight with you, I'll have your back, and I want you home for dinner.\" You can keep all three."],
-    turn: ask("Team promises", ["What does my team promise each other?", "What can't I promise?", "-Who is my family, and what do they get from me first?"]),
-    law: "community", read: "The Good Life",
   },
   "protect-the-play": {
     gain: "Time this week that nobody gets to take", time: "10 minutes",

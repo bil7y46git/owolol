@@ -19,7 +19,7 @@ export const quotes = {
   "run-the-maybe-test": ["Remember that not getting what you want is sometimes a wonderful stroke of luck.", "Often credited to the Dalai Lama"],
   "check-the-story": ["Men are disturbed not by things, but by the opinions about things.", "Epictetus, <cite>Enchiridion</cite>"],
   "run-the-no-upside-test": ["I am convinced that life is 10 percent what happens to me and 90 percent how I react to it.", "Charles R. Swindoll"],
-  "choose-to-belong-anyway": ["No one can make you feel inferior without your consent.", "Often credited to Eleanor Roosevelt"],
+  "stay-and-talk": ["No one can make you feel inferior without your consent.", "Often credited to Eleanor Roosevelt"],
   // Chapter 5
   "the-stockdale-check": ["The pessimist complains about the wind; the optimist expects it to change; the realist adjusts the sails.", "Often credited to William Arthur Ward"],
   "the-waiter-test": ["Be kind whenever possible. It is always possible.", "The Dalai Lama"],
@@ -35,8 +35,7 @@ export const quotes = {
   "the-think-pause": ["Think.", "Thomas J. Watson, IBM"],
   "find-your-20": ["Efficiency is concerned with doing things right. Effectiveness is doing the right things.", "Peter Drucker"],
   "good-or-great": ["Good is the enemy of great.", "Jim Collins"],
-  "the-quick-check": ["Be quick but don't hurry.", "John Wooden"],
-  "give-the-credit-away": ["It is amazing what you can accomplish if you do not care who gets the credit.", "Often credited to Harry Truman"],
+  "the-window-and-the-mirror": ["It is amazing what you can accomplish if you do not care who gets the credit.", "Often credited to Harry Truman"],
   // Chapter 9
   "set-your-20-mile-march": ["Discipline is the bridge between goals and accomplishment.", "Jim Rohn"],
   "write-it-down": ["It's only a dream until you write it down, and then it becomes a goal.", "Emmitt Smith, quoting his high school coach Dwight Thomas"],
@@ -44,8 +43,7 @@ export const quotes = {
   "nothing-new-on-race-day": ["We do not rise to the level of our expectations. We fall to the level of our training.", "Often credited to Archilochus"],
   "five-minutes-every-day": ["The journey of a thousand miles begins with a single step.", "Lao Tzu, <cite>Tao Te Ching</cite>"],
   // Chapter 10
-  "inspect-dont-expect": ["People do what you inspect, not what you expect.", "Louis Gerstner"],
-  "pick-a-rival": ["I have been up against tough competition all my life. I wouldn't know how to get along without it.", "Walt Disney"],
+  "keep-a-numbers-notebook": ["People do what you inspect, not what you expect.", "Louis Gerstner"],
   "ask-three-questions-of-any-number": ["Lies, damned lies, and statistics.", "Popularized by Mark Twain"],
   "run-the-incentive-check": ["Show me the incentive and I will show you the outcome.", "Often credited to Charlie Munger"],
   "keep-a-list-of-what-you-cant-count": ["It is wrong to suppose that if you can't measure it, you can't manage it, a costly myth.", "W. Edwards Deming"],
@@ -73,12 +71,10 @@ export const quotes = {
   "go-in-curious": ["It occurs to me, Jim, that you spend too much time trying to be interesting. Why don't you invest more time being interested?", "John Gardner, as told by Jim Collins"],
   "be-present": ["The opposite of talking isn't listening. The opposite of talking is waiting.", "Fran Lebowitz"],
   "say-it-back-and-get-a-yes": ["Most people do not listen with the intent to understand; they listen with the intent to reply.", "Stephen R. Covey"],
-  "one-breath-before-you-speak": ["Words are like arrows. Once you shoot them, there's no going back.", "Jess Rothenberg"],
   "have-the-conversation": ["A person's success in life can usually be measured by the number of uncomfortable conversations he or she is willing to have.", "Tim Ferriss"],
   "weigh-both-sides": ["Fight as if you are right; listen as if you are wrong.", "Karl Weick"],
   "know-your-sponsors-and-be-one": ["Your brand is what other people say about you when you're not in the room.", "Often credited to Jeff Bezos"],
   // Chapter 15
-  "start-with-why": ["People don't buy what you do, they buy why you do it.", "Simon Sinek"],
   "research-before-you-show": ["One of the best ways to persuade others is with your ears, by listening to them.", "Dean Rusk"],
   "persuade-without-pushing": ["To win an argument is to lose a sale.", "Alfred Fuller"],
   "tether-and-thank": ["Under promise. Over deliver.", "Tom Peters"],
@@ -88,7 +84,6 @@ export const quotes = {
   // Chapter 17
   "run-the-rhyme-check": ["History does not repeat itself, but it rhymes.", "Often credited to Mark Twain"],
   "take-the-kodak-test": ["Only the paranoid survive.", "Andrew S. Grove"],
-  "steer-it": ["The future is already here. It's just not very evenly distributed.", "William Gibson"],
   "give-it-your-rules-and-verify-everything": ["Never delegate understanding.", "Charles Eames"],
   // Chapter 18
   "a-reputation-to-live-up-to": ["A lot of people have gone farther than they thought they could because someone else thought they could.", "Often credited to Zig Ziglar"],
@@ -100,12 +95,11 @@ export const quotes = {
   // Chapter 19
   "start-the-clock": ["The best time to plant a tree was 20 years ago. The second best time is now.", "Often called a Chinese proverb"],
   "draw-your-line": ["Your values start from where you say necessity ends and hedonism begins.", "David Wells"],
-  "know-your-style": ["The stock market is a device for transferring money from the impatient to the patient.", "Often credited to Warren Buffett"],
+  "set-your-mix": ["The stock market is a device for transferring money from the impatient to the patient.", "Often credited to Warren Buffett"],
   // Chapter 20
   "play-the-hand-youre-dealt": ["You can't adjust the wind, but you can adjust your sails.", "Proverb"],
   "let-them-fall": ["Good judgment comes from experience, and experience comes from bad judgment.", "Popular saying"],
   "take-the-eisenhower-test-at-home": ["Leadership is the art of getting someone else to do something you want done because he wants to do it.", "Dwight D. Eisenhower"],
-  "call-your-team-a-team": ["We model ourselves on a professional sports team, not a family. Families are about unconditional love.", "Netflix culture memo"],
   // Chapter 21
   "police-the-campground": ["The activist is not the man who says the river is dirty. The activist is the man who cleans up the river.", "Often credited to Ross Perot"],
   "take-the-scorekeeping-test": ["You will always get more than you give as long as you ask for nothing in return.", "Often credited to Eleanor Roosevelt"],

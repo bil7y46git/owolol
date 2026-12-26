@@ -450,6 +450,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .dose b { display: block; font: 800 1.15rem/1.3 var(--head); margin-bottom: 0.3rem; }
 .turn label { display: block; font-weight: 600; margin: 0.9rem 0 0.3rem; }
 .turn .note { margin-top: 0.7rem; }
+.folds > div { scroll-margin-top: 6rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.folds h3 { margin: 0 0 0.3rem; } .folds p { margin: 0; } .folds .mark { margin: 0 0 0.5rem; }
 .tool .quote { margin: 2rem 0; padding: 0.2rem 0 0.2rem 1.3rem; border-left: 4px solid var(--accent); }
 .quote blockquote { margin: 0; }
 .page .quote blockquote p { font: 800 1.2rem/1.45 var(--head); margin: 0; text-wrap: pretty; }

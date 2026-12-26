@@ -8,6 +8,6 @@ permalink: /campsite/
 {% set k = marks.kinds | first %}
 <p class="mark campsite-mark"><img src="{{ "mark-mine" | drawing }}" alt="" width="96" height="96"><span>These {{ k.slugs.length }} tools carry the tent symbol here and in the book. Pick one that fits your day.</span></p>
 <ul class="links campsite">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}
-  <li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.idea | safe }}</span></li>{% endfor %}
+  <li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{{ t.idea | safe }}</span></li>{% endfor %}
 </ul>
 <p>Two more places to look: <a href="/toolbox/#symbols">the other symbols</a> and <a href="/ideas/">ideas that travel</a>.</p>

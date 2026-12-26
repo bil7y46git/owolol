@@ -12,7 +12,7 @@ permalink: /problems/
     <div class="answer">
       <ol class="tools">
         {% for t in p.tools %}<li>
-          {% set tool = tools | toolBy(t[0]) %}<h3><a href="/tools/{{ tool.slug }}/">{{ t[0] }}</a></h3>
+          {% set tool = tools | toolBy(t[0]) %}<h3><a href="{{ tool | toolUrl }}">{{ t[0] }}</a></h3>
           <p>{{ t[1] | safe }}</p>
           {% if t[3] %}<p class="breaks"><b>Breaks down when</b> {{ t[3] }}.</p>{% endif %}
         </li>{% endfor %}

@@ -38,14 +38,6 @@ export default {
     turn: ask("My comparison", ["-What happened, in plain facts?", "What am I comparing it to?", ["How does it look next to where I started?"], "How does it look next to never having tried?", "-Which comparison helps me take the next step?"]),
     law: "compare", read: "Stumbling on Happiness",
   },
-  "keep-growing": {
-    gain: "One new thing for this season, with a start date", time: "10 minutes",
-    steps: [["Pick one new thing.", "A skill, a sport or a place. One per season is plenty."], ["Make it hard enough.", "You should be a beginner again. A little uncomfortable is the right spot."], ["Put the first session on the calendar.", "Within a week, before the idea cools."], ["Add the word \"yet.\"", "When you hear yourself say \"I'm not good at this,\" finish the sentence."]],
-    eg: ["You've cooked the same eight dinners for ten years. This season you sign up for a pottery class.", "The first bowl falls over. \"I'm not good at this yet.\" Three weeks later one of them holds soup."],
-    dose: ["Every day looks like the last one.", "One new thing a season, hard enough to make you a beginner.", "You collect hobbies, finish none, and nothing is ever enough."],
-    turn: ask("My new thing this season", [["-What will I try?", "A skill, a sport or a place."], "What makes it a little uncomfortable?", "-When and where is my first session?", ["Finish this: I'm not good at ____ yet.", "Write it out. Keep the \"yet.\""]]),
-    law: "growth", read: "Mindset",
-  },
   "shorten-the-distance": {
     gain: "One visit, call or shift that lets you see who you help", time: "10 minutes to plan, a few hours to do",
     steps: [["Name the person at the far end.", "Someone uses what you make, fix, file or decide. Who?"], ["Find a way to stand next to them.", "Ride along with a customer, answer support calls for a day or volunteer where the work lands."], ["Watch more than you talk.", "Ask what's hard for them. Write down their words."], ["Bring one thing back.", "Tell your team what you saw, and change one small thing because of it."]],
@@ -96,15 +88,8 @@ export default {
     steps: [["Pick what a try is.", "A pitch, an application, a call, a post or a hello."], ["Count your tries, not only your hits.", "Most people only remember the hits and the misses that stung."], ["Set a number for the month.", "Pick one that makes you a little nervous."], ["Keep each try small enough to survive.", "The odds only work for people still in the game."]],
     eg: ["You want more speaking work and you've sent two emails this year. One got a yes. That feels like a bad year.", "It was a good year with two at-bats. You decide to send eight this month. At that rate you'd get about four yeses, and even at half that rate you'd get two."],
     dose: ["You wait for the perfect pitch.", "Plenty of small tries, each one you can afford to lose.", "You swing at everything, and one miss takes you out."],
-    turn: calc("rate", { start: { what: "Pitches sent", yes: "A booking", tries: 20, wins: 3, goal: 5 } }),
+    turn: [calc("rate", { start: { what: "Pitches sent", yes: "A booking", tries: 20, wins: 3, goal: 5 } }), calc("batches")],
     law: "large", read: "Success and Luck",
-  },
-  "pay-attention": {
-    gain: "Your questions answered before you need the answers", time: "Every meeting or briefing",
-    steps: [["Listen like you'll be leading.", "One day the person in front will take a wrong turn."], ["Write down the plan in your own words.", "Where are we going? What are the turns? What could change?"], ["Ask about the part that's fuzzy.", "If it's unclear to you, it's unclear to other people too."], ["Know the backup.", "Ask, \"What do we do if this doesn't work?\""]],
-    eg: ["At the kickoff meeting everyone nods. You ask, \"Who signs off if Maria is out?\" Nobody knows.", "Three weeks later Maria is out. You're the one who knows what happens next, because you asked."],
-    turn: check("Could I lead this if I had to?", ["I can say the goal in one sentence", "I know the main steps and the order", "I know who decides what", "I asked about the part I didn't understand", "I know the backup plan"], "You could take the front if you had to."),
-    law: "serendipity", read: "Chasing the Cup",
   },
   "run-a-luck-or-skill-review": {
     gain: "What to keep and what to change, apart from how it turned out", time: "10 minutes",
@@ -202,13 +187,6 @@ export default {
     turn: ask("My line", ["-What am I looking at? (health, work, money, a relationship)", "-Where was it three years ago, 1 to 10?", "-Where was it a year ago?", "-Where is it today?", ["Is the line rising, flat or falling, and why?"], "-One new thing I'll add this week"]),
     law: "shape", read: "Thinking, Fast and Slow",
   },
-  "read-the-wave": {
-    gain: "A choice to ride it or push back", time: "10 minutes",
-    steps: [["How big is the swing?", "Compare it with other swings you've been through."], ["How often does it come?", "Something that happens every winter isn't a surprise. It's a season."], ["What is it lining up with?", "Bad sleep on top of a deadline makes a bigger wave than either one."], ["Ride it or send the opposite wave.", "If it passes on its own, ride. If it feeds on itself, push back the other way."]],
-    eg: ["Every January your sales drop and you panic. You look at three years of numbers. It happens every January, by about the same amount, and it's back by March.", "So you ride it. And this December you put a little aside, which sends the opposite wave before the drop comes."],
-    turn: ask("Reading this wave", ["-What's rising or falling?", ["-How big is it, compared with others I've been through?"], "-How often does it come around?", "What is it lining up with, or canceling out?", "Will I ride it or send the opposite wave? How?"]),
-    law: "waves",
-  },
   "brace": {
     gain: "A plan for before the hit and during it", time: "15 minutes",
     steps: [["Get low early.", "When you see it coming, don't wait until you're going over."], ["Put off big decisions.", "A storm is a bad time to sell the house or quit the job."], ["Protect the basics.", "Sleep, food, movement and the bills that matter most."], ["Lean on your people.", "Tell someone what's going on this week, not after it's over."], ["Build the next brace in calm water.", "Reserves, rest and relationships take time to put in place."]],
@@ -216,13 +194,6 @@ export default {
     dose: ["You ignore the water until you're in it.", "You get low early, ride it out, then stand back up.", "You stay braced all year and never enjoy the calm."],
     turn: [score("How ready am I?", [["Money: I could cover a few bad months", "Start an emergency reserve, even a small one, and trim one expense."], ["Health: I'm rested and moving", "Protect your sleep this week and take a walk every day."], ["Relationships: people have my back", "Call one person you trust, and check on them too."], ["Work: I have a backup plan", "Write down what you'd do in the first week if things went wrong."], ["Nerves: I can keep my cool", "Practice slow breathing when it's calm, so you have it when it isn't."]]), ask("If it's happening now", ["-What big decision can wait?", "-Which basics will I protect this week?", "-Who will I tell?"])],
     law: "swirl", read: "Antifragile",
-  },
-  "tune-it": {
-    gain: "The part to look at first", time: "Five minutes",
-    steps: [["Score the four parts.", "Work, health, people and habits."], ["Find the one that's off.", "It may not be the one you've been working on."], ["Bring that one back in step.", "Do it before you add more effort anywhere else."]],
-    eg: ["You're snapping at people and you can't focus, so you work longer hours. It gets worse.", "You run through the four. Work is fine. People are fine. You've been going to bed at one in the morning for three weeks. You fix the bedtime, and the rest settles."],
-    turn: score("What's out of rhythm?", [["Work", "Look at your week. Drop, move or hand off one thing."], ["Health", "Start with sleep. Go to bed at the same time for five nights."], ["People", "Make one plan with someone you've been missing, or have the talk you've put off."], ["Habits", "Pick the habit that slipped most recently and do a five-minute version today."]], { scale: "1 is badly out of step, 10 is running smoothly." }),
-    law: "harmonic",
   },
   "stay-rigged": {
     gain: "A short list of what \"ready\" means for you", time: "10 minutes",
@@ -245,12 +216,5 @@ export default {
       less: { t: "Cut back.", p: "You've gone past it. Go back to the last amount that worked, and stay there for two weeks." },
     }), ask("My dose", ["-What am I checking?", "-How much am I doing now?", "-What will I do for the next two weeks?"])],
     law: "dose", read: "Antifragile",
-  },
-  "the-karma-ledger": {
-    gain: "A way to give without waiting for the return", time: "A minute a day",
-    steps: [["Make the deposit.", "Do the favor or make the introduction."], ["Write down only what you gave.", "Leave the other column off the page."], ["Then forget it.", "The withdrawals get made for you, on their own schedule."]],
-    eg: ["You help a neighbor move a couch. Two weeks later you need a ride and that neighbor is busy. It stings if you were counting.", "You weren't. A month later, someone else you barely know jumps in to help. You didn't earn it from them, and it still feels connected."],
-    turn: rows("Deposits only", "Deposit", [["What I gave", "text"]], { intro: "There's no column for what you got back. That's on purpose.", start: [[""], [""], [""]] }),
-    law: "karma", read: "Give and Take",
   },
 };

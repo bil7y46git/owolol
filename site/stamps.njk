@@ -21,7 +21,7 @@ permalink: /stamps/
     <summary>{% include "patch.njk" %}<h2>{{ b.name }}</h2><span class="state"></span><span class="see">See the task</span></summary>
     <div class="badge-body">
       <p>{{ b.task | safe }}</p>
-      {% if b.tools.length %}<p class="from">Tools that help: {% for s in b.tools %}{% set t = tools | toolBy(s) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+      {% if b.tools.length %}<p class="from">Tools that help: {% for s in b.tools %}{% set t = tools | toolBy(s) %}<a href="{{ t | toolUrl }}">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
       <form>
         {% for a in b.ask %}<label for="{{ b.id }}-{{ loop.index }}">{{ a | safe }}</label>
         <textarea id="{{ b.id }}-{{ loop.index }}" rows="3" maxlength="2000"></textarea>{% endfor %}

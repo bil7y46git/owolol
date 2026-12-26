@@ -337,3 +337,13 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-059. The happiness check leaves the home page (Dec 26, 2026, David: "seems to have no point," then "take it off")
 - The button under the spectrum is now Follow the search for happiness. The four-part happiness check stays in the toolbox as a Chapter 1 tool. It's about a bad week at work, so don't present it as a check on your whole life.
 - Same day, David: "even for happiness at work it doesn't seem to give any direction based on the input." It gave one short line. Now each part has a fuller first step and a tool that helps, a week that's low all around gets its own answer, and so does a good week. The other rating tools stop saying "start here" when nothing is low.
+
+## D-060. Seven tools are cut (Dec 26, 2026, David: "Cut the seven")
+- Off the site: Pay attention, Tune up your other autopilots, The quick check, Mirror with care, Define your terms, Ask what's priced in and Call your team a team. Their old addresses lead to their chapter.
+- This began with David's worry that there are "too many tools and that some really dont work well." It replaces the earlier choice to keep all 241.
+
+## D-061. Repeats are folded in (Dec 26, 2026, David: "Fold in the ones that repeat")
+- 29 tools that did the same job as another one no longer have their own page. The page that stays shows each one by name under "Other ways to use it," with when to use it and what to do. That leaves 205 tools.
+- The names stay because the toolkits at the back of the book print them. Search, Solve a problem and From My Campsite still find them by name, and their old addresses lead to the right part of the page.
+- The writing is in `content/tools/folds.js`. The build stops if an old address leads nowhere.
+- Not done yet: turning the tools that only ask questions into short exercises. David likes the plan and hasn't given the go.

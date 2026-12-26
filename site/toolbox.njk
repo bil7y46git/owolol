@@ -23,7 +23,7 @@ permalink: /toolbox/
   <p>These are the same three symbols you see in the book.</p>
   {% for k in marks.kinds %}<details>
     <summary><img src="{{ ("mark-" + k.id) | drawing }}" alt="" width="96" height="96"><span><b>{{ k.name }}.</b> {{ k.says }} <span class="see">See the {{ k.slugs.length }} tools</span></span></summary>
-    <ul class="links">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | safe }}</span></li>{% endfor %}</ul>
+    <ul class="links">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}<li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{{ t.when | safe }}</span></li>{% endfor %}</ul>
     {% if k.id == "mine" %}<p><a href="/campsite/">See them on one page</a></p>{% endif %}
   </details>{% endfor %}
   <p class="mark"><img src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96"><span><b>Go deeper.</b> The idea behind a tool and what to read next, at the bottom of its page.</span></p>
@@ -35,7 +35,7 @@ permalink: /toolbox/
     {% for c in p.chapters %}{% set list = tools | inChapter(c.n) %}
     <details id="chapter-{{ c.n }}">
       <summary><h3><b>{{ c.n }}</b> {{ c.title }}</h3> <span>{{ list.length }} tools</span></summary>
-      <ul class="links">{% for t in list %}<li data-need="{{ t.tags | join(" ") }}" data-mins="{{ deep[t.slug].mins }}" data-format="{{ deep[t.slug].kind }}"><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | safe }}</span></li>{% endfor %}</ul>
+      <ul class="links">{% for t in list %}<li data-need="{{ t.tags | join(" ") }}" data-mins="{{ deep[t.slug].mins }}" data-format="{{ deep[t.slug].kind }}"><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | safe }}</span></li>{% endfor %}</ul>
     </details>{% endfor %}
   </section>
 {% endfor %}

@@ -43,6 +43,11 @@
     <script type="application/json" id="turn-data">{{ d.turn | json | safe }}</script>
     <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
   </section>
+  {% if d.folds %}<section class="folds"><h2>Other ways to use it</h2>
+    {% for f in d.folds %}<div id="{{ f.at }}"><h3>{{ f.name }}</h3>
+      {{ mark(marks.of[f.at]) }}
+      <p><b>Use it when</b> {{ f.when | lowFirst | safe }} {{ f.how | safe }}</p></div>{% endfor %}
+  </section>{% endif %}
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
   {% if quotes[tool.slug] %}<figure class="quote"><blockquote><p>"{{ quotes[tool.slug][0] | safe }}"</p></blockquote><figcaption>{{ quotes[tool.slug][1] | safe }}</figcaption></figure>{% endif %}
   <section><h2>{% if d.law or d.read or d.also.length %}<img class="mark-pic" src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96">Go deeper{% else %}Where to next{% endif %}</h2>
@@ -54,7 +59,7 @@
       {% set game = tool.slug | practiceIn(collide, judgment, threeo) %}{% if game %}<div><dt>Practice this</dt><dd><a href="{{ game[0] }}">{{ game[1] }}</a></dd></div>{% endif %}
       {% if earns.length %}<div><dt>Earn</dt><dd>{% for b in earns %}<a href="/stamps/#{{ b.id }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
       {% set trails = ideas | ideasWith(tool.slug) %}{% if trails.length %}<div><dt>Follow the idea</dt><dd>{% for x in trails %}<a href="/ideas/#{{ x.id }}">{{ x.name | safe }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
-      <div><dt>Use next</dt><dd>{% for r in tool.related %}{% set t = tools | toolBy(r) %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      <div><dt>Use next</dt><dd>{% for r in tool.related %}{% set t = tools | toolBy(r) %}<a href="{{ t | toolUrl }}">{{ t.name }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
     </dl>
   </section>
   <p class="from"><a href="/toolbox/#chapter-{{ tool.ch[0] }}">More tools from Chapter {{ tool.ch[0] }}</a></p>

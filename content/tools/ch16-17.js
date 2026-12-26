@@ -47,14 +47,6 @@ export default {
     turn: calc("links"),
     law: "pizza", read: "The Personal MBA",
   },
-  "hire-your-20-consultant": {
-    gain: "A clear request for an AI helper, and how you'll check it", time: "15 minutes",
-    steps: [["Pick a real job.", "A plan, a price list, a first draft or a hard question."], ["Give it the facts.", "Who you are, what you sell, your numbers and what you've tried. Leave out private details about other people."], ["Ask it to poke holes.", "\"What would a skeptic say?\" is often the most useful part."], ["Check its work.", "Numbers, names, laws and sources. It can be wrong and sound sure."], ["Make the call yourself.", "It's a consultant. You're the owner."]],
-    eg: ["You want to raise prices. You give it your costs, your last six months of sales and three competitors' prices, and ask what could go wrong.", "It comes back with five risks. Two are obvious, one is wrong and two you'd never thought of. You check the numbers by hand and raise the price in two steps."],
-    dose: ["You pay for help you could have had tonight, or go without.", "It drafts, you check, you decide.", "You send out what it wrote without reading it."],
-    turn: ask("My request", ["-The job", ["What it needs to know about my situation", "Leave out private details."], "-What I want back (a list, a draft, a table)", ["-The skeptic question", "Try: What's wrong with this plan? What am I missing?"], "How will I check its work?"]),
-    law: "nextword",
-  },
   "draw-your-flywheel": {
     gain: "A picture of the loop that drives your business", time: "20 minutes",
     steps: [["Start with something you do well.", "Write it in the first box."], ["Ask, \"What does that lead to?\"", "Write it in the next one."], ["Keep going for three to six parts.", "Each one should cause the next."], ["Close the loop.", "Does the last part lead back to the first? If it doesn't, keep working on it."], ["Find the slow part.", "Push there."]],
@@ -138,13 +130,6 @@ export default {
     turn: ask("A second look", ["-The tool", "What disappointed me?", "What could it do that nothing else can?", "-Who's good with it, and could show me?", "-When will I look again?"]),
     law: "oldjob", read: "The Innovator's Dilemma",
   },
-  "ask-the-hummingbird-question": {
-    gain: "What a change next door could do to you", time: "15 minutes",
-    steps: [["Name the change.", "In somebody else's industry."], ["Ask what it does first.", "The effect everyone's talking about."], ["Ask, \"And then what?\"", "Who gets more business? Who loses some?"], ["Ask it again.", "Now you're two steps out, where few people are looking."], ["Find yourself on the map.", "What would you do now if you were sure?"]],
-    eg: ["More people start working from home. First effect, empty offices. And then what? The sandwich shop downtown gets quiet. And then what?", "The bakery in the suburbs has a line at noon. If you sell bread, that's worth knowing a year early."],
-    turn: ask("And then what?", ["-The change", "-First effect", "-And then what?", "-And then what?", "What does that do to the work I do?", "-What could I do about it now?"]),
-    law: "hummingbird", read: "How We Got to Now",
-  },
   "find-the-reason": {
     gain: "A better guess at why nobody's done the obvious thing", time: "30 minutes",
     steps: [["Write the easy fix.", "The one you can't believe nobody's done."], ["Assume someone thought of it.", "Smart people have been here before you."], ["Ask three people why not.", "Include the one who's been there the longest."], ["Decide if the reason still holds.", "Some reasons expired years ago."], ["Then build, or don't.", "Now you know which."]],
@@ -152,14 +137,6 @@ export default {
     dose: ["You build it and find out why nobody else did.", "You ask, you learn the reason, you decide.", "\"But why?\" becomes the reason nothing ever gets built."],
     turn: ask("Why hasn't anyone done this?", ["-The easy fix", "-Three people I'll ask", "The reason I found", "-Does the reason still hold today?", "-Build it, change it or drop it?"]),
     law: "second", read: "The Personal MBA",
-  },
-  "steer-it": {
-    gain: "One good use for AI this month", time: "15 minutes",
-    steps: [["Say what worries you.", "Write it down. Some of it may be right."], ["Find one job it could help with.", "Something that would do some good for your work or your town."], ["Try it for a month.", "Small, and with you in charge."], ["Say what you learned.", "To the people who are still nervous."]],
-    eg: ["You run a food pantry, and AI makes you uneasy. You also spend four hours a week rewriting the same flyer in three languages.", "You try it for the first draft, and a volunteer who speaks each language checks it. You get three hours back, and you spend them with the people in line."],
-    dose: ["You ignore it and hope it goes away.", "One good use, with you in charge.", "You hand it everything because it's new."],
-    turn: ask("Steering", ["What worries me about it?", "-One job where it could do some good", "-Who will check the work?", "-When will I start, and when will I look back?"]),
-    law: "rhymes", read: "Hit Refresh",
   },
   "give-it-your-rules-and-verify-everything": {
     gain: "Rules to give it, and a checklist for what comes back", time: "20 minutes",

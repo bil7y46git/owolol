@@ -10,13 +10,6 @@ export default {
     turn: ask("Before I walk in", ["-Who am I about to talk to?", "-What do I already know?", "-What would I like to find out?", "-My first question", "-What did I learn? (fill this in after)"]),
     law: "followup", read: "How to Win Friends and Influence People",
   },
-  "have-your-questions-ready": {
-    gain: "Three questions worth asking", time: "10 minutes",
-    steps: [["Decide what you really want to know.", "What would change your mind about this job, date or deal?"], ["Write three questions.", "Ones you couldn't have answered from a website."], ["Put the important one first.", "Time runs out."], ["Listen to the answer.", "Let it lead you to a question you didn't plan."]],
-    eg: ["The interview ends with \"Any questions for us?\" You used to say, \"No, I think you covered it.\"", "Now you ask, \"What did the last person in this job do that you'd love to see again?\" The manager leans in. You learn more in two minutes than in the last forty."],
-    turn: rows("My questions", "Question", [["What I want to know", "text"], ["How I'll ask it", "text"]]),
-    law: "followup", read: "Strategize to Win",
-  },
   "say-tell-me-more": {
     gain: "Three words to use twice today", time: "Any conversation",
     steps: [["Catch yourself about to tell your own story.", "\"Oh, that happened to me too.\""], ["Say \"tell me more\" first.", "Then wait."], ["Use it twice.", "The second time is usually when the real thing comes out."]],
@@ -39,33 +32,11 @@ export default {
     turn: ask("Saying it back", ["-What did they say?", ["Here's what I think you said", "Your own words. Leave out your opinion."], "-Did I get a yes?", "What did I miss the first time?"]),
     law: "seek", read: "Crucial Conversations",
   },
-  "mirror-with-care": {
-    gain: "Three ways to show someone you're with them", time: "Any conversation that matters",
-    steps: [["Match their pace.", "If they're slow and quiet, slow down."], ["Name what you see.", "\"That sounds frustrating.\" If you're wrong, they'll tell you."], ["Repeat their last few words as a question.", "\"Not sure you can stay?\""], ["Only when you mean it.", "If you're doing it to win, stop."]],
-    eg: ["A coworker says, \"I don't know, I'm just done with this project.\" You could give advice.", "You say, \"Done with it?\" They exhale. \"I've asked for help three times.\" Now you know what's going on, and you only used three words."],
-    dose: ["You stay flat, and they wonder if you heard.", "A little, when you care about the answer.", "It turns into a trick, and people can tell."],
-    turn: pick("Should I mirror?", {
-      a: ["Why do you want to?", ["I want to understand them", "b"], ["I want them to say yes to something", "stop"]],
-      b: ["What are they showing you?", ["A strong feeling", "name"], ["A half-finished thought", "words"], ["A slow or quiet mood", "pace"]],
-      stop: { t: "Don't.", p: "It's a trick if the goal is to win. Ask them straight out for what you want." },
-      name: { t: "Name it.", p: "\"You look worried.\" \"That sounds exciting.\" Say it gently, and let them correct you." },
-      words: { t: "Repeat their last few words.", p: "Say them as a question, then wait. They'll usually finish the thought." },
-      pace: { t: "Match the pace.", p: "Slow down. Leave longer pauses. Sit if they're sitting." },
-    }),
-    law: "empathic", read: "The Dictionary of Body Language",
-  },
   "swap-the-pronouns": {
     gain: "The same message from the same side of the table", time: "Five minutes",
     steps: [["Write the sentence the way you'd say it.", "\"You need to fix your numbers.\""], ["Find every \"I\" and \"you.\"", "They draw a line down the middle."], ["Try \"we\" and \"our.\"", "\"How do we fix our numbers?\""], ["Check that it's true.", "If the mistake was yours, \"I\" is the honest word."]],
     eg: ["\"I need your report by Friday because you were late last time.\"", "\"Our report is due Friday. What do we need to get it there on time?\" It's the same deadline. Only one of them starts a fight."],
     turn: ask("Rewrite it", ["What I was going to say", "The same thing with \"we\" and \"our\"", ["-Is it still true?", "Don't use \"we\" to spread your own blame around."]]),
-    law: "seek", read: "Words That Work",
-  },
-  "define-your-terms": {
-    gain: "A list of words to spell out before you use them", time: "Five minutes",
-    steps: [["Look for the insider words.", "Acronyms, jargon and nicknames for projects."], ["Spell them out the first time.", "Every time there's someone new."], ["Ask when someone else doesn't.", "\"What does that stand for?\""], ["Say \"I don't know\" when you don't.", "Half the room will be relieved."]],
-    eg: ["\"The QBR slipped because the SOW wasn't in the CRM.\" Everyone nods. Four people have no idea.", "You ask what a SOW is. \"Statement of work.\" The person next to you writes it down too."],
-    turn: rows("Words to spell out", "Term", [["The word or acronym", "text"], ["What it means, in plain words", "text"]]),
     law: "seek", read: "Words That Work",
   },
   "yes-and": {
@@ -76,13 +47,6 @@ export default {
     turn: ask("Yes, and", ["-The idea they brought me", "-What do I like about it?", "-Yes, and", "-Is there a real no in here? Then I'll say it plainly:"]),
     law: "seek", read: "Tools of Titans",
   },
-  "one-breath-before-you-speak": {
-    gain: "A second of space before you answer", time: "Five seconds",
-    steps: [["Feel it land.", "The comment that tips you sideways."], ["Take one deep breath.", "Slow out. Nobody will notice."], ["Then choose.", "Answer, ask a question or let it go."]],
-    eg: ["\"Must be nice to leave at five.\" You've got a reply ready, and it's a good one. You breathe.", "\"It is. I start at six.\" You say it with a smile, and nobody has to apologize tomorrow."],
-    turn: timer("Practice the breath", 1, [["In through the nose", 4], ["Slowly out", 8]], { after: "Next time it'll come faster.", intro: "Practice when it's calm so it's there when it isn't." }),
-    law: "silence", read: "Crucial Conversations",
-  },
   "build-your-story": {
     gain: "A short story in three parts", time: "20 minutes",
     steps: [["Start with the normal.", "How things were. This is where people start to care, so don't skip it."], ["Then the explosion.", "The moment something changed. It can be small."], ["Then the new normal.", "How things are now, and what's different because of it."], ["Add one exact detail to each.", "A time, a smell or what someone said."], ["Tell it out loud.", "Under two minutes. Cut whatever drags."]],
@@ -90,13 +54,6 @@ export default {
     dose: ["A list of facts, forgotten by dinner.", "Three parts, one moment, a few exact details.", "Ten minutes of detail and no point."],
     turn: ask("My story", ["-The point I want them to remember", ["The normal", "Who was it, and what was a usual day like?"], ["The explosion", "The exact moment it changed."], ["The new normal", "What's different now?"], "-One detail I'll keep in"]),
     law: "authentic", read: "Stories That Stick",
-  },
-  "write-it-down-first": {
-    gain: "One paragraph that gets you ready", time: "10 minutes",
-    steps: [["Write what you want.", "The real thing, not the polite version."], ["Write what they want.", "Guess if you have to. Then plan to ask."], ["Write the one thing they need to understand.", "If they forget everything else."], ["Cut it to a paragraph.", "If you can't, you're not ready yet."]],
-    eg: ["You're going to ask for a raise. Your first draft is two pages, and most of it is about how unfair last year was.", "You cut it. \"I want to be paid for the job I'm doing now. My boss wants the team to stay steady. The one thing to understand is that I've been doing two jobs since June.\""],
-    turn: ask("Before the big conversation", ["-Who is it with, and when?", "What do I want?", "What do they want?", ["The one thing they need to understand", "One sentence."]]),
-    law: "crucial", read: "Crucial Conversations",
   },
   "one-reason-then-stop": {
     gain: "Your ask and your strongest reason, nothing else", time: "Five minutes",
@@ -138,13 +95,6 @@ export default {
   },
 
   // Chapter 15
-  "start-with-why": {
-    gain: "One sentence to open with", time: "10 minutes",
-    steps: [["Ask why you do this work.", "Then ask why again. The first answer is usually \"what.\""], ["Write one sentence.", "Say it the way you'd say it to a friend."], ["Lead with it.", "Before the product, the price or your job history."], ["Check that it's true.", "If you don't believe it, they won't."]],
-    eg: ["\"We install solar panels.\" That's the what. Why? \"Because I got tired of watching my neighbors open their power bills.\"", "You start there. People nod before you've mentioned a single panel."],
-    turn: ask("My why, out loud", ["-What do I do?", "-Why do I do it?", "-And why does that matter to me?", ["My opening sentence", "Say it out loud before you keep it."]]),
-    law: "why", read: "To Sell Is Human",
-  },
   "research-before-you-show": {
     gain: "Questions to ask before you pitch", time: "15 minutes",
     steps: [["Do your homework.", "The company, the person, and what's changed for them lately."], ["Open with a welcome and a real question.", "\"What brings you in today?\" beats \"Can I help you?\""], ["Ask until you can say their need back.", "Who's it for? What have they tried? What matters most?"], ["Then show one thing.", "The one that fits what they said."]],
