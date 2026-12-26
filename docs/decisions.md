@@ -314,3 +314,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-053. The Bookworm owl gets its W back (Dec 26, 2026, David: "the bookworm stamp misses the owls W nose. lets fix that.")
 - The W beak was lost when the owl became a one-color seal. It's now cut out like the eyes. The seal is made by `stamps/all.py` in the project's graphics folder, which is fixed too.
+
+## D-054. Two stamps trade pictures, and a clearer rescue (Dec 26, 2026, David: "The old stamps were better. Just make the switch to show the current unlearner as the new Smart quitter. And the old smart quitter as the new unlearner.")
+- The Unlearner is now the wing foiler, for the surfer who has to unlearn the back foot. The Smart Quitter is now the windsurfer in a forward roll, for the windsurfing David kept as a joy. Newly drawn versions of both were turned down.
+- Pay It Forward is redrawn so the swimmer shows, with Mount Fuji kept behind them at David's ask. It's made by `stamps/story.py` in the project's graphics folder.
