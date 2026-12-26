@@ -20,7 +20,7 @@ export default {
     law: "badges", read: "The Personal MBA",
   },
   "pick-a-daily-number": {
-    gain: "A number, and what it adds up to in a year", time: "Three minutes",
+    gain: "One small number you can hit every day", time: "Three minutes",
     steps: [["Pick what you'll count.", "Pages, minutes or chapters."], ["Make it small.", "A number you could hit on a travel day."], ["Do it every day.", "Same time and same place helps."], ["Leave it alone for a month.", "Then raise it a little if you want to."]],
     eg: ["You say you don't have time to read. Ten pages takes about fifteen minutes.", "Ten pages a day is 3,640 pages in a year of 52 weeks. That's about twelve books. You didn't find the time. You found fifteen minutes."],
     dose: ["You'll read more when things slow down.", "Small, daily and boring.", "Fifty pages a day for four days, then none."],
