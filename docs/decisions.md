@@ -423,3 +423,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Find your 20 asks for one measure on every line. Run a balance check says so when both sides are low.
 - Check your comparison, The four-part happiness check, Do the regret math and Know your value each promise a little less, so they stay true.
 - Left as they are: The five C's audit, Keep it to two pizzas, Weigh both sides, Pour gasoline on it.
+
+## D-072. Round 3 review, section 6 (Dec 26, 2026, David: "do the 6")
+- Three easy wrong answers are now close ones, in Go in curious, The specific thank-you and A reputation to live up to.
+- The window and the mirror now owns the miss and also states the other error, without naming anyone. Owning it doesn't mean leaving out a fact.
+- Check the story asks its second question more clearly. Ask for the next step no longer says a customer who likes something has decided to buy it.
