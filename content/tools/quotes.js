@@ -16,7 +16,7 @@ export const quotes = {
   "the-dose-check": ["Too much of a good thing is a bad thing.", "Popular saying"],
   // Chapter 4
   "run-the-maybe-test": ["Remember that not getting what you want is sometimes a wonderful stroke of luck.", "Often credited to the Dalai Lama"],
-  "check-the-story": ["Men are disturbed not by things, but by the opinions about things.", "Epictetus, <cite>Enchiridion</cite>"],
+  "check-the-story": ["Men are disturbed not by the things which happen, but by the opinions about the things.", "Epictetus, <cite>Enchiridion</cite>"],
   "stay-and-talk": ["No one can make you feel inferior without your consent.", "Often credited to Eleanor Roosevelt"],
   // Chapter 5
   "the-stockdale-check": ["The pessimist complains about the wind; the optimist expects it to change; the realist adjusts the sails.", "Often credited to William Arthur Ward"],
@@ -87,7 +87,7 @@ export const quotes = {
   "draw-your-line": ["Your values start from where you say necessity ends and hedonism begins.", "David Wells"],
   "set-your-mix": ["The stock market is a device for transferring money from the impatient to the patient.", "Often credited to Warren Buffett"],
   // Chapter 20
-  "play-the-hand-youre-dealt": ["You can't adjust the wind, but you can adjust your sails.", "Proverb"],
+  "play-the-hand-youre-dealt": ["We cannot direct the wind, but we can adjust the sails.", "Proverb"],
   "let-them-fall": ["Good judgment comes from experience, and experience comes from bad judgment.", "Popular saying"],
   "take-the-eisenhower-test-at-home": ["Leadership is the art of getting someone else to do something you want done because he wants to do it.", "Dwight D. Eisenhower"],
   // Chapter 21

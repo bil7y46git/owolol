@@ -461,3 +461,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Dip or dead end? has its own answer for something that's getting better but no longer wanted. It isn't called a dead end. Flyer or cover no longer tells an even player that following can't win.
 - Once a mistake says to name each time it happened. The dose check asks about cost in the steps too. Learn to breathe says which number is too long.
 - Get an outside view asks for as much as you're comfortable sharing, and no longer points at a next tool. Thank the messenger no longer says a reply said thanks when it didn't.
+
+## D-079. Two quotes in their accurate wording (Dec 26, 2026, David's standing rule on quote wording)
+- Check the story now quotes Epictetus as George Long translated him. Play the hand you're dealt uses the documented form of the proverb about wind and sails.
+- Still to verify at the source: the "absence of conflict" line on Disagree, then commit, and the Covey line on Say it back.
