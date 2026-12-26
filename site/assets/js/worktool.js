@@ -97,7 +97,7 @@
     },
     fee: {
       title: "What the fee costs",
-      fields: [["a", "Dollars invested", 100000, "", 1, 1e9], ["y", "Years", 30, "", 1, 80], ["r", "Yearly return before fees, in %", 7, "", 0, 20], ["lo", "Lower fee, in %", 0.1, "", 0, 10], ["hi", "Higher fee, in %", 1, "", 0, 10]],
+      fields: [["a", "Dollars invested", 100000, "", 1, 1e9], ["y", "Years", 30, "", 1, 80], ["r", "Yearly return before fees, in %", 7, "", 0, 20], ["lo", "Lower fee, in % a year", 0.1, "", 0, 10], ["hi", "Higher fee, in % a year", 1, "", 0, 10]],
       note: "This is arithmetic, not a forecast. It assumes the same return every year, and real returns move around.",
       work: function (v) {
         if (v.hi < v.lo) return "Put the smaller fee first.";
@@ -129,19 +129,19 @@
     },
     save: {
       title: "Pay yourself first",
-      fields: [["p", "Take-home pay, each paycheck", 2000, "", 1, 1e7], ["s", "Percent you pay yourself", 5, "", 0, 100], ["n", "Paychecks a year", 26, "", 1, 366]],
+      fields: [["p", "Take-home pay, each paycheck", 2000, "", 1, 1e7], ["s", "Percent you pay yourself", 5, "", 0, 100], ["n", "Paychecks a year (26 if you're paid every two weeks, 24 if twice a month)", 26, "", 1, 366]],
       note: "Pick an amount you can keep up without leaning on a credit card.",
       work: function (v) { var s = v.p * v.s / 100; return { out: [["Move on payday", money(s)], ["Left to live on", money(v.p - s)], ["Saved in a year", money(s * v.n)]], say: ["In five years that's " + money(s * v.n * 5) + ", before any growth."] }; },
     },
     house: {
       title: "What's left after the house",
-      fields: [["i", "Take-home pay each month", 6000, "", 1, 1e7], ["m", "Mortgage payment", 1700, "", 0, 1e7], ["o", "Property tax, insurance and dues", 500, "", 0, 1e7], ["r", "Set aside for repairs", 200, "", 0, 1e7], ["b", "Other bills you must pay", 1500, "", 0, 1e7]],
+      fields: [["i", "Take-home pay each month", 6000, "", 1, 1e7], ["m", "Mortgage payment, without taxes and insurance", 1700, "", 0, 1e7], ["o", "Property tax, insurance and dues", 500, "", 0, 1e7], ["r", "Set aside for repairs", 200, "", 0, 1e7], ["b", "Other bills you must pay", 1500, "", 0, 1e7]],
       note: "Use your own numbers. A lender may approve more than you can comfortably carry.",
       work: function (v) { var h = v.m + v.o + v.r, left = v.i - h - v.b; return { out: [["The house, each month", money(h)], ["Share of your pay", plain(h / v.i * 100, 0) + "%"], ["Left for everything else", (left < 0 ? "-" : "") + money(Math.abs(left))]], say: [left < 0 ? "The bills are bigger than the paycheck. This house carries you." : money(left) + " a month has to cover food, fun, savings and surprises. Could you do that for years?"] }; },
     },
     insure: {
       title: "A rough coverage number",
-      fields: [["n", "Dollars a year they'd need", 50000, "", 0, 1e7], ["y", "For how many years?", 15, "", 0, 80], ["d", "Debts you'd want paid off", 200000, "", 0, 1e9], ["h", "Savings and coverage you have", 100000, "", 0, 1e9]],
+      fields: [["n", "Dollars a year they'd need", 50000, "", 0, 1e7], ["y", "For how many years?", 15, "", 0, 80], ["d", "Debts you'd want paid off", 200000, "", 0, 1e9], ["h", "Savings and life insurance you have", 100000, "", 0, 1e9]],
       note: "This is a starting point for a talk with a licensed professional. It leaves out inflation, taxes and what savings could earn.",
       work: function (v) { var t = v.n * v.y + v.d, g = t - v.h; return { out: [["They'd need about", money(t)], ["You already have", money(v.h)], ["The gap", money(Math.max(0, g))]], say: [g > 0 ? "The gap is a rough size for a term policy." : "On these numbers, what you have already covers it."] }; },
     },
