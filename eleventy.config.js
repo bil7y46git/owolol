@@ -53,6 +53,8 @@ export default function (eleventyConfig) {
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
+    ["/quiver/", "The Quiver", "The books to read cover to cover.", "tier 1 books buy bookshop bookstore shop marketplace bookshelf read", "Page"],
+    ["/gym/", "Judgment Gym", "Six games to practice your judgment.", "play games train brain practice", "Page"],
     ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.filter((x) => x[0] !== "Book").flatMap((x) => [x[1], x[2]])).join(" ") + " book video read", "Page"],
     ["/campsite/", "From My Campsite", "Ideas David Wells worked out, or put a name on, along the way.", "author tent symbol david wells own ideas", "Page"],
     ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],

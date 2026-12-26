@@ -28,6 +28,8 @@ export default {
   // Ads and affiliate links were approved in principle on Dec 7, 2026.
   // No ads at launch (D-018), so slots render nothing until this is true.
   adsEnabled: false,
+  // Bookshop.org affiliate number (D-052). Empty means plain links with no "Paid" label. It changes every link in The Quiver.
+  bookshopId: "",
   // PayPal hosted donate link (D-007), for example https://www.paypal.com/donate/?hosted_button_id=XXXX. Empty hides the button.
   donateUrl: "",
   buildTime: new Date().toISOString(),

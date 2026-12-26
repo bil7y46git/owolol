@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+title: The Quiver
+lead: The books to read cover to cover.
+permalink: /quiver/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>A quiver is a surfer's collection of boards. You pick the one that fits the day. Pick a book the same way.</p>
+<p>These {{ quiver.count }} books are Tier 1 on the list at the back of <cite>Outwork, Outlearn, Outlast</cite>. They aren't ranked. Lines in quotation marks are David Wells's own words.</p>
+{% if site.bookshopId %}<p class="note"><b>Paid links.</b> The links go to Bookshop.org, which supports independent bookstores. If you buy a book there, owolol earns a small part of the price. It costs you nothing extra. Every book is here because David rated it Tier 1, not because of the link.</p>
+{% else %}<p class="note">The links go to Bookshop.org, which supports independent bookstores. Your library may have them too.</p>{% endif %}
+{% for r in quiver.racks %}<section class="part learning"><h2>{{ r.name }}</h2>
+  <ul class="links">{% for b in r.books %}<li id="{{ b.title | slugify }}"><b class="title">{{ b.title }}</b> <span>{{ b.by }}</span>
+    <span class="law">{% if b.own %}"{{ b.why }}"{% else %}{{ b.why }}{% endif %}</span>
+    {% if b.ch.length %}<span class="uses">From: {% for n in b.ch %}<a href="/chapters/{{ n }}/">Chapter {{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+    <span class="uses"><a href="https://bookshop.org/{% if site.bookshopId %}a/{{ site.bookshopId }}{% else %}book{% endif %}/{{ b.isbn }}" target="_blank" rel="noopener{% if site.bookshopId %} sponsored{% endif %}">Find it on Bookshop.org<span class="visually-hidden">: {{ b.title }}, opens in a new tab</span></a>{% if site.bookshopId %} <b>Paid</b>{% endif %}</span></li>{% endfor %}</ul>
+</section>
+{% endfor %}
+<p>Want more? The <a href="/learning-list/">Learning list</a> has every book and video, chapter by chapter.</p>
+<p class="note">This is not financial advice. Nobody listed here has endorsed the book or this site.</p>
+{% include "share.njk" %}

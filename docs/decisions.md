@@ -304,3 +304,13 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The home page shows the two side by side, under the happiness lead and the spectrum. This replaces Four ways in. The same four links are still there.
 - Play is now the Gym in the menu, at `/gym/`. The old `/play/` address leads there. David agreed to the split ("The separation you have outlined is good. Go ahead and implement it.") and named it. The site says Judgment Gym, without "the," in the book's spelling. The name is set once, as `gym` in `site/_data/site.js`.
 - The rule for what goes where is in `docs/owolol - Instructions.md`.
+
+## D-052. The Quiver (Dec 26, 2026, David: "We'll want a marketplace on the site that links to the tier one books that we stock with affiliate links," then "By stock I mean links. Quiver over bookshelf.")
+- `/quiver/` lists the 33 Tier 1 books in My Curated List, with Bookshop.org links. It's on the Learn side. The Colin Powell presentation is Tier 1 too, but it isn't a book, so it has no link and isn't on the page.
+- Plain links until David's affiliate account exists. Then one setting turns on the paid links, the "Paid" labels and the notes.
+- No cover pictures. Covers belong to the publishers, and we have no permission to use them.
+- Lines in quotation marks are David's words from the book or his list. The others are proposals until he has read them.
+- This replaces "Bookshop.org links stay off until David asks for them" in D-041 for this page only. The learning lists still have no links out.
+
+## D-053. The Bookworm owl gets its W back (Dec 26, 2026, David: "the bookworm stamp misses the owls W nose. lets fix that.")
+- The W beak was lost when the owl became a one-color seal. It's now cut out like the eyes. The seal is made by `stamps/all.py` in the project's graphics folder, which is fixed too.

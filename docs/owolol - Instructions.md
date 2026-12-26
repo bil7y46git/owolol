@@ -16,7 +16,7 @@ A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two i
 
 "owolol - a gym for developing judgment. Lets capture that as a key feature of the site. One is information sharing and education and then the gym is the other key feature."
 
-1. **Learn.** Information sharing and education: Solve a problem, tools, chapters, paths, ideas that travel, laws, teachers, learning list, free reading.
+1. **Learn.** Information sharing and education: Solve a problem, tools, chapters, paths, ideas that travel, laws, teachers, learning list, The Quiver, free reading.
 2. **Judgment Gym.** A gym for developing judgment: the six games and the stamps, at `/gym/`.
 
 The name is Judgment Gym, without "the," spelled "judgment" (David, Dec 26: "I like calling it The Judgement Gym and would consider dropping the"). The menu says Gym.
