@@ -172,7 +172,7 @@ export default {
   },
   "let-the-house-work-for-you": {
     gain: "What the house really costs, and what's left", time: "20 minutes",
-    steps: [["Add up the whole cost.", "Payment, property tax, insurance, dues and repairs."], ["Take it from your take-home pay.", "Not from the bigger number before taxes."], ["Look at what's left.", "Food, savings, fun and surprises all have to fit."], ["Plan to stay a while.", "Buying and selling are both expensive."], ["Let the payment build savings.", "Each month you own a bit more."]],
+    steps: [["Add up the whole cost.", "Payment, property tax, insurance, dues and repairs."], ["Take it from your take-home pay.", "Not from the bigger number before taxes."], ["Look at what's left.", "Food, savings, fun and surprises all have to fit."], ["Plan to stay a while.", "Buying and selling are both expensive."], ["Let the payment build savings.", "Each month you owe a bit less."]],
     eg: ["The bank says you can borrow enough for the big house. You run the numbers on both.", "The big one leaves you $400 a month for everything else. The smaller one leaves $1,900. You buy the smaller one, and five years later you still like opening the mail."],
     dose: ["You wait for the perfect moment to buy, for years.", "A home you can comfortably carry.", "A payment that squeezes everything else."],
     turn: calc("house"),

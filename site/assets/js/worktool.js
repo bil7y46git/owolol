@@ -77,7 +77,7 @@
     stack: {
       title: "My stack",
       fields: [["n", "How many small edges?", 30, "", 1, 500], ["size", "How much is each one worth, in %?", 1, "", 0, 100]],
-      note: "Real edges aren't all the same size. This shows how they build on each other.",
+      note: "Real edges aren't all the same size, and real life doesn't always multiply this neatly. This shows how they build on each other when they do.",
       work: function (v) {
         var all = (Math.pow(1 + v.size / 100, v.n) - 1) * 100;
         if (all > 1e7) return "That number is too big to be useful. Try a smaller one.";
@@ -123,8 +123,8 @@
       note: "Your guess about the speed matters most here. Try a lower one and see if the answer holds. Money, joy and risk count too.",
       work: function (v) {
         if (v.d >= v.l) return "The detour takes as long as the whole trip. Stay the course.";
-        var after = (v.l - v.d) * (1 + v.g / 100), even = v.g ? v.d * (1 + v.g / 100) / (v.g / 100) : 0, gain = after - v.l;
-        return { out: [["Stay the course", plain(v.l) + " years of progress"], ["Take the detour", plain(after) + " years of progress"]], say: [Math.abs(gain) < 0.05 ? "It comes out about even." : gain > 0 ? "The detour comes out ahead by about " + plain(gain) + " years of progress at today's pace." : "The detour costs more than it gives back, by about " + plain(-gain) + " years of progress."].concat(v.g ? ["It pays off when you have more than about " + plain(even) + " years left."] : []) };
+        var yr = function (n) { var t = plain(n); return t + (t === "1" ? " year" : " years"); }, after = (v.l - v.d) * (1 + v.g / 100), even = v.g ? v.d * (1 + v.g / 100) / (v.g / 100) : 0, gain = after - v.l;
+        return { out: [["Stay the course", yr(v.l) + " of progress"], ["Take the detour", yr(after) + " of progress"]], say: [Math.abs(gain) < 0.05 ? "It comes out about even." : gain > 0 ? "The detour comes out ahead by about " + yr(gain) + " of progress at today's pace." : "The detour costs more than it gives back, by about " + yr(-gain) + " of progress."].concat(v.g ? ["It pays off when you have more than about " + yr(even) + " left."] : []) };
       },
     },
     save: {
@@ -149,7 +149,7 @@
       title: "What the guarantee costs",
       fields: [["s", "Sales a month", 100, "", 1, 1e7], ["p", "Profit on each sale, in dollars", 40, "", 0.01, 1e7], ["u", "Out of 100 buyers, how many would use it?", 5, "", 0, 100], ["c", "Cost each time, in dollars", 60, "", 0, 1e7]],
       note: "Your guess about how many will use it is the weak spot. Test it small first.",
-      work: function (v) { var c = v.s * v.u / 100 * v.c, more = Math.ceil(c / v.p); return { out: [["Cost each month", money(c)], ["Extra sales to cover it", plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: [c ? "If the promise brings at least " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?" : "On this guess, the promise costs you nothing. Try a higher guess and see if you could still keep it."] }; },
+      work: function (v) { var c = v.s * v.u / 100 * v.c, net = v.p - v.u / 100 * v.c, more = c ? net > 0 ? Math.ceil(c / net - 1e-9) : 0 : 0; return { out: [["Cost each month", money(c)], ["Extra sales to cover it", c && !more ? "It can't" : plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: [c && !more ? "On these numbers the promise costs more than you make on each sale, so extra sales can't cover it. Make it smaller, or find out why so many would use it." : c ? "If the promise brings at least " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?" : "On this guess, the promise costs you nothing. Try a higher guess and see if you could still keep it."] }; },
     },
     links: {
       title: "How many connections",

@@ -962,6 +962,7 @@
  {
   "slug": "set-your-20-mile-march",
   "name": "Set your 20 mile march",
+  "plain": "Build a pace you can keep",
   "ch": [
    9
   ],
@@ -1800,6 +1801,7 @@
  {
   "slug": "the-fear-stairway",
   "name": "The fear stairway",
+  "plain": "Face a fear in small steps",
   "ch": [
    13
   ],
@@ -1927,6 +1929,7 @@
  {
   "slug": "have-the-conversation",
   "name": "Have the conversation",
+  "breaks": "speaking up could put you in danger. Get help first.",
   "ch": [
    14
   ],
@@ -2107,6 +2110,7 @@
  {
   "slug": "reverse-the-risk",
   "name": "Reverse the risk",
+  "plain": "Take the risk off your customer",
   "ch": [
    15
   ],
@@ -2635,6 +2639,7 @@
  {
   "slug": "the-hallway-check",
   "name": "The hallway check",
+  "plain": "Find out what people aren't saying in meetings",
   "ch": [
    18
   ],
@@ -2653,6 +2658,7 @@
  {
   "slug": "once-a-mistake-twice-a-talk-three-times-a-pattern",
   "name": "Once a mistake, twice a talk, three times a pattern",
+  "care": "Safety, honesty and how people are treated don't get three chances.",
   "ch": [
    18
   ],
@@ -2665,8 +2671,7 @@
    "have-the-conversation",
    "the-window-and-the-mirror",
    "blame-the-system-first"
-  ],
-  "breaks": "it's about safety, honesty or how people are treated. Some things don't get three chances."
+  ]
  },
  {
   "slug": "ask-and-then-what",
@@ -3041,6 +3046,7 @@
  {
   "slug": "protect-the-play",
   "name": "Protect the play",
+  "plain": "Make time with your kids",
   "ch": [
    20
   ],
