@@ -264,7 +264,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .toolbox summary::-webkit-details-marker { display: none; }
 .toolbox summary h3 { font: 600 1.05rem/1.4 var(--body); letter-spacing: 0; margin: 0; }
 .toolbox summary h3 b { display: inline-block; width: 1.9rem; color: var(--muted); }
-.toolbox summary > span { font-size: 0.88rem; color: var(--link); white-space: nowrap; }
+.toolbox summary > span { font-size: 0.88rem; color: var(--link); text-align: right; }
+.page .toolbox details > h4 { margin: 0.8rem 0 0; } .page .toolbox details > h4 + ul { margin-top: 0; }
 .toolbox summary:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); }
 .toolbox .links { padding: 0 0 1rem 1.9rem; }
 .toolbox .links li:last-child { border-bottom: 0; }
@@ -544,6 +545,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .loop svg { width: 100%; height: auto; background: #CFE5E8; border-radius: 6px; }
 .loop .ring { fill: none; stroke: #14284C; stroke-width: 4; } .loop .open { stroke-dasharray: 5 9; }
 .loop .tip { fill: #B93A22; } .loop .part { fill: #FDFAF2; stroke: #14284C; stroke-width: 2.5; }
+.trend .rule { stroke: #14284C; stroke-opacity: 0.25; stroke-width: 1.5; } .trend .run { fill: none; stroke: #14284C; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; } .trend .dot { fill: #B93A22; stroke: #FDFAF2; stroke-width: 2.5; } .loop.trend .at { font: 800 22px var(--head); paint-order: stroke; stroke: #CFE5E8; stroke-width: 6px; } .trend input + .hint { margin-top: 1rem; }
+.page .deep .go { background: #CFE5E8; color: #14284C; border: 0; border-radius: 6px; padding: 1.4rem 1.6rem 1.5rem; } .page .deep .go p { margin: 0; font-size: 1.25rem; line-height: 1.5; }
+.deep .more { border-top: 2px solid var(--text); margin-top: 2.4rem; } .deep .more summary { font: 800 1.25rem/1.35 var(--head); padding: 1rem 0; min-height: 44px; cursor: pointer; } .deep .more[open] + * { margin-top: 2.4rem; } .deep .more .example { margin-top: 0.4rem; }
 .loop text { fill: #14284C; font: 600 17px var(--body); }
 .kind { font-weight: 600; }
 .page .ways { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1.2rem 0 0; border: 0; } .page .ways :is(a, b) { padding: 0.6rem 0; height: auto; } .page .ways a { color: var(--link); text-decoration: underline; }

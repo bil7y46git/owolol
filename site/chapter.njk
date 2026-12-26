@@ -14,11 +14,11 @@
     <h3><a href="/tools/{{ c.first.slug }}/">{{ c.first.name }}</a></h3>
     <p>{{ c.first.idea | safe }}</p>
     {{ mark(marks.of[c.first.slug]) }}
-    <p><a class="btn" href="/tools/{{ c.first.slug }}/">Use it now</a></p>
+    <p><a class="btn" href="/tools/{{ c.first.slug }}/">{% if deep[c.first.slug].go %}Go do it{% else %}Use it now{% endif %}</a></p>
   </section>
   <section><h2>Then try</h2>
     <ul class="links">{% for t in c.more %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a> <span>{{ t.when | safe }}</span>{{ mark(marks.of[t.slug]) }}</li>{% endfor %}</ul>
-    <p><a href="/toolbox/#chapter-{{ c.n }}">All {{ (tools | inChapter(c.n)).length }} tools from this chapter</a></p>
+    <p><a href="/toolbox/#chapter-{{ c.n }}">See {{ tools | inChapter(c.n) | howMany(deep) }} from this chapter</a></p>
   </section>
   <div class="pair">
     <section><h2>Reflect</h2><p>{{ c.reflect | safe }}</p></section>

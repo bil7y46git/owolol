@@ -1,0 +1,3 @@
+{# A list of tools, then a list of exercises. Tools lead. #}
+{% macro shelf(list, deep) %}{% for part in list | sorted(deep) %}<h4>{{ part.title }}</h4>
+      <ul class="links">{% for t in part.list %}<li data-need="{{ t.tags | join(" ") }}" data-mins="{{ deep[t.slug].mins }}" data-format="{{ deep[t.slug].kind }}"><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{% if not deep[t.slug].go %}<b class="kind">{{ deep[t.slug].kind }}.</b> {% endif %}{{ t.when | safe }}</span></li>{% endfor %}</ul>{% endfor %}{% endmacro %}

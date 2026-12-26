@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
+import { ask, line, check, score, rows, pick, calc } from "./kit.js";
 
 export default {
   // Chapter 1
@@ -12,7 +12,6 @@ export default {
     ],
     eg: ["Your first try says, \"I'm successful when I make partner.\" You ask whose idea that was, and it was your firm's.", "Your second try says, \"I'm successful when my work is good enough that people come back, and I'm home for dinner.\" That one you can use. The next time a bigger job comes up, you know what to check it against."],
     dose: ["You chase a target somebody else picked.", "One sentence each, in your own words, read again once a year.", "You keep rewriting the sentences and never act on them."],
-    turn: ask("My definitions", [["I'm successful when", "One sentence. Yours, not your industry's."], ["I'm happy when", "One sentence about how a good life feels to you."], "Which words did I borrow from someone else?", ["-Where will I put these so I see them?"]]),
     law: "ensue", read: "Man's Search for Meaning",
   },
   "score-yourself-on-a-spectrum": {
@@ -35,7 +34,6 @@ export default {
     steps: [["Say what happened, in numbers.", "Leave the feeling out for a moment."], ["Name what you're comparing it to.", "There's always something. Someone else, last year, or a perfect version in your head."], ["Try two other comparisons.", "Where you started. Or what would have happened if you hadn't tried."], ["Pick the one that helps you move.", "All three are true. You get to choose which one you carry."]],
     eg: ["You finish second for a job you wanted. Next to the person who got it, that's a loss.", "Next to where you were a year ago, when nobody called you back, it's progress. You were one person away. That comparison sends you to the next interview."],
     dose: ["You never compare, so you never learn where you stand.", "You look up to learn and look back to be grateful.", "You measure every day against someone else's highlight."],
-    turn: ask("My comparison", ["-What happened, in plain facts?", "What am I comparing it to?", ["How does it look next to where I started?"], "How does it look next to never having tried?", "-Which comparison helps me take the next step?"]),
     law: "compare", read: "Stumbling on Happiness",
   },
   "shorten-the-distance": {
@@ -43,7 +41,6 @@ export default {
     steps: [["Name the person at the far end.", "Someone uses what you make, fix, file or decide. Who?"], ["Find a way to stand next to them.", "Ride along with a customer, answer support calls for a day or volunteer where the work lands."], ["Watch more than you talk.", "Ask what's hard for them. Write down their words."], ["Bring one thing back.", "Tell your team what you saw, and change one small thing because of it."]],
     eg: ["You process insurance claims and all you see is forms. You ask to listen in on the phones for a morning.", "A caller's kitchen flooded and she's living with her sister. Now form 4B is a person who wants to go home. You find out which step holds it up most often."],
     dose: ["You only see the numbers and forget who's behind them.", "You see the people you serve up close, on a regular basis.", "You take every problem home and can't sleep."],
-    turn: ask("Closer to the work", ["-Who uses what I do?", ["How could I spend an hour with them?", "A ride-along, a support call, a visit, a volunteer shift."], "-When will I do it?", "What do I want to ask them?"]),
     law: "near", read: "Delivering Happiness",
   },
   "name-the-trap": {
@@ -51,14 +48,12 @@ export default {
     steps: [["Name it.", "Finish the sentence \"I feel trapped because.\" Money, family, fear and pride are all honest answers."], ["Write what would have to be true.", "\"Six months of savings.\" \"A license.\" \"My partner on board.\""], ["Pick the one you can start on.", "Small counts. You're building a door."], ["Work on it every week.", "A little at a time, until staying is a choice again."]],
     eg: ["You want to leave your job, and two kids depend on your paycheck. That's a good reason to be careful. It isn't a life sentence.", "You write it down. \"I could move if I had six months of expenses saved and one certificate.\" You set up a transfer on Friday and sign up for the course that starts next month."],
     dose: ["You complain about it for years and never write it down.", "You name it, list the exits and work on one each week.", "You quit on a Tuesday with no plan and new problems."],
-    turn: [ask("The trap", ["I feel trapped because", "-Who or what am I protecting by staying?"]), rows("What would have to be true", "Condition", [["What would have to be true", "text"], ["First small step", "text"], ["I've started on this", "tick"]], { start: [["Six months of expenses saved"], [""], [""]], ticked: "started" })],
     law: "growth", read: "The Psychology of Money",
   },
   "find-the-bite": {
     gain: "One good thing, caught while it's happening", time: "One minute a day",
     steps: [["Stop once a day.", "Pick any moment that's a little bit good."], ["Name it to yourself.", "\"This coffee is hot and nobody needs me yet.\""], ["Stay for three breaths.", "Don't reach for your phone. A good thing you only remember later is half the bite."]],
     eg: ["You're walking to the car after a long day. The light is coming in low and somebody is grilling. You stop for three breaths.", "Nothing about the day changed. You just didn't miss that part of it."],
-    turn: [timer("Three slow breaths", 0.5, [["Look around", 4], ["Notice one good thing", 6]], { after: "That was the bite." }), ask("Today's bite", ["-What small good thing did I catch?"])],
     law: "adapt", read: "Stumbling on Happiness",
   },
   "invest-in-your-crew": {
@@ -96,7 +91,6 @@ export default {
     steps: [["Write what you decided.", "Only the parts you controlled, with what you knew at the time."], ["Write what the dice decided.", "Timing, weather, other people, plain chance."], ["Judge the decision by itself.", "Would you make the same call again with the same information?"], ["Keep or change.", "Keep good decisions that lost. Fix bad ones that happened to win."]],
     eg: ["You launched a product the same week a famous customer posted about it. Sales doubled. It's tempting to say you nailed the launch.", "You look closer. The customer was luck. The product being ready to ship was you. Next time you can't plan on the post, but you can plan on being ready."],
     dose: ["You take the credit when you win and blame luck when you lose.", "You look at every big result, good or bad, and split it honestly.", "You second-guess every small thing until you can't decide anything."],
-    turn: ask("Luck or skill?", ["-What happened?", "What did I decide?", "What did the dice decide?", ["Knowing only what I knew then, would I decide the same way?", "Try to answer before you think about the result."], "-What will I keep, and what will I change?"]),
     law: "mean", read: "Fooled by Randomness",
   },
   "flyer-or-cover": {
@@ -138,7 +132,6 @@ export default {
     steps: [["Pick someone.", "A coworker, a neighbor, a stranger or someone you've lost touch with."], ["Make it small and real.", "An introduction, a favor or a kind word that's specific."], ["Ask for nothing back.", "If you're waiting for a return, it's a trade."], ["Keep your boundaries.", "You're allowed to say no to someone who only takes."]],
     eg: ["You remember that a former coworker is looking for work, and a friend is hiring. You write three lines to introduce them. It takes four minutes.", "Maybe nothing comes of it. Do something like that every day and by the end of the year you've done it 365 times. The odds of good things around you go up."],
     dose: ["You're kind when it's easy or when you need something.", "One small deposit a day, with boundaries.", "You give to everyone who asks and have nothing left."],
-    turn: rows("My deposits this week", "Deposit", [["Who", "text"], ["What I'll do for them", "text"], ["Done", "tick"]], { ticked: "done" }),
     law: "givers", read: "Give and Take",
   },
   "empty-a-secret": {
@@ -160,7 +153,6 @@ export default {
     steps: [["Listen to yourself for a day.", "What do you keep saying about yourself, your job or your situation?"], ["Pick one line.", "\"I'm terrible with names.\" \"This place is a mess.\""], ["Drop it for a week.", "You don't need a replacement. Silence is fine."], ["When you slip, start again.", "Then try for a month."]],
     eg: ["You notice you open every meeting with \"sorry, it's been crazy.\" You say it four times on Monday.", "You drop it for a week. Nobody misses it, and by Friday you feel less crazy too."],
     dose: ["You pile good habits on top of a bad one that cancels them.", "One negative line, gone for a week.", "You police every word and stop saying true, hard things."],
-    turn: ask("The line I'm dropping", [["-The thing I keep saying", "Write it word for word."], "-When do I usually say it?", "What does it cost me, or the people who hear it?", ["-Who can I ask to catch me?"]]),
     law: "bad", read: "Psycho-Cybernetics",
   },
   "make-a-vision-board": {
@@ -168,7 +160,6 @@ export default {
     steps: [["Pick three or four things you want.", "A place, a skill, a way of living. Be specific."], ["Find a picture for each.", "Print it, cut it out or use your own photos."], ["Put them where you'll look every day.", "By the desk, on the fridge or on your phone."], ["Write the work next to each one.", "A picture points. You still have to walk."], ["Change it when you change.", "Take down what you've reached or stopped wanting."]],
     eg: ["You want to hike a long trail next summer. You tape up a photo of the ridge.", "Under it you write, \"Saturday, five miles.\" Now the picture does two jobs. It shows you where, and it tells you what to do this weekend."],
     dose: ["The goal is in your head, and you lose sight of it by March.", "A few pictures you see every day, each with work beside it.", "You spend more time on the board than on the work."],
-    turn: rows("What goes on my board", "Picture", [["What I want", "text"], ["The picture that shows it", "text"], ["The work it points to this month", "text"]]),
     law: "reversed", read: "The Science of Getting Rich",
   },
   "stack-your-1s": {
@@ -184,7 +175,7 @@ export default {
     steps: [["Mark today.", "Admit it was a bad one."], ["Mark a year ago, and three years ago.", "Same scale. Where were you then?"], ["Look at the line.", "Is it rising, flat or falling?"], ["Keep it rising.", "Add one new thing this week, like a new place, a new skill or a new person."]],
     eg: ["You lost a big customer today and it feels like the business is sinking. You look back. A year ago you had 11 customers. Today, after the loss, you have 26.", "It's a dip on a rising line. You're allowed to feel bad tonight. You don't need to change the plan."],
     dose: ["You judge your life by this afternoon.", "You check the direction every season.", "The line has been falling for a year and you keep calling it a dip."],
-    turn: ask("My line", ["-What am I looking at? (health, work, money, a relationship)", "-Where was it three years ago, 1 to 10?", "-Where was it a year ago?", "-Where is it today?", ["Is the line rising, flat or falling, and why?"], "-One new thing I'll add this week"]),
+    turn: line("My line"),
     law: "shape", read: "Thinking, Fast and Slow",
   },
   "brace": {
@@ -200,7 +191,6 @@ export default {
     steps: [["Name the day you're hoping for.", "The call, the opening or the perfect conditions."], ["Ask what you'd need that morning.", "Gear, savings, fitness, a finished sample or a clean résumé."], ["Get it ready now.", "You can't schedule the day. You can be on the beach."], ["Check it once a month.", "Ready fades if you don't look after it."]],
     eg: ["You'd love to show your photos in a gallery, but nobody has asked. You could wait.", "Instead you pick your 15 strongest prints, frame two, and write a short bio. In May a cafe owner says a show fell through and asks if you have anything. You do."],
     dose: ["The good day comes and your gear is in pieces.", "Fit, rigged and nearby, while you get on with your life.", "You wait on the beach for years and never paddle anywhere."],
-    turn: rows("My ready list", "Item", [["What I'd need that day", "text"], ["Ready now", "tick"]], { ticked: "ready" }),
     law: "confluence",
   },
   "the-dose-check": {

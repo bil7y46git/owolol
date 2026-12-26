@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
+import { ask, check, score, pick, calc, timer } from "./kit.js";
 
 export default {
   // Chapter 11
@@ -24,7 +24,6 @@ export default {
     steps: [["Start from where you're going.", "What would you need to know a year from now?"], ["Pick one to three things.", "More than that is a wish list."], ["Decide how.", "A book, a person, a class or a project."], ["Check for badges.", "Which ones, if any, do you really need?"], ["Set the first step for this week.", "Then look at the plan once a month."]],
     eg: ["You read 20 books last year and you can't say what changed. This year you want to run your own shop, so you need to read a balance sheet.", "The plan. One accounting course by March, lunch with a shop owner each month, and doing the books for your cousin's food truck. Everything you read now points at something."],
     dose: ["You learn whatever drifts by.", "One to three things, with room for a surprise.", "Every hour is planned and you never follow a good question."],
-    turn: [rows("What I'll learn this year", "Subject", [["What I need to learn", "text"], ["How I'll learn it", "text"], ["A badge I need, if any", "text"]], { max: 3, fits: "Three or fewer. Good.", over: "Keep it to three.", start: [[""], [""]] }), ask("First step", ["-What will I do this week?", "-When will I look at this plan again?"])],
     law: "knowledge", read: "The Personal MBA",
   },
   "pick-a-daily-number": {
@@ -40,28 +39,24 @@ export default {
     steps: [["Name the hard thing you need.", "Vocabulary, scales, cardio or public speaking."], ["Name something you already love.", "A sport, a game, a show or a group of friends."], ["Put one inside the other.", "Learn the language by playing pickup soccer with people who speak it."], ["Add a game to it.", "A score, a streak, a rival or a goal you've told people about."], ["Check that the hard part is still in there.", "If it's all fun, you've lost the point."]],
     eg: ["You need to get comfortable speaking in public, and you dread it. You love trivia night.", "You offer to host it. Every Tuesday you stand up with a microphone for two hours and read questions to 60 people. Six months later someone asks you to give a talk, and you say yes."],
     dose: ["It's dull, so you don't do it.", "The fun carries you to the hard part.", "You're playing for points and not learning anything."],
-    turn: ask("The disguise", ["-The hard thing I need", "-Something I already love doing", "How could one hide inside the other?", "-How will I keep score?", "-Who could be my rival, or join me?"]),
     law: "headfake", read: "Moonwalking with Einstein",
   },
   "stack-the-channels": {
     gain: "At least two ways to take it in, and one way to use it", time: "10 minutes to plan",
     steps: [["Notice what works for you.", "Do things stick when you hear them, see them, read and write them, or do them?"], ["Start there.", "It's the easiest door."], ["Add a second way.", "If you read it, now watch someone do it. If you heard it, write it down."], ["Finish with doing.", "Use it within a day or two, even badly."]],
     eg: ["You read a chapter on knots and forgot it by dinner. You watch a two-minute video, then tie the knot while saying the steps out loud.", "Then you use it to tie something down on the car. You'll know that knot next summer."],
-    turn: [check("How I'll take this in", ["I'll hear it: a talk, a podcast or a person", "I'll see it: a video, a diagram or a demonstration", "I'll read it and write notes", "I'll do it for real"], "All four. It won't get away from you."), ask("My plan", ["-What am I learning?", "-Which way comes first for me?", "-How will I use it in the next two days?"])],
     law: "vark", read: "Moonwalking with Einstein",
   },
   "quiet-the-teller": {
     gain: "One thing to notice in your next practice", time: "One practice session",
     steps: [["Notice the voice.", "\"Bend your knees. Elbow in. Not like that.\""], ["Give it one small job.", "Watch the seams on the ball. Listen for the sound of the paddle."], ["Describe, don't judge.", "\"That one went left.\" Not \"that was terrible.\""], ["Let your body work it out.", "It learns from what you notice."]],
     eg: ["You've got nine tips in your head on every golf swing, and you're getting worse. Today you do one thing. You listen for the click.", "You don't fix anything. After twenty balls, the clicks are coming more often, and you can't say what you changed."],
-    turn: [ask("Before I practice", ["-The skill", "-What does the voice in my head usually say?", ["-The one thing I'll notice", "A sound, a spot or a feeling."]]), check("During practice", ["I noticed the one thing", "I described what happened and didn't grade it", "I let at least ten tries go by without giving an order"], "Good. Now let it sink in overnight.")],
     law: "inner",
   },
   "teach-it": {
     gain: "A list of the gaps in what you know", time: "15 minutes",
     steps: [["Pick someone who doesn't know it.", "A friend, a kid or a rubber duck."], ["Explain it in plain words.", "No jargon. Use an example from their life."], ["Notice where you get stuck.", "That's the gap."], ["Go back and learn that part.", "Then explain it again."]],
     eg: ["You think you understand how a mortgage works. You explain it to your teenager. \"So why is most of the first payment interest?\"", "You open your mouth and nothing comes out. That night you look it up. The next day you explain it in three sentences, and now you both know."],
-    turn: ask("Teaching it", ["-What will I explain?", "-Who to?", "My explanation, in plain words", "Where did I get stuck?", "-Where will I look for the answer?"]),
     law: "knowledge",
   },
   "find-your-surfskis": {
@@ -69,14 +64,12 @@ export default {
     steps: [["Ask if you're the fastest one there.", "If you are, it's time to visit another group."], ["Find people a step ahead.", "A faster running group, a stronger team or a tougher class."], ["Show up and hang on.", "You'll be last. That's the reason you came."], ["Watch the gap.", "It should make you work, not make you quit."]],
     eg: ["You win your Thursday chess game every week, and you haven't improved in a year.", "You start going to a club across town, where you lose for two months. Then you win one. You go back to the Thursday game, and it feels slow."],
     dose: ["You're always the fastest in the group.", "A step or two behind people who pull you along.", "So far behind that you stop going."],
-    turn: ask("Faster company", ["-Where am I the fastest one now?", "-Who is a step or two ahead of me?", "-How could I join them?", "-When will I go the first time?"]),
     law: "kaizen", read: "Talent Is Overrated",
   },
   "borrow-a-mistake": {
     gain: "Questions for someone who's done it before", time: "10 minutes to prepare, 30 to talk",
     steps: [["Find someone who's done it.", "One or two steps ahead of you is close enough."], ["Ask for 30 minutes.", "Say what you're starting and that you'd like to hear what they'd do differently."], ["Ask about the scars.", "\"What cost you the most?\" \"What did you do too late?\""], ["Write down one thing to change.", "Then tell them later how it went."]],
     eg: ["You're about to open a bakery. You ask an owner two towns over what she'd do differently.", "\"I'd have rented a smaller place, and I'd have bought the mixer used.\" You were about to sign for a big space and a new mixer. Lunch cost you $30 and saved you thousands."],
-    turn: ask("Before I start", ["-What am I about to start?", "-Who has done it?", ["The questions I'll ask", "Try: What would you do differently? What cost you the most? What did you worry about that didn't matter?"], "-What will I change because of what I heard?"]),
     law: "fourfails", read: "Tools of Titans",
   },
   "hunt-for-the-case-against": {
@@ -84,21 +77,18 @@ export default {
     steps: [["Write your plan in two lines.", "What you'll do, and why it'll work."], ["Write down what cuts against it.", "The moment you see it. Those are the facts you'll forget."], ["Attack it like a competitor.", "If you wanted this to fail, where would you push?"], ["Ask someone who disagrees.", "Let them talk. Don't defend."], ["Fix it, drop it or commit.", "Then stop hunting."]],
     eg: ["You want to open a second store and you've found eight reasons it'll work. You make yourself look for the other side.", "Your first store only works because you're there every day. You can't be in two places. That's the hole. So you train a manager first, and open six months later."],
     dose: ["You only talk to people who like the plan.", "You look for the hole, fix it and commit.", "You attack every plan until nothing ever starts."],
-    turn: ask("The case against", ["-My plan, in one line", "The strongest argument against it", "If I were a competitor, where would I attack?", "-Who disagrees with me, and when will I ask them?", "Fix it, drop it or commit? Why?"]),
     law: "confirm", read: "Algorithms to Live By",
   },
   "test-it-like-a-scientist": {
     gain: "A small test for something you've always believed", time: "10 minutes to design",
     steps: [["Write the belief down.", "\"I work better under pressure.\""], ["Say what you'd see if it were wrong.", "If nothing could prove it wrong, you can't test it."], ["Run a small, fair test.", "Change one thing. Keep the rest the same."], ["Go with the results.", "Even if you liked the old belief."]],
     eg: ["You believe you do your clearest thinking at night. For two weeks you do the same kind of task at 9 a.m. on some days and 9 p.m. on others, and count your errors.", "You make twice as many at night. You just like the quiet. So you go find some quiet in the morning."],
-    turn: ask("My test", ["-What do I believe?", "What would I see if I were wrong?", "-What will I change, and what will I keep the same?", "-How long, and what will I count?", "What did I find?"]),
     law: "science", read: "Freakonomics",
   },
   "run-an-unlearning-audit": {
     gain: "The beliefs that are past their date", time: "30 minutes, once a year",
     steps: [["List the beliefs you run on.", "About your work, money, health and people."], ["Date each one.", "When did you learn it, and when did you last check it?"], ["Pull the old ones.", "Anything past its date goes back on the bench."], ["Test one.", "Look it up, ask someone younger or run a small experiment."], ["Let it go if it's wrong.", "You can't add the new one until there's room."]],
     eg: ["You list ten things. One says, \"Customers want to talk to someone on the phone.\" You learned it 15 years ago and never checked.", "You ask 20 customers. Fourteen would rather text. You didn't need to learn a new trick. You needed to drop an old one."],
-    turn: rows("My beliefs", "Belief", [["What I believe", "text"], ["When I learned it", "text"], ["When I last checked it", "text"], ["Back on the bench", "tick"]], { ticked: "back on the bench" }),
     law: "unlearn", read: "Mindset",
   },
   "check-your-heading": {
@@ -106,7 +96,6 @@ export default {
     steps: [["Find your fixed mark.", "The goal or the reason you wrote down before you got busy."], ["Look at where you're pointed.", "Go by your calendar and your bank statement, not your intentions."], ["Measure the drift.", "Is it a little or a lot?"], ["Turn a few degrees.", "Small corrections, made often, beat one big one."]],
     eg: ["You started a business so you could be home by three. You look at last month's calendar. You were home by three twice.", "The current was good clients and bigger jobs. You didn't notice, because you were going fast. You turn down the next one."],
     dose: ["You put your head down and don't look up for a year.", "A look up each season, and a small correction.", "You stare at the mark so much that you stop paddling."],
-    turn: ask("My heading", [["-My fixed mark", "The goal or reason you started with."], "What does my calendar from last month say?", "-How far off am I, and since when?", "What's the current that's pushing me?", "-My correction this week"]),
     law: "endtrap", read: "Mindset",
   },
 
@@ -115,7 +104,6 @@ export default {
     gain: "A question for dinner or Friday, and your own answer first", time: "10 minutes a week",
     steps: [["Pick a regular time.", "Dinner on Sunday or the end of the Friday meeting."], ["Go first.", "Tell them what you failed at. Make it a real one."], ["Ask the question.", "\"What did you fail at this week?\""], ["Cheer for the try.", "Ask what they learned. Don't fix it."], ["If the answer is nothing, that's too bad.", "Try something harder next week."]],
     eg: ["On Sunday you say, \"I pitched an idea at work and nobody liked it. I should've brought numbers.\"", "Your 10-year-old thinks for a second. \"I tried out for the play and forgot my line.\" You clap. Next week there's more to tell."],
-    turn: ask("This week", ["-What did I fail at?", "What was I trying to do?", "-What did I learn?", "-Something harder to try next week"]),
     law: "fourfails", read: "Antifragile",
   },
   "diagnose-the-fall": {
@@ -138,7 +126,6 @@ export default {
     steps: [["Name the worst that could happen.", "Be exact. \"I lose $5,000 and have to tell my family.\""], ["Accept it.", "Ask yourself if you'd live through it. Usually you would."], ["Improve on it.", "What would make it less likely? How would you repair it?"], ["Write what a partial win would give you.", "Even half counts."], ["Spend the most time on doing nothing.", "What does it cost you in six months, one year and three years?"]],
     eg: ["You want to leave a steady job for a smaller company. The worst case. It folds in a year and you're looking for work at 44.", "You'd have savings for six months and a list of people to call. You've looked for work before. Then you write what three more years in the same chair would cost you, and that page is longer."],
     dose: ["The fear sits in your head and grows.", "On paper, with a plan, then a decision.", "You list so many disasters that you talk yourself out of everything."],
-    turn: [rows("What could go wrong", "Fear", [["What could go wrong", "text"], ["How I'd prevent it", "text"], ["How I'd repair it", "text"]]), ask("The other two pages", ["What would I gain, even from a partial success?", "What does doing nothing cost me in six months?", "In a year?", "In three years?", "-So what will I do?"])],
     law: "fear", read: "How to Stop Worrying and Start Living",
   },
   "flub-or-knievel": {
@@ -166,7 +153,6 @@ export default {
     steps: [["Do it before you begin.", "You think more clearly now than you will in the middle."], ["Pick the kind of line.", "A date, a budget or a number."], ["Write what has to be true to keep going.", "\"Fifty paying customers by June 1.\""], ["Give it to someone.", "They'll hold you to it when you're tempted to move it."], ["When you reach it, look honestly.", "Stop, or set one new line for a real reason."]],
     eg: ["You're starting an online shop. Before you order anything, you write, \"I'll stop if I've spent $3,000 or if I don't have 20 repeat buyers by September.\"", "In August you've spent $2,900 and have six. It hurts. But you decided this in January, with a clear head, and you still have your savings."],
     dose: ["No line, so it runs on for years.", "One line, set early, shared with someone.", "The line moves every time you get near it."],
-    turn: ask("My quit point", ["-What am I starting?", "-I'll stop if I've spent more than", "-I'll stop if I don't have ____ by ____", "What would be a good enough reason to move the line?", "-Who will I give this to?"]),
     law: "dip", read: "The Dip",
   },
   "dip-or-dead-end": {
@@ -220,7 +206,6 @@ export default {
     steps: [["Pick a stress you choose.", "A harder workout, a tough talk or a cold morning swim with a friend."], ["Size it so you can recover.", "In a day or two, not a month."], ["Plan the rest first.", "Put it on the calendar next to the hard thing."], ["Then add a little more.", "Only after you've bounced back."]],
     eg: ["You want to handle pressure better, so you volunteer to run the Monday meeting. It's uncomfortable and it lasts 30 minutes. You take a walk afterward.", "By the fifth Monday it's easy. Next you take the quarterly review. You didn't get tough in one go. You got there in 30-minute doses."],
     dose: ["You avoid everything hard, and small things knock you over.", "Stress, then recovery, then a little more stress.", "Stress on stress with no rest, until something breaks."],
-    turn: ask("This week's dose", ["-The hard thing I'll choose", ["-How long will it take me to recover?", "If it's more than a few days, make it smaller."], "-When is the hard part?", "-When is the rest?", "-What would tell me it was too much?"]),
     law: "antifragile", read: "Antifragile",
   },
 
@@ -229,7 +214,6 @@ export default {
     gain: "One activity you'd do for fun, with a friend and a date", time: "Five minutes",
     steps: [["Forget about exercise.", "What did you love doing as a kid?"], ["Pick something you'd do if it burned zero calories.", "Dancing, a bike ride, frisbee or a walk in the woods."], ["Ask a friend.", "The way they used to knock on your door."], ["Go this week.", "Bad weather doesn't count as an excuse unless it's dangerous."]],
     eg: ["You've quit three gyms. You used to love basketball.", "You text two friends. \"Saturday, 10 a.m., the park. We'll be terrible.\" You play for an hour and you're sore for two days, and nobody called it a workout."],
-    turn: ask("Come out and play", ["-What did I love doing when I was 10?", "-What would I do even if it burned zero calories?", "-Who will I ask?", "-When and where?"]),
     law: "natural",
   },
   "build-your-plan": {
@@ -237,7 +221,6 @@ export default {
     steps: [["Check with your doctor first.", "If you've been inactive, are pregnant or have any health question."], ["Pick something.", "One activity you don't mind."], ["Schedule it.", "Day, time and place."], ["Do it, and track it.", "A check mark is enough."], ["Grow it when it's a pattern.", "After a few steady weeks, add a little."]],
     eg: ["You always mean to get in shape. This time you write, \"Monday, Wednesday, Friday, 7 a.m., walk for 20 minutes from the front door.\"", "Three weeks later you've done eight of nine. Now you add ten minutes on Friday. It's boring, and it's working."],
     dose: ["\"I should work out more.\"", "On the calendar, done, tracked, and grown a little at a time.", "Six days a week from a standing start, and hurt by week two."],
-    turn: rows("My week", "Session", [["What I'll do", "text"], ["Day, time and place", "text"], ["Done", "tick"]], { ticked: "done" }),
     law: "eustress",
   },
   "check-all-three-legs": {
@@ -267,7 +250,6 @@ export default {
     steps: [["Know the distance.", "You can't pace what you haven't measured."], ["Set the start.", "In a race, hard enough to find your place, and not so hard that you pay for it."], ["Settle into a grind you can hold.", "Check the tank every so often. How much is left?"], ["Spend what's left.", "Save a little for the end, then use it all."]],
     eg: ["Your last 10K, you ran the first mile a minute faster than planned and walked the fifth.", "This time you write three lines on your hand. Settle by the first mile. Hold until mile five. Then go. You pass people at the end, and the tank reads zero at the line."],
     dose: ["You finish with half a tank and wonder.", "Matched to the distance, and empty at the line.", "Too hot at the start, and crawling at the end."],
-    turn: ask("My pace plan", ["-The distance or the time", "-How will I start?", "-What pace can I hold in the middle?", "-Where will I check the tank?", "-When do I spend what's left?"]),
     law: "eustress",
   },
   "keep-the-ledger": {
@@ -275,14 +257,12 @@ export default {
     steps: [["Write down what you eat and drink for three days.", "Don't change anything yet. Drinks count."], ["Write down how you moved.", "Walking counts."], ["Look for the one big surprise.", "It's often in a glass."], ["Change that one thing.", "You need a rough idea, not a perfect count."]],
     eg: ["Your clothes are tighter and you don't know why. You keep a list for three days. Meals look normal.", "Then you see it. Two sweet coffees and a juice, every day. You didn't think of them as food. You swap one for water and leave the rest alone."],
     dose: ["You have no idea what's going in.", "A rough picture, checked now and then.", "You count every bite, and eating stops being a pleasure."],
-    turn: rows("Three days, roughly", "Entry", [["What I ate or drank", "text"], ["How I moved", "text"]], { intro: "A rough list is enough. If tracking food makes you anxious, or you've had an eating disorder, skip this one and talk to a doctor or dietitian." }),
     law: "energy",
   },
   "eat-the-rainbow": {
     gain: "More colors and more whole food this week", time: "Five minutes",
     steps: [["Look at yesterday's plate.", "How many colors were on it?"], ["Add one.", "Something red, orange, green or purple that grew somewhere."], ["Keep all three fuels.", "Carbohydrate, fat and protein, in balance."], ["Swap one drink.", "The whole fruit for the juice, water for the soda."], ["Mix it up through the week.", "A different color each day is an easy way to do it."]],
     eg: ["You look at your plates for a day. Toast, a turkey sandwich and pasta. Everything is beige.", "Tomorrow you add blueberries, a tomato and some spinach. Same meals, three more colors, and about four extra minutes."],
-    turn: check("Colors I ate this week", ["Red: tomatoes, peppers, strawberries", "Orange or yellow: carrots, squash, oranges", "Green: spinach, broccoli, peas", "Blue or purple: blueberries, eggplant, plums", "White or brown: onions, mushrooms, beans", "I swapped a juice or soda for whole fruit or water"], "That's the rainbow."),
     law: "macros",
   },
   "earn-the-sundae": {
@@ -290,7 +270,6 @@ export default {
     steps: [["Pick the treat.", "One you love, not the one that's nearest."], ["Tie it to an effort.", "The long hike, the finished project or the hard week."], ["Decide the size ahead of time.", "Small enough that it doesn't undo the work."], ["Enjoy every bite.", "No guilt. That was the deal."]],
     eg: ["There's a box of cookies at work, and you eat three without tasting them. That isn't a treat. That's Tuesday.", "This week you pass on the box. On Saturday after the big hike, you sit outside with a real sundae and take your time over it."],
     dose: ["You never let yourself have it, and then you have all of it.", "Planned, earned, small and enjoyed.", "Every day is a reward day."],
-    turn: ask("My sundae", ["-The treat I really want", "-What will I do to earn it?", "-When will I have it, and who with?", "-How big is it?"]),
     law: "energy",
   },
   "check-the-gauge": {
@@ -340,13 +319,11 @@ export default {
     gain: "A list to bring to your appointment", time: "15 minutes",
     steps: [["Write down what's going on.", "When it started, what makes it better and what makes it worse."], ["List everything you take.", "Medicines, supplements and how much."], ["Pick your top three questions.", "Ask them first, before time runs out."], ["Ask about waiting and about risk.", "Both ways. Doing something and doing nothing."], ["Say it back before you leave.", "\"So the plan is this. Is that right?\""]],
     eg: ["You get 15 minutes with the doctor. Last time you remembered your real question in the parking lot.", "This time you hand over a page. Three questions at the top. The doctor reads it, sits down and answers all three."],
-    turn: ask("For my appointment", ["What's going on, and since when?", "What makes it better or worse?", "Everything I take, with amounts", "-Question 1", "-Question 2", "-Question 3", ["What I'll also ask", "What happens if we wait? What are the risks both ways? Is there something simpler to try first?"]]),
   },
   "learn-one-new-thing-every-month": {
     gain: "This month's thing, and the first hour", time: "Five minutes to pick",
     steps: [["Pick something you've never done.", "Juggling, chess openings, bread or bird calls."], ["Give it a month.", "A little most days."], ["Stay a beginner.", "You don't have to get good."], ["Show someone at the end.", "Then pick the next one."]],
     eg: ["In March you learn to juggle three balls. You drop them about a thousand times. By the 20th you can keep them up for ten seconds.", "In April you learn the names of the trees on your street. Neither one is useful. You feel more awake than you have in a while."],
-    turn: rows("My next three months", "Month", [["What I'll learn", "text"], ["My first step", "text"]], { start: [[""], [""], [""]] }),
     law: "plastic",
   },
   "the-fear-stairway": {
@@ -354,7 +331,6 @@ export default {
     steps: [["Write the top step.", "The thing you'd do if you weren't afraid."], ["Write the bottom step.", "So easy it's almost silly."], ["Fill in the steps between.", "Each one a little harder than the last."], ["Take the lowest one.", "Stay until the fear comes down a bit. Then rest."], ["Take the next.", "Repeat any step as often as you like."]],
     eg: ["You're afraid of dogs, and your new neighbor has one. The top step is petting it. The bottom step is watching a video of a puppy.", "In between are a photo on your phone, a dog across the street and a dog on a leash ten feet away. You climb one step each week. By spring you're scratching the neighbor's dog behind the ears."],
     dose: ["You avoid it, and the fear grows.", "One step at a time, with rest between.", "You jump to the top, it goes badly and you never try again."],
-    turn: rows("My stairway", "Step", [["The step", "text"], ["How scary, 1 to 10", "text"], ["I've done it", "tick"]], { ticked: "climbed", intro: "Start at the bottom, with the easiest step. If a fear is running your life, climb it with a professional.", start: [[""], [""], [""], [""], [""]] }),
     law: "eustress",
   },
 };

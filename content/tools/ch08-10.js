@@ -46,7 +46,6 @@ export default {
     steps: [["Shrink the idea to a cheap test.", "One customer, one weekend, one process or one page."], ["Decide what \"working\" means.", "Pick the number before you start."], ["Run it more than once.", "One lucky win isn't a trend."], ["If it catches, go all in.", "Move the money, the people and your own hours to it."], ["If it doesn't, stop.", "It cost you little and taught you something."]],
     eg: ["You think people would pay for home-cooked lunches at the office park. You don't rent a kitchen. You make 20 lunches on three Tuesdays and see what happens.", "You sell 6, 14 and then 20, with a waiting list. That's a fire. Now you rent the kitchen."],
     dose: ["You bet everything on an idea nobody has tried.", "Small tests, then all in on what works.", "It's working, and you're still running tiny tests."],
-    turn: ask("My small test", ["-The idea", ["-The cheapest way to test it", "What could you do this week for almost nothing?"], "-What number means it's working?", "-How many times will I run it before I decide?", "If it works, what will I move to it?"]),
     law: "bricolage", read: "The 4-Hour Workweek",
   },
   "tight-deadlines": {
@@ -68,7 +67,6 @@ export default {
     gain: "One small job done well this week", time: "15 minutes",
     steps: [["Notice the job you avoid.", "The one that feels beneath you."], ["Do it once, all the way.", "As if somebody you respect were going to check it."], ["Learn how it works.", "Ask the person who usually does it to show you."], ["Thank them.", "You know what it takes now."]],
     eg: ["The office kitchen is a mess and everyone walks past it. You're the department head. You wash the mugs.", "Nobody makes a speech about it. But the next week two other people wash theirs, and you've learned that the dishwasher has been broken for a month."],
-    turn: ask("The small job", ["-What job do I think is beneath me?", "-Who does it now?", "What could I learn by doing it?", "-When will I do it?"]),
     law: "respect", read: "Coach Wooden's Leadership Game Plan for Success",
   },
   "write-your-job-down": {
@@ -76,7 +74,6 @@ export default {
     steps: [["List what you do in a week.", "Everything, even the thing only you know about."], ["Write the steps for one of them.", "Simple enough that a new person could do it tomorrow."], ["Automate or teach it.", "If a tool can do it, let it. If not, show someone."], ["Tell your boss you have time.", "\"This runs without me now. Where can I help?\""]],
     eg: ["You're the only one who can run payroll, so you haven't taken a real vacation in three years, and you were passed over for a new role because nobody could replace you.", "You write it down. Two pages. You teach a coworker, watch them do it twice and take a week off. When the next role opens, there's no reason to say no."],
     dose: ["It's all in your head, and you're stuck in the chair.", "Written down, taught to someone, and you're free to move.", "A 90-page manual that nobody opens."],
-    turn: rows("My job on paper", "Task", [["What I do", "text"], ["Automate, teach or keep?", "text"], ["The steps are written down", "tick"]], { ticked: "written down" }),
     law: "pareto", read: "The 4-Hour Workweek",
   },
   "run-a-balance-check": {
@@ -106,14 +103,12 @@ export default {
     gain: "The one thing to do first today", time: "Two minutes each morning",
     steps: [["Ask where you're going.", "The end in mind. One line."], ["Ask what moves you there today.", "One thing, small enough to finish."], ["Do it first.", "Before email, before the news and before anyone needs you."]],
     eg: ["You're building a business on the side. Most mornings vanish into email.", "Today you ask the two questions. Going to ten paying customers. Today's thing is to call the two people who asked for a price. It's done by 8:20, and the rest of the day can be as messy as it likes."],
-    turn: ask("This morning", ["-Where am I going?", "-What's the one thing today that moves me there?", "-When will I do it, before what?"]),
     law: "delay", read: "The 8th Habit",
   },
   "write-it-down": {
     gain: "One page with your goal, your steps and your daily floor", time: "15 minutes",
     steps: [["Write the big goal.", "With a number and a date."], ["Write three mini goals.", "The markers you'd pass on the way."], ["Write the daily floor.", "The smallest thing you'll do every day."], ["Put it where you'll see it.", "On paper, on a wall."]],
     eg: ["In your head it was \"get out of debt.\" On paper it's \"Pay off the $4,800 card by December 1.\"", "The mini goals are $3,600, $2,400 and $1,200. The daily floor is no takeout on weekdays. Now you can look at the page and know if you're on track."],
-    turn: ask("My page", [["-The big goal", "Add a number and a date."], "-Mini goal 1", "-Mini goal 2", "-Mini goal 3", "-My daily floor", "-Where will this page live?"]),
     law: "compound", read: "The 8th Habit",
   },
   "design-the-practice": {
@@ -121,7 +116,6 @@ export default {
     steps: [["Pick one sharp piece.", "Not \"get better at tennis.\" The second serve."], ["Work at the edge.", "You should miss some. If you never miss, it's too easy."], ["Get feedback right away.", "A coach, a video, a timer or a score."], ["Practice in race conditions.", "Tired, watched or on the clock, the way it'll really happen."], ["Rest.", "Work at the edge needs recovery."]],
     eg: ["You've played guitar for ten years and you're no better than you were at year three. You play the songs you know.", "You pick one thing. The chord change that always buzzes. You play only that, slowly, for ten minutes with a metronome, and record it. In two weeks it's clean."],
     dose: ["You repeat what you're already good at.", "One sharp piece, at the edge, with feedback and rest.", "All grind and no recovery, and you start to hate it."],
-    turn: ask("My practice session", [["-The one piece I'll work on", "The part you're bad at."], "-How will I make it a little too hard?", "-How will I know if each try was good?", "-How will I make it feel like the real thing?", "-How long, and when do I rest?"]),
     law: "deliberate", read: "Talent Is Overrated",
   },
   "nothing-new-on-race-day": {
@@ -135,14 +129,12 @@ export default {
     gain: "One should tied to one want", time: "Five minutes",
     steps: [["Name the thing you should do.", "The one you keep skipping."], ["Name a treat you'd look forward to.", "A show, a podcast or a good coffee."], ["Tie them together.", "You only get the treat while you do the thing."], ["Keep the deal.", "If you cheat once, the treat stops working."]],
     eg: ["You should fold the laundry and you never want to. You love a certain podcast.", "New rule. That podcast only plays when you're folding. By Wednesday you're checking whether there's enough laundry for an episode."],
-    turn: rows("My bundles", "Bundle", [["The thing I should do", "text"], ["The treat that only comes with it", "text"]], { start: [["Folding laundry", "The new podcast episode"], [""]], intro: "The first one is a sample. Type over it." }),
     law: "bundling", read: "Atomic Habits",
   },
   "nudges": {
     gain: "One change that makes the right choice the easy one", time: "10 minutes",
     steps: [["Pick a choice you keep getting wrong.", "What you eat, when you go to bed or how often you check your phone."], ["Look at the room, not at yourself.", "What's closest? What takes the fewest steps?"], ["Make the good choice easier.", "Put it in reach, in sight and ready to go."], ["Make the other one harder.", "One more step is often enough."]],
     eg: ["You want to eat more fruit. The chips are on the counter and the apples are in a drawer.", "You swap them. A bowl of apples on the counter, the chips on a high shelf behind the flour. You didn't get any stronger. You only moved two things."],
-    turn: ask("Rearranging the room", ["-The choice I want to make more often", "What makes it hard right now?", "-How can I take away one step?", "-The choice I want to make less often", "-How can I add one step?"]),
     law: "past", read: "Nudge",
   },
   "tie-yourself-to-the-mast": {
@@ -150,14 +142,12 @@ export default {
     steps: [["Do it while you're thinking clearly.", "Sunday afternoon, not Friday night."], ["Pick a lock.", "Pay up front, set an automatic transfer or tell a friend who'll ask."], ["Make breaking it cost something.", "Money, a promise or a little embarrassment."], ["Leave one honest exit.", "If you get sick or things truly change, you can stop."]],
     eg: ["You always mean to go to the early class, and you always sleep in. On Sunday you pay for ten classes and text a friend. \"I'll pick you up at 6:15 on Tuesday.\"", "Tuesday at 5:50 you'd love to stay in bed. But someone's standing on a porch."],
     dose: ["You trust tomorrow's you to be stronger.", "Locked in ahead of time, with one honest exit.", "You've locked yourself into something that no longer makes sense."],
-    turn: ask("My lock", ["-What am I committing to?", ["-What's the lock?", "Money paid, a transfer set up or a friend who'll ask."], "-Who will I tell today?", "-What's the one honest exit?"]),
     law: "ulysses", read: "Nudge",
   },
   "label-reframe-picture-replace": {
     gain: "A plan for the next time the urge hits", time: "15 minutes",
     steps: [["Label it.", "Say it plainly. \"I check my phone every time I'm bored.\""], ["Reframe it.", "What does it get you? Comfort, a break or company?"], ["Picture the new way.", "See yourself doing it, and how it feels after."], ["Replace it.", "When the urge comes, do the other thing. Most urges pass in a few minutes."]],
     eg: ["\"I bite my nails when I'm on hard calls.\" It gets you something to do with your hands.", "You picture a call with a smooth stone in your palm and your nails looking fine at the wedding. You put the stone by the phone. On the next hard call, you pick it up."],
-    turn: ask("The habit I'm dropping", ["-Label: what do I do, and when?", "Reframe: what does it get me?", "Picture: what does the new way look like, and how does it feel?", "-Replace: what will I do when the urge hits?"], { intro: "If it's an addiction or it's hurting you, a doctor or counselor can help. This isn't a job for a worksheet." }),
     law: "reversed", read: "Psycho-Cybernetics",
   },
   "five-minutes-every-day": {
@@ -175,21 +165,18 @@ export default {
     steps: [["Pick two or three numbers.", "The ones that tell you whether you're improving at the thing you care about."], ["Pick at least one you control.", "Calls made, not only deals closed."], ["Write them down every time.", "Same notebook, same page."], ["Show it to someone when you're stuck.", "They can't help with \"it's going badly.\" They can help with a page of numbers."]],
     eg: ["You want to run a faster 5K. You write down the distance, the time and how many hours you slept.", "After a month you're stuck, and you show a friend. They point at the sleep column. Every bad run follows a short night. You'd never have seen it."],
     dose: ["You go by feel and can't tell if you're better.", "A few numbers, every time, used to change something.", "The number becomes the goal, and you forget what it was for."],
-    turn: rows("My numbers", "Number", [["What I'll track", "text"], ["Why it matters", "text"], ["When I'll write it down", "text"]], { max: 3, fits: "Three or fewer. That's enough.", over: "Keep it to three.", start: [[""], [""], [""]] }),
     law: "measured", read: "Moneyball",
   },
   "find-your-on-base-percentage": {
     gain: "One measure worth more than the one everyone watches", time: "15 minutes",
     steps: [["Name the number everyone chases.", "Total sales, followers, hours or grades."], ["Ask what really wins.", "Which thing, if it went up, would make the rest easier?"], ["Look for a number for that.", "It may be boring. It may be free."], ["Track it for a month.", "See if it moves before the big number does."]],
     eg: ["Every gym in town counts new members. You look at your books and see that the money is in the people who stay past month six.", "So you count how many new members came at least eight times in their first month. It's a dull little number. When it goes up, everything else follows."],
-    turn: ask("My on-base percentage", ["-The number everyone in my field watches", "What really wins in my game?", "-A measure of that", "-How will I count it this month?"]),
     law: "measured", read: "Moneyball",
   },
   "show-up": {
     gain: "One thing you'll show up for, signed up today", time: "Five minutes",
     steps: [["Name what you're talking yourself out of.", "The race, the job, the pitch or the cleanup."], ["Ask what you'd need to be ready.", "Then ask if you'd need that, or just want it."], ["Sign up now.", "Before you finish the list of reasons not to."], ["Go.", "You don't have to lead it, and you don't have to be good at it."]],
     eg: ["There's a local 10K, and you've decided you're too slow. You look up last year's results. People your age finished in every time from 45 minutes to two hours.", "You sign up. You finish somewhere in the middle, and a volunteer hands you a banana. Next year you'll know what to work on."],
-    turn: ask("I'm going", ["-What am I talking myself out of?", "What's my reason not to?", ["-What's the worst likely result?"], "-What do I need to do today to be signed up?"]),
     law: "large",
   },
   "ask-three-questions-of-any-number": {
@@ -204,14 +191,12 @@ export default {
     gain: "What the reward is really buying", time: "10 minutes",
     steps: [["Name the behavior.", "What do people keep doing?"], ["Find what it's rewarded for.", "Money, praise, less work or staying out of trouble."], ["Before you set a reward, picture what it will buy.", "Include the sneaky version."], ["Check what you might crowd out.", "Some people already do it for a better reason."]],
     eg: ["You pay your support team for every call they close. Calls closed goes up. So do repeat calls.", "Of course. You're paying for hang-ups. You switch to paying for problems that stay solved for a week, and the calls get longer and rarer."],
-    turn: ask("What am I paying for?", ["-The behavior I see (or want)", "What is it rewarded for today?", "-The reward I'm thinking about", ["What's the sneaky way to earn it?", "Assume a clever person who's having a bad week."], "What good reason could this reward crowd out?"]),
     law: "incentives", read: "Freakonomics",
   },
   "keep-a-list-of-what-you-cant-count": {
     gain: "The things to look after that aren't on any report", time: "10 minutes a month",
     steps: [["List what matters and has no number.", "Trust, morale, how your customers feel."], ["Write a sign for each one.", "What would you see or hear if it were slipping?"], ["Go look.", "Walk around, call three people or eat lunch with someone new."], ["Give it time on the agenda.", "Right next to the numbers."]],
     eg: ["Sales are up and costs are down. On paper it's a great quarter. You ask yourself how the team is.", "The sign you wrote for morale was \"people stop joking.\" It's been quiet for three weeks. You find out why before two people quit."],
-    turn: rows("What I can't count", "Item", [["What matters", "text"], ["The sign that it's slipping", "text"], ["When I'll check", "text"]], { start: [["Trust"], ["Morale"], ["How my customers feel"]] }),
     law: "measured", read: "How to Lie with Statistics",
   },
   "score-the-how": {

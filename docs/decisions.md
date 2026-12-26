@@ -346,4 +346,12 @@ David: "list all the quotes and any other material you have copyright issues wit
 - 29 tools that did the same job as another one no longer have their own page. The page that stays shows each one by name under "Other ways to use it," with when to use it and what to do. That leaves 205 tools.
 - The names stay because the toolkits at the back of the book print them. Search, Solve a problem and From My Campsite still find them by name, and their old addresses lead to the right part of the page.
 - The writing is in `content/tools/folds.js`. The build stops if an old address leads nowhere.
-- Not done yet: turning the tools that only ask questions into short exercises. David likes the plan and hasn't given the go.
+- The tools that only ask questions came next. See D-062.
+
+## D-062. Tools and exercises (Dec 26, 2026, David: "Yes")
+- The toolbox now has two kinds of page. A tool gives something back: an answer, a number, a drawing or practice. An exercise is a short page with the idea, the steps and one thing to go do. It has no boxes to fill in.
+- 124 tools that only asked questions or gave you a list are now exercises. Names and addresses didn't change. The example and the right dose are still there, folded shut. Tools come first in every list.
+- The "Go do it" lines are in `content/tools/exercises.js` and are proposals until David has read them.
+- Read the trend line, not the day now draws your line from three scores and says what to do next.
+- GREEAATT is on hold, so its page didn't change.
+- The book calls all of them tools. It may want one line about exercises. That's David's call.

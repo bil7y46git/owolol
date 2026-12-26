@@ -6,7 +6,7 @@ permalink: /campsite/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 {% set k = marks.kinds | first %}
-<p class="mark campsite-mark"><img src="{{ "mark-mine" | drawing }}" alt="" width="96" height="96"><span>These {{ k.slugs.length }} tools carry the tent symbol here and in the book. Pick one that fits your day.</span></p>
+<p class="mark campsite-mark"><img src="{{ "mark-mine" | drawing }}" alt="" width="96" height="96"><span>These {{ k.slugs.length }} tools and exercises carry the tent symbol here and in the book. Pick one that fits your day.</span></p>
 <ul class="links campsite">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}
   <li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{{ t.idea | safe }}</span></li>{% endfor %}
 </ul>

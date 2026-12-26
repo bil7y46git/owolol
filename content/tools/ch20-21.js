@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc } from "./kit.js";
+import { ask, pick, calc } from "./kit.js";
 
 export default {
   // Chapter 20
@@ -7,7 +7,6 @@ export default {
     steps: [["List the cards.", "What your kid came with. Temperament, talents and struggles."], ["List your plays.", "What you can do. Time, limits, love and an example."], ["Put down the blame.", "And the credit. Neither one is all yours."], ["Play your hand well today.", "One thing."], ["Give other parents the same grace.", "You can't see their cards."]],
     eg: ["Your daughter is shy, and at every party you wonder what you did wrong. Your neighbor's boy talks to everyone, and his mother thinks she did it.", "Neither of you dealt those cards. What you can do is get there early, before it's loud, and stay for the first ten minutes. So you do."],
     dose: ["\"That's how they are,\" and you stop trying.", "You play your cards well and let go of the rest.", "Every bad grade is your fault, and every good one is your trophy."],
-    turn: ask("My hand", ["What cards did my kid come with?", "What's mine to play?", "-What am I blaming myself for that isn't mine?", "-One play I'll make this week"]),
     law: "poker", read: "The Good Life",
   },
   "let-them-fall": {
@@ -29,7 +28,6 @@ export default {
     gain: "One order you could turn into a want", time: "10 minutes",
     steps: [["List the orders you give in a day.", "Shoes. Teeth. Homework. Bed."], ["Pick one.", "Would they do it if you weren't there?"], ["Find a reason they'd care about.", "Theirs, not yours."], ["Let them have a say in it.", "When, how or in what order."], ["Keep some orders.", "\"Don't run into the street\" isn't up for a vote."]],
     eg: ["\"Clean your room!\" You say it every day, and it works for an hour.", "You ask, \"What would make it easy to have friends over on Saturday?\" She thinks about it. \"If you could see the floor.\" On Friday night you hear the vacuum."],
-    turn: rows("Orders I give", "Order", [["What I tell them to do", "text"], ["Why they might want to", "text"], ["They'd do it if I weren't there", "tick"]], { ticked: "would happen without me" }),
     law: "timing",
   },
   "wait-for-the-window": {
@@ -37,21 +35,18 @@ export default {
     steps: [["Write the advice down.", "Get it out of your mouth and onto paper."], ["Ask if they've asked.", "If they haven't, it'll bounce off."], ["Back what they're into.", "Go to the show, learn the game or listen to the band."], ["Be around.", "Windows open in cars, in kitchens and late at night."], ["When they ask, keep it short.", "One thing."]],
     eg: ["Your son is about to buy a terrible car. You've said so twice. You stop. You ask him to show you how the engine works.", "Two weeks later, in the driveway, he says, \"Do you think I should get it checked first?\" There's your window. \"Yeah. I know a guy.\""],
     dose: ["You never say it, even when they ask.", "You stay close, wait, then say one thing.", "You say it every day until they stop hearing you."],
-    turn: ask("Saving it", ["The advice I want to give", "-Have they asked?", "-What are they into right now?", "-How will I be around this week?", "-When they ask, the one thing I'll say"]),
     law: "timing",
   },
   "change-yourself-first": {
     gain: "One thing you'll change, with nothing asked back", time: "15 minutes",
     steps: [["Write what you wish they'd change.", "Get it all out."], ["Look in the mirror.", "What's your part in it?"], ["Accept them as they are for a week.", "No hints and no sighs."], ["Change one thing of your own.", "Don't announce it."], ["See what's different.", "In you first."]],
     eg: ["You wish your partner would talk more at dinner. You've said so, often. You notice that you ask with your phone in your hand.", "For a week the phone stays in the hall, and you don't mention it. On Thursday you're still at the table at nine."],
-    turn: ask("The mirror", ["What do I wish they'd change?", "What's my part in it?", "-The one thing I'll change this week", "What did I notice by the end of it?"], { intro: "This is for ordinary friction. If someone is hurting you or making you afraid, that isn't yours to fix. Get help from someone you trust." }),
     law: "ninety", read: "The Good Life",
   },
   "run-the-90-10-check": {
     gain: "What you share, next to what you fight about", time: "15 minutes, alone or together",
     steps: [["List what you agree on.", "Kids, money, humor, how to load the car. Keep going."], ["List what you don't.", "It's usually shorter than it feels."], ["Look at the two lists.", "If it's 90 to 10, stop letting the 10 run the show."], ["Check for a deal-breaker.", "If safety or respect is in the 10, it isn't a 10."], ["Put your attention on the 90.", "Do one thing from that list this week."]],
     eg: ["You've had the same fight about the thermostat for eight years. You make the lists. On one side you both want kids, a garden, early nights, a small house and your mothers at Christmas.", "On the other side is 68 or 71. You buy a blanket."],
-    turn: ask("The two lists", ["What we agree on", "What we don't", ["-Is anything in the second list a deal-breaker, like safety or respect?"], "-Something from the first list we'll do this week"]),
     law: "ninety", read: "The Good Life",
   },
   "protect-the-play": {
@@ -68,7 +63,6 @@ export default {
     steps: [["Look around.", "Wherever you are right now."], ["Pick one thing.", "A cup, a crooked sign or someone struggling with a door."], ["Fix it.", "Don't look for who did it."], ["Walk on.", "No photo needed."]],
     eg: ["There's a wrapper on the sidewalk. The person ahead of you stepped over it. So did the one before them.", "You pick it up. It took four seconds. A kid across the street saw you do it."],
     dose: ["You walk past, because someone else will get it.", "A little better than you found it.", "You're so busy tidying the world that you forget your own house."],
-    turn: check("Today I", ["Picked up something I didn't drop", "Left a table, sink or room better than I found it", "Helped someone who didn't ask", "Didn't complain about who made the mess"], "The place is better because you were in it."),
     law: "community",
   },
   "take-the-scorekeeping-test": {
@@ -89,7 +83,6 @@ export default {
     steps: [["List what you need more of.", "Exercise, friends, practice or customers."], ["List who could use some help.", "In your town, this month."], ["Find a match.", "A park cleanup is a workout with company."], ["Make sure the gift is real.", "Would it still help them if you got nothing?"], ["Then let it open doors.", "You'll do it again, because it's good for you too."]],
     eg: ["You want to meet people in a new town, and you're a decent baker. The senior center has a Thursday lunch with no dessert.", "You bring a cake. By October you know 30 people, one of them has found you a dentist, and there's dessert on Thursdays."],
     dose: ["You give only when it hurts, so you rarely do.", "A real gift that's good for you too.", "It's a pitch with a ribbon on it."],
-    turn: ask("Coupling it", ["-What do I need more of?", "-Who could use help near me?", "-Something that does both", "-Would it still help them if I got nothing from it?", "-When will I try it?"]),
     law: "giving", read: "Give and Take",
   },
   "mask-first": {
@@ -97,28 +90,24 @@ export default {
     steps: [["Look at your surplus.", "Money, time and skill. Not your rent, and not your sleep."], ["Set a number for each.", "Per month."], ["Give freely inside it.", "No guilt and no second-guessing."], ["When it's spent, say so.", "\"I can't this month. Ask me in May.\""], ["Watch for resentment.", "If it shows up, you've gone past the right dose."]],
     eg: ["You said yes to three committees, a bake sale and your cousin's move. By Sunday you're short with your kids, and you resent people you love.", "You set a budget. Four hours a month and $50. In April you give all of it, happily, and when the fifth request comes, you say, \"Not this month.\""],
     dose: ["You keep it all, because you might need it.", "From your surplus, every month, with a clear edge.", "You give the rent, and now you're the one who needs help."],
-    turn: ask("My giving budget", ["-Money each month", "-Hours each month", "-Skills I'll share", "-The sentence I'll use when it's spent", "-What does resentment feel like for me, so I notice it early?"]),
     law: "givedose", read: "Give and Take",
   },
   "give-your-skill": {
     gain: "A match between what you're good at and who needs it", time: "20 minutes",
     steps: [["List what you're good at.", "Work skills and the odd ones. Spreadsheets, haircuts, fixing bikes."], ["Pick a cause you care about.", "Close to home is easiest."], ["Ask them what they need.", "Don't guess. It may not be what you'd expect."], ["Offer one clear thing.", "\"I can redo your books in two Saturdays.\""], ["Finish it.", "Half a website is worse than none."]],
     eg: ["You're an accountant, and you've been giving the animal shelter $20 a year. You ask what they need. \"Honestly? We're three years behind on our books, and we can't apply for grants.\"", "Three Saturdays later they apply for a $15,000 grant. It's the largest gift you ever gave, and it cost you coffee."],
-    turn: [rows("What I'm good at", "Skill", [["The skill", "text"], ["Who could use it", "text"]]), ask("My offer", ["-Who will I ask?", "-What can I offer, and by when?"])],
     law: "otherish", read: "The Billionaire Who Wasn't",
   },
   "ask-now": {
     gain: "One question, and a time to ask it", time: "10 minutes to prepare",
     steps: [["Pick the person.", "You thought of someone already."], ["Write the question you'd regret never asking.", "How did you two meet? What were you afraid of at my age?"], ["Call this week.", "Not at the holidays."], ["Say \"tell me more.\"", "Then don't talk."], ["Keep it.", "Ask if you can record it, or write it down that night."]],
     eg: ["You've heard your grandfather's jokes a hundred times. You've never asked him what his mother was like.", "You call on Sunday. \"What was your mom like?\" There's a long pause. Then he talks for an hour, and you write down everything you can remember."],
-    turn: ask("The question", ["-Who?", "The question I'd regret never asking", "-Two more, in case it goes well", "-When will I call?", "What did they say?"]),
     law: "relate", read: "From Strength to Strength",
   },
   "give-while-you-live": {
     gain: "One good thing you'll stop saving for later", time: "10 minutes",
     steps: [["Name what you're saving.", "The thank-you, the good dishes, the trip or the money you've set aside for them."], ["Ask what you're waiting for.", "Is it a real reason?"], ["Give some of it now.", "While they can enjoy it, and you can watch."], ["Use a few of today's 86,400 seconds.", "It only takes about 600 to write a letter."]],
     eg: ["You wrote a beautiful toast about your friend. It's for his 60th birthday, four years from now.", "You call him tonight and read it to him. He doesn't say anything for a while. You can write another one."],
-    turn: ask("Now, not later", ["-What good thing am I saving?", "-Who is it for?", "-What am I waiting for?", "-What will I give this week?"]),
     law: "spend", read: "The Billionaire Who Wasn't",
   },
   "trojan-horse-marketing": {
@@ -126,7 +115,6 @@ export default {
     steps: [["Ask what you could give that really helps.", "A class, a guide, a demo or a cleanup."], ["Make it good enough to charge for.", "Then don't."], ["Never lead with the price.", "If they ask, tell them. Otherwise, help."], ["Let people find you.", "They'll ask what else you do."], ["Do it even if nobody buys.", "That's how you know the gift is real."]],
     eg: ["You fix bikes, and nobody knows your shop. One Saturday a month you set up in the park and teach people to change a flat, for free.", "You don't hand out a flyer. By the third month, the people who learned are bringing you the jobs they can't do themselves, and there are fewer people walking their bikes home."],
     dose: ["You shout your prices at people who've never met you.", "A real gift first, and no strings.", "The free thing is a trap, and people can tell."],
-    turn: ask("My free, real thing", ["-Who do I want to help?", "What could I give them that really helps?", "-Would it still be worth it to them if they never bought anything?", "-Where and when is the first one?"]),
     law: "giving", read: "The Go-Giver Leader",
   },
 };

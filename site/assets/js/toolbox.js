@@ -26,12 +26,13 @@
       });
       d.hidden = !n;
       if (on) d.open = n > 0; else if (was) d.open = was[i];
-      d.querySelector("summary > span").textContent = on ? n + (n === 1 ? " tool" : " tools") : d.dataset.all;
+      d.querySelector("summary > span").textContent = on ? n + (n === 1 ? " fits" : " fit") : d.dataset.all;
+      Array.prototype.forEach.call(d.querySelectorAll("h4"), function (h) { h.hidden = !h.nextElementSibling.querySelector("li:not([hidden])"); });
     });
     if (!on) was = null;
     Array.prototype.forEach.call(box.querySelectorAll(".part"), function (p) { p.hidden = !p.querySelector("details:not([hidden])"); });
     var total = Object.keys(seen).length;
-    status.textContent = !on ? "" : total ? total + (total === 1 ? " tool fits." : " tools fit.") : "No tool fits all of that. Take one filter off.";
+    status.textContent = !on ? "" : total ? total + (total === 1 ? " fits." : " fit.") : "Nothing fits all of that. Take one filter off.";
     clear.hidden = !on;
     document.body.classList.toggle("filtered", on);
     // Grey out the choices that would leave nothing.

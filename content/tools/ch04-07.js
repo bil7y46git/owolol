@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
+import { ask, pick, timer } from "./kit.js";
 
 export default {
   // Chapter 4
@@ -7,7 +7,6 @@ export default {
     steps: [["Say \"maybe\" out loud.", "Do it when your gut says \"disaster\" and when it says \"jackpot.\""], ["Ask the farmer's question.", "\"How could I know whether this is good or bad yet?\""], ["List one way it could turn.", "If it feels bad, one way it could help you. If it feels great, one way it could cost you."], ["Do the next useful thing.", "You can act without knowing how the story ends."]],
     eg: ["Your flight is canceled and you miss a meeting. Disaster. Maybe.", "You take the call from the airport instead, and it's shorter and clearer than the meeting would have been. Or it isn't. Either way, you didn't spend an hour being furious about something you couldn't judge yet."],
     dose: ["Every piece of news is a catastrophe or a miracle.", "You wait to judge and still act.", "You say \"maybe\" to everything and never decide."],
-    turn: ask("Maybe", ["-What happened?", "-What did my gut say?", "One way it could turn out the opposite", "-What's the next useful thing I can do?"]),
     law: "reappraise", read: "Stumbling on Happiness",
   },
   "take-the-new-ceo-test": {
@@ -15,7 +14,6 @@ export default {
     steps: [["Imagine you were let go this morning.", "A smart stranger starts in your place at noon."], ["Write what they'd notice first.", "They have no history here and nobody to protect."], ["Write what they'd stop and what they'd start.", "One of each is enough."], ["Walk out the door and come back in.", "Really do it. Then act on the first item."]],
     eg: ["You've run a weekly report for four years. Nobody has ever asked a question about it.", "The stranger would ask who reads it. When the answer is \"nobody,\" they'd stop. You send one email asking if anyone would miss it, and get three hours a week back."],
     dose: ["You keep doing it because you've always done it.", "Fresh eyes a few times a year, then real changes.", "A new direction every month, and nobody can keep up."],
-    turn: ask("Day one", ["What would a stranger notice first?", "-What would they stop?", "-What would they start?", "What am I protecting that they wouldn't?", "-What will I do today, before I sit back down?"]),
     law: "unlearn", read: "Only the Paranoid Survive",
   },
   "check-the-story": {
@@ -45,7 +43,6 @@ export default {
     gain: "Permission to not be OK, and some company", time: "As long as it takes",
     steps: [["Don't look for the lesson yet.", "Some things are just a loss."], ["Let yourself feel it.", "Cry, sit, walk or say it out loud. There's no right way."], ["Take breaks from it.", "You can laugh at something this afternoon. It doesn't mean you've stopped caring."], ["Lean on your people.", "Let someone bring dinner. Tell them what helps."], ["Let your life grow around it.", "It may not get smaller. Your life can get bigger."]],
     eg: ["You lose someone you love. A kind person tells you everything happens for a reason. You don't have to agree, and you don't have to argue.", "You say, \"Thank you for coming.\" You take a week. You eat what people bring. The rest can wait until you're ready for it."],
-    turn: check("Small things that can help", ["I told someone how I'm really doing", "I ate something today", "I slept, or I rested", "I went outside", "I let someone help me", "I took a break from it and didn't feel guilty"], "That's enough for today.", { intro: "This isn't a list to finish. Tick one if it helps. If you feel hopeless or in danger, call a crisis line or a doctor right away." }),
     law: "reappraise", read: "Man's Search for Meaning",
   },
   "neutral-thinking": {
@@ -62,14 +59,12 @@ export default {
     steps: [["Write the brutal facts.", "No spin and no softening. Numbers if you have them."], ["Write why you'll still prevail.", "Reasons, not wishes."], ["Check for a missing half.", "If you can't write the first line, you're the blind optimist. If you can't write the second, you're the pessimist."], ["Act on both.", "Pick one step that deals with the facts and one that feeds the faith."]],
     eg: ["The facts. You have four months of cash, and your largest customer just left. Why you'll prevail. You have 30 other customers who renewed, and you've cut costs this deep before.", "Now you can move. You call the 30 this week and cut two expenses today."],
     dose: ["Only faith. You say it'll work out and don't open the bills.", "Both lines, in writing, looked at every week.", "Only facts. You list everything wrong until you give up."],
-    turn: ask("My two lines", [["The brutal facts", "What would a stranger with your numbers say?"], ["Why I'll still prevail", "What have you got, and what have you come through before?"], "-One step that deals with the facts", "-One thing that keeps the faith up this week"]),
     law: "stockdale", read: "Good to Great",
   },
   "the-five-cs-audit": {
     gain: "The one habit to catch tomorrow", time: "Two minutes at night",
-    steps: [["Look back over the day.", "Did you criticize, complain, compare, compete or contend?"], ["Tick what you did.", "Nobody else sees the list."], ["Pick one.", "The one that did the most damage, or shows up most."], ["Catch it tomorrow.", "Before it leaves your mouth, if you can."]],
+    steps: [["Look back over the day.", "Did you criticize, complain, compare, compete or contend?"], ["Write down what you did.", "Nobody else sees the list."], ["Pick one.", "The one that did the most damage, or shows up most."], ["Catch it tomorrow.", "Before it leaves your mouth, if you can."]],
     eg: ["You run through the day. You compared your house with a friend's. You complained about the same meeting to three people.", "Complaining spread to three others, so that's the one. Tomorrow you'll take it to the person who runs the meeting, or keep it to yourself."],
-    turn: [check("Today I", ["Criticized someone", "Complained about something I didn't try to fix", "Compared myself with someone", "Competed when it wasn't a contest", "Contended, or argued to win"], "All five. That happens. Pick one for tomorrow."), ask("Tomorrow", ["-The one I'll catch", "-What I'll do in its place"])],
     law: "cancers", read: "The 8th Habit",
   },
   "the-spinach-rule": {
@@ -92,21 +87,18 @@ export default {
     gain: "One word, and a little time before you answer", time: "10 seconds",
     steps: [["Stop before you answer.", "Close your mouth or lift your hands off the keyboard."], ["Name the feeling in one word.", "Say it to yourself. \"Embarrassed.\""], ["Get more exact.", "Under \"angry\" there's often something else, like hurt, scared or tired."], ["Then answer.", "You're talking about the feeling now, not from inside it."]],
     eg: ["Your boss questions your numbers in front of the team. Heat goes up your neck. You name it. Angry. No, embarrassed.", "That's a different problem. You say, \"Let me check that and get back to you this afternoon.\" You mean it, and nobody has to clean up after you."],
-    turn: ask("What is it really?", [["-The first word that came to mind"], ["-What's underneath it?", "Some to try: hurt, scared, tired, embarrassed, jealous, lonely, disappointed, rushed."], "-What set it off?", "-What would a calm answer sound like?"]),
     law: "name",
   },
   "the-waiter-test": {
     gain: "An honest look at how you treat people", time: "One day of noticing",
     steps: [["Pick a day.", "Watch yourself with everyone who can't do anything for you."], ["Notice the small signals.", "Eye contact, a name, a thank-you, your tone when something goes wrong."], ["Find the gap.", "Is there a difference between how you talk to your boss and how you talk to the driver?"], ["Close it.", "Start with one person tomorrow."]],
     eg: ["You keep track for a day. You were warm on the client call. An hour later you barely looked up at the person who fixed the printer.", "Tomorrow you'll learn their name. It isn't a trick to look good. It's who you'd like to be when nobody's keeping score."],
-    turn: check("Today, with people who couldn't do anything for me", ["I looked at them", "I used their name, or asked for it", "I said thank you and meant it", "I kept my voice kind when something went wrong", "I didn't talk about them as if they weren't there"], "That's the reputation you want."),
     law: "waiter", read: "How to Win Friends and Influence People",
   },
   "five-minutes-early-voice-down-first": {
     gain: "Two small habits that show respect", time: "Five minutes",
     steps: [["Work backward from five minutes early.", "Add the parking, the elevator and the bad traffic."], ["Use the five minutes.", "Breathe, read your notes or greet the first person in."], ["Bring your voice down first.", "When a talk heats up, go lower and slower. The other person usually follows."]],
     eg: ["The meeting is at 9:00. You used to leave at 8:40 and walk in at 9:03 with an apology. Now you leave at 8:30.", "At 8:55 you're in your seat, saying hello by name. Later someone raises their voice about the budget. You lower yours. Within a minute the room is quieter."],
-    turn: [ask("My next meeting", ["-What time does it start?", "-How long does it really take to get there?", "-So what time do I leave?"]), check("When it heats up", ["I noticed my own volume", "I went lower and slower before they did", "I let them finish"], "That's how you take the heat out.")],
     law: "respect", read: "Coach Wooden's Leadership Game Plan for Success",
   },
   "the-window-and-the-mirror": {
@@ -121,14 +113,12 @@ export default {
     gain: "Something to offer, and a first line", time: "10 minutes",
     steps: [["Don't leave.", "Being new isn't the same as being unwanted."], ["Find something to contribute.", "Carry a table, bring the coffee, fix the thing nobody wants to fix."], ["Then sit down next to someone.", "Side by side is easier than face to face."], ["Ask about them.", "How long have you been coming? How did you start?"]],
     eg: ["You join a running club where everyone has been friends for years. After the first run they head for coffee and you head for your car.", "The second week you bring a bag of oranges, and you stay. \"How long have you all been doing this?\" By the fourth week someone saves you a seat."],
-    turn: ask("My next try", ["-Where am I the outsider?", "What could I contribute first?", "-Who will I sit next to?", "-My opening question"]),
     law: "belong", read: "How to Win Friends and Influence People",
   },
   "be-approachable": {
     gain: "Three habits that can make you easier to talk to", time: "Practice for a week",
     steps: [["Look up and smile.", "People decide whether to talk to you before you say a word."], ["Say hello first.", "Everyone is waiting for someone else to do it."], ["Bring the new person in.", "\"This is Sam. Sam just moved here. We were talking about the trail.\""]],
     eg: ["At the school pickup line you usually look at your phone. This week you put it in your pocket and say hello to whoever is closest.", "By Friday you know four names, and a parent who just moved to town has someone to ask about the bus."],
-    turn: check("This week I", ["Kept my phone in my pocket while I waited somewhere", "Said hello first to someone I see often", "Learned a new name and used it", "Invited a new person into a conversation", "Remembered something and asked about it later"], "People feel it. Keep going."),
     law: "respect", read: "How to Win Friends and Influence People",
   },
 
@@ -145,14 +135,12 @@ export default {
     steps: [["Do it at the same time each night.", "Next to your toothbrush is a good place for the notebook."], ["Write what went right.", "Three lines. Small counts."], ["Say why it happened.", "Often it's something you did, or someone who helped."]],
     eg: ["A friend posts photos from a beach. You were happy with your evening until you saw them.", "You put the phone down and write. \"The soup turned out. My daughter told me about her test. I finished the form.\" Your own grass looks fine tonight."],
     dose: ["You go to bed on whatever the phone showed you last.", "A few lines about what went right.", "You write only the good and never look at what needs fixing."],
-    turn: rows("What went right today", "Good thing", [["What went right", "text"], ["Why it happened", "text"]]),
     law: "trained", read: "The Art of Happiness",
   },
   "pay-it-forward": {
     gain: "One break you'll pass on", time: "Five minutes",
     steps: [["Name a break someone gave you.", "Pick one you can't repay."], ["Work out what it really was.", "Time, trust, money, an introduction or a second chance?"], ["Give the same thing to someone else.", "It doesn't have to be the same size."], ["Tell the first person, if you can.", "They'd like to know it kept going."]],
     eg: ["Years ago a manager hired you with no experience. You can't pay that back, because they've retired.", "What they really gave you was a first chance. So when a résumé comes in with a gap and a good letter, you make the call."],
-    turn: ask("Passing it on", ["-Who gave me a break I can't repay?", "What did they really give me?", "-Who needs that now?", "-What will I do, and when?"]),
     law: "karma", read: "The Science of Getting Rich",
   },
   "find-your-water": {
@@ -160,7 +148,6 @@ export default {
     steps: [["Remember when time disappeared.", "Gardening, swimming, playing guitar or fixing a bike."], ["Check that it holds you.", "If you can do it and worry at the same time, keep looking."], ["Do it often.", "A short, regular dose beats one long weekend a year."], ["Come back.", "It's a place to rest, not a place to hide."]],
     eg: ["You try to relax in front of the TV, and your mind keeps running through tomorrow.", "On Saturday you bake bread. For an hour you think about nothing but dough. That's your water. You put it on the calendar for Wednesday nights too."],
     dose: ["You tell yourself you'll do it when things calm down.", "Often enough to settle you, and then back to life.", "You're out there every day because you don't want to go home."],
-    turn: ask("My water", [["-When did I last lose track of time?"], "-What was I doing?", "Does it hold my whole attention? What pulls me out of it?", "-When will I do it this week?", "-What would tell me I'm using it to hide?"]),
     law: "body", read: "The Art of Happiness",
   },
   "learn-to-breathe": {
@@ -174,7 +161,6 @@ export default {
     gain: "A fair opinion from someone who isn't you", time: "One conversation",
     steps: [["Notice who's judging.", "When you're hard on yourself, you're the worst judge in the room."], ["Pick a friend who tells the truth.", "Not one who only says what you want to hear."], ["Tell the story out loud.", "All of it, including the part you're ashamed of."], ["Ask the question.", "\"Am I being fair to myself?\""], ["Know when it's time for more help.", "If the same weight keeps coming back, or it gets in the way of your sleep, your work or the people you love, talk to a professional. It's the next tool."]],
     eg: ["You lost your temper with your kid and you've decided you're a terrible parent. You tell a friend the whole thing.", "\"You yelled once this month and then you apologized,\" they say. \"Would you call me a terrible parent for that?\" You wouldn't."],
-    turn: ask("Asking for a fair view", ["What am I telling myself?", "What would I say to a friend who told me the same story?", "-Who will tell me the truth?", "-When will I ask them, \"Am I being fair to myself?\""], { intro: "If you're thinking about hurting yourself, don't wait. Call a crisis line or emergency services now." }),
     law: "view",
   },
   "turn-down-the-inputs": {
@@ -182,7 +168,6 @@ export default {
     steps: [["List what you take in.", "Feeds, news, shows, podcasts and group chats."], ["Mark how each one leaves you.", "Better, the same or worse?"], ["Pick the one that leaves you worst.", "Delete it, mute it or move it off your first screen."], ["Check on Sunday.", "If you don't miss it, leave it off."]],
     eg: ["You check the news in bed and lie there with your heart going. You mark it \"worse.\"", "For a week you read it once, at lunch, standing up. You know everything you need to know, and you sleep."],
     dose: ["You take in whatever the phone hands you.", "You choose what comes in and when.", "You cut everything off and lose touch with people you care about."],
-    turn: rows("My inputs", "Input", [["Feed, channel or app", "text"], ["How it leaves me (better, same, worse)", "text"], ["I'll turn this one down this week", "tick"]], { ticked: "turned down" }),
     law: "trained", read: "The Art of Happiness",
   },
 
@@ -192,7 +177,6 @@ export default {
     steps: [["Write it long.", "What do you have to get done, or get back to? Who needs you?"], ["Cut it in half.", "Take out anything that would be true of anybody."], ["Cut again until it fits.", "One sentence on one sticky note."], ["Test it on a bad day.", "Picture the worst morning of the year. Would this get you out of bed?"], ["Put it where you'll see it.", "Read it when you don't feel like going on."]],
     eg: ["The long version. \"I want to make a difference in education and use my skills to help the community grow.\" Anybody could say that.", "The short version. \"I teach so the quiet kids get heard.\" That one gets you through a Tuesday in February."],
     dose: ["You work hard and can't say what for.", "One sentence you believe, where you'll see it.", "You polish the words for months and change nothing."],
-    turn: ask("My why", [["My why, in one sentence", "Write it long first if you need to. Then cut."], "-Who or what is it for?", ["-Would it get me out of bed on the worst morning of the year?", "If not, cut deeper."], "-Where will I put it?"], { words: 15 }),
     law: "logo", read: "Man's Search for Meaning",
   },
   "run-the-three-circle-check": {
@@ -200,14 +184,12 @@ export default {
     steps: [["Draw three circles that overlap.", "A napkin is fine."], ["Fill in each one.", "What you're deeply passionate about. What you could be the best at. What pays."], ["Look at the middle.", "Is there anything that's in all three?"], ["If it's empty, find the closest.", "Two out of three is a place to start. Work on the missing circle."]],
     eg: ["You love cooking, you're great at organizing people, and event planning pays well where you live. Nothing sits in all three at first.", "Then you see catering. You'd need a food license to make it real. Now you know which circle to work on."],
     dose: ["You take whatever comes along.", "You look for the overlap and build toward it.", "You wait for a perfect overlap and never start."],
-    turn: ask("My three circles", ["What am I deeply passionate about?", "What could I be the best at?", "What pays?", ["What's in all three?", "If nothing is, write what's in two."], "-Which circle is weakest, and what's one step to fill it?"]),
     law: "hedgehog", read: "Good to Great",
   },
   "find-your-daily-ikigai": {
     gain: "Three small reasons to get up tomorrow", time: "Two minutes at night",
     steps: [["Write three small things.", "Things that make tomorrow worth getting up for."], ["Keep them small.", "Good coffee, a friend at lunch or the next chapter."], ["Protect one.", "Make sure at least one of them happens."]],
     eg: ["Tomorrow is a long Wednesday with nothing special in it. You write, \"The walk before work. Finishing the birdhouse. Calling my brother.\"", "The day gets busy and two of them slip. You still take the walk."],
-    turn: rows("Tomorrow is worth getting up for", "Reason", [["A small thing", "text"], ["It happened", "tick"]], { ticked: "happened" }),
     law: "logo", read: "Man's Search for Meaning",
   },
   "take-the-journey-test": {
@@ -229,7 +211,6 @@ export default {
     steps: [["List what you're good at.", "Look for two or three where you could be in the top 25 percent."], ["Look for the odd combination.", "Which pair do you almost never see in one person?"], ["Check that somebody needs it.", "Who would pay for that mix, or be helped by it?"], ["Pick one and go deep.", "Choose the one you're most passionate about."]],
     eg: ["You're a good nurse, and there are lots of good nurses. You're also good at drawing. There are lots of people who draw.", "There aren't many who can draw a procedure so clearly that a scared patient understands it. You start with one handout, and take a class in medical illustration."],
     dose: ["You try to be the top person in the world at one thing.", "Two or three strong skills, combined, with one you master.", "You keep adding skills nobody needs."],
-    turn: [rows("My skills", "Skill", [["What I'm good at", "text"], ["I could be in the top 25 percent", "tick"]], { ticked: "in the stack" }), ask("My stack", ["Which combination is rare?", "-Who needs it?", "-Which one will I go deep on?", "-What's the next step to get better at it?"])],
     law: "stack", read: "Mastery",
   },
   "do-a-one-rig-audit": {
@@ -237,7 +218,6 @@ export default {
     steps: [["Pick a pile.", "Apps, projects, gear, notebooks or subscriptions."], ["List everything in it.", "Seeing it all in one place is half the job."], ["Find the one that's right 80 percent of the time.", "It won't be perfect. It'll be there when you need it."], ["Let the rest go.", "Sell it, delete it or put it in a box with a date on it."], ["Learn the one cold.", "Now you're adjusting your skill, not your gear."]],
     eg: ["You have five note-taking apps, and you can never find anything. One of them does most of what you need.", "You move everything there and delete the other four. Within a month you know every shortcut, and you've stopped reading reviews of note-taking apps."],
     dose: ["You own one thing and it's wrong for half your days.", "One setup for most days, known cold.", "Ten setups, and you spend the good weather choosing."],
-    turn: rows("My pile", "Item", [["Tool, project or option", "text"], ["How often I really use it", "text"], ["Keep", "tick"]], { ticked: "worth keeping", start: [[""], [""], [""], [""]] }),
     law: "pareto",
   },
   "grow-it-before-you-judge-it": {
@@ -245,14 +225,12 @@ export default {
     steps: [["Pick the interest.", "Something you're curious about, even if it hasn't grabbed you."], ["Set the hours before you start.", "Enough to get past the awkward part. Twenty is a reasonable try."], ["Don't judge until you've done them.", "The first few hours of anything feel bad."], ["Then decide.", "Ask if you want hour 21."]],
     eg: ["You try tennis twice, miss every ball and decide it isn't for you.", "You give it 20 hours instead. Around hour 12 you have your first real rally. At hour 20 you can't wait for Saturday. Or you can, and now you know."],
     dose: ["You quit after two bad tries.", "A set number of hours, then an honest look.", "The hours keep telling you no and you don't listen."],
-    turn: ask("My fair trial", ["-What am I trying?", "-How many hours will I give it?", "-When will I be done?", ["What would a \"yes\" look like at the end?", "Wanting the next hour is a good sign."]]),
     law: "growth", read: "Talent Is Overrated",
   },
   "be-a-pro-at-whats-in-front-of-you": {
     gain: "A higher bar for the job you have today", time: "10 minutes",
     steps: [["Pick one part of today's job.", "Even one you don't like."], ["Decide what a pro would do.", "How fast, how clean, how kind?"], ["Measure yourself.", "One number you can check each day."], ["Raise the bar a notch.", "When you hit it for two weeks, move it up."]],
     eg: ["You answer phones and it isn't the job you want. A pro would answer by the second ring, use the caller's name and never make them repeat the story.", "You start counting how many callers you help without a transfer. By spring you hold the record, and the team you wanted to join has noticed."],
-    turn: ask("Pro at this", ["-The part of my job I'm looking at", "What would a pro do that I'm not doing?", "-The number I'll track", "-Where the bar is now, and where I'll move it"]),
     law: "logo", read: "The War of Art",
   },
 };

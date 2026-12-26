@@ -1,13 +1,14 @@
 ---
 layout: layouts/page.njk
 title: Toolbox
-lead: Learn a tool. Try it. Practice it.
+lead: Tools work with what you put in. Exercises give you one thing to go do.
 permalink: /toolbox/
 ---
+{% from "shelf.njk" import shelf %}
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 <p class="ways"><b>By chapter</b> <a href="/toolbox/by-need/">By need</a> <a href="/problems/">Solve a problem</a></p>
 <form class="finder" action="/search/" method="get" role="search">
-  <label for="filter">Search {{ tools.length }} tools</label>
+  <label for="filter">Search {{ tools | howMany(deep) }}</label>
   <div><input id="filter" name="q" type="search" autocomplete="off"><button type="submit" class="btn">Search</button></div>
 </form>
 <form class="filters" id="filters" hidden>
@@ -22,7 +23,7 @@ permalink: /toolbox/
 <section class="symbols" id="symbols"><h2>The symbols</h2>
   <p>These are the same three symbols you see in the book.</p>
   {% for k in marks.kinds %}<details>
-    <summary><img src="{{ ("mark-" + k.id) | drawing }}" alt="" width="96" height="96"><span><b>{{ k.name }}.</b> {{ k.says }} <span class="see">See the {{ k.slugs.length }} tools</span></span></summary>
+    <summary><img src="{{ ("mark-" + k.id) | drawing }}" alt="" width="96" height="96"><span><b>{{ k.name }}.</b> {{ k.says }} <span class="see">See all {{ k.slugs.length }}</span></span></summary>
     <ul class="links">{% for s in k.slugs %}{% set t = tools | toolBy(s) %}<li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{{ t.when | safe }}</span></li>{% endfor %}</ul>
     {% if k.id == "mine" %}<p><a href="/campsite/">See them on one page</a></p>{% endif %}
   </details>{% endfor %}
@@ -34,8 +35,8 @@ permalink: /toolbox/
     <h2><span>Part {{ p.n }}</span> {{ p.title }}</h2>
     {% for c in p.chapters %}{% set list = tools | inChapter(c.n) %}
     <details id="chapter-{{ c.n }}">
-      <summary><h3><b>{{ c.n }}</b> {{ c.title }}</h3> <span>{{ list.length }} tools</span></summary>
-      <ul class="links">{% for t in list %}<li data-need="{{ t.tags | join(" ") }}" data-mins="{{ deep[t.slug].mins }}" data-format="{{ deep[t.slug].kind }}"><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | safe }}</span></li>{% endfor %}</ul>
+      <summary><h3><b>{{ c.n }}</b> {{ c.title }}</h3> <span>{{ list | howMany(deep) }}</span></summary>
+      {{ shelf(list, deep) }}
     </details>{% endfor %}
   </section>
 {% endfor %}

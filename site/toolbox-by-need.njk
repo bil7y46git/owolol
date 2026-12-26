@@ -4,6 +4,7 @@ title: Toolbox by need
 lead: Start with what you're dealing with.
 permalink: /toolbox/by-need/
 ---
+{% from "shelf.njk" import shelf %}
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 <p class="ways"><b>By need</b> <a href="/toolbox/">By chapter</a> <a href="/problems/">Solve a problem</a></p>
 <div class="toolbox">
@@ -11,11 +12,10 @@ permalink: /toolbox/by-need/
     <h2>What do you need?</h2>
     {% for need in needs %}{% set list = tools | tagged(need[0]) %}
     <details id="{{ need[0] }}">
-      <summary><h3>{{ need[1] }}</h3> <span>{{ list.length }} tools</span></summary>
+      <summary><h3>{{ need[1] }}</h3> <span>{{ list | howMany(deep) }}</span></summary>
       {% if starts[need[0]] %}<div class="starts"><h4>Start here</h4>
-      <ul>{% for s in starts[need[0]] %}{% set t = tools | toolBy(s[1]) %}<li>{{ s[0] }} <a href="{{ t | toolUrl }}">{{ t.name }}</a></li>{% endfor %}</ul></div>
-      <h4>All {{ list.length }} tools</h4>{% endif %}
-      <ul class="links">{% for t in list %}<li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span><b class="kind">{{ deep[t.slug].kind }}.</b> {{ t.when | safe }}</span></li>{% endfor %}</ul>
+      <ul>{% for s in starts[need[0]] %}{% set t = tools | toolBy(s[1]) %}<li>{{ s[0] }} <a href="{{ t | toolUrl }}">{{ t.name }}</a></li>{% endfor %}</ul></div>{% endif %}
+      {{ shelf(list, deep) }}
     </details>{% endfor %}
   </section>
 </div>

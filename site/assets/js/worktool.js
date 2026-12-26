@@ -450,6 +450,54 @@
       box.addEventListener("input", run); box.addEventListener("change", run); run();
       return function () { var p = parts(); return p.length ? p.map(function (t, i) { return i + 1 + ". " + t; }).join("\n") + (closes.checked ? "\nBack to 1." : "\nThe loop doesn't close yet.") + (slowAt < 0 ? "" : "\nPush here: " + p[slowAt]) : ""; };
     },
+
+    line: function (box) {
+      var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), wrap = el("div", "loop trend"), left = wrap.appendChild(el("div"));
+      var what = field(left, "What are you looking at?", "Health, work, money or a relationship.", "text");
+      left.appendChild(el("p", "hint", "Now give it three scores. 1 is low, 10 is high."));
+      var picks = ["Three years ago", "A year ago", "Today"].map(function (t) {
+        var l = left.appendChild(el("label", "", t)), f = left.appendChild(document.createElement("select"));
+        l.htmlFor = f.id = "t" + (++ids);
+        for (var i = 0; i <= 10; i++) { var o = f.appendChild(document.createElement("option")); o.value = i || ""; o.textContent = i || "Pick a number"; }
+        return f;
+      });
+      svg.setAttribute("viewBox", "0 0 420 330"); svg.setAttribute("role", "img"); wrap.appendChild(svg); box.appendChild(wrap);
+      var say = box.appendChild(el("div", "verdict"));
+      say.setAttribute("role", "status");
+      var next = field(box, "One new thing I'll add this week", "A new place, a new skill or a new person.", "text"), told = [];
+      function node(tag, at, text) { var n = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); }); if (text) n.textContent = text; svg.appendChild(n); return n; }
+      function read(a, b, c) { // Which way it's going, then what to do about it.
+        if (c > a && c > b) return ["Your line is rising.", b < a ? "It dropped, and you've climbed past where you were. Whatever you started doing in the last year, keep doing it." : "Today is one point on it. Keep doing what got you here, and add one new thing this week."];
+        if (c > a && c === b) return ["Your line rose, then went flat.", "You're ahead of three years ago, but the last year held still. One new thing this week is how it starts up again."];
+        if (c > a) return ["This is a dip on a rising line.", "You're lower than last year and still higher than three years ago. Don't change the whole plan over a dip. Score it again in a month. If it's still dropping, find out what changed."];
+        if (c === a && b === a) return ["Your line is flat.", "Steady is fine if this is where you want it. If it isn't, the same weeks will keep giving you the same line. Add one new thing this week."];
+        if (c === a) return b > a ? ["You went up, then came back down.", "Think about what you were doing a year ago that you've stopped. Start with that."] : ["You dropped, and you've climbed back.", "You already know how to climb. Keep doing what turned it around."];
+        if (c > b) return ["Your line has turned up.", "You're not back to where you were three years ago, but you've been climbing for a year. Keep doing what turned it around."];
+        if (c === b) return ["Your line fell, then leveled off.", "The drop has stopped. Pick the one thing that would lift it a point, and do that this week."];
+        return ["Your line is falling.", "This may be more than a bad day. Name one thing that changed, and work on that first. Tell someone you trust this week. If it's your health, see a professional."];
+      }
+      function run() {
+        var v = picks.map(function (f) { return Number(f.value); }), xs = [62, 262, 362], names = ["3 years ago", "1 year ago", "Today"], full = v.every(Boolean), pts = [];
+        function y(n) { return 270 - (n - 1) * 25; }
+        svg.textContent = "";
+        [1, 5, 10].forEach(function (n) { node("path", { d: "M40 " + y(n) + "H400", "class": "rule" }); node("text", { x: 30, y: y(n) + 6, "text-anchor": "end" }, String(n)); });
+        xs.forEach(function (x, i) { node("text", { x: x, y: 312, "text-anchor": "middle" }, names[i]); if (v[i]) pts.push([x, y(v[i]), v[i]]); });
+        if (pts.length > 1) node("path", { d: "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join("L"), "class": "run" });
+        pts.forEach(function (p) { node("circle", { cx: p[0], cy: p[1], r: 8, "class": "dot" }); node("text", { x: p[0], y: p[1] - 17, "text-anchor": "middle", "class": "at" }, String(p[2])); });
+        svg.setAttribute("aria-label", pts.length ? "Your line. " + names.map(function (t, i) { return v[i] ? t + ", " + v[i] + ". " : ""; }).join("") : "An empty chart, from 1 to 10.");
+        told = full ? read(v[0], v[1], v[2]) : [];
+        var text = full ? told.join(" ") : "Pick all three numbers to see your line.";
+        if (say.dataset.now === text) return;
+        say.dataset.now = text; say.textContent = "";
+        if (!full) say.appendChild(el("p", "", text));
+        else { say.appendChild(el("p", "lead", told[0])); say.appendChild(el("p", "", told[1])); }
+      }
+      picks.forEach(function (f) { f.addEventListener("change", run); }); run();
+      return function () {
+        var some = picks.some(function (f) { return f.value; });
+        return [val(what) && "Looking at: " + val(what)].concat(picks.map(function (f, i) { return f.value && ["Three years ago", "A year ago", "Today"][i] + ": " + f.value + " out of 10"; }), some && told.length ? told.join(" ") : "", val(next) && "One new thing this week: " + val(next)).filter(Boolean).join("\n");
+      };
+    },
   };
 
   var texts = specs.map(function (s) {

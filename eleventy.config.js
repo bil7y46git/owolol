@@ -37,7 +37,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("inChapter", (tools, n) => tools.filter((t) => t.ch[0] === n));
   eleventyConfig.addFilter("mentions", (tools, n) => tools.filter((t) => t.ch.includes(n)));
   // Every fourth tool, for "Today's tool" on the home page. Health and money tools are left out because they need their note.
-  eleventyConfig.addFilter("dailyTools", (tools) => tools.filter((t) => !t.note).filter((t, i) => i % 4 === 0).map((t) => [t.slug, t.name, t.when]));
+  eleventyConfig.addFilter("dailyTools", (tools, deep) => tools.filter((t) => !t.note && !deep[t.slug].go).filter((t, i) => i % 2 === 0).map((t) => [t.slug, t.name, t.when]));
   eleventyConfig.addFilter("lowFirst", (s) => s.charAt(0).toLowerCase() + s.slice(1));
   eleventyConfig.addFilter("capFirst", (s) => s.charAt(0).toUpperCase() + s.slice(1));
   // Plain words people may search for that the tool's own page doesn't use.
@@ -45,7 +45,7 @@ export default function (eleventyConfig) {
   // What the search page looks through: [address, name, line under it, extra words, kind].
   eleventyConfig.addFilter("searchIndex", (tools, problems, book, free, paths, ideas, chapters, deep, learning, laws, teachers) => [
     ...problems.map((p) => [`/problems/#${p.id}`, p.say, "Three tools and one thing to do today.", p.tools.map((t) => t[0]).join(" "), "Problem"]),
-    ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), "Tool"]),
+    ...tools.map((t) => [`/tools/${t.slug}/`, t.name, t.when, [t.idea, deep[t.slug].gain, ...deep[t.slug].steps.flat(), t.credit, ...t.tags, alsoFinds[t.slug]].filter(Boolean).join(" "), deep[t.slug].go ? "Exercise" : "Tool"]),
     ...folded.map((t) => [`/tools/${t.slug}/#${t.at}`, t.name, t.when, t.idea, "Tool"]),
     ...book.parts.flatMap((p) => p.chapters.map((c) => [`/chapters/${c.n}/`, c.title, `Chapter ${c.n}. Tools to try, a question and a game.`, chapters[c.n - 1].ask, "Chapter"])),
     ...free.map((f) => [`/read/${f.slug}/`, f.title, "Free to read.", f.parts.map((p) => p[1].replace(/<[^>]+>/g, "")).join(" "), "Free reading"]),
@@ -139,6 +139,12 @@ export default function (eleventyConfig) {
       : judgment.dip.some((x) => x.at(-1) === slug) ? ["/dip-or-dead-end/", "Dip or Dead End"]
       : threeo.days.flat().some((x) => x.tool === slug) ? ["/big-3-0/", "The Big 3-0"] : null);
   // Every kind of working part, for the Toolbox filter.
+  // Tools give something back. Exercises are one thing to go do (content/tools/exercises.js). Tools lead.
+  eleventyConfig.addFilter("sorted", (list, deep) => [{ title: "Tools", list: list.filter((t) => !deep[t.slug].go) }, { title: "Exercises", list: list.filter((t) => deep[t.slug].go) }].filter((x) => x.list.length));
+  eleventyConfig.addFilter("howMany", (list, deep) => {
+    const go = list.filter((t) => deep[t.slug].go).length, say = (n, one) => n ? [`${n} ${one}${n === 1 ? "" : "s"}`] : [];
+    return [...say(list.length - go, "tool"), ...say(go, "exercise")].join(" and ");
+  });
   eleventyConfig.addFilter("formats", (deep) => [...new Set(Object.values(deep).map((t) => t.kind))].sort());
   eleventyConfig.addFilter("ideasWith", (list, slug) => list.filter((x) => x.stops.some((s) => s.tool.slug === slug)));
   eleventyConfig.addFilter("badgesWith", (list, slug) => list.filter((b) => b.tools.includes(slug)));

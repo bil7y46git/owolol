@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc } from "./kit.js";
+import { ask, check, score, pick, calc } from "./kit.js";
 
 export default {
   // Chapter 18
@@ -6,7 +6,6 @@ export default {
     gain: "A plan for the minute after the win", time: "Five minutes, before the big moment",
     steps: [["Get everyone together.", "Right before it counts."], ["Say \"after.\"", "\"After she makes this shot, here's what we do.\""], ["Give everyone a job for the next minute.", "Now they're planning, not worrying."], ["Send them out.", "Short. No speech."]],
     eg: ["Your team is about to pitch the biggest client you've ever had. Everyone's pale.", "You say, \"After they say yes, Kim sends the contract, Joe books the kickoff and I'm buying lunch. Where are we going?\" They walk in arguing about tacos."],
-    turn: ask("After we win", ["-The big moment", "-After we ____, here's what happens", "Who does what in the next hour?", "-How will we celebrate?"]),
     law: "roles", read: "Leading with the Heart",
   },
   "a-reputation-to-live-up-to": {
@@ -22,21 +21,18 @@ export default {
     steps: [["Pick the expert whose work you understand least.", "You know who it is."], ["Ask them to teach you for an hour.", "\"Show me what a good day looks like.\""], ["Learn 20 words.", "The ones they use every day."], ["Ask what people like you get wrong.", "Then don't do that."], ["Respect the expert.", "You're learning to follow, not to do their job."]],
     eg: ["You manage engineers, and you came from sales. You've been nodding for six months.", "You ask one of them for an hour. She shows you why the \"quick change\" you asked for takes three weeks. You never say \"quick change\" again, and people start telling you things."],
     dose: ["You give orders about work you don't understand.", "You can follow the talk, and you trust the expert.", "You learned a little, and now you're correcting them."],
-    turn: ask("Learning their world", ["-Whose work do I understand least?", "-When will I ask them to teach me?", "What will I ask?", "-Words I need to learn", "What did I get wrong before?"]),
     law: "servant", read: "Extreme Ownership",
   },
   "the-face-check": {
     gain: "The signal you want to send, chosen ahead of time", time: "10 seconds",
     steps: [["Know they're looking.", "When something goes wrong, every eye goes to you."], ["Breathe out first.", "It softens your face."], ["Pick the signal.", "Calm? Serious? \"We've got this\"?"], ["Then talk.", "Say what you know, what you don't and what happens next."]],
     eg: ["The system goes down in the middle of the biggest sale of the year. Twelve people turn and look at you.", "Your stomach drops. Your face doesn't. \"OK. Sam, how long? Rita, tell the customers. Everyone else, coffee.\" They were waiting to see if this was a disaster. You told them it wasn't."],
-    turn: ask("My signal", ["-What usually goes wrong around here?", "-What does my face do when it happens?", "-What signal do I want to send?", "-My first sentence"]),
     law: "culture", read: "Extreme Ownership",
   },
   "eat-last": {
     gain: "One place to go last this week", time: "All week",
     steps: [["Notice who goes first.", "At lunch, for vacation dates, in the good parking spot."], ["Let the team go ahead of you.", "Don't announce it."], ["When there's a cut, start with your own.", "Your budget, your bonus or your trip."], ["When there's credit, take yours last.", "If there's any left."]],
     eg: ["There's money for three new laptops, and four people need one. Yours is the oldest. You give out the three.", "Nobody says much. In March, when you ask the team to stay late, all of them do."],
-    turn: check("This week I", ["Let the team go first at something", "Took the worst shift, seat or slot", "Started a cut with my own share", "Gave credit before I took any", "Didn't mention any of it"], "That's how people learn who you are."),
     law: "servant", read: "Leaders Eat Last",
   },
   "the-burn-the-ships-test": {
@@ -93,7 +89,6 @@ export default {
     steps: [["Write what the person will get done in a year.", "Not a list of duties. Results."], ["Pick three things they must have.", "Everything else can be learned."], ["See them work.", "A small paid project tells you more than an hour of talking."], ["Call people they've worked with.", "Ask, \"Would you hire them again?\""], ["If you're not sure, keep looking.", "An empty chair costs less than the wrong person in it."]],
     eg: ["You're short a cook, and the first person who applies can start tomorrow. You're tired. You nearly say yes.", "You ask him to work one paid shift. He's fast, and he's rude to the dishwasher. You keep looking. The person you hire two weeks later is still there four years on."],
     dose: ["You hire whoever can start Monday.", "Clear results, a real try, honest references.", "Nine interviews, and the good ones took other jobs."],
-    turn: ask("Before I hire", ["In a year, this person will have", "-Must have 1", "-Must have 2", "-Must have 3", "-How will I see them work?", "-Who will I call?"]),
     law: "sixty", read: "Extreme Ownership",
   },
   "once-a-mistake-twice-a-talk-three-times-a-pattern": {
@@ -116,21 +111,18 @@ export default {
     steps: [["Write the rule.", "And the problem it's meant to fix."], ["Ask, \"And then what?\"", "What will people really do?"], ["Ask it again.", "What will that lead to?"], ["Picture the clever person having a bad day.", "How do they get around it?"], ["Look for a rule to take away.", "Before you add this one."]],
     eg: ["People come late to meetings. The new rule is that late people pay five dollars. And then what? They pay it. And then what? Now being late costs five dollars, and nobody feels bad about it.", "You drop the rule. You start on time with the most interesting item, and you don't repeat it for people who come in late."],
     dose: ["No rules, and everyone guesses.", "A few rules that earn their place.", "A rule for everything one person did once."],
-    turn: ask("And then what?", ["-The rule I'm thinking about", "-The problem it's meant to fix", "People will respond by", "And then what?", "-How would someone get around it?", "-Is there a rule I could take away?"]),
     law: "rules", read: "The Checklist Manifesto",
   },
   "redirect-the-hamster": {
     gain: "One idea with a plan, and the rest in a safe place", time: "20 minutes",
     steps: [["Write down all the ideas.", "Get them off the wheel."], ["Pick one.", "The one you'd still like in a month."], ["Write a plan on one page.", "What, who, how much and by when."], ["Run a small test.", "Then bring the results, not another idea."], ["Park the rest.", "They'll keep."]],
     eg: ["You send your team links at 11 at night. New product! New name! New podcast! They've stopped opening them.", "You put 14 ideas in a list and pick one, a Saturday class. You run it twice and bring the numbers on Monday. They read that one."],
-    turn: rows("The idea pen", "Idea", [["The idea", "text"], ["Who it would help", "text"], ["This is the one I'll test", "tick"]], { ticked: "picked. One is enough.", start: [[""], [""], [""], [""]] }),
     law: "essential", read: "Leading with the Heart",
   },
   "make-a-rasci-card-then-walk-around": {
     gain: "One card that says who does what", time: "15 minutes",
     steps: [["Write the work at the top.", "One project or decision."], ["Fill in five lines.", "Who does it. Who answers for the result. Who helps. Who gets asked. Who gets told."], ["Only one person answers for it.", "If there are two, there are none."], ["Show everyone the card.", "At the start, before the first argument."], ["Then walk around.", "Ask, listen and leave."]],
     eg: ["The office move is three weeks behind, and four people each think someone else is choosing the desks.", "You write a card. Does it, Ana. Answers for it, Ben. Helps, facilities. Gets asked, the team leads. Gets told, everyone. The desks are ordered by lunch."],
-    turn: ask("My RASCI card", ["-The work", "-Responsible: who does it?", ["-Accountable: who answers for the result?", "One name only."], "-Supports: who helps?", "-Consulted: who gets asked first?", "-Informed: who gets told?"]),
     law: "walk", read: "Extreme Ownership",
   },
   "say-i-dont-know": {
@@ -163,7 +155,6 @@ export default {
     steps: [["List what you spend on.", "Go by last month's statement, not your memory."], ["Mark each one.", "Need or extra. Be honest about the phone."], ["Write down what enough looks like.", "House, car, trips, work hours. Give it some detail."], ["When you get a raise, check the line first.", "Then decide where the money goes."]],
     eg: ["Five years ago you'd have been thrilled with what you make now. You still feel short.", "You write it down. \"Enough is a paid-off car, two trips a year and Fridays off by 50.\" The next raise doesn't go to a bigger car. It goes to Fridays."],
     dose: ["No line, and the target moves every time you get close.", "Written down, and checked when your pay changes.", "So tight that you never enjoy what you earned."],
-    turn: [rows("Need or extra?", "Item", [["What I spend on", "text"], ["Each month, about", "text"], ["It's a need", "tick"]], { ticked: "are needs", start: [[""], [""], [""], [""]] }), ask("Enough", ["What does enough look like for me?", "-When my pay goes up, the extra will go to"])],
     law: "parkmoney", read: "The Psychology of Money",
   },
   "kill-the-expensive-debt-first": {
@@ -177,7 +168,6 @@ export default {
     gain: "The accounts you can use, and questions for a tax professional", time: "20 minutes",
     steps: [["Find out what your job offers.", "Ask about a retirement plan, and whether they match what you put in."], ["Look up what you can open yourself.", "The rules and limits change every year."], ["Take the questions to a tax professional.", "Which account, how much and when."], ["Don't let the tax break lead.", "A bad investment is still bad with a tax break."]],
     eg: ["Your employer matches part of what you put into the retirement plan. You've worked there three years and never filled in the form.", "You fill in the form on Tuesday. The tax you don't pay today stays in the account and keeps working for you, and so does the match."],
-    turn: [check("What I know", ["I know if my employer has a retirement plan", "I know if they match what I put in, and how much", "I know what accounts I could open myself", "I know this year's limits", "I know when I can take money out, and what it costs to do it early"], "Good. Now ask a professional which ones fit you."), ask("Questions for a tax professional", ["-Which accounts fit me?", "What else do I want to ask?", "-When will I call?"])],
     law: "deferral", read: "The Little Book of Common Sense Investing",
   },
   "build-a-passive-core": {
@@ -185,7 +175,6 @@ export default {
     steps: [["Learn what an index fund is.", "One fund that holds a small piece of many companies."], ["Compare the costs.", "Low is the point. Look for the yearly fee."], ["Put most of your long-term money there.", "How much is up to you and how soon you'll need it."], ["Set a limit for tinkering.", "Money you can afford to learn on."], ["Leave it alone.", "Check once a year."]],
     eg: ["You have an opinion about every company in the news, and you've never beaten the market two years in a row.", "You split it in two. The core sits in low-cost, diversified index funds, and you don't touch it. A small amount is for your opinions. After three years you compare them, and you make the small amount smaller."],
     dose: ["You buy whatever your neighbor bought.", "A big, boring core, and a little room to learn.", "Thirty funds, and you can't say what you own."],
-    turn: [check("Before I buy a fund", ["I know what it holds", "I know the yearly fee", "It's spread across many companies", "I won't need this money for years", "I've decided how much I'll tinker with, and no more"], "You know what you're buying."), ask("My limit", ["-The most I'll use for tinkering", "-The day each year I'll check"])],
     law: "passive", read: "The Little Book of Common Sense Investing",
   },
   "check-the-fee": {
@@ -199,7 +188,6 @@ export default {
     gain: "A mix chosen on purpose, and a date to check it", time: "30 minutes",
     steps: [["Write down when you'll need the money.", "Two years and thirty years are different jobs."], ["Ask how much swing you can take.", "If it dropped by a third, would you sell?"], ["Look at your mix today.", "Stocks, bonds, cash, real estate and anything else."], ["Choose on purpose.", "Write it down. This page won't tell you what it should be."], ["Check it once a year.", "Not every time the news gets loud."]],
     eg: ["You've never picked a mix. You add it up, and nearly everything is in one company's stock, because you work there. If the company has a bad year, you could lose your job and your savings in the same month.", "You write down a mix you could live with, and take it to someone who can check it. You get there over a year, a bit at a time."],
-    turn: [rows("My mix today", "Piece", [["Kind of asset", "text"], ["About how much", "num"], ["When I'll need it", "text"]], { share: 1, start: [["Stocks", 6000], ["Bonds", 2000], ["Cash", 2000], ["Real estate"]], intro: "These are samples, not a suggestion. Type over them with yours." }), ask("My mix, on purpose", ["If it fell by a third, what would I do?", "What split could I live with?", "-The day each year I'll check it"])],
     law: "diversify", read: "A Random Walk Down Wall Street",
   },
   "let-the-house-work-for-you": {

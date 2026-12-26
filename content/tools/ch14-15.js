@@ -1,4 +1,4 @@
-import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
+import { ask, rows, pick, calc } from "./kit.js";
 
 export default {
   // Chapter 14
@@ -14,14 +14,12 @@ export default {
     gain: "Three words to use twice today", time: "Any conversation",
     steps: [["Catch yourself about to tell your own story.", "\"Oh, that happened to me too.\""], ["Say \"tell me more\" first.", "Then wait."], ["Use it twice.", "The second time is usually when the real thing comes out."]],
     eg: ["Your friend says the new job is fine. You're about to talk about yours. You say, \"Tell me more.\"", "\"Well, it's lonely, honestly.\" That was under \"fine\" the whole time."],
-    turn: check("Today", ["I said \"tell me more\" once", "I said it a second time, to the same person", "I waited through the pause", "I learned something I'd have missed"], "Four for four. Try it at home tonight."),
     law: "empathic", read: "How to Win Friends and Influence People",
   },
   "be-present": {
     gain: "One conversation with all of you in it", time: "10 minutes",
     steps: [["Put the phone away.", "Not face down on the table. Away."], ["Turn toward them.", "Eyes up, shoulders square."], ["Listen to the answer.", "Not to the question you're about to ask."], ["If you drift, say so.", "\"Sorry, I lost you for a second. Say that again?\""]],
     eg: ["Your kid is telling you about a game while you answer an email. \"Uh-huh.\" They stop talking. You didn't notice when.", "You close the laptop. \"Start again. Who had the ball?\" It takes six minutes, and it's the part of the day they'll remember."],
-    turn: [timer("Ten minutes, all here", 10, [], { after: "How did that feel? How do you think it felt to them?", intro: "Start it, put the phone out of sight and give someone your full attention." }), check("While I listened", ["My phone was out of sight", "I looked at them", "I let them finish", "I asked about what they said, not what I was thinking"], "You were there.")],
     law: "empathic", read: "The Dictionary of Body Language",
   },
   "say-it-back-and-get-a-yes": {
@@ -52,7 +50,6 @@ export default {
     steps: [["Start with the normal.", "How things were. This is where people start to care, so don't skip it."], ["Then the explosion.", "The moment something changed. It can be small."], ["Then the new normal.", "How things are now, and what's different because of it."], ["Add one exact detail to each.", "A time, a smell or what someone said."], ["Tell it out loud.", "Under two minutes. Cut whatever drags."]],
     eg: ["The point is \"back up your files.\" Nobody remembers that. So you tell it this way.", "\"Every Friday for six years, Ana saved the books on one laptop. On the last Friday in March, she knocked over a cup of coffee. It took eleven days to rebuild the year. Now a copy goes out every night at midnight, and she drinks her coffee in the kitchen.\""],
     dose: ["A list of facts, forgotten by dinner.", "Three parts, one moment, a few exact details.", "Ten minutes of detail and no point."],
-    turn: ask("My story", ["-The point I want them to remember", ["The normal", "Who was it, and what was a usual day like?"], ["The explosion", "The exact moment it changed."], ["The new normal", "What's different now?"], "-One detail I'll keep in"]),
     law: "authentic", read: "Stories That Stick",
   },
   "one-reason-then-stop": {
@@ -60,7 +57,6 @@ export default {
     steps: [["Lead with the ask.", "First sentence."], ["Give one reason.", "Your strongest."], ["Stop talking.", "The silence is doing the work."], ["Let them ask for more.", "Then give the second reason, if you need it."]],
     eg: ["\"I'd like to move the meeting to Tuesday, because Monday's a holiday for half the team, and also the room is booked, and I'm a bit behind, and...\" They'll argue with \"a bit behind.\"", "\"Can we move it to Tuesday? Half the team is off Monday.\" \"Sure.\""],
     dose: ["You ask with no reason at all.", "One ask, one reason, then quiet.", "Six reasons, and they pick the weakest one to argue with."],
-    turn: [rows("All my reasons", "Reason", [["The reason", "text"], ["This is the one I'll use", "tick"]], { intro: "Get them all out. Then tick one.", ticked: "picked. One is enough." }), ask("What I'll say", ["-The ask", "-The one reason", "-Then I'll stop. What will they probably ask next?"])],
     law: "seek", read: "Words That Work",
   },
   "have-the-conversation": {
@@ -76,14 +72,12 @@ export default {
     steps: [["Name what's true on their side.", "Out loud, and mean it."], ["Put a rough weight on it.", "70/30 is enough. You're not in a lab."], ["Say where you land.", "\"You're right about that part, and here's why I still land over here.\""], ["Re-trim when the facts change.", "Changing your mind for a good reason is a strength."]],
     eg: ["You think the team should be in the office. Your coworker wants to work from home. You've had this fight four times.", "\"You're right that you get more done at home. I'd put it at 60/40 your way for quiet work. For new people, I still land on the office. What about two days?\" The fifth talk takes ten minutes."],
     dose: ["You're 100 percent right, and so are they.", "You give them their part and still land somewhere.", "\"There are good points on both sides,\" and nothing gets decided."],
-    turn: ask("Both sides", ["-What are we arguing about?", "What's true on their side?", "What's true on mine?", ["-My rough weight", "Something like 70/30."], "Where I land, in one or two sentences", "-What would change my mind?"]),
     law: "seek", read: "Crucial Conversations",
   },
   "know-your-sponsors-and-be-one": {
     gain: "Who speaks up for you, and who you'll speak up for", time: "15 minutes",
     steps: [["List who says your name when you're not there.", "Not who gives you advice. Who puts their name behind you."], ["If the list is empty, pick one person to earn.", "Do excellent work where they can see it, and tell them what you'd like next."], ["Pick someone to sponsor.", "Someone who's earned it and isn't being noticed."], ["Say their name.", "In the next meeting they're not in."]],
     eg: ["You have two mentors who have coffee with you. When the promotion list came up, neither of them said anything. Mentors talk to you. Sponsors talk about you.", "You ask your old manager directly. \"Would you put my name forward?\" She says yes. That same week you mention Dev in a planning meeting, and he gets the project."],
-    turn: [rows("Who says my name?", "Person", [["Who", "text"], ["The rooms they're in", "text"]], { start: [[""], [""]] }), ask("And whose name do I say?", ["-Who has earned it?", "-What will I say about them?", "-In which room, and when?"])],
     law: "mentors", read: "Strategize to Win",
   },
   "the-specific-thank-you": {
@@ -100,14 +94,12 @@ export default {
     steps: [["Do your homework.", "The company, the person, and what's changed for them lately."], ["Open with a welcome and a real question.", "\"What brings you in today?\" beats \"Can I help you?\""], ["Ask until you can say their need back.", "Who's it for? What have they tried? What matters most?"], ["Then show one thing.", "The one that fits what they said."]],
     eg: ["A couple walks into your bike shop. You could start with the bike on sale. You ask, \"Where will you be riding?\"", "\"To the farmers market, with a toddler.\" The sale bike is a racer. You'd have lost them in a minute. You roll out the one with a rack and a seat."],
     dose: ["You pitch the second they walk in.", "A few good questions, then one thing that fits.", "So many questions that they feel like they're filling out a form."],
-    turn: ask("Before I show anything", ["-Who am I meeting?", "What do I know about them already?", "-My opening question", "-What have they tried?", "-What matters most to them?", "Their need, in their words"]),
     law: "platinum", read: "The Retail Sales Bible",
   },
   "build-a-visualization-question": {
     gain: "One question that lets them see it", time: "Five minutes",
     steps: [["Picture them a month after they say yes.", "Where are they? What are they doing?"], ["Turn it into a question.", "\"Where will you store it?\" \"Who'll use it first?\""], ["Ask it, and wait.", "They're looking at the picture."], ["Listen for a worry.", "If they can't see it, you've found the real problem."]],
     eg: ["A customer has been looking at the same table for 20 minutes. You ask, \"Who's coming over for the first dinner?\"", "\"My sister and her kids. Oh, it needs to seat eight.\" Now you both know it's the longer one."],
-    turn: ask("My question", ["-What am I offering?", "What does life look like a month after they say yes?", ["-The question that puts them there", "Start with where, who, when or what."], "-What will I do if they can't picture it?"]),
     law: "pushy", read: "To Sell Is Human",
   },
   "educate-then-stop": {
@@ -123,7 +115,6 @@ export default {
     steps: [["List everything you could offer.", "Then put most of it away."], ["Pick two or three.", "A simple one, a step up and the top of the line."], ["Say who each one is for.", "One sentence each."], ["Ask what they think.", "Then be quiet."]],
     eg: ["Your website lists 14 cleaning packages. People look at it and leave.", "You cut it to three. The quick clean, the full clean, and the full clean with windows. Calls go up, and most people pick the middle one without asking a question."],
     dose: ["One option. Take it or leave it.", "Two or three, each with a clear reason.", "Ten options, and they go home to think."],
-    turn: rows("My options", "Option", [["Name", "text"], ["What's in it, and the price", "text"], ["Who it's for", "text"]], { max: 3, fits: "Two or three. That's plenty.", over: "Put some away.", start: [["Good"], ["Better"], ["Best"]] }),
     law: "usp", read: "The Retail Sales Bible",
   },
   "ask-for-the-next-step": {
@@ -151,7 +142,6 @@ export default {
     gain: "What you bring, in dollars and in plain words", time: "20 minutes",
     steps: [["List what you bring.", "Results, not duties."], ["Put a dollar figure on it where you can.", "Money made, money saved or hours given back."], ["Look up what others charge or earn.", "So you know the range."], ["Pick your number before you talk.", "Write it down."], ["Say it in dollars, then stop.", "\"I saved the team $40,000.\" It lands harder than a percentage."]],
     eg: ["\"I'm a hard worker and a team player.\" So is everyone.", "\"I rebuilt the ordering system. It saves two people five hours a week. At their pay, that's about $18,000 a year.\" Now you're talking about what you're worth, not what you cost."],
-    turn: [rows("What I bring", "Result", [["What I did, or what my product does", "text"], ["What it's worth in dollars or hours", "text"]]), ask("My number", ["-What do others charge or earn for this?", "-The number I'll say", "-The one line I'll say right before it"])],
     law: "usp", read: "Getting to Yes",
   },
   "reverse-the-risk": {
@@ -167,7 +157,6 @@ export default {
     steps: [["Say thank you the same day.", "Name something from the conversation."], ["Check in within two weeks.", "\"How's it working out?\" Ask for nothing."], ["Fix what's wrong, fast.", "It's the quickest way to earn a customer for life."], ["Stay in touch.", "Send something useful a few times a year."]],
     eg: ["You sell someone a used guitar. Two weeks later you text, \"How's it sounding?\" The strings buzz. You fix it in ten minutes for free.", "In the spring they send you two friends. You never asked."],
     dose: ["The sale closes and they never hear from you.", "A thank-you, a check-in, then a few useful notes a year.", "Three emails a week and a survey."],
-    turn: rows("My people", "Person", [["Who said yes", "text"], ["What I'll thank them for", "text"], ["When I'll check in", "text"], ["Thanked", "tick"]], { ticked: "thanked", start: [[""], [""]] }),
     law: "drops", read: "The Retail Sales Bible",
   },
   "know-your-walk-away": {
@@ -175,7 +164,6 @@ export default {
     steps: [["Ask what you'll do if this falls through.", "Be real. Name the other job, buyer or plan."], ["Make that option better.", "One more call before you sit down could change everything."], ["Write down your walk-away.", "The point where no deal beats this deal."], ["Guess theirs.", "What will they do if you say no?"], ["Be the last to speak.", "Say your piece, then let the silence sit."]],
     eg: ["You're selling your car to a dealer. He offers $6,000. If you haven't thought about it, that sounds fine.", "But last night a neighbor offered $7,200. That's your walk-away. You say, \"I'd need $7,500,\" and stop talking. He goes to find his manager."],
     dose: ["You take what's on the table because you never thought about leaving.", "You know your walk-away, and you use it if you have to.", "You threaten to leave over every small thing."],
-    turn: ask("Before I negotiate", ["-What's the deal?", "What will I do if there's no deal?", "-How could I make that option better before we talk?", "-My walk-away: I won't take less than", "What will they do if there's no deal?", "-What do I say first, before I go quiet?"]),
     law: "interests", read: "Getting to Yes",
   },
   "ask-why": {
@@ -207,14 +195,12 @@ export default {
     steps: [["List what you hear most.", "In any line of work, the same handful of objections keep coming up."], ["Look for what's behind each one.", "\"It's too expensive\" might mean the price. It might mean they don't see the value yet."], ["Write your answer.", "Show them you heard the concern, ask a question, then answer."], ["Practice it out loud.", "Keep going until it sounds like you and not a script."], ["Add the new ones.", "When one catches you flat, put it on the list."]],
     eg: ["A customer says, \"Your price is too high.\" You say, \"I understand. Can you tell me a little more about that?\"", "They tell you they're comparing it with a cheaper model that has half the warranty. Now you know the real concern, and you can talk about the warranty.", "Sometimes an objection is just a no. Respect that one."],
     dose: ["You wing it, and the same question catches you every time.", "You know your answers and you still listen first.", "You recite a script and answer a question they didn't ask."],
-    turn: rows("My answers to objections", "Objection", [["They say", "text"], ["You say", "long"], ["I practiced this out loud", "tick"]], { intro: "Change these to the ones you hear, write what you'd say, then practice out loud.", start: [["Your price is too high."], ["I'm happy with who I use now."], ["I need more time to decide."]], ticked: "practiced out loud" }),
     law: "interests", read: "To Sell Is Human",
   },
   "have-your-four-stories-ready": {
     gain: "Two short stories to start with", time: "10 minutes each",
     steps: [["Write the value story.", "How what you do helps someone."], ["Write the founder story.", "How this got started."], ["Add the other two when you're ready.", "They're in Stories That Stick, by Kindra Hall."], ["Give each one three parts.", "A normal, an explosion and a new normal. Keep each one under two minutes."]],
     eg: ["Someone at a party asks, \"So how did you get into dog walking?\" You used to shrug.", "Now you say, \"I had a desk job and a dog who ate my couch. I started walking her at lunch, and by the end of the month I was walking five. The couch is fine now.\" Two people ask for your number."],
-    turn: ask("My first two stories", [["Value story", "The normal, the explosion, the new normal."], "Founder story", "-Which one do I need most this week?"]),
     law: "cow", read: "Stories That Stick",
   },
   "greeaatt": {

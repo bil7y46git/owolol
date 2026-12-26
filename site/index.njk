@@ -131,4 +131,4 @@ description: What do you want to get better at today? Free tools for a successfu
   </div></div>
 </section>
 
-<script type="application/json" id="daily-tools">{{ tools | dailyTools | json | safe }}</script>
+<script type="application/json" id="daily-tools">{{ tools | dailyTools(deep) | json | safe }}</script>
