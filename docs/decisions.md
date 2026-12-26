@@ -330,3 +330,6 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-057. Draw your wave, tried and removed (Dec 26, 2026, David: "remove draw your wave from the site")
 - A mockup was on staging for a few minutes, with nothing linking to it. The page, script, styles and instructions are all gone. The last commit that has them is the one titled "D-057: Draw your wave, a mockup on staging only." Don't bring it back unless David asks.
+
+## D-058. Not to scale (Dec 26, 2026, David: "do it")
+- The note on every wave drawing becomes "Just an illustration, not to scale. Real life waves are far more complex." The line at the top of The Shape of a Life says the same. The alt text changes along with the new drawings.

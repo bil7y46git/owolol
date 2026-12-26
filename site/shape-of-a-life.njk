@@ -6,7 +6,7 @@ permalink: /shape-of-a-life/
 ---
 <p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
 <p>A life moves in waves. Each of these pictures looks at the same idea from a different distance.</p>
-<p class="note">They're just illustrations. Real life waves are far more complex. Tap a picture to see it full size.</p>
+<p class="note">They're just illustrations, not to scale. Real life waves are far more complex. Tap a picture to see it full size.</p>
 {% for w in waves %}<section class="part a-wave" id="{{ w.id }}"><h2>{{ w.name }}</h2>
   <p>{{ w.line }}</p>
   <div class="pics{% if w.pics.length > 1 %} pair{% endif %}">{% for p in w.pics %}<a href="{{ p.file | drawing }}"><img src="{{ p.file | drawing }}" alt="{{ p.alt }}" width="1500" height="{{ p.h }}"{% if not loop.first or not loop.parent.loop.first %} loading="lazy"{% endif %}></a>{% endfor %}</div>
