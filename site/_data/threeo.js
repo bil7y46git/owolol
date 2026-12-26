@@ -21,7 +21,7 @@ const days = [
   [
     ["There's a cut to make on your team. Where do you start?", "With your own share", "With the newest person", "With whoever complains the least", "People follow leaders who take care of them first. When there's a cut, start with your own.", "eat-last"],
     ["An AI tool gives you a confident answer. What do you do with it?", "Check it before you use it", "Use it, because it sounds sure", "Ask the tool if it's sure", "AI can be wrong and sound sure. The understanding has to stay with you.", "give-it-your-rules-and-verify-everything"],
-    ["You're tense and your heart is racing. Which breath helps you settle?", "One with a long, slow exhale", "A quick, deep gasp", "Holding it as long as you can", "A long, slow exhale tells your body the danger has passed. Make the exhale about three times longer than the breath in.", "learn-to-breathe"],
+    ["You're tense and your heart is racing. Which breath helps you settle?", "One with a long, slow exhale", "A quick, deep gasp", "Holding it as long as you can", "A long, slow exhale helps your body settle. Make the exhale about three times longer than the breath in.", "learn-to-breathe"],
   ],
   [
     ["You keep skipping a new habit. What's the better fix?", "Shrink it until it's too small to skip", "Wait until you feel motivated", "Double it to make up for lost days", "A habit too small to skip gets done. You can grow it later.", "five-minutes-every-day"],
@@ -76,7 +76,7 @@ const days = [
   [
     ["You feel rushed all day. What do you check?", "Whether you decided the plan or the day did", "Whether you can go faster", "Whether everyone around you is just as rushed", "Quick is a decision. Hurried is what happens when the day decides for you.", "the-think-pause"],
     ["You just finished a big project and it went well. What now?", "Ask what you'd change next time", "Move straight to the next one", "Assume the same plan will work again", "A result you learn from is worth more than one you only celebrate. Pick one thing to change.", "run-a-luck-or-skill-review"],
-    ["What tends to win a whole season?", "Showing up", "One great day", "Raw talent", "Talent wins races. Showing up wins seasons.", "count-your-show-ups"],
+    ["What tends to win a whole season?", "Showing up", "One great day", "Raw talent", "Talent wins races. Showing up wins seasons.", "keep-a-numbers-notebook"],
   ],
   [
     ["Which workout is most likely to happen?", "The one on your calendar", "The one you'll do when you feel like it", "The hardest one you can think of", "A workout on the calendar happens more often than one in your head.", "come-out-and-play"],
@@ -135,7 +135,7 @@ const days = [
   ],
   [
     ["Which is more likely to change your results this year?", "Five small edges added together", "One big break that changes everything", "A new title", "Small edges compound. List five you could add this month.", "stack-your-1s"],
-    ["It's the day of the big presentation and you have a new idea. What do you do?", "Run what you practiced", "Add it, because it's fresh", "Start over", "Under pressure, you do what you've rehearsed. Save the new idea for next time.", "nothing-new-on-race-day"],
+    ["It's the day of the big presentation and you have a new idea. What do you do?", "Run what you practiced", "Add it, because it's fresh", "Start over", "Under pressure, you do what you've rehearsed. Save the new idea for next time.", "have-i-done-the-work"],
     ["More effort used to help. Now it's making things worse. What do you try?", "Less", "Even more", "Something completely different", "More helps until it peaks. After that, more hurts. Look for the right dose.", "the-dose-check"],
   ],
   [

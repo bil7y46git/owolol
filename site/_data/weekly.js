@@ -15,7 +15,7 @@ export default [
   ["Moonwalking with Einstein", "Joshua Foer", 11, "disguise-the-hard-work", "teach-it"],
   ["The Dip", "Seth Godin", 12, "dip-or-dead-end", "set-your-quit-point-before-you-start"],
   ["The Good Life", "Robert Waldinger and Marc Schulz", 20, "run-a-sleep-audit", "check-all-three-legs"],
-  ["How to Win Friends and Influence People", "Dale Carnegie", 14, "say-tell-me-more", "go-in-curious"],
+  ["How to Win Friends and Influence People", "Dale Carnegie", 14, "go-in-curious", "say-it-back-and-get-a-yes"],
   ["Getting to Yes", "Roger Fisher and William Ury", 15, "know-your-walk-away", "ask-why"],
   ["Turning the Flywheel", "Jim Collins", 16, "draw-your-flywheel", "who-before-what"],
   ["How We Got to Now", "Steven Johnson", 17, "judge-the-new-tool-at-its-best", "run-the-rhyme-check"],

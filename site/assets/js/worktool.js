@@ -55,21 +55,6 @@
         };
       },
     },
-    shows: {
-      title: "My count",
-      fields: [["c", "Chances you had this month", 16, "", 1, 1000], ["s", "Times you were there", 6, "", 0, 1000]],
-      note: "Being there and doing the minimum counts. A good day and a bad day count the same.",
-      work: function (v) {
-        if (v.c % 1 || v.s % 1) return "Use whole numbers.";
-        if (v.s > v.c) return "You can't be there more times than you had chances. Check the two numbers.";
-        var next = v.s + 1, half = Math.min(v.c, v.s + 6);
-        return {
-          out: [["You showed up", plain(v.s / v.c * 100, 0) + "%"], ["You missed", plain(v.c - v.s)], ["Your number next month", plain(Math.min(v.c, next))]],
-          say: v.s === v.c ? ["You made every one. Keep the minimum small, so you can keep doing it."]
-            : [v.s ? "Don't try to double it. Beat it by one." : "Start with one.", "Add one more each month and in six months you're at " + plain(half) + " of " + plain(v.c) + "."],
-        };
-      },
-    },
     batches: {
       title: "Did the change help?",
       fields: [["t1", "Tries before the change", 50, "", 1, 1e6], ["w1", "Yeses before", 5, "", 0, 1e6], ["t2", "Tries after the change", 50, "", 1, 1e6], ["w2", "Yeses after", 7, "", 0, 1e6]],
@@ -552,7 +537,7 @@
       function read(a, b, c) { // Which way it's going, then what to do about it.
         if (c > a && c > b) return ["Your line is rising.", b < a ? "It dropped, and you've climbed past where you were. Whatever you started doing in the last year, keep doing it." : "Today is one point on it. Keep doing what got you here, and add one new thing this week."];
         if (c > a && c === b) return ["Your line rose, then went flat.", "You're ahead of three years ago, but the last year held still. One new thing this week is how it starts up again."];
-        if (c > a) return ["This is a dip on a rising line.", "You're lower than last year and still higher than three years ago. Don't change the whole plan over a dip. Score it again in a month. If it's still dropping, find out what changed."];
+        if (c > a) return ["It looks like a dip on a rising line.", "Three points can't tell you for sure. You're lower than last year and still higher than three years ago. Don't change the whole plan over a dip. Score it again in a month. If it's still dropping, find out what changed."];
         if (c === a && b === a) return ["Your line is flat.", "Steady is fine if this is where you want it. If it isn't, the same weeks will keep giving you the same line. Add one new thing this week."];
         if (c === a) return b > a ? ["You went up, then came back down.", "Think about what you were doing a year ago that you've stopped. Start with that."] : ["You dropped, and you've climbed back.", "You already know how to climb. Keep doing what turned it around."];
         if (c > b) return ["Your line has turned up.", "You're not back to where you were three years ago, but you've been climbing for a year. Keep doing what turned it around."];

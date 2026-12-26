@@ -23,8 +23,8 @@ export const laws = {
   // Chapter 3
   karma: { name: "Karma as probabilities", line: "Good behavior raises the odds of good outcomes. It guarantees nothing.", ch: 3, idea: "ledger" },
   dose: { name: "The right dose", line: "More helps until it peaks, then more hurts. The idea goes back to Paracelsus in 1538.", ch: 3, idea: "right-dose" },
-  lopsided: { name: "The lopsided math", line: "Bad outweighs good. Trust is built in drops and lost in buckets.", ch: 3, also: "cut-one-negative-first", idea: "trust" },
-  bad: { name: "Bad is stronger than good", line: "Negative experiences hit harder than positive ones of the same size.", ch: 3, from: "Baumeister and colleagues", by: ["Baumeister"] },
+  lopsided: { name: "The lopsided math", line: "Bad outweighs good. Trust is built in drops and lost in buckets.", ch: 3, also: "the-five-cs-audit", idea: "trust" },
+  bad: { name: "Bad is stronger than good", line: "Negative experiences hit harder than positive ones of the same size.", ch: 3, from: "Baumeister and colleagues", by: ["Baumeister"], also: "the-five-cs-audit" },
   givers: { name: "Givers at the top and bottom", line: "Givers land at both ends of the success ladder. Boundaries make the difference.", ch: 3, from: "Adam Grant", by: ["Adam Grant"], book: "Give and Take" },
   secret: { name: "The experience of secrecy", line: "Thinking about a secret, more than hiding it, is what wears people down.", ch: 3, from: "Michael Slepian and colleagues", by: ["Michael Slepian"], also: "have-the-conversation" },
   progress: { name: "The progress principle", line: "Progress on meaningful work drives good days.", ch: 3, from: "Teresa Amabile and Steven Kramer", by: ["Teresa Amabile", "Steven Kramer"] },
@@ -32,7 +32,7 @@ export const laws = {
   swirl: { name: "Swirls pass", line: "When life pushes you two ways at once, brace and ride it out. If it never ends, it's the current, and something has to change.", ch: 3 },
   shape: { name: "The shape of a life", line: "Life runs up and down, but a good life has an upslope. Growth sets the slope.", ch: 3, idea: "shape-of-a-life" },
   confluence: { name: "Confluence", line: "When good or bad things line up, they combine into something bigger than any one of them.", ch: 3 },
-  cancel: { name: "Destructive interference", line: "Waves out of step cancel each other. A bad habit can cancel a good one.", ch: 3, also: "cut-one-negative-first" },
+  cancel: { name: "Destructive interference", line: "Waves out of step cancel each other. A bad habit can cancel a good one.", ch: 3, also: "the-five-cs-audit" },
   harmonic: { name: "Harmonic convergence", line: "Waves whose rhythms fit keep reinforcing each other. Build routines that fit together.", ch: 3, also: "run-a-balance-check" },
   respect: { name: "Respect multiplies", line: "Respect is the one deposit that comes back bigger than it went in.", ch: 3, also: "make-one-deposit-a-day" },
   // Chapter 4
@@ -56,7 +56,7 @@ export const laws = {
   hijack: { name: "Amygdala hijack", line: "The alarm takes over before you can think. When you're angry, wait a beat before you answer.", ch: 6, from: "Daniel Goleman", by: ["Daniel Goleman"], also: "redirect-the-autopilot" },
   planner: { name: "Stress takes the planner offline", line: "Under stress, control shifts to older parts of the brain. Hold off on big decisions.", ch: 6, from: "Amy Arnsten", by: ["Amy Arnsten"], also: "learn-to-breathe" },
   body: { name: "The body is the way in", line: "A slow, deep breath counteracts fight or flight. When your head won't settle, start with your breath.", ch: 6 },
-  sigh: { name: "Cyclic sighing", line: "In one small study, five minutes a day of long exhales lifted mood more than mindfulness meditation.", ch: 6 },
+  sigh: { name: "Cyclic sighing", line: "In one small study, five minutes a day of a double inhale and a long exhale lifted mood more than mindfulness meditation. The breath on this site is a simpler version.", ch: 6 },
   // Chapter 7
   logo: { name: "Logotherapy", line: "We are driven most by a will to find meaning.", ch: 7, from: "Viktor Frankl", by: ["Viktor Frankl"], book: "Man's Search for Meaning" },
   hedgehog: { name: "The hedgehog concept", line: "Look for the work you love, could be great at and can earn a living from.", ch: 7, from: "Jim Collins", by: ["Jim Collins"], book: "Good to Great" },
@@ -83,7 +83,7 @@ export const laws = {
   // Chapter 10
   measured: { name: "What gets measured gets managed", line: "Track a number and it gets attention, and usually improves.", ch: 10 },
   correlation: { name: "Correlation is not causation", line: "Two things moving together doesn't mean one causes the other.", ch: 10 },
-  hawthorne: { name: "The Hawthorne effect", line: "People may change what they do when they know they're being watched. It's contested, and worth knowing.", ch: 10, also: "count-your-show-ups" },
+  hawthorne: { name: "The Hawthorne effect", line: "People may change what they do when they know they're being watched. It's contested, and worth knowing.", ch: 10, also: "keep-a-numbers-notebook" },
   incentives: { name: "Incentives predict behavior", line: "People do what they're rewarded for.", ch: 10 },
   crowding: { name: "Crowding out", line: "A fine is a price. Pay it, and the guilt is gone. Be careful what you put a price on.", ch: 10 },
   feedback: { name: "The feedback loop", line: "Measure, adjust, measure again. Each turn makes you better.", ch: 10, idea: "feedback", also: "keep-a-numbers-notebook" },
@@ -119,7 +119,7 @@ export const laws = {
   // Chapter 14
   authentic: { name: "Authenticity", line: "People can tell when you're real. Be the same person in every room.", ch: 14 },
   seek: { name: "Seek first to understand, then to be understood", line: "Listen before you make your case.", ch: 14, from: "Stephen Covey", by: ["Stephen Covey"] },
-  empathic: { name: "Empathic listening", line: "Listen for what they mean before you plan your answer.", ch: 14, from: "Stephen Covey", by: ["Stephen Covey"] },
+  empathic: { name: "Empathic listening", line: "Listen for what they mean before you plan your answer.", ch: 14, from: "Stephen Covey", by: ["Stephen Covey"], also: "go-in-curious" },
   followup: { name: "Follow-up questions increase liking", line: "Ask a second question about what they said, and people like you more.", ch: 14 },
   stick: { name: "The talking stick", line: "Only the person holding it speaks. Let one person finish before anyone answers.", ch: 14, also: "say-it-back-and-get-a-yes" },
   crucial: { name: "Crucial conversations", line: "When a talk matters a lot and people are upset, slow down.", ch: 14, from: "Kerry Patterson and Joseph Grenny", by: ["Kerry Patterson", "Joseph Grenny"], book: "Crucial Conversations" },

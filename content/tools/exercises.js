@@ -11,7 +11,7 @@ export default {
   "run-a-luck-or-skill-review": "Take your last big win or loss and draw a line down a sheet of paper. Put what you decided on the left and what the dice decided on the right. Keep one good decision and change one bad one.",
   // Chapter 3
   "make-one-deposit-a-day": "Do one kind thing before you go to bed tonight, and don't mention it to anyone.",
-  "cut-one-negative-first": "Ask someone you see every day to catch you each time you say your line. Try to get through one full day without it.",
+  "brace": "Pick one big decision that can wait until this settles. Then tell one person what's going on.",
   "stay-rigged": "Pretend the call comes tomorrow morning. Get one thing ready tonight that you'd wish you had.",
   // Chapter 4
   "run-the-maybe-test": "The next time your gut says \"disaster\" or \"jackpot,\" say \"maybe\" out loud. Then wait a day before you decide what it means.",
@@ -69,11 +69,11 @@ export default {
   "come-out-and-play": "Call a friend and ask, \"Can you come out and play this week?\" Pick the day before you hang up.",
   "master-your-gas-tank": "On your next walk, run or ride, go out easier than you want to. Try to make the second half a little faster than the first.",
   "earn-the-sundae": "Pick a treat you love and the hard thing you'll finish first. Put both on the calendar, and invite someone to the treat.",
+  "practice-mental-hygiene": "Tie three quiet minutes to brushing your teeth tonight. Notice what you hear and feel, and put down one thing you can't control.",
   "be-your-own-advocate": "Write your top three questions on a card and put it in your wallet or purse today. Ask them first at your next appointment.",
   "learn-one-new-thing-every-month": "Pick something you've never done and spend the first 20 minutes on it today. Being bad at it is the point.",
   "the-fear-stairway": "Do the lowest step today, the one that's so easy it's almost silly. Do it again tomorrow before you think about the next one.",
   // Chapter 14
-  "say-tell-me-more": "Say \"tell me more\" twice in your next conversation before you tell a story of your own.",
   "build-your-story": "Tell one short story out loud today, in under two minutes. Start with how things were, then what changed, then how things are now.",
   "one-reason-then-stop": "The next time you ask for something, give one reason and stop talking. Count to five before you say anything else.",
   "know-your-sponsors-and-be-one": "Think of someone who's earned more notice than they get. Say their name, and what they did, in the next meeting they're not in.",
@@ -92,7 +92,7 @@ export default {
   "find-your-brown-m-m": "Pick one small detail in a job you can't watch. Check that detail today, before you check anything else.",
   "design-for-the-newest-person": "Watch a new person do one process without helping them. Take out one step where they got stuck.",
   "blame-the-system-first": "The next time something goes wrong, ask what in the setup let it happen before you ask who did it. Change one thing about the setup that day.",
-  "lead-the-change-and-keep-a-debt-ledger": "Before you announce the next change, explain why to one person who'll have to live with it. Fix whatever they didn't understand.",
+  "lead-the-change-and-keep-a-debt-ledger": "Before you announce the next change, explain why to one person who'll have to live with it. Fix whatever they didn't understand. Then write down one shortcut you've taken and what it will cost to fix.",
   // Chapter 17
   "run-the-rhyme-check": "Ask someone older what people said when the last big thing showed up. Listen for what sounds the same.",
   "take-the-kodak-test": "Ask your newest or youngest customer what they'd use if you closed tomorrow. Go try it yourself this week.",
@@ -100,7 +100,7 @@ export default {
   "find-the-reason": "Pick one thing everybody complains about. Ask the person who's been there the longest why it hasn't been fixed.",
   // Chapter 18
   "the-after-he-makes-it-huddle": "Before your next big moment, get everyone together and start a sentence with \"After we win this.\" Give each person a job for the minute that follows.",
-  "eat-last": "Go last at the next shared meal, meeting or sign-up sheet. Don't say why.",
+  "eat-last": "Take the worst slot this week, like the early shift or the last pick of days off. Don't say why.",
   "ask-and-then-what": "Take the next rule you're about to make and ask the person most likely to get around it how they'd do it.",
   "redirect-the-hamster": "Write down every idea you have today and share none of them. Tomorrow, pick the one you still like and test it small.",
   "make-a-rasci-card-then-walk-around": "Pick one project and ask everyone on it who answers for the result. If you hear two names, fix that today.",
@@ -108,7 +108,7 @@ export default {
   "draw-your-line": "Go through last month's statement with a pen and mark each line \"need\" or \"extra.\" Cancel one extra you didn't miss.",
   "defer-the-tax": "Ask your employer one question this week: \"Do you match what I put in for retirement, and how much?\"",
   "build-a-passive-core": "Look up the yearly fee on one fund you own, or one you're thinking about. If you can't find it in five minutes, ask.",
-  "set-your-mix": "Add up what you have in each kind of asset today. Put one date on next year's calendar to look again, and leave it alone until then.",
+  "set-your-mix": "Add up what you have in each kind of asset today. Put one date on next year's calendar to look again, and leave it alone until then, unless your life changes.",
   // Chapter 20
   "play-the-hand-youre-dealt": "Do one thing with your kid today that suits who they are, not who you expected. Then tell another parent they're doing fine.",
   "take-the-eisenhower-test-at-home": "Pick one order you give every day and ask your kid how they'd like to do it instead. Try it their way for a week.",
@@ -120,6 +120,6 @@ export default {
   "mask-first": "Decide how many hours you'll give this month and stop there. The next time you're asked for more, say, \"I can't this month.\"",
   "give-your-skill": "Ask one group you care about what they need. Offer one clear thing you can finish in a weekend.",
   "ask-now": "Call the person you just thought of. Ask the question you'd regret never asking, then say \"tell me more.\"",
-  "give-while-you-live": "Write one thank-you letter today and send it, or read it to them out loud.",
+  "give-while-you-live": "Pick one thing you've been saving for later, like a gift, a compliment or a visit. Give it today.",
   "trojan-horse-marketing": "Give one useful thing away this week, like a class, a tip or an hour of help. Don't mention what you sell unless they ask.",
 };

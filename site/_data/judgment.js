@@ -9,7 +9,7 @@ export default {
     ["Feedback", "Someone on your team keeps making the same mistake, and nobody has told them.", 0, "Staying quiet protects you more than it protects them. Tell them privately, kindly and soon.", 
       "You told them once, in a text. A month later, nothing has changed.", 0, "One text isn't a conversation. Sit down with them and give one clear example.", "the-spinach-rule"],
     ["Practice", "You practice your talk out loud every day for a week, then rest the night before.", 1, "You did the work and left time to recover.", 
-      "It's the same week of practice, but the talk is in a language you're still learning.", 0, "A harder job takes a bigger dose. Start earlier.", "nothing-new-on-race-day"],
+      "It's the same week of practice, but the talk is in a language you're still learning.", 0, "A harder job takes a bigger dose. Start earlier.", "have-i-done-the-work"],
     ["Help", "Your 15-year-old forgot an assignment, so you wrote the email to the teacher for them.", 2, "If you're always the one solving the problem, it's too much. Small falls now are cheap lessons.", 
       "Your child is six, and it's their first week at a new school.", 1, "A six-year-old can't do this one alone yet. The right dose of help shrinks as they grow.", "let-them-fall"],
     ["Goals", "You have three priorities, and all three are on your calendar.", 1, "Three is a number you can give real hours to. Seven isn't.", 
@@ -27,7 +27,7 @@ export default {
       "You take Saturday off and answer work email the whole time.", 0, "That isn't a day off yet. Put the phone in a drawer.", "run-a-balance-check"],
 
     ["Listening", "In an hour with a friend, you asked questions for most of it and shared a little about yourself.", 1, "People open up to someone who wants to know. You gave them room, and you still showed up.", 
-      "It's a first meeting. They've asked what you do three times, and you keep turning it back to them.", 2, "They want to know you too. Answer, then ask.", "say-tell-me-more"],
+      "It's a first meeting. They've asked what you do three times, and you keep turning it back to them.", 2, "They want to know you too. Answer, then ask.", "go-in-curious"],
     ["Giving", "You've given so much time to other people that your own work is late and you resent it.", 2, "Resentment is the sign that you've gone past the right dose. Give from what you can spare.", 
       "Your work is caught up and your weekends are free. You haven't helped anyone in months.", 0, "Now you have it to give. Find one person and start.", "mask-first"],
     ["Planning", "You start tearing out the kitchen on Saturday with no plan and no budget.", 0, "A little thought can save weeks of effort. This one needed more than a little.", 

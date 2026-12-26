@@ -20,6 +20,9 @@ permalink: /toolbox/
   </div>
   <div class="filters-end"><p class="filters-count" role="status"></p> <button type="reset" class="btn quiet" hidden>Clear</button></div>
 </form>
+<section class="first"><h2>Start here</h2>
+  <ul class="links">{% for t in first %}<li><a href="{{ t | toolUrl }}">{{ t.name }}</a> <span>{{ t.when | safe }}</span></li>{% endfor %}</ul>
+</section>
 <section class="symbols" id="symbols"><h2>The symbols</h2>
   <p>These are the same three symbols you see in the book.</p>
   {% for k in marks.kinds %}<details>

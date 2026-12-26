@@ -37,7 +37,6 @@ export const quotes = {
   // Chapter 9
   "set-your-20-mile-march": ["Discipline is the bridge between goals and accomplishment.", "Jim Rohn"],
   "design-the-practice": ["The harder I practice, the luckier I get.", "Gary Player"],
-  "nothing-new-on-race-day": ["We do not rise to the level of our expectations. We fall to the level of our training.", "Often credited to Archilochus"],
   "five-minutes-every-day": ["The journey of a thousand miles begins with a single step.", "Lao Tzu, <cite>Tao Te Ching</cite>"],
   // Chapter 10
   "keep-a-numbers-notebook": ["People do what you inspect, not what you expect.", "Louis Gerstner"],
@@ -57,7 +56,6 @@ export const quotes = {
   "flub-or-knievel": ["The greatest mistake you can make in life is to be continually fearing you will make one.", "Elbert Hubbard (1901)"],
   "do-the-regret-math": ["A ship in harbor is safe, but that is not what ships are built for.", "John A. Shedd (1928)"],
   "dip-or-dead-end": ["The best way out is always through.", "Robert Frost (1914)"],
-  "count-your-show-ups": ["Enthusiasm is common. Endurance is rare.", "Angela Duckworth, <cite>Grit</cite>"],
   "take-stress-in-doses": ["The stronger wind, the stronger trees.", "Douglas Malloch, <cite>Good Timber</cite>"],
   // Chapter 13
   "the-fear-stairway": ["The very cave you are afraid to enter turns out to be the source of what you are looking for.", "Joseph Campbell"],

@@ -8,7 +8,7 @@ export default {
     { id: "grinder", name: "The Grinder", task: "Hold a pace you can sustain for 20 days. Set a floor for your worst day and a ceiling for your best day, and stay between them. The days don't have to be in a row.",
       ask: ["What were your floor and ceiling?", "What got done in the 20 days?"], tools: ["set-your-20-mile-march"], alt: "a paddler climbing a wave" },
     { id: "question-asker", name: "Question Asker", task: "Have five real conversations where you ask more than you tell.",
-      ask: ["Conversation 1: what did you learn?", "Conversation 2: what did you learn?", "Conversation 3: what did you learn?", "Conversation 4: what did you learn?", "Conversation 5: what did you learn?"], tools: ["go-in-curious", "say-tell-me-more"], alt: "Hokusai's fisherman leaning out over the water" },
+      ask: ["Conversation 1: what did you learn?", "Conversation 2: what did you learn?", "Conversation 3: what did you learn?", "Conversation 4: what did you learn?", "Conversation 5: what did you learn?"], tools: ["go-in-curious"], alt: "Hokusai's fisherman leaning out over the water" },
     { id: "smart-quitter", name: "Smart Quitter", task: "Look hard at something that isn't working. Decide whether to push, change something or quit, then do it.",
       ask: ["What did you look at, and did you push, change something or quit?", "How did you know, and what would change your mind?"], tools: ["dip-or-dead-end", "set-your-quit-point-before-you-start"], alt: "a windsurfer upside down in a forward roll" },
     { id: "toolbuilder", name: "Toolbuilder", task: "Use each of the book's six pictures once on something real.",

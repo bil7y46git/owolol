@@ -10,12 +10,6 @@ export default {
     turn: ask("Before I walk in", ["-Who am I about to talk to?", "-What do I already know?", "-What would I like to find out?", "-My first question", "-What did I learn? (fill this in after)"]),
     law: "followup", read: "How to Win Friends and Influence People",
   },
-  "say-tell-me-more": {
-    gain: "Three words to use twice today", time: "Any conversation",
-    steps: [["Catch yourself about to tell your own story.", "\"Oh, that happened to me too.\""], ["Say \"tell me more\" first.", "Then wait."], ["Use it twice.", "The second time is usually when the real thing comes out."]],
-    eg: ["Your friend says the new job is fine. You're about to talk about yours. You say, \"Tell me more.\"", "\"Well, it's lonely, honestly.\" That was under \"fine\" the whole time."],
-    law: "empathic", read: "How to Win Friends and Influence People",
-  },
   "say-it-back-and-get-a-yes": {
     gain: "Proof that you understood", time: "30 seconds",
     steps: [["Listen all the way to the end.", "Don't plan your answer."], ["Say it back in your own words.", "\"Here's what I think you said.\""], ["Ask, \"Is that right?\"", "Then be quiet."], ["If it's a no, try again.", "Don't move on until you hear yes."], ["Now make your point.", "They're ready to hear it."]],

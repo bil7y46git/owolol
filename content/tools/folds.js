@@ -40,6 +40,8 @@ export default {
     ["charge-a-toll", "Charge a toll", 9, "The fun thing always wins.", "Put a short habit right in front of it. No couch until you've stretched on the floor for five minutes. Keep the toll small, or you'll drive around it."],
   ],
   "keep-a-numbers-notebook": [
+    ["count-your-show-ups", "Count your show-ups", 12, "You keep missing days.", "Count the chances you get in a month and mark every time you're there. A good day and a bad day count the same. Next month, beat it by one."],
+    ["keep-a-scorecard", "Keep a scorecard", 9, "You can't tell whether you're keeping up.", "Put a paper card where you'll see it and mark every day you hit your floor. If you miss one, don't miss two."],
     ["inspect-dont-expect", "Inspect, don't expect", 10, "You set a goal and haven't looked at it since.", "Look at your numbers on the same day every week. Ask what they tell you to do differently, then change one thing."],
   ],
   "pick-a-daily-number": [
@@ -51,13 +53,11 @@ export default {
   "test-it-like-a-scientist": [
     ["do-the-homework", "Do the homework", 10, "You're sure you already know the answer.", "Write your guess down as a number before you look, and how sure you are out of ten. Test it small, then put the real answer next to your guess."],
   ],
-  "count-your-show-ups": [
-    ["keep-a-scorecard", "Keep a scorecard", 9, "You can't tell whether you're keeping up.", "Put a paper card where you'll see it and mark every day you hit your floor. If you miss one, don't miss two."],
-  ],
   "learn-one-new-thing-every-month": [
     ["keep-growing", "Keep growing", 1, "Life is comfortable and a little flat.", "Pick something hard enough that you're a beginner again, and start within a week. When you hear yourself say \"I'm not good at this,\" add the word \"yet.\""],
   ],
   "go-in-curious": [
+    ["say-tell-me-more", "Say \"tell me more\"", 14, "You're about to jump in with your own story.", "Say \"tell me more\" first, then wait. Use it twice. The second time is usually when the real thing comes out."],
     ["have-your-questions-ready", "Have your questions ready", 14, "You have an interview, a first date or a sales call.", "Write three questions you couldn't have answered from a website. Put the important one first, because time runs out."],
   ],
   "have-the-conversation": [
@@ -78,5 +78,11 @@ export default {
   ],
   "take-the-scorekeeping-test": [
     ["the-karma-ledger", "The karma ledger", 3, "You're wondering whether you'll get anything back.", "Write down only what you gave and leave the other column off the page. Then forget it."],
+  ],
+  "have-i-done-the-work": [
+    ["nothing-new-on-race-day", "Nothing new on race day", 9, "A big moment is a week or two away.", "Do one full run for real, in the clothes and with the gear you'll use. Fix what breaks, then freeze it. On the day, run what you practiced."],
+  ],
+  "the-five-cs-audit": [
+    ["cut-one-negative-first", "Cut one negative first", 3, "You keep trying to add good habits and nothing changes.", "Listen to yourself for a day and pick one line you keep saying, like \"This place is a mess.\" Drop it for a week. You don't need a replacement. When you slip, start again."],
   ],
 };

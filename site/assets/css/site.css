@@ -607,6 +607,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 :root[data-theme="dark"] :is(.mark img, .mark-pic, .symbols img) { filter: drop-shadow(0 0 1px #F8ECD2) drop-shadow(0 0 1px #F8ECD2); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.mark img, .mark-pic, .symbols img) { filter: drop-shadow(0 0 1px #F8ECD2) drop-shadow(0 0 1px #F8ECD2); } }
 .links .mark span { display: inline; }
+.first { max-width: 54rem; margin: 0 0 2rem; }
+.page .first h2 { font-size: 1.4rem; margin: 0 0 0.3rem; }
+@media (min-width: 700px) { .first .links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+.tool .care { margin: 1.2rem 0; border-left: 3px solid var(--link); padding-left: 0.9rem; }
 .symbols { max-width: 54rem; margin: 0 0 2rem; scroll-margin-top: 1rem; }
 .page .symbols h2 { font-size: 1.4rem; margin: 0 0 0.3rem; }
 .symbols summary { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0; cursor: pointer; font-size: 0.95rem; list-style: none; }
@@ -669,7 +673,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .filters-end { display: flex; align-items: center; gap: 1rem; margin-top: 0.9rem; }
 .page .filters-count { font-weight: 600; margin: 0; }
 .filters-count:empty { display: none; }
-.filtered .symbols { display: none; }
+.filtered :is(.symbols, .first) { display: none; }
 @media (max-width: 40rem) { .filters [role="group"] { grid-template-columns: 1fr; gap: 0.6rem; } }
 /* Practice rounds on tool pages */
 .page .talk .why p { margin: 0 0 0.8rem; }

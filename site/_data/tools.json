@@ -39,6 +39,7 @@
   "name": "Have I done the work?",
   "ch": [
    1,
+   9,
    12
   ],
   "tags": [
@@ -49,8 +50,8 @@
   "idea": "Preparation is the half you control. Ask while there's still time to fix the answer.",
   "related": [
    "run-a-luck-or-skill-review",
-   "keep-a-numbers-notebook",
-   "nothing-new-on-race-day"
+   "quiet-the-teller",
+   "prepare-for-objections"
   ]
  },
  {
@@ -104,7 +105,7 @@
   "idea": "A small good thing counts more when you catch it while it's happening.",
   "related": [
    "water-your-own-grass",
-   "say-tell-me-more",
+   "go-in-curious",
    "find-your-water"
   ]
  },
@@ -139,7 +140,7 @@
    "review"
   ],
   "when": "You had a bad week and can't say why.",
-  "idea": "Happiness at work has four parts: control, progress, connection and meaning. One of them is usually low.",
+  "idea": "Four things shape how work feels: control, progress, connection and meaning. One of them is usually low.",
   "related": [
    "check-your-heading",
    "write-your-why-in-one-sentence",
@@ -165,7 +166,7 @@
   "related": [
    "stay-rigged",
    "ask-for-the-next-step",
-   "count-your-show-ups"
+   "set-your-20-mile-march"
   ],
   "img": {
    "file": "stack-the-odds",
@@ -210,7 +211,9 @@
    "the-burn-the-ships-test",
    "dip-or-dead-end",
    "do-the-regret-math"
-  ]
+  ],
+  "breaks": "being behind becomes an excuse to risk what you can't afford to lose.",
+  "plain": "When to take a risk and when to protect a lead"
  },
  {
   "slug": "make-one-deposit-a-day",
@@ -229,24 +232,6 @@
    "shorten-the-distance",
    "police-the-campground",
    "give-while-you-live"
-  ]
- },
- {
-  "slug": "cut-one-negative-first",
-  "name": "Cut one negative first",
-  "ch": [
-   3
-  ],
-  "tags": [
-   "reframe",
-   "habit"
-  ],
-  "when": "You keep trying to add good habits and nothing changes.",
-  "idea": "Bad pulls harder than good, so removing one bad thing often helps more than adding a good one.",
-  "related": [
-   "label-reframe-picture-replace",
-   "nudges",
-   "water-your-own-grass"
   ]
  },
  {
@@ -325,7 +310,7 @@
   "related": [
    "run-a-luck-or-skill-review",
    "get-more-at-bats",
-   "nothing-new-on-race-day"
+   "have-i-done-the-work"
   ]
  },
  {
@@ -351,7 +336,8 @@
   "img": {
    "file": "right-dose",
    "alt": "More helps, up to a point. Too little is not enough to help. The right dose is where it works. Too much, and the same medicine starts to hurt."
-  }
+  },
+  "care": "Don't use this for medicine. Ask your doctor or pharmacist."
  },
  {
   "slug": "run-the-maybe-test",
@@ -427,7 +413,7 @@
    "name-it-to-tame-it",
    "learn-to-breathe"
   ],
-  "note": "This is not medical advice. Use it at your own risk."
+  "note": "This is not medical advice. If it gets too heavy, talk to a doctor or a counselor."
  },
  {
   "slug": "the-stockdale-check",
@@ -452,7 +438,8 @@
   "slug": "the-five-cs-audit",
   "name": "The five C's audit",
   "ch": [
-   5
+   5,
+   3
   ],
   "tags": [
    "char",
@@ -462,7 +449,7 @@
   "idea": "Criticizing, complaining, comparing, competing and contending spread from person to person.",
   "related": [
    "water-your-own-grass",
-   "cut-one-negative-first",
+   "label-reframe-picture-replace",
    "check-the-story"
   ],
   "credit": "Stephen Covey"
@@ -563,7 +550,8 @@
    "go-in-curious",
    "invest-in-your-crew",
    "ask-for-the-next-step"
-  ]
+  ],
+  "breaks": "the place isn't safe. Then leave."
  },
  {
   "slug": "redirect-the-autopilot",
@@ -582,7 +570,8 @@
    "practice-mental-hygiene",
    "brace"
   ],
-  "note": "This is not medical advice. Use it at your own risk."
+  "note": "This is not medical advice. Use it at your own risk.",
+  "care": "This is for stress you know. If the feeling is new or you can't explain it, see a doctor."
  },
  {
   "slug": "water-your-own-grass",
@@ -653,7 +642,7 @@
    "people"
   ],
   "when": "You're tense, or about to be.",
-  "idea": "A long, slow exhale tells your body the danger has passed.",
+  "idea": "A long, slow exhale helps your body settle.",
   "related": [
    "brace",
    "name-it-to-tame-it",
@@ -733,7 +722,8 @@
    "keep-the-hobby-a-hobby",
    "find-the-bite",
    "write-your-own-definitions"
-  ]
+  ],
+  "plain": "Find small reasons to get up tomorrow"
  },
  {
   "slug": "take-the-journey-test",
@@ -1030,23 +1020,6 @@
   }
  },
  {
-  "slug": "nothing-new-on-race-day",
-  "name": "Nothing new on race day",
-  "ch": [
-   9
-  ],
-  "tags": [
-   "pro"
-  ],
-  "when": "A big moment is coming.",
-  "idea": "Under pressure, you do what you've rehearsed.",
-  "related": [
-   "quiet-the-teller",
-   "master-your-gas-tank",
-   "have-i-done-the-work"
-  ]
- },
- {
   "slug": "bundle-it",
   "name": "Bundle it",
   "ch": [
@@ -1112,7 +1085,7 @@
   "when": "You want to drop a bad habit.",
   "idea": "A bad habit gives you something. Find out what, then get it another way.",
   "related": [
-   "cut-one-negative-first",
+   "the-five-cs-audit",
    "find-your-water",
    "name-it-to-tame-it"
   ]
@@ -1139,19 +1112,22 @@
   "slug": "keep-a-numbers-notebook",
   "name": "Keep a numbers notebook",
   "ch": [
-   10
+   10,
+   9,
+   12
   ],
   "tags": [
    "pro",
-   "review"
+   "review",
+   "habit"
   ],
   "when": "You work hard and can't tell if you're improving.",
   "idea": "You can't improve what you never write down.",
   "breaks": "the number becomes the goal.",
   "related": [
    "find-your-brown-m-m",
-   "have-i-done-the-work",
-   "design-the-practice"
+   "pick-a-daily-number",
+   "come-out-and-play"
   ]
  },
  {
@@ -1170,7 +1146,8 @@
    "good-or-great",
    "draw-your-flywheel",
    "find-your-20"
-  ]
+  ],
+  "plain": "Find the number that matters and gets overlooked"
  },
  {
   "slug": "ask-three-questions-of-any-number",
@@ -1299,7 +1276,7 @@
   "related": [
    "learn-to-breathe",
    "find-your-water",
-   "nothing-new-on-race-day"
+   "have-i-done-the-work"
   ],
   "credit": "Tim Gallwey"
  },
@@ -1571,25 +1548,6 @@
   }
  },
  {
-  "slug": "count-your-show-ups",
-  "name": "Count your show-ups",
-  "ch": [
-   12,
-   9
-  ],
-  "tags": [
-   "habit",
-   "pro"
-  ],
-  "when": "You keep missing days.",
-  "idea": "Talent wins races. Showing up wins seasons.",
-  "related": [
-   "stack-your-1s",
-   "pick-a-daily-number",
-   "come-out-and-play"
-  ]
- },
- {
   "slug": "keep-the-hobby-a-hobby",
   "name": "Keep the hobby a hobby",
   "ch": [
@@ -1787,7 +1745,8 @@
    "redirect-the-autopilot",
    "find-your-water"
   ],
-  "note": "This is not medical advice. Use it at your own risk."
+  "note": "This is not medical advice. Use it at your own risk.",
+  "care": "If your mood stays low for more than a couple of weeks, talk to a doctor."
  },
  {
   "slug": "be-your-own-advocate",
@@ -1850,7 +1809,8 @@
    "brace",
    "flub-or-knievel"
   ],
-  "note": "This is not medical advice. Use it at your own risk."
+  "note": "This is not medical advice. Use it at your own risk.",
+  "care": "This is for everyday fears. For real danger or trauma, get help from a professional."
  },
  {
   "slug": "go-in-curious",
@@ -1867,24 +1827,6 @@
    "research-before-you-show",
    "stay-and-talk",
    "ask-why"
-  ]
- },
- {
-  "slug": "say-tell-me-more",
-  "name": "Say \"tell me more\"",
-  "ch": [
-   14
-  ],
-  "tags": [
-   "people",
-   "family"
-  ],
-  "when": "You're about to jump in with your own story.",
-  "idea": "Three words keep the focus on them.",
-  "related": [
-   "ask-why",
-   "wait-for-the-window",
-   "a-reputation-to-live-up-to"
   ]
  },
  {
@@ -2082,7 +2024,7 @@
   "idea": "A good question helps people picture the outcome.",
   "related": [
    "go-in-curious",
-   "say-tell-me-more",
+   "say-it-back-and-get-a-yes",
    "build-your-story"
   ]
  },
@@ -2136,7 +2078,7 @@
   "related": [
    "get-more-at-bats",
    "have-the-conversation",
-   "nothing-new-on-race-day"
+   "have-i-done-the-work"
   ]
  },
  {
@@ -2209,7 +2151,7 @@
   "idea": "A position is what they say they want. The interest is the reason behind it.",
   "breaks": "it starts to sound like an interrogation.",
   "related": [
-   "say-tell-me-more",
+   "go-in-curious",
    "check-the-story",
    "weigh-both-sides"
   ],
@@ -2232,7 +2174,8 @@
    "once-a-mistake-twice-a-talk-three-times-a-pattern",
    "say-it-back-and-get-a-yes"
   ],
-  "credit": "Anatol Rapoport and Robert Axelrod"
+  "credit": "Anatol Rapoport and Robert Axelrod",
+  "breaks": "someone is hurting or scaring you. Get away and get help."
  },
  {
   "slug": "prepare-for-objections",
@@ -2494,7 +2437,8 @@
    "borrow-a-mistake",
    "read-the-trend-line-not-the-day",
    "ask-three-questions-of-any-number"
-  ]
+  ],
+  "plain": "Use past technology to read what's new"
  },
  {
   "slug": "take-the-kodak-test",
@@ -2512,7 +2456,8 @@
    "run-an-unlearning-audit",
    "lead-the-change-and-keep-a-debt-ledger",
    "check-the-tube"
-  ]
+  ],
+  "plain": "Spot what could replace your main product"
  },
  {
   "slug": "judge-the-new-tool-at-its-best",
@@ -2582,10 +2527,11 @@
   "when": "Your team is about to face a big moment.",
   "idea": "Planning past the win tells people you expect it.",
   "related": [
-   "nothing-new-on-race-day",
+   "have-i-done-the-work",
    "who-before-what",
    "the-window-and-the-mirror"
-  ]
+  ],
+  "plain": "Plan for the minute after you win"
  },
  {
   "slug": "a-reputation-to-live-up-to",
@@ -2677,7 +2623,7 @@
   "idea": "Punish bad news once and you'll stop hearing it.",
   "related": [
    "blame-the-system-first",
-   "say-tell-me-more",
+   "go-in-curious",
    "run-a-luck-or-skill-review"
   ]
  },
@@ -2714,7 +2660,8 @@
    "have-the-conversation",
    "the-window-and-the-mirror",
    "blame-the-system-first"
-  ]
+  ],
+  "breaks": "it's about safety, honesty or how people are treated. Some things don't get three chances."
  },
  {
   "slug": "ask-and-then-what",
@@ -2772,7 +2719,8 @@
    "run-the-incentive-check",
    "who-before-what",
    "keep-it-to-two-pizzas"
-  ]
+  ],
+  "plain": "Write down who owns what"
  },
  {
   "slug": "say-i-dont-know",
@@ -2864,7 +2812,7 @@
   "idea": "Paying off high-rate debt saves you more than most investments will earn.",
   "related": [
    "set-your-20-mile-march",
-   "cut-one-negative-first",
+   "do-a-one-rig-audit",
    "nudges"
   ],
   "note": "This is not financial advice."
@@ -2957,7 +2905,7 @@
    "family"
   ],
   "when": "You're thinking of buying a home.",
-  "idea": "A mortgage you can carry works like forced savings.",
+  "idea": "The part of your payment that pays down the loan works like forced savings.",
   "breaks": "the payment squeezes everything else.",
   "related": [
    "tie-yourself-to-the-mast",
@@ -3042,7 +2990,8 @@
    "ask-why",
    "write-your-why-in-one-sentence",
    "disguise-the-hard-work"
-  ]
+  ],
+  "plain": "Turn orders into something they want to do"
  },
  {
   "slug": "wait-for-the-window",
@@ -3058,7 +3007,7 @@
   "idea": "Advice only works when someone is ready for it.",
   "related": [
    "have-the-conversation",
-   "say-tell-me-more",
+   "go-in-curious",
    "ask-now"
   ]
  },
@@ -3075,7 +3024,7 @@
   "when": "You keep having the same fight.",
   "idea": "The small part you disagree on can crowd out the large part you share.",
   "related": [
-   "cut-one-negative-first",
+   "the-five-cs-audit",
    "weigh-both-sides",
    "say-it-back-and-get-a-yes"
   ],
@@ -3162,7 +3111,8 @@
    "the-specific-thank-you",
    "pay-it-forward",
    "shorten-the-distance"
-  ]
+  ],
+  "plain": "Pair giving with something you already do"
  },
  {
   "slug": "mask-first",

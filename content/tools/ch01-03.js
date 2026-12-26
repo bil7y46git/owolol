@@ -26,7 +26,7 @@ export default {
     steps: [["Ask it the day before.", "\"Have I done the work?\" Yes or no."], ["If it's no, name the hole.", "Be exact. \"I don't know their numbers\" is something you can fix tonight."], ["Fix the biggest hole first.", "You won't get to everything. Close the one that would hurt most."], ["If it's yes, stop.", "Rest. More worry isn't more preparation."]],
     eg: ["Your presentation is tomorrow at 10. You ask the question and the honest answer is no. You've never said it out loud from start to finish.", "So tonight you run it twice, standing up, with a timer. Now the answer is yes, and however the room reacts, you did your half."],
     dose: ["You hope it goes well and find out in the room.", "You check the day before, fix the biggest hole and rest.", "You're still changing slides ten minutes before you start."],
-    turn: [check("Have I done the work?", [["I know what a good result looks like", "Write one line that says what a good result looks like."], ["I know who will be there and what they care about", "Find out who'll be there and what each one cares about. Ask the person who set it up."], ["I've practiced it out loud or for real, not in my head", "Run it once tonight, out loud or for real, from start to finish."], ["I know the question I'm most afraid of, and my answer", "Write down the question you hope nobody asks. Then write a two-sentence answer."], ["My gear, files or notes are ready to go", "Put everything you need in one place tonight, ready to grab."], ["I'll get a decent night of sleep", "Pick a time to stop working tonight, and stop then."]], "You've done the work. Go to bed."), ask("The biggest hole", ["What's still missing?", "-What will I do about it tonight?"])],
+    turn: [check("Have I done the work?", [["I know what a good result looks like", "Write one line that says what a good result looks like."], ["I know who will be there and what they care about", "Find out who'll be there and what each one cares about. Ask the person who set it up."], ["I've practiced it out loud or for real, not in my head", "Run it once tonight, out loud or for real, from start to finish."], ["I know the question I'm most afraid of, and my answer", "Write down the question you hope nobody asks. Then write a two-sentence answer."], ["I've stopped adding new things", "Stop adding now. Save the new ideas for next time."], ["My gear, files or notes are ready to go", "Put everything you need in one place tonight, ready to grab."], ["I'll get a decent night of sleep", "Pick a time to stop working tonight, and stop then."]], "You've done the work. Go to bed."), ask("The biggest hole", ["What's still missing?", "-What will I do about it tonight?"])],
     law: "formula", read: "Coach Wooden's Leadership Game Plan for Success",
   },
   "check-your-comparison": {
@@ -115,13 +115,6 @@ export default {
     dose: ["You're kind when it's easy or when you need something.", "One small deposit a day, with boundaries.", "You give to everyone who asks and have nothing left."],
     law: "givers", read: "Give and Take",
   },
-  "cut-one-negative-first": {
-    gain: "One thing you'll stop saying for a week", time: "Five minutes, then a week",
-    steps: [["Listen to yourself for a day.", "What do you keep saying about yourself, your job or your situation?"], ["Pick one line.", "\"I'm terrible with names.\" \"This place is a mess.\""], ["Drop it for a week.", "You don't need a replacement. Silence is fine."], ["When you slip, start again.", "Then try for a month."]],
-    eg: ["You notice you open every meeting with \"sorry, it's been crazy.\" You say it four times on Monday.", "You drop it for a week. Nobody misses it, and by Friday you feel less crazy too."],
-    dose: ["You pile good habits on top of a bad one that cancels them.", "One negative line, gone for a week.", "You police every word and stop saying true, hard things."],
-    law: "bad", read: "Psycho-Cybernetics",
-  },
   "stack-your-1s": {
     gain: "A stack of small edges, and what they add up to", time: "10 minutes",
     steps: [["List five small edges.", "Each one should be easy enough to start this month."], ["Check that none of them is big.", "Ten more minutes of reading. One more call. One more hour of sleep."], ["Start with the easiest.", "Add the next when the first one feels normal."], ["Keep the old ones going.", "They build on each other. That's the whole point."]],
@@ -143,7 +136,6 @@ export default {
     steps: [["Get low early.", "When you see it coming, don't wait until you're going over."], ["Put off big decisions.", "A storm is a bad time to sell the house or quit the job."], ["Protect the basics.", "Sleep, food, movement and the bills that matter most."], ["Lean on your people.", "Tell someone what's going on this week, not after it's over."], ["Build the next brace in calm water.", "Reserves, rest and relationships take time to put in place."]],
     eg: ["Rumors of layoffs start at work. You don't know if it'll be you.", "You cut the extras this month, update your résumé, call two people in your field and go to bed on time. If nothing happens, you've lost nothing. If it does, you're already low and steady."],
     dose: ["You ignore the water until you're in it.", "You get low early, ride it out, then stand back up.", "You stay braced all year and never enjoy the calm."],
-    turn: [score("How ready am I?", [["Money: I could cover a few bad months", "Start an emergency reserve, even a small one, and trim one expense."], ["Health: I'm rested and moving", "Protect your sleep this week and take a walk every day."], ["Relationships: people have my back", "Call one person you trust, and check on them too."], ["Work: I have a backup plan", "Write down what you'd do in the first week if things went wrong."], ["Nerves: I can keep my cool", "Practice slow breathing when it's calm, so you have it when it isn't."]]), ask("If it's happening now", ["-What big decision can wait?", "-Which basics will I protect this week?", "-Who will I tell?"])],
     law: "swirl", read: "Antifragile",
   },
   "stay-rigged": {
@@ -159,10 +151,11 @@ export default {
     eg: ["You ran three days a week and felt great. You went to five and felt better. You went to seven, and now you're slow, sore and grumpy.", "The answer isn't more grit. You go back to five and get faster."],
     dose: ["You barely try it and say it doesn't work.", "You add a little, watch, and stop where it peaks.", "It stopped working a while ago and you keep adding more."],
     turn: [pick("More, less or the same?", {
-      a: ["The last time you added more, what happened?", ["It got better", "b"], ["Nothing changed", "hold"], ["It got worse", "less"], ["I've never tried more", "more"]],
+      a: ["The last time you added more, what happened?", ["It got better", "b"], ["Nothing changed", "hold"], ["It got worse", "less"], ["I've never tried more", "try"]],
       b: ["Is it costing you something else, like sleep, money or people?", ["Yes", "hold"], ["No", "more"]],
-      more: { t: "Add a little.", p: "You haven't hit the peak. Go up one small step, give it two weeks and look again." },
-      hold: { t: "Hold here.", p: "You're close to the peak. Keep this amount and put new effort somewhere else." },
+      more: { t: "Add a little.", p: "You may have room for a little more. Go up one small step, give it two weeks and look again." },
+      hold: { t: "Hold here.", p: "You may be close to the peak. Keep this amount and put new effort somewhere else." },
+      try: { t: "Try one small step and see.", p: "You can't know yet. Add a little for two weeks, then come back and answer again." },
       less: { t: "Cut back.", p: "You've gone past it. Go back to the last amount that worked, and stay there for two weeks." },
     }), ask("My dose", ["-What am I checking?", "-How much am I doing now?", "-What will I do for the next two weeks?"])],
     law: "dose", read: "Antifragile",

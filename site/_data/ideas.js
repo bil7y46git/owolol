@@ -283,7 +283,7 @@ const list = [
     "ch": 3,
     "where": "The lopsided math",
     "says": "Bad outweighs good, so cut one negative before you add a positive.",
-    "tool": "cut-one-negative-first"
+    "tool": "the-five-cs-audit"
    },
    {
     "ch": 5,

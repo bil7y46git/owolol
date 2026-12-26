@@ -80,6 +80,7 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 
 ## Changing a tool page
 - Name, idea, "Use it when" and related tools: `site/_data/tools.json`.
+- The twelve pages under "Start here" on the Toolbox page: `site/_data/first.js`.
 - Search reads the steps in `content/tools`. Never put the book's toolkit wording in `tools.json`. The build stops if a "how" field comes back.
 - Steps, example, right dose and "Your turn": `content/tools/ch*.js`. The parts you can use are listed in `content/tools/kit.js`.
 - Exercises: `content/tools/exercises.js`, one "Go do it" line each. A page has a "Your turn" or a "Go do it," never both. To turn an exercise back into a tool, delete its line there and give it a `turn` in `content/tools/ch*.js`.

@@ -139,7 +139,7 @@ export default {
   },
   "kill-the-expensive-debt-first": {
     gain: "Your payoff date, and what a little extra does", time: "15 minutes",
-    steps: [["List every debt with its rate.", "The rate matters more than the balance."], ["Pay the minimum on all of them.", "On time, every time."], ["Put every extra dollar on the highest rate.", "When it's gone, move to the next one."], ["Then keep it paid off.", "The card isn't the problem. The balance is."]],
+    steps: [["List every debt with its rate.", "The rate matters more than the balance."], ["Pay the minimum on all of them.", "On time, every time."], ["Put every extra dollar on the highest rate.", "When it's gone, move to the next one. Keep a little cash aside for a surprise."], ["Then keep it paid off.", "The card isn't the problem. The balance is."]],
     eg: ["You owe $5,000 on a card at 22 percent and pay $150 a month. It'll take a bit over four years and cost about $2,800 in interest.", "Add $100 a month and you're done in just over two years, for about $1,290. The extra $100 saves you about $1,510."],
     turn: calc("debt"),
     law: "moneycomp", read: "The Millionaire Next Door",
@@ -152,7 +152,7 @@ export default {
   },
   "build-a-passive-core": {
     gain: "A simple core, and a limit on the tinkering", time: "30 minutes",
-    steps: [["Learn what an index fund is.", "One fund that holds a small piece of many companies."], ["Compare the costs.", "Low is the point. Look for the yearly fee."], ["Put most of your long-term money there.", "How much is up to you and how soon you'll need it."], ["Set a limit for tinkering.", "Money you can afford to learn on."], ["Leave it alone.", "Check once a year."]],
+    steps: [["Learn what an index fund is.", "One fund that holds a small piece of many companies."], ["Compare the costs.", "Low is the point. Look for the yearly fee."], ["Decide how much of your long-term money goes there.", "That's up to you and how soon you'll need it."], ["Set a limit for tinkering.", "Money you can afford to learn on."], ["Leave it alone.", "Check once a year."]],
     eg: ["You have an opinion about every company in the news, and you've never beaten the market two years in a row.", "You split it in two. The core sits in low-cost, diversified index funds, and you don't touch it. A small amount is for your opinions. After three years you compare them, and you make the small amount smaller."],
     dose: ["You buy whatever your neighbor bought.", "A big, boring core, and a little room to learn.", "Thirty funds, and you can't say what you own."],
     law: "passive", read: "The Little Book of Common Sense Investing",

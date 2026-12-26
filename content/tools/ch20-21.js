@@ -15,7 +15,7 @@ export default {
     eg: ["Your son forgot his lunch again. You've driven it to school four times this month. Today you don't.", "He's hungry by three, and annoyed. On Tuesday the lunch is by the door before you're up. It cost him one sandwich."],
     dose: ["You leave them on their own with something too big.", "Small falls, with you nearby.", "You catch everything, and they never learn to land."],
     turn: pick("Step in, or let it happen?", {
-      a: ["Could someone get seriously hurt?", ["Yes", "step"], ["No", "b"]],
+      a: ["Could someone get seriously hurt, or is somebody being bullied?", ["Yes", "step"], ["No", "b"]],
       b: ["Could it be undone, or get better with time?", ["Yes", "c"], ["No", "step"]],
       c: ["Have they had a fair chance to handle it?", ["Yes", "fall"], ["Not yet, they don't know how", "teach"]],
       step: { t: "Step in.", p: "This isn't a cheap lesson. Keep them safe now, and talk about it later." },
@@ -61,10 +61,10 @@ export default {
   },
   "take-the-scorekeeping-test": {
     gain: "Whether it's a gift or a trade", time: "30 seconds",
-    steps: [["Ask what you expect back.", "Money, a favor, thanks or a good story?"], ["If you expect something, call it a trade.", "There's nothing wrong with a trade. Say it out loud."], ["If you'd do it anyway, it's a gift.", "Give it and forget it."], ["Check again in a month.", "If you're annoyed they never thanked you, you were counting."]],
+    steps: [["Ask what you expect back.", "Money, a favor or something later?"], ["If you expect something, call it a trade.", "There's nothing wrong with a trade. Say it out loud."], ["If you'd do it anyway, it's a gift.", "Give it and forget it."], ["Check again in a month.", "If you're annoyed they never paid you back, you were counting."]],
     eg: ["You help a friend move, and you're thinking about your own move in June. That's a trade. So you say, \"I'll help you now if you'll help me in June.\" Everyone's happy.", "You shovel your neighbor's walk, and she never mentions it. You do it again the next time it snows. That one's a gift."],
     turn: pick("Gift or trade?", {
-      a: ["If they never thanked you and never paid you back, would you be annoyed?", ["Yes", "b"], ["No", "gift"]],
+      a: ["If they never paid you back, would you be annoyed?", ["Yes", "b"], ["No", "gift"]],
       b: ["Do they know you're expecting something?", ["Yes", "trade"], ["No", "say"]],
       gift: { t: "It's a gift.", p: "Go ahead, then forget about it." },
       trade: { t: "It's a trade.", p: "That's fine. You both know the terms." },

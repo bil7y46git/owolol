@@ -51,7 +51,7 @@ export default {
     eg: ["A new coworker keeps calling a client by the wrong name. Everyone has noticed and nobody has said a word.", "You catch them in the hall. \"Quick thing before the next call. It's Marta, not Maria. I'd want to know.\" It takes eight seconds and saves them months."],
     dose: ["You stay quiet and call it being nice.", "Private, kind and soon, about something they need.", "You give everyone your opinion on everything."],
     turn: [pick("Should I say something?", {
-      a: ["Would they want to know?", ["Yes", "b"], ["It's more my taste than their need", "no"]],
+      a: ["Is it something they need to know, and not only your taste?", ["Yes", "b"], ["It's more my taste than their need", "no"]],
       b: ["Can they still do something about it?", ["Yes", "c"], ["No, it's done", "later"]],
       c: ["Can you get them alone soon?", ["Yes", "now"], ["Not right away", "soon"]],
       no: { t: "Keep it to yourself.", p: "This one is about you. Let them have their own taste." },

@@ -105,7 +105,7 @@ export default {
       skill: { t: "Ineptitude. Practice.", p: "It's an ugly word for a common problem. You knew what to do and couldn't do it yet. Pick the weak piece and drill it." },
       un: { t: "Unintended ignorance. Prepare and ask.", p: "The answer was there and you missed it. Next time, do the homework and ask what you might be missing." },
       ig: { t: "Ignorance. Learn.", p: "You didn't know, and couldn't have. Now you do. Write it down so you only pay for this lesson once." },
-    }),
+    }, { flips: "An outside view. Ask someone who knows the work before you call it luck." }),
     law: "fourfails", read: "Thinking, Fast and Slow",
   },
   "run-the-worst-case-drill": {
@@ -125,7 +125,7 @@ export default {
       c: ["Would it hurt people who count on you?", ["Yes", "kn"], ["No", "flub"]],
       kn: { t: "It's a Knievel.", p: "Respect it. Prepare harder, shrink the bet until you could survive the fall, and decide now what would make you stop." },
       flub: { t: "It's a flub.", p: "The cost is a red face. Go do it, and do it again until it stops scaring you." },
-    }),
+    }, { flips: "Learning the real cost. If you haven't checked what a miss would cost, find out first." }),
     law: "antifragile", read: "Antifragile",
   },
   "do-the-regret-math": {
@@ -149,22 +149,17 @@ export default {
     dose: ["You quit the first week it's hard.", "You push through dips and walk away from dead ends.", "Pride keeps you at a dead end for years."],
     turn: pick("Dip or dead end?", {
       a: ["In the last few months, has your effort made anything better?", ["Yes, slowly", "b"], ["No", "c"]],
-      b: ["Do you still want what's on the other side?", ["Yes", "push"], ["Not really", "quit"]],
+      b: ["Do you still want what's on the other side?", ["Yes", "e"], ["Not really", "quit"]],
       c: ["Have you changed how you're doing it, or only done more of the same?", ["More of the same", "adapt"], ["I've changed things and it's still flat", "d"]],
       d: ["Do you know of anyone who got through this same spot?", ["Yes", "askit"], ["No", "quit"]],
+      e: ["Is it costing you your health, money you can't spare or someone you love?", ["Yes", "price"], ["No", "push"]],
+      price: { t: "Change how you're doing it, or stop.", p: "It's getting better, but progress isn't worth that price. Find a way that doesn't cost it, or put the effort somewhere else." },
       push: { t: "It looks like a dip. Push.", p: "It's getting better and you still want it. Set a date to check again, and keep going until then." },
       adapt: { t: "Change something first.", p: "You can't tell yet. Change one thing about how you're doing it, give it a month and answer again." },
       askit: { t: "Go ask them.", p: "Somebody got through. Find out what they did, try it, and set a date to decide." },
       quit: { t: "It looks like a dead end. Quit smartly.", p: "Finish what you promised, thank people and take what you learned. Then put the effort where it can pay off." },
     }, { flips: "Fresh evidence. If the effort starts paying off, it's a dip. If you change things and it stays flat, it's a dead end." }),
     law: "dip", read: "The Dip",
-  },
-  "count-your-show-ups": {
-    gain: "Your real attendance, not the one in your head", time: "One minute a day",
-    steps: [["Decide what counts as showing up.", "Being there and doing the minimum. That's all."], ["Count the chances.", "Four classes a week is about sixteen in a month."], ["Mark every time you're there.", "Good day or bad day, it counts the same."], ["Look at the count each month.", "Then try to beat it by one."]],
-    eg: ["You feel like you go to the gym a lot. You count. You went 6 times out of 16.", "You don't try to train harder. You try to get to 8. By fall you're at 13, and without doing anything special you're the strongest you've ever been."],
-    turn: calc("shows"),
-    law: "large",
   },
   "keep-the-hobby-a-hobby": {
     gain: "A decision about whether to go pro or go play", time: "10 minutes",
@@ -251,7 +246,6 @@ export default {
     gain: "A few quiet minutes, today", time: "Three minutes",
     steps: [["Pick your way in.", "Breathing, a prayer, a walk with no phone or a cup of tea by the window."], ["Give it a few minutes.", "Every day. Tie it to something you already do."], ["When your mind wanders, bring it back.", "That's the exercise."], ["Smile on purpose.", "It's free, and it's a back door into your mood."]],
     eg: ["You brush your teeth twice a day and never miss. You can't remember the last time you did anything like that for your head.", "Now, after you brush in the morning, you sit on the edge of the tub for three minutes and look out the window. That's the whole practice."],
-    turn: timer("Three quiet minutes", 3, [["Breathe in", 4], ["Breathe out", 8], ["What can you hear?", 12], ["What can you feel?", 12], ["Smile on purpose", 6], ["Just sit", 18]], { after: "Done. If your mood stays low for more than a couple of weeks, talk to a doctor." }),
     law: "plastic",
   },
   "be-your-own-advocate": {

@@ -383,3 +383,13 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Seven practice replies were too easy to spot as wrong. They're now things a smart person might say.
 - These came from a second outside review. Turned down: more tools to even out the chapters, a "go do it" box on every tool, and tests with outside readers.
 - The new words are proposals until David has read them.
+
+## D-067. Two outside reviews of the 171 pages, joined in one plan (Dec 26, 2026, David: "Yes, do the whole plan")
+- 167 pages now, 68 tools and 99 exercises. Four pages fold into others: Nothing new on race day (Have I done the work?), Count your show-ups (Keep a numbers notebook), Cut one negative first (The five C's audit) and Say "tell me more" (Go in curious). The names stay under "Other ways to use it", so the book's toolkits don't change. Brace and Practice mental hygiene are exercises.
+- Answers that sounded too sure are softer or have a guardrail. Dip or dead end? asks what it's costing you before it says to push. "Breaks down when" now shows on every page that has one, and `care` in tools.json is a safety line near the top of a page.
+- Grieve first has its own gentler note in place of "at your own risk". David approved that exception to the health note.
+- Build a passive core no longer says to put most of your money there. That read like a recommended mix.
+- Seventeen practice replies are harder to spot as wrong. Nine more names have a plain line.
+- The Toolbox page opens with twelve pages under "Start here". The list is `site/_data/first.js`. Keep it at twelve.
+- Turned down, with reasons, in the project's "Tools review, round 3" doc. Most of the calculator problems in the second review were already handled.
+- The new words are proposals until David has read them, except where he read them in the plan.

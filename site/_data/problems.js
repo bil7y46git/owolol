@@ -142,7 +142,7 @@ export default [
     tools: [
       ["Diagnose the fall", "Was it ignorance, unintended ignorance, luck or ineptitude? Then use the fix that matches. Learn, prepare, stay the course or practice.", 12],
       ["Review every result", "Ask two questions. Did you prepare to the best of your ability? Did you give it everything? Then change one thing for next time.", 10],
-      ["Count your show-ups", "Track how often you're actually there. Showing up wins seasons.", 12],
+      ["Keep a numbers notebook", "Write down two or three numbers every time, like how often you showed up. Then you can see what to change.", 10],
     ],
     today: "Write down which of the four kinds of failure it was, and the one fix that goes with it." },
   { id: "quit", say: "Should I quit?", read: [12],

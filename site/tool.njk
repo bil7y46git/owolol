@@ -19,6 +19,7 @@
     <div><dt>Time</dt><dd>{{ d.time }}</dd></div>
     <div><dt>In the book</dt><dd>{% for n in tool.ch %}Chapter {{ n }}, <a href="/chapters/{{ n }}/"><cite>{{ book.titles[n] }}</cite></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
   </dl>
+  {% if tool.care %}<p class="care">{{ tool.care | safe }}</p>{% endif %}
   {% if d.turn.length %}<p class="jump"><a class="btn" href="#your-turn">Use it now</a></p>{% endif %}
   <section><h2>{% if d.go %}The steps{% else %}Do it{% endif %}</h2>
     <ol class="do">{% for x in d.steps %}<li><b>{{ x[0] | safe }}</b> {{ x[1] | safe }}</li>{% endfor %}</ol>
@@ -27,6 +28,7 @@
   {% if d.go %}<section class="go" id="your-turn"><h2>Go do it</h2>
     <p>{{ d.go | safe }}</p>
   </section>{% endif %}
+  {% if tool.breaks and (d.go or not d.dose) %}<p><b>Breaks down when</b> {{ tool.breaks | safe }}</p>{% endif %}
   {% if tool.img %}<img class="drawing" src="{{ tool.img.file | drawing }}" alt="{{ tool.img.alt }}" loading="lazy">{% endif %}
   {% if d.go %}<details class="more"><summary>See an example{% if d.dose %} and the right dose{% endif %}</summary>{% endif %}
   <section class="example"><h2>What it looks like</h2>
@@ -39,7 +41,7 @@
       <li class="right"><b>The right dose</b>{{ d.dose[1] | safe }}</li>
       <li><b>Too much</b>{{ d.dose[2] | safe }}</li>
     </ul>
-    {% if tool.breaks %}<p><b>Breaks down when</b> {{ tool.breaks | safe }}</p>{% endif %}
+    {% if tool.breaks and not d.go %}<p><b>Breaks down when</b> {{ tool.breaks | safe }}</p>{% endif %}
   </section>{% endif %}
   {% if d.go %}</details>{% endif %}
   {% if d.turn.length %}<section class="turn" id="your-turn"><h2>Your turn</h2>

@@ -9,7 +9,7 @@ const starts = {
   goal: [["You don't know what you want.", "write-your-own-definitions"], ["You're choosing a direction for your work.", "run-the-three-circle-check"], ["You have a goal and nothing is happening.", "set-your-20-mile-march"]],
   habit: [["You can't stick with it.", "five-minutes-every-day"], ["You want to drop a bad habit.", "label-reframe-picture-replace"], ["You go hard, then stop.", "set-your-20-mile-march"]],
   learn: [["You don't know where to begin.", "learn-one-new-thing-every-month"], ["You can't find the time.", "pick-a-daily-number"], ["You read it and it didn't stick.", "teach-it"]],
-  pro: [["You keep hearing no.", "get-more-at-bats"], ["You put in the hours and don't improve.", "design-the-practice"], ["A big day is coming.", "nothing-new-on-race-day"]],
+  pro: [["You keep hearing no.", "get-more-at-bats"], ["You put in the hours and don't improve.", "design-the-practice"], ["A big day is coming.", "have-i-done-the-work"]],
   review: [["Something failed.", "diagnose-the-fall"], ["You just finished something.", "run-a-luck-or-skill-review"], ["You had a bad week and can't say why.", "the-four-part-happiness-check"]],
   people: [["You're about to meet someone.", "go-in-curious"], ["You've been avoiding a talk.", "have-the-conversation"], ["Someone made you angry.", "check-the-story"]],
   family: [["Work is eating your evenings.", "protect-the-play"], ["You keep having the same fight.", "run-the-90-10-check"], ["You want to step in and fix it for your kid.", "let-them-fall"]],
