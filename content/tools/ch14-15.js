@@ -1,4 +1,4 @@
-import { ask, rows, pick, calc, weigh } from "./kit.js";
+import { ask, pick, calc, weigh } from "./kit.js";
 
 export default {
   // Chapter 14
@@ -91,11 +91,10 @@ export default {
     law: "pushy", read: "To Sell Is Human",
   },
   "educate-then-stop": {
-    gain: "Three things worth telling them, and what to leave out", time: "10 minutes",
+    gain: "A feel for how much to say, and when to stop", time: "10 minutes",
     steps: [["Go back to what they need.", "Teach to that."], ["Pick up to three things.", "The ones that help them choose."], ["Say them in plain words.", "No jargon unless they used it first."], ["Stop.", "Ask, \"What else would help?\""], ["If you don't know, say so.", "\"I don't know, but I can find out.\" Then find out."]],
     eg: ["Someone wants a tent for two people in summer. You know 40 things about tents.", "You give them three. It's light, it goes up in four minutes, and it'll keep out a summer storm. They buy it. The other 37 would have sent them home to think about it."],
     dose: ["\"It's a good one.\" That doesn't help anyone choose.", "Three things that match the need.", "Everything you know, until their eyes glaze over."],
-    turn: rows("What I'll tell them", "Point", [["The point, in plain words", "text"], ["The need it answers", "text"]], { max: 3, fits: "Three or fewer. Then stop.", over: "Leave something out." }),
     law: "pushy", read: "The Retail Sales Bible",
   },
   "offer-good-better-best": {

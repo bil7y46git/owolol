@@ -56,7 +56,7 @@ for (const [slug, list] of Object.entries(folds)) {
 for (const slug of tools) {
   const t = all[slug], bad = (m) => { throw new Error(`Tool pages: ${slug} ${m}`); };
   if (!t) bad("has no page");
-  if (!t.gain || !t.time || !(t.steps?.length > 1) || !t.eg?.length || !(t.turn || t.go)) bad("is missing a part");
+  if (!t.gain || !t.time || !(t.steps?.length > 1) || !t.eg?.length || !(t.turn || practice[slug] || t.go)) bad("is missing a part");
   if (t.steps.some((s) => s.length !== 2)) bad("has a step without two parts");
   if (t.dose && t.dose.length !== 3) bad("needs three doses");
   if (t.law && !laws.some((x) => x.id === t.law)) bad(`points to a law that isn't there: ${t.law}`);
@@ -65,6 +65,8 @@ for (const slug of tools) {
   for (const w of t.turn.filter((x) => x.type === "talk")) if (w.rounds.length < 3 || w.rounds.some((r) => r.length !== 4 || r.slice(1).some((x) => x.length !== 2))) bad("needs at least three practice rounds, each with three replies each");
   for (const w of t.turn.filter((x) => x.type === "check")) if (w.items.some((x) => x.length !== 2)) bad("needs something to do for every tick box");
   t.mins = minutes(t.time);
+  // A page with only a practice or a timer has nothing to type, copy or print.
+  t.keeps = t.turn.some((x) => x.type !== "talk" && x.type !== "timer");
   // A rating can send the reader to another tool. The page needs its name too.
   for (const w of t.turn.filter((x) => x.type === "score")) w.items = w.items.map(([label, act, to]) => {
     const x = to && shelf.find((y) => y.slug === to);

@@ -333,7 +333,7 @@
       }
       function end() {
         area.textContent = "";
-        var h = area.appendChild(el("h3", "", "Now try it with your own.")); h.tabIndex = -1;
+        var h = area.appendChild(el("h3", "", specs.length > 1 ? "Now try it with your own." : "That's all of them. Now try it for real.")); h.tabIndex = -1;
         area.appendChild(button("Practice again", "btn quiet", function () { round(0, true); }));
         h.focus();
       }
@@ -363,7 +363,7 @@
     },
 
     rows: function (box, s) {
-      var tally = s.max || s.ticked ? live("tally") : null, list = el("div", "rows"), all = [];
+      var tally = s.ticked ? live("tally") : null, list = el("div", "rows"), all = [];
       if (tally) box.appendChild(tally);
       box.appendChild(list);
       function run() {
@@ -371,10 +371,6 @@
         if (!tally) return;
         var tick = s.cols.findIndex(function (c) { return c[1] === "tick"; }), n = all.length;
         if (!n) { put(tally, "Your list is empty. Add one."); return; }
-        if (s.max) {
-          n = all.filter(function (r) { return r.f.some(function (f) { return val(f); }); }).length;
-          put(tally, !n ? "Nothing written yet." : n > s.max ? n + " is too many. " + (s.over || "Cut " + (n - s.max) + ".") : s.fits); return;
-        }
         put(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked);
       }
       function add(values) {
@@ -568,7 +564,7 @@
   });
 
   // ---- take it with you ----
-  if (specs.some(function (s) { return s.type !== "timer"; })) {
+  if (specs.some(function (s) { return s.type !== "timer" && s.type !== "talk"; })) {
     var row = place.appendChild(el("div", "row take")), status = place.appendChild(live("copied"));
     row.appendChild(button("Copy my answers", "btn copy", function () {
       var parts = texts.map(function (t) { var body = t[1](); return body ? t[0] + "\n\n" + body : ""; }).filter(Boolean);

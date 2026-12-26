@@ -12,7 +12,7 @@
 {% set turn %}{% if d.turn.length %}<section class="turn" id="your-turn"><h2>Your turn</h2>
     <div class="works"></div>
     <noscript><p>This part needs JavaScript. You can do the steps on paper.</p></noscript>
-    <p class="note">Nothing you type here is saved or sent. Copy it or print the page before you leave.</p>
+    {% if d.keeps %}<p class="note">Nothing you type here is saved or sent. Copy it or print the page before you leave.</p>{% endif %}
     <script type="application/json" id="turn-data">{{ d.turn | json | safe }}</script>
     <script src="/assets/js/worktool.js?v={{ site.assetVersion.worktool }}" defer></script>
   </section>{% endif %}{% endset %}

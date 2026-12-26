@@ -543,3 +543,6 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Run a sleep audit has 13 checks, up from six ("Enhance this by add more to the checks"). They follow the book's list and the American Academy of Sleep Medicine's healthy sleep habits.
 - The specific thank-you has six practice rounds, up from three, three before-and-after examples and shorter text ("can we add more examples and clean up the text"). A practice can have three rounds or more now.
 - The site now has 43 tools and 122 exercises.
+
+## D-094. Educate, then stop is a practice and nothing else (Dec 26, 2026, David: "41. Lots more scenarios would be good. Get rid of the text box questions the user inputs.")
+- It has 12 practice rounds, up from three, and no text boxes.
