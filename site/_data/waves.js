@@ -1,6 +1,6 @@
 // The Shape of a Life page (/shape-of-a-life/). Each wave: heading, one line, its pictures and one tool.
 // Pictures are in site/assets/img/book/. h is the height at 1500 wide. Every picture carries the "just an illustration" note.
-const note = "Just an illustration. Real life waves are far more complex.";
+const note = "Just an illustration, not to scale. Real life waves are far more complex.";
 export default [
   { id: "whole-life", name: "A whole life", ch: 3, tool: "read-the-trend-line-not-the-day",
     line: "Days spin up and down. Seasons rise and fall. The long arc is the one to watch.",
