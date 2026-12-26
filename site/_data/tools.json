@@ -26,8 +26,8 @@
    "goal",
    "review"
   ],
-  "when": "You're doing fine on paper but something feels off.",
-  "idea": "Success and happiness are two different scores. One can be high while the other is low.",
+  "when": "You've been pushing hard or taking it easy, and it doesn't feel right.",
+  "idea": "The right mix keeps changing. Find where yours is furthest off.",
   "related": [
    "check-your-heading",
    "weigh-both-sides",
@@ -314,32 +314,6 @@
    "get-more-at-bats",
    "have-i-done-the-work"
   ]
- },
- {
-  "slug": "the-dose-check",
-  "name": "The dose check",
-  "ch": [
-   3,
-   19,
-   20
-  ],
-  "tags": [
-   "review",
-   "money",
-   "family"
-  ],
-  "when": "Something good has stopped working.",
-  "idea": "More helps until it peaks. After that, more hurts.",
-  "related": [
-   "keep-a-numbers-notebook",
-   "respect-the-pain-wall",
-   "nudges"
-  ],
-  "img": {
-   "file": "right-dose",
-   "alt": "More helps, up to a point. Too little is not enough to help. The right dose is where it works. Too much, and the same medicine starts to hurt."
-  },
-  "care": "Don't use this for medicine. Ask your doctor or pharmacist."
  },
  {
   "slug": "run-the-maybe-test",
@@ -869,7 +843,7 @@
   "idea": "Most jobs need to be good and done. A few need to be great.",
   "related": [
    "do-a-one-rig-audit",
-   "the-dose-check",
+   "weigh-both-sides",
    "first-things-first-and-the-end-in-mind"
   ]
  },
@@ -1586,7 +1560,7 @@
   "related": [
    "the-hallway-check",
    "run-a-balance-check",
-   "the-dose-check"
+   "practice-mental-hygiene"
   ],
   "img": {
    "file": "check-the-tube",
@@ -1609,7 +1583,7 @@
   "breaks": "you skip the recovery.",
   "related": [
    "run-a-sleep-audit",
-   "the-dose-check",
+   "respect-the-pain-wall",
    "master-your-gas-tank"
   ],
   "credit": "Nassim Nicholas Taleb",
@@ -1651,7 +1625,7 @@
   "when": "You do one kind of exercise.",
   "idea": "Fitness stands on three legs: engine, frame and fuel.",
   "related": [
-   "the-dose-check",
+   "take-stress-in-doses",
    "run-a-balance-check",
    "check-the-tube"
   ],
@@ -1670,7 +1644,7 @@
   "idea": "Fatigue and injury feel different, and they call for different answers.",
   "related": [
    "take-stress-in-doses",
-   "the-dose-check",
+   "set-your-20-mile-march",
    "dip-or-dead-end"
   ],
   "note": "This is not medical advice. Use it at your own risk."
@@ -1711,7 +1685,7 @@
   "related": [
    "bundle-it",
    "take-stress-in-doses",
-   "the-dose-check"
+   "run-a-balance-check"
   ],
   "note": "This is not medical advice. Use it at your own risk."
  },

@@ -1,4 +1,4 @@
-import { ask, line, check, score, rows, pick, calc } from "./kit.js";
+import { ask, line, check, rows, calc, pairs } from "./kit.js";
 
 export default {
   // Chapter 1
@@ -15,10 +15,21 @@ export default {
     law: "ensue", read: "Man's Search for Meaning",
   },
   "score-yourself-on-a-spectrum": {
-    gain: "Two scores, and where your next hour should go", time: "Three minutes",
-    steps: [["Give success a 1 to 10.", "Use your own definition, and go with your first number."], ["Give happiness a 1 to 10.", "Same rule. Don't let the first score pull on the second."], ["Look at the gap.", "Is it one you chose? If it isn't, the lower one gets your next hour."], ["Do it again next season.", "The direction matters more than the number."]],
-    eg: ["Work is going well, so success gets an 8. Happiness gets a 4, because you haven't seen your friends in two months.", "The answer isn't another late night at work. It's a phone call tonight."],
-    turn: score("My two scores", [["Success", "Pick one piece of work that would move it, and give it your next free hour."], ["Happiness", "Give your next free hour to a person or an activity that fills you up."]], { first: "Is that gap one you chose? A 9 in happiness and a 5 in success can be the life you want. If it is, leave it alone. If it isn't, here's where to start." }),
+    top: true,
+    gain: "Your widest gap, which way to lean and one move for this week", time: "Three minutes",
+    steps: [["Mark where you are now.", "Go by what you've been doing, not what you meant to do."], ["Mark the next couple of weeks.", "Look at what's coming up. A deadline and a holiday need different mixes."], ["Work on the widest gap.", "The other two can wait."], ["Look again in a couple of weeks.", "What you need will have changed."]],
+    eg: ["You worked late for a month to finish a project, and it's done. You mark mostly outworking. Nothing big is due soon, so the next couple of weeks need a little more chilling out.", "That's your widest gap. You pick two evenings, stop at six and put both on the calendar. When the next deadline comes, you'll lean back the other way."],
+    turn: pairs("Where am I on the spectrum?", [
+      { a: "Outworking", aMeans: "Putting in the effort", b: "Chilling Out", bMeans: "Resting from doing",
+        toA: ["Pick the one piece of work the next couple of weeks depend on. Give it the first hour of three days this week.", "set-your-20-mile-march"],
+        toB: ["Pick two evenings this week and a time you'll stop work on each. Put both on the calendar now.", "protect-the-play"] },
+      { a: "Outlearning", aMeans: "Improving the direction", b: "Zoning Out", bMeans: "Resting from thinking",
+        toA: ["Name the one thing you don't know that's slowing you down. Spend 20 minutes on it, three days this week.", "learn-one-new-thing-every-month"],
+        toB: ["Pick one hour this week with nothing to learn in it. No course, no podcast, no phone.", "find-your-water"] },
+      { a: "Outlasting", aMeans: "Staying in the game", b: "Checking Out", bMeans: "Walking away from the wrong thing",
+        toA: ["Name the thing that still matters and that you're close to dropping. Shrink it to a size you can do on a bad day, and do that much this week.", "five-minutes-every-day"],
+        toB: ["Name the one commitment that keeps taking and no longer gives back. Check it before you walk away, and decide by the end of the week.", "dip-or-dead-end"] },
+    ]),
     law: "and", read: "The Happiness Hypothesis",
   },
   "have-i-done-the-work": {
@@ -84,7 +95,6 @@ export default {
     steps: [["Pick what a try is.", "A pitch, an application, a call, a post or a hello."], ["Count your tries, not only your hits.", "Most people only remember the hits and the misses that stung."], ["Set a number for the month.", "Pick one that makes you a little nervous."], ["Keep each try small enough to survive.", "The odds only work for people still in the game."]],
     eg: ["You want more speaking work and you've sent two emails this year. One got a yes. That feels like a bad year.", "It was a good year with two at-bats. You decide to send eight this month. At that rate you'd get about four yeses, and even at half that rate you'd get two."],
     dose: ["You wait for the perfect pitch.", "Plenty of small tries, each one you can afford to lose.", "You swing at everything, and one miss takes you out."],
-    turn: [calc("rate", { start: { what: "Pitches sent", yes: "A booking", tries: 20, wins: 3, goal: 5 } }), calc("batches")],
     law: "large", read: "Success and Luck",
   },
   "run-a-luck-or-skill-review": {
@@ -96,22 +106,9 @@ export default {
   },
   "flyer-or-cover": {
     gain: "A call on whether to take a risk or protect your lead", time: "Five minutes",
-    steps: [["Be honest about your position.", "Are you ahead, behind or even?"], ["Behind? Look for a calculated risk.", "If you follow the leader, you finish behind the leader."], ["Ahead? Match the move that could beat you.", "You don't need to be bold. You need to stay in front."], ["Size it.", "Even a flyer should be one you can survive."]],
+    steps: [["Be honest about your position.", "Are you ahead, behind or even? If you're even and happy to finish there, hold."], ["Behind? Look for a calculated risk.", "If you follow the leader, you finish behind the leader."], ["Ahead? Match the move that could beat you.", "You don't need to be bold. You need to stay in front."], ["Size it.", "Even a flyer should be one you can survive."]],
     eg: ["Your shop is the third biggest in town. Copying the biggest one's prices won't pass them. You try something they won't do, free setup at the customer's home.", "The biggest shop sees it work. It's ahead, so the smart move is to cover. It offers setup too."],
     dose: ["You're behind and you keep playing it safe.", "You take risks when you're behind and protect the lead when you're ahead.", "You're ahead and you gamble it on a bold idea you didn't need."],
-    turn: pick("Flyer or cover?", {
-      a: ["Where are you right now?", ["Behind", "b"], ["Ahead", "c"], ["About even", "e"]],
-      b: ["Can you catch up by doing what the leader does, only a little better?", ["Yes, there's time and I'm gaining", "steady"], ["No, following can't win", "b2"]],
-      b2: ["If the bold move fails, can you recover?", ["Yes", "fly"], ["No", "small"]],
-      c: ["Has a rival made a move that could pass you?", ["Yes, one", "cover"], ["Yes, more than one", "threat"], ["No", "hold"]],
-      e: ["Would you be happy to finish where you are?", ["Yes", "hold"], ["No", "b2"]],
-      steady: { t: "Stay the course.", p: "You're gaining without extra risk. Keep going, and check your position again in a month." },
-      fly: { t: "Take the flyer.", p: "Playing it safe won't get you there, and you can survive a miss. Pick one bold move, decide what success looks like, and go." },
-      small: { t: "Shrink it first.", p: "You need a risk, but this one could end the game. Find a smaller version you could lose and still be standing." },
-      cover: { t: "Cover.", p: "Match the move. You're in front, so you don't need to be original. You need to make sure this doesn't pass you." },
-      threat: { t: "Cover the real threat.", p: "You can't match everyone. Use what you know to pick the one most likely to work, and cover that one." },
-      hold: { t: "Hold your position.", p: "Do the basics well and keep watching. The time to act is when somebody moves." },
-    }, { flips: "Your position. If you gain ground, lose ground or a rival moves, answer again." }),
     law: "rol", read: "Great by Choice",
   },
 
@@ -124,11 +121,10 @@ export default {
     law: "givers", read: "Give and Take",
   },
   "stack-your-1s": {
-    gain: "A stack of small edges, and what they add up to", time: "10 minutes",
+    gain: "One small edge started, and the next one picked", time: "10 minutes",
     steps: [["List five small edges.", "Each one should be easy enough to start this month."], ["Check that none of them is big.", "Ten more minutes of reading. One more call. One more hour of sleep."], ["Start with the easiest.", "Add the next when the first one feels normal."], ["Keep the old ones going.", "They build on each other. That's the whole point."]],
     eg: ["Say one good habit gives you a 1% edge. That's hardly worth noticing. Stack thirty of them and you don't get 30%. You get about 35%, because each one builds on the last.", "You start with three. Lay out your clothes at night. Read ten pages. Make one extra call before lunch."],
     dose: ["You wait for the one big change.", "Small edges, added one at a time and kept.", "You start all five on Monday and drop them by Friday."],
-    turn: [rows("My edges", "Edge", [["The small edge", "text"], ["When I'll do it", "text"], ["I've started", "tick"]], { start: [["Ten more minutes of reading"], ["One more call"], ["One more hour of sleep"], [""], [""]], ticked: "started" }), calc("stack")],
     law: "confluence", read: "Coach Wooden's Leadership Game Plan for Success",
   },
   "read-the-trend-line-not-the-day": {
@@ -152,21 +148,5 @@ export default {
     eg: ["You'd love to show your photos in a gallery, but nobody has asked. You could wait.", "Instead you pick your 15 strongest prints, frame two, and write a short bio. In May a cafe owner says a show fell through and asks if you have anything. You do."],
     dose: ["The good day comes and your gear is in pieces.", "Fit, rigged and nearby, while you get on with your life.", "You wait on the beach for years and never paddle anywhere."],
     law: "confluence",
-  },
-  "the-dose-check": {
-    gain: "Whether to add, hold or cut back", time: "Five minutes",
-    steps: [["Name the good thing.", "Hours, giving, training, saving, helping your kids."], ["Ask what it's costing you.", "Sleep, health, money or people. If it costs too much, cut back, even if it's working."], ["Ask what the last increase did.", "Did it help, do nothing or hurt?"], ["If it hurt, go the other way.", "Cut back for two weeks and watch."], ["Find your peak.", "It moves with your age, your season and your load, so check again."]],
-    eg: ["You ran three days a week and felt great. You went to five and felt better. You went to seven, and now you're slow, sore and grumpy.", "The answer isn't more grit. You go back to five and get faster."],
-    dose: ["You barely try it and say it doesn't work.", "You add a little, watch, and stop where it peaks.", "It stopped working a while ago and you keep adding more."],
-    turn: [pick("More, less or the same?", {
-      a: ["Is it costing you something else, like sleep, health, money or people?", ["Yes", "cost"], ["No", "b"]],
-      b: ["The last time you added more, what happened?", ["It got better", "more"], ["Nothing changed", "hold"], ["It got worse", "less"], ["I've never tried more", "try"]],
-      cost: { t: "Cut back.", p: "Even a good thing can cost too much. Go down one step for two weeks and see what you get back." },
-      more: { t: "Add a little.", p: "You may have room for a little more. Go up one small step, give it two weeks and look again." },
-      hold: { t: "Hold here.", p: "You may be close to the peak. Keep this amount and put new effort somewhere else." },
-      try: { t: "Try one small step and see.", p: "You can't know yet. Add a little for two weeks, then come back and answer again." },
-      less: { t: "Cut back.", p: "You've gone past it. Go back to the last amount that worked, and stay there for two weeks." },
-    }), ask("My dose", ["-What am I checking?", "-How much am I doing now?", "-What will I do for the next two weeks?"])],
-    law: "dose", read: "Antifragile",
   },
 };

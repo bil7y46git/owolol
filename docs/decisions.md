@@ -493,3 +493,15 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-085. Invest in your crew goes back, and the happiness check gets a timeframe (Dec 26, 2026, David: "2. It was better before. 3. add a timeframe to the 1-4 this past week or month for example.")
 - Invest in your crew is exactly as it was before D-083, with the list and the steps first.
 - Each of the four parts now asks about "this past week."
+
+## D-086. Three more exercises, and The dose check comes off (Dec 26, 2026, David: "Make 4 and 5 and 6 an excercises / 7 is good / Cut 8")
+- Get more at-bats, Flyer or cover and Stack your 1%s are exercises now. Their calculators and decision guide are gone, and so is the calculator code nothing else used.
+- The dose check is cut. Its old address leads to the game The Right Dose, which practices the same call. The idea stays: Take stress in doses carries the right dose, and the trail on Ideas that travel has new stops for Chapters 3 and 19.
+- Set your 20 mile march takes its place in the Start here row, because a floor and a ceiling are a dose. That's Claude's pick.
+- Read the trend line, not the day stays as it is.
+- The book's toolkits still name The dose check in Chapters 3, 19 and 20.
+
+## D-087. A new Score yourself on a spectrum (Dec 26, 2026, David: "the new spectrum tool is good")
+- It was two scores from 1 to 10. Now it's the book's three pairs, Outworking to Chilling Out, Outlearning to Zoning Out and Outlasting to Checking Out, with two markers on each: now, and what the next couple of weeks need.
+- It answers with the widest gap, which way to lean, one thing to do this week and a tool that helps. When every gap is about zero it says to leave it alone.
+- "ing" and "the next couple of weeks" are David's wording. The site now has 61 tools and 105 exercises.

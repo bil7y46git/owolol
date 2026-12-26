@@ -22,7 +22,7 @@ export const laws = {
   swan: { name: "Black swans", line: "Rare, high-impact events look obvious only in hindsight. You can't predict them, but you can prepare.", ch: 2, from: "Nassim Taleb", by: ["Nassim Nicholas Taleb"], book: "The Black Swan", also: "stay-rigged" },
   // Chapter 3
   karma: { name: "Karma as probabilities", line: "Good behavior raises the odds of good outcomes. It guarantees nothing.", ch: 3, idea: "ledger" },
-  dose: { name: "The right dose", line: "More helps until it peaks, then more hurts. The idea goes back to Paracelsus in 1538.", ch: 3, idea: "right-dose" },
+  dose: { name: "The right dose", line: "More helps until it peaks, then more hurts. The idea goes back to Paracelsus in 1538.", ch: 3, idea: "right-dose", also: "take-stress-in-doses" },
   lopsided: { name: "The lopsided math", line: "Bad outweighs good. Trust is built in drops and lost in buckets.", ch: 3, also: "the-five-cs-audit", idea: "trust" },
   bad: { name: "Bad is stronger than good", line: "Negative experiences hit harder than positive ones of the same size.", ch: 3, from: "Baumeister and colleagues", by: ["Baumeister"], also: "the-five-cs-audit" },
   givers: { name: "Givers at the top and bottom", line: "Givers land at both ends of the success ladder. Boundaries make the difference.", ch: 3, from: "Adam Grant", by: ["Adam Grant"], book: "Give and Take" },
@@ -114,7 +114,7 @@ export const laws = {
   natural: { name: "Exercise isn't natural", line: "Our ancestors moved when they had to and saved energy when they could. Not wanting to work out is normal.", ch: 13, from: "Daniel Lieberman", by: ["Daniel Lieberman"] },
   eustress: { name: "Eustress", line: "Good stress that you choose and that ends, followed by recovery.", ch: 13 },
   plastic: { name: "Neuroplasticity", line: "The brain keeps rewiring itself around what you ask of it, at any age.", ch: 13 },
-  water: { name: "Hyponatremia", line: "Too much water dilutes the salt in your blood. Even water has a dose.", ch: 13, also: "the-dose-check" },
+  water: { name: "Hyponatremia", line: "Too much water dilutes the salt in your blood. Even water has a dose.", ch: 13, also: "take-stress-in-doses" },
   placebo: { name: "The placebo effect", line: "Belief alone can make people feel better. It doesn't replace treatment.", ch: 13, also: "practice-mental-hygiene" },
   // Chapter 14
   authentic: { name: "Authenticity", line: "People can tell when you're real. Be the same person in every room.", ch: 14 },

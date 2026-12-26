@@ -25,3 +25,6 @@ export const line = (title, opts = {}) => ({ type: "line", title, ...opts });
 export const weigh = (title, opts = {}) => ({ type: "weigh", title, ...opts });
 // Practice rounds. rounds: [the moment, [reply, what it does]...]. The reply that fits comes first, and the page moves it around.
 export const talk = (title, rounds) => ({ type: "talk", title, rounds });
+// Two ends on a line, with two markers on each: where I am, and what the next couple of weeks need. The widest gap gives the answer.
+// items: { a, aMeans, b, bMeans, toA, toB }. toA and toB are [what to do this week, a tool that helps (slug)].
+export const pairs = (title, items, opts = {}) => ({ type: "pairs", title, items, ...opts });

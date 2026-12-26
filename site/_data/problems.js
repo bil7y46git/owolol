@@ -8,7 +8,7 @@ export default [
   { id: "success", say: "I don't know what success means for me.", read: [1, 7],
     tools: [
       ["Write your own definitions", "Write one sentence for success and one for happiness. Use your own words, not your parents' or your industry's.", 1],
-      ["Score yourself on a spectrum", "Rate each one from 1 to 10. The lower number shows where your next hour of effort should go.", 1],
+      ["Score yourself on a spectrum", "Mark where you are now and where the next couple of weeks need you to be. Start with the widest gap.", 1],
       ["Write your why in one sentence", "If it takes a paragraph, keep cutting until it fits on a sticky note.", 7],
     ],
     today: "Write your two sentences and put them where you'll see them tomorrow morning." },

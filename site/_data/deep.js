@@ -30,7 +30,7 @@ for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entr
   all[slug] = t;
 }
 // What the tool gives you to work with, most distinctive first.
-const KINDS = [["talk", "Practice"], ["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["line", "Drawing"], ["pick", "Decision guide"], ["weigh", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
+const KINDS = [["talk", "Practice"], ["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["line", "Drawing"], ["pick", "Decision guide"], ["weigh", "Decision guide"], ["pairs", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
 
 const shelf = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const tools = shelf.map((t) => t.slug);
@@ -70,6 +70,10 @@ for (const slug of tools) {
     const x = to && shelf.find((y) => y.slug === to);
     if (to && !x) bad(`sends people to a tool that isn't there: ${to}`);
     return x ? [label, act, [to, x.name]] : [label, act];
+  });
+  for (const w of t.turn.filter((x) => x.type === "pairs")) w.items = w.items.map((p) => {
+    const link = ([act, to]) => { const x = shelf.find((y) => y.slug === to); if (!x) bad(`sends people to a tool that isn't there: ${to}`); return [act, [to, x.name]]; };
+    return { ...p, toA: link(p.toA), toB: link(p.toB) };
   });
   for (const w of t.turn.filter((x) => x.type === "pick")) {
     const next = Object.values(w.nodes).filter(Array.isArray).flatMap((n) => n.slice(1).map((x) => x[1]));

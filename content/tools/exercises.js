@@ -9,8 +9,11 @@ export default {
   "the-four-part-happiness-check": "Think back over the past seven days and pick the part that was weakest. Do its one thing in the next seven. If the same part stays low for a month, it needs a bigger change. If all four stay low, talk to someone you trust.",
   "find-the-bite": "Stop once today when something is a little bit good. Stay with it for three slow breaths before you do anything else.",
   // Chapter 2
+  "get-more-at-bats": "Pick one thing you want a yes on. Make three tries this week, and mark each one on your phone, yes or no. Set your number for the rest of the month from there.",
   "run-a-luck-or-skill-review": "Take your last big win or loss and draw a line down a sheet of paper. Put what you decided on the left and what the dice decided on the right. Keep one good decision and change one bad one.",
+  "flyer-or-cover": "Take one race you're in right now, at work or anywhere else. Say out loud whether you're ahead or behind. If you're behind, name one bold move you could survive. If you're ahead, name the one rival move that could pass you, and match it.",
   // Chapter 3
+  "stack-your-1s": "Start the easiest edge on your list tonight. Do it every day for two weeks. When it feels normal, add the next one and keep the first.",
   "make-one-deposit-a-day": "Do one kind thing before you go to bed tonight, and don't mention it to anyone.",
   "brace": "Pick one big decision that can wait until this settles. Then tell one person what's going on.",
   "stay-rigged": "Pretend the call comes tomorrow morning. Get one thing ready tonight that you'd wish you had.",

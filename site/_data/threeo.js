@@ -136,7 +136,7 @@ const days = [
   [
     ["Which is more likely to change your results this year?", "Five small edges added together", "One big break that changes everything", "A new title", "Small edges compound. List five you could add this month.", "stack-your-1s"],
     ["It's the day of the big presentation and you have a new idea. What do you do?", "Run what you practiced", "Add it, because it's fresh", "Start over", "Under pressure, you do what you've rehearsed. Save the new idea for next time.", "have-i-done-the-work"],
-    ["More effort used to help. Now it's making things worse. What do you try?", "Less", "Even more", "Something completely different", "More helps until it peaks. After that, more hurts. Look for the right dose.", "the-dose-check"],
+    ["More effort used to help. Now it's making things worse. What do you try?", "Less", "Even more", "Something completely different", "More helps until it peaks. After that, more hurts. Look for the right dose.", "set-your-20-mile-march"],
   ],
   [
     ["You want to help a cause but money is tight. What can you give?", "A skill they need", "Nothing until you have more", "Your opinion on how they run it", "A skill is often worth more than a check. List what you're good at and find a cause that needs it.", "give-your-skill"],

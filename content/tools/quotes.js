@@ -13,7 +13,6 @@ export const quotes = {
   "make-one-deposit-a-day": ["Trust is something that is built in drops and gets lost in buckets.", "Kevin Plank (2018)"],
   "brace": ["If you want to change the world, get over being a sugar cookie and keep moving forward.", "Admiral William H. McRaven, University of Texas at Austin (2014)"],
   "stay-rigged": ["Luck is what happens when preparation meets opportunity.", "Often credited to Seneca"],
-  "the-dose-check": ["Too much of a good thing is a bad thing.", "Popular saying"],
   // Chapter 4
   "run-the-maybe-test": ["Remember that not getting what you want is sometimes a wonderful stroke of luck.", "Often credited to the Dalai Lama"],
   "check-the-story": ["Men are disturbed not by the things which happen, but by the opinions about the things.", "Epictetus, <cite>Enchiridion</cite>"],

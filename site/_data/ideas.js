@@ -62,7 +62,7 @@ const list = [
     "ch": 3,
     "where": "Generosity",
     "says": "Sometimes the most generous thing you can do is take care of yourself first.",
-    "tool": "the-dose-check"
+    "tool": "make-one-deposit-a-day"
    },
    {
     "ch": 8,
@@ -92,7 +92,7 @@ const list = [
     "ch": 19,
     "where": "Borrowed money",
     "says": "Leverage is a dose question. A little can help.",
-    "tool": "the-dose-check"
+    "tool": "kill-the-expensive-debt-first"
    },
    {
     "ch": 20,

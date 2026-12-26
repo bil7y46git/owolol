@@ -40,50 +40,6 @@
   // Each one has fields [name, label, sample, "text"?, lowest, highest] and work(v), which returns an error string
   // or { out: [[label, value]...], say: [lines], dots: number in every hundred }.
   var CALCS = {
-    rate: {
-      title: "My numbers",
-      fields: [["what", "What are you counting?", "Sales calls", "text"], ["yes", "What counts as a yes?", "A new customer", "text"], ["tries", "Tries so far", 50, "", 1], ["wins", "Yeses so far", 5], ["goal", "Yeses you want next", 10]],
-      note: "This is an estimate from your own numbers, not a promise. A small count can swing a lot.",
-      work: function (v) {
-        if (v.tries % 1 || v.wins % 1 || v.goal % 1) return "Use whole numbers.";
-        if (v.wins > v.tries) return "You can't have more yeses than tries. Check the two numbers.";
-        if (!v.wins) return "No yeses yet, so there isn't a ratio to work out. Keep counting, and change one thing.";
-        var rate = v.wins / v.tries * 100, full = Math.round(rate), each = Math.round(v.tries / v.wins), once = Math.round((1 - Math.pow(1 - rate / 100, each)) * 100), need = Math.ceil(v.goal * v.tries / v.wins);
-        return {
-          out: [["Tries for each yes, about", plain(v.tries / v.wins)], ["Success rate", plain(rate) + "%"], ["No's behind you", plain(v.tries - v.wins)]], dots: full,
-          say: [full < 1 ? "Fewer than 1 in every 100 tries is a yes." : "About " + full + " in every 100 tries " + (full === 1 ? "is a yes." : "are yeses.")].concat(v.goal ? ["At this ratio, " + v.goal + (v.goal === 1 ? " yes takes" : " yeses take") + " about " + count(need, "try", "tries") + "."] : [])
-            .concat(each > 1 ? ["Average isn't a guarantee. Make " + count(each, "try", "tries") + " and the odds of at least one yes are about " + once + "%, if every try has the same chance."] : []),
-        };
-      },
-    },
-    batches: {
-      title: "Did the change help?",
-      fields: [["t1", "Tries before the change", 50, "", 1, 1e6], ["w1", "Yeses before", 5, "", 0, 1e6], ["t2", "Tries after the change", 50, "", 1, 1e6], ["w2", "Yeses after", 7, "", 0, 1e6]],
-      note: "Change one thing at a time, or you won't know which one did it.",
-      work: function (v) {
-        if (v.t1 % 1 || v.w1 % 1 || v.t2 % 1 || v.w2 % 1) return "Use whole numbers.";
-        if (v.w1 > v.t1 || v.w2 > v.t2) return "You can't have more yeses than tries. Check the numbers.";
-        var a = v.w1 / v.t1, b = v.w2 / v.t2, all = (v.w1 + v.w2) / (v.t1 + v.t2), spread = Math.sqrt(all * (1 - all) * (1 / v.t1 + 1 / v.t2));
-        // Few results, or a gap under two standard errors, is what luck alone often does.
-        var few = Math.min(v.w1 + v.w2, v.t1 + v.t2 - v.w1 - v.w2) < 10, clear = !few && Math.abs(b - a) >= 2 * spread;
-        return {
-          out: [["Before", plain(a * 100) + "%"], ["After", plain(b * 100) + "%"]],
-          say: [a === b ? "No difference yet." : b > a ? "The second batch did better." : "The second batch did worse.",
-            clear ? (b > a ? "The gap is bigger than luck usually makes. Keep the change and keep counting." : "The gap is bigger than luck usually makes. Go back to the old way, or try something else.")
-              : a === b ? "Keep counting, or change something else." : "A gap this size could still be luck. Run another batch before you decide."],
-        };
-      },
-    },
-    stack: {
-      title: "My stack",
-      fields: [["n", "How many small edges?", 30, "", 1, 500], ["size", "How much is each one worth, in %?", 1, "", 0, 100]],
-      note: "Real edges aren't all the same size, and real life doesn't always multiply this neatly. This shows how they build on each other when they do.",
-      work: function (v) {
-        var all = (Math.pow(1 + v.size / 100, v.n) - 1) * 100;
-        if (all > 1e7) return "That number is too big to be useful. Try a smaller one.";
-        return { out: [["Added up", plain(v.n * v.size) + "%"], ["Stacked", plain(all) + "%"]], say: ["Each edge builds on the last one, so " + count(v.n, "edge") + " of " + v.size + "% come to about " + plain(all) + "%."] };
-      },
-    },
     grow: {
       title: "What time does",
       fields: [["m", "Dollars a month", 100, "", 1, 1e6], ["y", "Years", 30, "", 1, 80], ["r", "Yearly return to try, in %", 7, "", 0, 20], ["w", "Years you wait to start", 10, "", 0, 80]],
@@ -264,6 +220,65 @@
       }
       run();
       return function () { return list.every(function (x) { return x[2]; }) ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
+    },
+
+    // Three lines with two markers each: now, and the next couple of weeks. It answers with the widest gap.
+    pairs: function (box, s) {
+      var moved = false, told = "", list = s.items.map(function (p) {
+        var set = box.appendChild(el("fieldset", "ends-pair")), top = set.appendChild(el("legend"));
+        [[p.a, p.aMeans], [p.b, p.bMeans]].forEach(function (x, i) {
+          if (i) top.appendChild(el("span", "visually-hidden", " to "));
+          var end = top.appendChild(el("span", "end")); end.appendChild(el("b", "", x[0])); end.appendChild(el("span", "", x[1]));
+        });
+        function mark(label, kind) {
+          var row = set.appendChild(el("div", "mark-row " + kind)), l = row.appendChild(el("label", "", label)), f = document.createElement("input");
+          l.htmlFor = f.id = "t" + (++ids); f.type = "range"; f.min = 0; f.max = 10; f.value = 5;
+          row.appendChild(f); f.setAttribute("aria-valuetext", mix(p, 5));
+          f.addEventListener("input", function () { moved = true; f.setAttribute("aria-valuetext", mix(p, Number(f.value))); put(hint, ""); if (told) answer(); });
+          return f;
+        }
+        return [p, mark("Where I am", "now"), mark("What the next couple of weeks need", "need")];
+      });
+      var row = box.appendChild(el("div", "row")); row.appendChild(button("Show my widest gap", "btn", answer)); row.appendChild(button("Start over", "btn quiet", clear));
+      var hint = box.appendChild(el("p", "hint")), say = box.appendChild(el("div", "verdict gaps"));
+      hint.setAttribute("role", "status"); say.setAttribute("role", "status"); say.hidden = true;
+      function mix(p, v) { // 0 is all one end, 5 is even, 10 is all the other.
+        var d = Math.abs(v - 5), more = (v < 5 ? p.a : p.b).toLowerCase(), less = (v < 5 ? p.b : p.a).toLowerCase();
+        return !d ? "an even mix" : d <= 2 ? "a little more " + more + " than " + less : d <= 4 ? "mostly " + more : "all " + more;
+      }
+      function draw(g, on) {
+        var line = say.appendChild(el("div", "gap-row" + (on ? " on" : ""))), track;
+        line.setAttribute("aria-hidden", "true");
+        line.appendChild(el("span", "", g.p.a)); track = line.appendChild(el("span", "track")); line.appendChild(el("span", "", g.p.b));
+        var bar = track.appendChild(el("i", "bar")), need = track.appendChild(el("i", "need")), now = track.appendChild(el("i", "now"));
+        bar.style.left = Math.min(g.now, g.need) * 10 + "%"; bar.style.width = g.size * 10 + "%"; need.style.left = g.need * 10 + "%"; now.style.left = g.now * 10 + "%";
+      }
+      function answer() {
+        if (!moved) { put(hint, "Move at least one marker first."); return; }
+        var gaps = list.map(function (x) { var a = Number(x[1].value), b = Number(x[2].value); return { p: x[0], now: a, need: b, size: Math.abs(a - b) }; });
+        var g = gaps.reduce(function (m, x) { return x.size > m.size ? x : m; }), ties = gaps.filter(function (x) { return x !== g && x.size === g.size; }), calm = g.size <= 1, lines, act;
+        if (calm) lines = ["Leave it alone.", "You're about where the next couple of weeks need you to be on all three.", "Change nothing for now. Look again in a couple of weeks."];
+        else {
+          var a = mix(g.p, g.now), b = mix(g.p, g.need), left = g.need < g.now;
+          if (a === b) b = Math.abs(g.need - 5) > Math.abs(g.now - 5) ? "even more of it" : "a little less of it";
+          act = left ? g.p.toA : g.p.toB;
+          lines = ["Lean toward " + (left ? g.p.a : g.p.b).toLowerCase() + ".", "Right now it's " + a + ". The next couple of weeks need " + b + "." + (ties.length ? "" : " That's your widest gap."), act[0],
+            (g.size >= 6 ? "It's a big gap, so aim for halfway first. " : "") + (!ties.length ? "The other two can wait." : (ties.length > 1 ? "The other two are" : ties[0].p.a + " to " + ties[0].p.b + " is") + " just as far off. Work on one at a time. If this one doesn't matter most, pick the one that does.")];
+        }
+        say.textContent = ""; say.hidden = false; told = lines.join("\n");
+        say.appendChild(el("p", "lead", lines[0])); say.appendChild(el("p", "", lines[1]));
+        gaps.forEach(function (x) { draw(x, x === g && !calm); });
+        var key = say.appendChild(el("p", "key")); key.setAttribute("aria-hidden", "true");
+        [["now", "You now"], ["need", "The next couple of weeks"]].forEach(function (k) { var x = key.appendChild(el("span")); x.appendChild(el("i", k[0])); x.appendChild(document.createTextNode(k[1])); });
+        say.appendChild(el("p", "move", lines[2]));
+        if (act) {
+          say.appendChild(el("p", "", lines[3]));
+          var p = say.appendChild(el("p", "", "A tool that helps: ")), to = p.appendChild(el("a", "", act[1][1])); to.href = "/tools/" + act[1][0] + "/";
+          told += "\nA tool that helps: " + act[1][1];
+        }
+      }
+      function clear() { list.forEach(function (x) { [x[1], x[2]].forEach(function (f) { f.value = 5; f.setAttribute("aria-valuetext", mix(x[0], 5)); }); }); moved = false; told = ""; say.hidden = true; say.textContent = ""; put(hint, ""); }
+      return function () { return told ? list.map(function (x) { return x[0].a + " to " + x[0].b + "\n  Now: " + mix(x[0], Number(x[1].value)) + "\n  The next couple of weeks: " + mix(x[0], Number(x[2].value)); }).join("\n") + "\n\n" + told : ""; };
     },
 
     // Two true things, a rough weight between them, a decision and what would change it.
