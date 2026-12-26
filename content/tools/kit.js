@@ -6,7 +6,7 @@ export const ask = (title, questions, opts = {}) => ({ type: "ask", title, quest
 // Tick boxes. items: [what's true when it's done, what to do if it isn't]. done is what it says once every box is ticked.
 export const check = (title, items, done, opts = {}) => ({ type: "check", title, items, done, ...opts });
 // Sliders from 1 to 10. items: [label, what to do if it's the lowest, a tool that helps (optional slug)].
-// opts.high points at the highest score instead. opts.low is said when every score is 3 or under, opts.good when every score is 8 or over.
+// opts.high points at the highest score instead. opts.low is said when every score is 3 or under, opts.good when every score is 8 or over. opts.first is a question to ask about the gap before acting on it.
 export const score = (title, items, opts = {}) => ({ type: "score", title, items, ...opts });
 // A decision guide. Questions: id: [question, [answer, next id]...]. Results: id: { t: heading, p: text }. Starts at the first one.
 // opts.flips is one line on what would change the answer. It shows under every result.
@@ -21,5 +21,7 @@ export const timer = (title, minutes, cues = [], opts = {}) => ({ type: "timer",
 export const loop = (title, start, opts = {}) => ({ type: "loop", title, start, ...opts });
 // A line drawn from three scores: three years ago, a year ago and today. It says which way the line is going and what to do next.
 export const line = (title, opts = {}) => ({ type: "line", title, ...opts });
+// Two true things on one spectrum, a rough weight between them and a decision.
+export const weigh = (title, opts = {}) => ({ type: "weigh", title, ...opts });
 // Practice rounds. rounds: [the moment, [reply, what it does]...]. The reply that fits comes first, and the page moves it around.
 export const talk = (title, rounds) => ({ type: "talk", title, rounds });

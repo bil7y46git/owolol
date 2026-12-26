@@ -30,7 +30,7 @@
   "idea": "Success and happiness are two different scores. One can be high while the other is low.",
   "related": [
    "check-your-heading",
-   "run-a-balance-check",
+   "weigh-both-sides",
    "find-your-daily-ikigai"
   ]
  },
@@ -1996,6 +1996,25 @@
   "credit": "Kerry Patterson and Joseph Grenny"
  },
  {
+  "slug": "weigh-both-sides",
+  "name": "Weigh both sides",
+  "ch": [
+   14
+  ],
+  "tags": [
+   "people",
+   "review"
+  ],
+  "when": "You're stuck in an argument, or torn between two good ideas.",
+  "idea": "Most disagreements have some truth on each side.",
+  "breaks": "it turns into fence-sitting. Some calls need a yes or a no.",
+  "related": [
+   "ask-why",
+   "check-the-story",
+   "run-the-90-10-check"
+  ]
+ },
+ {
   "slug": "know-your-sponsors-and-be-one",
   "name": "Know your sponsors, and be one",
   "ch": [
@@ -2192,7 +2211,7 @@
   "related": [
    "say-tell-me-more",
    "check-the-story",
-   "hunt-for-the-case-against"
+   "weigh-both-sides"
   ],
   "credit": "Roger Fisher and William Ury"
  },
@@ -2639,7 +2658,7 @@
   "idea": "A team can argue and still move together.",
   "breaks": "the call crosses an ethical line.",
   "related": [
-   "ask-why",
+   "weigh-both-sides",
    "yes-and",
    "swap-the-pronouns"
   ]
@@ -3057,7 +3076,7 @@
   "idea": "The small part you disagree on can crowd out the large part you share.",
   "related": [
    "cut-one-negative-first",
-   "ask-why",
+   "weigh-both-sides",
    "say-it-back-and-get-a-yes"
   ],
   "img": {

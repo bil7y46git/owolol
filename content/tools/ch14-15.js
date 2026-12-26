@@ -1,4 +1,4 @@
-import { ask, rows, pick, calc } from "./kit.js";
+import { ask, rows, pick, calc, weigh } from "./kit.js";
 
 export default {
   // Chapter 14
@@ -60,6 +60,14 @@ export default {
     dose: ["You say nothing, and it leaks out as sarcasm.", "Facts first, then what you want, then listen.", "You unload a year of complaints in ten minutes."],
     turn: ask("The one I've been avoiding", ["-Who is it with?", ["What do I really want?", "For me, for them and for us."], ["The facts I'll start with", "What a camera would have seen."], "-How it looks to me", "-The question I'll ask", "-When will we talk?"], { intro: "If you're not safe with this person, skip this and get help from someone you trust." }),
     law: "crucial", read: "Crucial Conversations",
+  },
+  "weigh-both-sides": {
+    gain: "A rough weight, a decision and what would change it", time: "10 minutes",
+    steps: [["Name what's true on each side.", "Start with the side you like less, and mean it."], ["Put a rough weight on it.", "70/30 is enough. You're not in a lab."], ["Say where you land.", "\"You're right about that part, and here's why I still land over here.\""], ["Re-trim when the facts change.", "Changing your mind for a good reason is a strength."]],
+    eg: ["You think the team should be in the office. Your coworker wants to work from home. You've had this fight four times.", "\"You're right that you get more done at home. I'd put it at 60/40 your way for quiet work. For new people, I still land on the office. What about two days?\" The fifth talk takes ten minutes."],
+    dose: ["You're 100 percent right, and so are they.", "You give them their part and still land somewhere.", "\"There are good points on both sides,\" and nothing gets decided."],
+    turn: weigh("Two things that are both true"),
+    law: "seek", read: "Crucial Conversations",
   },
   "know-your-sponsors-and-be-one": {
     gain: "Who speaks up for you, and who you'll speak up for", time: "15 minutes",

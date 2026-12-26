@@ -16,9 +16,9 @@ export default {
   },
   "score-yourself-on-a-spectrum": {
     gain: "Two scores, and where your next hour should go", time: "Three minutes",
-    steps: [["Give success a 1 to 10.", "Use your own definition, and go with your first number."], ["Give happiness a 1 to 10.", "Same rule. Don't let the first score pull on the second."], ["Look at the gap.", "The lower one is asking for your next hour of effort."], ["Do it again next season.", "The direction matters more than the number."]],
+    steps: [["Give success a 1 to 10.", "Use your own definition, and go with your first number."], ["Give happiness a 1 to 10.", "Same rule. Don't let the first score pull on the second."], ["Look at the gap.", "Is it one you chose? If it isn't, the lower one gets your next hour."], ["Do it again next season.", "The direction matters more than the number."]],
     eg: ["Work is going well, so success gets an 8. Happiness gets a 4, because you haven't seen your friends in two months.", "The answer isn't another late night at work. It's a phone call tonight."],
-    turn: score("My two scores", [["Success", "Pick one piece of work that would move it, and give it your next free hour."], ["Happiness", "Give your next free hour to a person or an activity that fills you up."]]),
+    turn: score("My two scores", [["Success", "Pick one piece of work that would move it, and give it your next free hour."], ["Happiness", "Give your next free hour to a person or an activity that fills you up."]], { first: "Is that gap one you chose? A 9 in happiness and a 5 in success can be the life you want. If it is, leave it alone. If it isn't, here's where to start." }),
     law: "and", read: "The Happiness Hypothesis",
   },
   "have-i-done-the-work": {

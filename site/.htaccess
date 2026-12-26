@@ -55,7 +55,7 @@ RedirectMatch 301 "^/tools/ask-the-hummingbird-question/?$" "/tools/ask-and-then
 RedirectMatch 301 "^/tools/expect-more/?$" "/tools/a-reputation-to-live-up-to/#expect-more"
 RedirectMatch 301 "^/tools/know-your-style/?$" "/tools/set-your-mix/#know-your-style"
 RedirectMatch 301 "^/tools/the-karma-ledger/?$" "/tools/take-the-scorekeeping-test/#the-karma-ledger"
-# Thirty-five more were cut on Dec 26, 2026 (D-065). Old links go to the closest page that stays.
+# Thirty-four more were cut on Dec 26, 2026 (D-065, D-066). Old links go to the closest page that stays.
 RedirectMatch 301 "^/tools/(the-mail-it-back-test)/?$" "/tools/the-waiter-test/"
 RedirectMatch 301 "^/tools/(empty-a-secret)/?$" "/tools/have-the-conversation/"
 RedirectMatch 301 "^/tools/(run-the-no-upside-test)/?$" "/tools/check-the-story/"
@@ -81,7 +81,6 @@ RedirectMatch 301 "^/tools/(eat-the-rainbow)/?$" "/chapters/13/"
 RedirectMatch 301 "^/tools/(keep-the-ledger)/?$" "/tools/earn-the-sundae/"
 RedirectMatch 301 "^/tools/(build-your-plan)/?$" "/tools/come-out-and-play/"
 RedirectMatch 301 "^/tools/(be-present)/?$" "/tools/say-tell-me-more/"
-RedirectMatch 301 "^/tools/(weigh-both-sides)/?$" "/tools/hunt-for-the-case-against/"
 RedirectMatch 301 "^/tools/(tether-and-thank)/?$" "/tools/the-specific-thank-you/"
 RedirectMatch 301 "^/tools/(back-a-builder)/?$" "/tools/pay-it-forward/"
 RedirectMatch 301 "^/tools/(check-the-gauges-every-week)/?$" "/tools/keep-a-numbers-notebook/"

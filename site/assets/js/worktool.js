@@ -276,12 +276,51 @@
         if (s.high && even) { say.appendChild(el("p", "lead", "It's a tie at " + end + ". Give it a day and score it again.")); return; }
         if (!s.high && least >= 8) { say.appendChild(el("p", "lead", s.good || "Nothing is low right now. Keep doing what you're doing.")); return; }
         if (!s.high && most <= 3 && s.low) { say.appendChild(el("p", "lead", s.low)); list.forEach(function (x) { advise(x, true); }); return; }
-        say.appendChild(el("p", "lead", even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
+        say.appendChild(el("p", "lead", even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : s.first ? "The lower one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
+        if (s.first && !several) say.appendChild(el("p", "", s.first));
         first.forEach(function (x) { advise(x, several); });
-        if (!s.high && !several) say.appendChild(el("p", "", "If a different one matters more to you right now, start there."));
+        if (!s.high && !several && !s.first) say.appendChild(el("p", "", "If a different one matters more to you right now, start there."));
       }
       run();
       return function () { return list.every(function (x) { return x[2]; }) ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
+    },
+
+    // Two true things, a rough weight between them, a decision and what would change it.
+    weigh: function (box) {
+      var a = field(box, "One thing that's true", "Like \"Master one thing.\"", "text"), b = field(box, "Another thing that's also true", "Like \"Keep your options open.\"", "text");
+      var row = box.appendChild(el("div", "slider weigh")), l = row.appendChild(el("label", "", "How much weight does each one get right now?")), o = row.appendChild(el("output", "", "50/50")), f = document.createElement("input"), moved = false, told = [];
+      l.htmlFor = o.htmlFor = f.id = "t" + (++ids); f.type = "range"; f.min = 0; f.max = 100; f.step = 10; f.value = 50;
+      row.appendChild(f);
+      var ends = row.appendChild(el("div", "ends")), left = ends.appendChild(el("span")), right = ends.appendChild(el("span"));
+      var say = box.appendChild(el("div", "verdict")); say.setAttribute("role", "status");
+      var call = field(box, "So here's what I'll do", "One decision, even if it's a small one.", "text"), turn = field(box, "I'll weigh it again if", "A fact, a date or a change that would move the slider.", "text");
+      function clean(x, other) { return val(x).replace(/[.\s]+$/, "") || other; }
+      function read(second, one, two) {
+        var most = Math.max(second, 100 - second), to = "\"" + (second > 50 ? two : one) + "\"", from = "\"" + (second > 50 ? one : two) + "\"";
+        if (most === 50) return ["It's even.", "You still have to pick. Choose the one that's easier to undo, and write down what would tip it."];
+        if (most === 60) return ["It leans toward " + to + ", and it's close.", "Go that way with a step you can take back. Check it again soon."];
+        if (most < 100) return ["You land on " + to.slice(0, -1) + ".\"", "The other side still has a point. Keep the part of " + from + " that's true in your plan, and say so out loud."];
+        return ["It's all " + to.slice(0, -1) + ".\"", "Some calls are a plain yes or no, like safety or honesty. If this isn't one of those, ask somebody who believes the other side what you're missing."];
+      }
+      function run() {
+        var n = Number(f.value), one = clean(a, "The first one"), two = clean(b, "The second one");
+        put(o, (100 - n) + "/" + n); put(left, one); put(right, two);
+        f.setAttribute("aria-valuetext", (100 - n) + " for " + one + ", " + n + " for " + two);
+        told = moved ? read(n, one, two) : [];
+        var text = told.join(" ") || "Name both sides, then move the slider. A rough weight is enough. If it's even, tap the middle.";
+        if (say.dataset.now === text) return;
+        say.dataset.now = text; say.textContent = "";
+        if (!moved) say.appendChild(el("p", "", text));
+        else { say.appendChild(el("p", "lead", told[0])); say.appendChild(el("p", "", told[1])); }
+      }
+      function set() { moved = true; run(); }
+      f.addEventListener("input", set); f.addEventListener("click", set);
+      f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(); } });
+      a.addEventListener("input", run); b.addEventListener("input", run); run();
+      return function () {
+        if (!moved && ![a, b, call, turn].some(val)) return "";
+        return [val(a) && "True: " + val(a), val(b) && "Also true: " + val(b), moved && "Weight: " + o.textContent, moved && told.join(" "), val(call) && "What I'll do: " + val(call), val(turn) && "I'll weigh it again if: " + val(turn)].filter(Boolean).join("\n");
+      };
     },
 
     // Practice: a moment and three replies, one round at a time. The first reply in the data is the one that fits.

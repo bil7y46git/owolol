@@ -532,6 +532,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .slider { display: grid; grid-template-columns: 1fr 2.5rem; align-items: baseline; padding: 0.7rem 0 0.3rem; }
 .slider label { margin: 0; }
 .slider output { font: 800 1.5rem/1 var(--head); text-align: right; }
+.weigh { grid-template-columns: 1fr auto; column-gap: 1rem; margin-top: 1rem; } .weigh .ends { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1.5rem; font-size: 0.95rem; } .weigh .ends span { overflow-wrap: anywhere; max-width: 48%; } .weigh .ends span + span { text-align: right; }
+.slider.weigh input { appearance: none; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat; }
+.weigh input::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--accent); }
+.weigh input::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--accent); }
 .slider input { grid-column: 1 / -1; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .work .verdict { background: #CFE5E8; color: #14284C; border-radius: 6px; padding: 1.1rem 1.3rem; margin-top: 0.8rem; font-weight: 600; }
 .page .verdict p { margin: 0; } .page .verdict p + p { margin-top: 0.7rem; font-weight: 400; } .verdict a { color: inherit; }

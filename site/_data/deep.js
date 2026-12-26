@@ -30,7 +30,7 @@ for (const part of [a, b, c, d, e, f, g, h]) for (const [slug, t] of Object.entr
   all[slug] = t;
 }
 // What the tool gives you to work with, most distinctive first.
-const KINDS = [["talk", "Practice"], ["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["line", "Drawing"], ["pick", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
+const KINDS = [["talk", "Practice"], ["calc", "Calculator"], ["timer", "Timer"], ["loop", "Drawing"], ["line", "Drawing"], ["pick", "Decision guide"], ["weigh", "Decision guide"], ["score", "Rating"], ["check", "Checklist"], ["rows", "Worksheet"], ["ask", "Worksheet"]];
 
 const shelf = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
 const tools = shelf.map((t) => t.slug);

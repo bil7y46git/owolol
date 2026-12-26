@@ -376,3 +376,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Ten approved quotes left with their pages. They stay approved, so they can be used again. The build check now expects at least 1,200 links between tools, laws and books.
 - Four fixes from the same review: eight decision guides say what would change the answer (`flips` in kit.js), 16 tools with unusual names have a plain line under the name that search reads too (`plain` in tools.json), Respect the pain wall is more careful and has an "I'm not sure" answer, and ratings say to start with a different one if it matters more. The new lines are proposals until David has read them.
 - Left out on purpose: a "put it to work" box on every result, sliders for importance, turning exercises back into tools, and softer versions of David's plain lines. Five ideas are parked for version 2.
+
+## D-066. Weigh both sides comes back as a slider (Dec 26, 2026, David: "Do it.")
+- It was cut in D-065, and that was a mistake. Weighing two true things and still deciding is the book's main idea, and no other tool did it. You name both sides, set a rough weight, make the call and note what would change it. It's the one exception to David's "no new tools." The site now has 72 tools and 99 exercises. It goes back in the Chapter 14 toolkit too.
+- Score yourself on a spectrum no longer treats the lower score as a problem. It asks first if the gap is one you chose.
+- Seven practice replies were too easy to spot as wrong. They're now things a smart person might say.
+- These came from a second outside review. Turned down: more tools to even out the chapters, a "go do it" box on every tool, and tests with outside readers.
+- The new words are proposals until David has read them.

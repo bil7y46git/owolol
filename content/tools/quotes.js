@@ -65,6 +65,7 @@ export const quotes = {
   "go-in-curious": ["It occurs to me, Jim, that you spend too much time trying to be interesting. Why don't you invest more time being interested?", "John Gardner, as told by Jim Collins"],
   "say-it-back-and-get-a-yes": ["Most people do not listen with the intent to understand; they listen with the intent to reply.", "Stephen R. Covey"],
   "have-the-conversation": ["A person's success in life can usually be measured by the number of uncomfortable conversations he or she is willing to have.", "Tim Ferriss"],
+  "weigh-both-sides": ["Fight as if you are right; listen as if you are wrong.", "Karl Weick"],
   "know-your-sponsors-and-be-one": ["Your brand is what other people say about you when you're not in the room.", "Often credited to Jeff Bezos"],
   // Chapter 15
   "research-before-you-show": ["One of the best ways to persuade others is with your ears, by listening to them.", "Dean Rusk"],
