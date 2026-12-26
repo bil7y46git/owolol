@@ -56,6 +56,13 @@
       {{ mark(marks.of[f.at]) }}
       <p><b>Use it when</b> {{ f.when | lowFirst | safe }} {{ f.how | safe }}</p></div>{% endfor %}
   </section>{% endif %}
+  {% if tool.slug == "let-the-house-work-for-you" and site.porchlightOn %}<section id="porchlight"><h2>Buying a home</h2>
+    <ul class="links">
+      <li><b>Porchlight for a mortgage</b> <span>{% if site.porchlight.mortgage %}<a href="{{ site.porchlight.mortgage }}" target="_blank" rel="noopener sponsored">Go to Porchlight<span class="visually-hidden">, opens in a new tab</span></a>{% else %}Coming soon{% endif %}</span></li>
+      <li><b>Porchlight's new homebuying tool</b> <span>{% if site.porchlight.homebuying %}<a href="{{ site.porchlight.homebuying }}" target="_blank" rel="noopener sponsored">Open the tool<span class="visually-hidden">, opens in a new tab</span></a>{% else %}Coming soon{% endif %}</span></li>
+    </ul>
+    <p class="note">David Wells, who wrote the book, is the CEO of Porchlight. Compare it with other choices before you decide.</p>
+  </section>{% endif %}
   {% if tool.note %}<p class="note">{{ tool.note }}</p>{% endif %}
   {% if quotes[tool.slug] %}<figure class="quote"><blockquote><p>"{{ quotes[tool.slug][0] | safe }}"</p></blockquote><figcaption>{{ quotes[tool.slug][1] | safe }}</figcaption></figure>{% endif %}
   <section><h2>{% if d.law or d.read or d.also.length %}<img class="mark-pic" src="{{ "mark-go-deeper" | drawing }}" alt="" width="96" height="96">Go deeper{% else %}Where to next{% endif %}</h2>

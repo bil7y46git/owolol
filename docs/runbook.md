@@ -112,6 +112,12 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - **Turn it off:** empty the `action`. The live site drops the page and every link to it.
 - US law (CAN-SPAM) requires a postal address in every issue. A post office box is fine.
 
+## Porchlight links
+The section is on `/tools/let-the-house-work-for-you/`. Its settings are `porchlight` in `site/_data/site.js`.
+1. Have Porchlight's compliance person approve the wording, the disclosure and any license details that must show.
+2. Paste the two addresses into `mortgage` and `homebuying`. An empty one says "Coming soon."
+3. Set `on: true` to show the section on the live site. Staging always shows it.
+
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
 - **After launch, test the preview:** Facebook, X and LinkedIn can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger, LinkedIn's Post Inspector and a draft post on X, and check the picture and the words.

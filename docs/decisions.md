@@ -470,3 +470,9 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Grow it before you judge it says to finish all the hours you set. Teach it and Find the reason now say their point in full. The nail-biting example no longer mentions a wedding.
 - Score the how now links to Respect multiplies, and the Eisenhower test at home to The four roles of a leader. Crowding out moved to Ask "and then what?", whose example is a fine for being late.
 - This closes the review of the 66 tools and 101 exercises.
+
+## D-081. Porchlight placeholders (Dec 26, 2026, David: "Lets create placeholders for links to porchlight for mortgage and the new homebuying tool we are building. They can be coming soon for now.")
+- Let the house work for you has a "Buying a home" section with two lines, a mortgage and the new homebuying tool. Both say "Coming soon" and link nowhere yet.
+- This changes the earlier call to keep the site separate from Porchlight. The newsletter still doesn't use Porchlight's HubSpot.
+- The section says David is the CEO of Porchlight, so a reader knows about the connection. That wording waits for his OK.
+- Staging shows it. The live site hides it until Porchlight's compliance person has approved it, which is Claude's default and David's to change.
