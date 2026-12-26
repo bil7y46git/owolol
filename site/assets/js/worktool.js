@@ -55,6 +55,21 @@
         };
       },
     },
+    shows: {
+      title: "My count",
+      fields: [["c", "Chances you had this month", 16, "", 1, 1000], ["s", "Times you were there", 6, "", 0, 1000]],
+      note: "Being there and doing the minimum counts. A good day and a bad day count the same.",
+      work: function (v) {
+        if (v.c % 1 || v.s % 1) return "Use whole numbers.";
+        if (v.s > v.c) return "You can't be there more times than you had chances. Check the two numbers.";
+        var next = v.s + 1, half = Math.min(v.c, v.s + 6);
+        return {
+          out: [["You showed up", plain(v.s / v.c * 100, 0) + "%"], ["You missed", plain(v.c - v.s)], ["Your number next month", plain(Math.min(v.c, next))]],
+          say: v.s === v.c ? ["You made every one. Keep the minimum small, so you can keep doing it."]
+            : [v.s ? "Don't try to double it. Beat it by one." : "Start with one.", "Add one more each month and in six months you're at " + plain(half) + " of " + plain(v.c) + "."],
+        };
+      },
+    },
     batches: {
       title: "Did the change help?",
       fields: [["t1", "Tries before the change", 50, "", 1, 1e6], ["w1", "Yeses before", 5, "", 0, 1e6], ["t2", "Tries after the change", 50, "", 1, 1e6], ["w2", "Yeses after", 7, "", 0, 1e6]],
@@ -154,12 +169,12 @@
       title: "What the guarantee costs",
       fields: [["s", "Sales a month", 100, "", 1, 1e7], ["p", "Profit on each sale, in dollars", 40, "", 0.01, 1e7], ["u", "Out of 100 buyers, how many would use it?", 5, "", 0, 100], ["c", "Cost each time, in dollars", 60, "", 0, 1e7]],
       note: "Your guess about how many will use it is the weak spot. Test it small first.",
-      work: function (v) { var c = v.s * v.u / 100 * v.c, more = Math.ceil(c / v.p); return { out: [["Cost each month", money(c)], ["Extra sales to cover it", plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: ["If the promise brings more than " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?"] }; },
+      work: function (v) { var c = v.s * v.u / 100 * v.c, more = Math.ceil(c / v.p); return { out: [["Cost each month", money(c)], ["Extra sales to cover it", plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: [c ? "If the promise brings at least " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?" : "On this guess, the promise costs you nothing. Try a higher guess and see if you could still keep it."] }; },
     },
     links: {
       title: "How many connections",
       fields: [["n", "People on the team", 12, "", 2, 10000]],
-      work: function (v) { if (v.n % 1) return "Use a whole number of people."; var f = function (n) { return n * (n - 1) / 2; }, a = Math.ceil(v.n / 2), b = v.n - a; return { out: [["People", plain(v.n)], ["Pairs to keep in the loop", plain(f(v.n))]], say: [v.n < 8 ? "That's a small team. Keep it that way." : "Split into teams of " + a + " and " + b + " and you have " + plain(f(a)) + " and " + plain(f(b)) + ". The talking gets shorter."] }; },
+      work: function (v) { if (v.n % 1) return "Use a whole number of people."; var f = function (n) { return n * (n - 1) / 2; }, teams = Math.ceil(v.n / 7), lo = Math.floor(v.n / teams), hi = Math.ceil(v.n / teams); return { out: [["People", plain(v.n)], ["Pairs to keep in the loop", plain(f(v.n))]], say: [v.n < 8 ? "That's a small team. Keep it that way." : "Split into " + plain(teams) + " teams of " + (lo === hi ? lo : lo + " or " + hi) + ", and each one has " + (lo === hi ? "" : "at most ") + plain(f(hi)) + " pairs to keep in the loop."] }; },
     },
     fraction: {
       title: "The number behind the number",
@@ -194,7 +209,7 @@
       title: "Weekends left at home",
       fields: [["a", "Your kid's age", 8, "", 0, 30], ["g", "Age they might move out", 18, "", 1, 40]],
       note: "They'll still be yours after that. This is only the time under one roof.",
-      work: function (v) { if (v.g <= v.a) return "They're already past that age. Put a dinner on the calendar."; var w = Math.round((v.g - v.a) * 52); return { out: [["Weekends", plain(w)], ["Summers", plain(Math.floor(v.g - v.a))]], say: ["That's a lot, and it's a number that only goes down. Pick what you'll protect this week."] }; },
+      work: function (v) { if (v.g <= v.a) return "They're already past that age. Put a dinner on the calendar."; var w = Math.round((v.g - v.a) * 52); return { out: [["Weekends", plain(w)], ["Summers", plain(Math.floor(v.g - v.a))]], say: [w > 104 ? "It sounds like a lot, and it only goes down. Pick what you'll protect this week." : "That isn't many. Pick what you'll protect this week."] }; },
     },
     dead: {
       title: "My dead time",
@@ -223,20 +238,31 @@
     },
 
     check: function (box, s) {
-      var say = live("tally"); box.appendChild(say);
-      var set = box.appendChild(el("div", s.grid ? "checks grid" : "checks")), list = s.items.map(function (t) { return [t, field(set, t, "", "tick")]; });
-      function run() { var n = list.filter(function (x) { return x[1].checked; }).length; put(say, n === list.length ? s.done : n + " of " + list.length); }
+      var tally = box.appendChild(el("p", "tally")), set = box.appendChild(el("div", "checks")), list = s.items.map(function (t) { return [t[0], field(set, t[0], "", "tick"), t[1]]; });
+      var say = box.appendChild(el("div", "verdict"));
+      say.setAttribute("role", "status");
+      function run(e) { // The first empty box gives the next thing to do.
+        var open = list.filter(function (x) { return !x[1].checked; }), more = open.length - 1;
+        put(tally, list.length - open.length + " of " + list.length);
+        say.textContent = "";
+        if (!open.length) { say.appendChild(el("p", "lead", s.done)); return; }
+        if (!e) { say.appendChild(el("p", "", "Tick what's already true, and you'll see what to do next.")); return; }
+        say.appendChild(el("p", "lead", "Do this next: " + open[0][2]));
+        if (more) say.appendChild(el("p", "", "Then there " + (more === 1 ? "is 1" : "are " + more) + " to go. If this one is too big for today, pick an easier one from what's left."));
+      }
       box.addEventListener("change", run); run();
-      return function () { return list.some(function (x) { return x[1].checked; }) ? list.map(function (x) { return (x[1].checked ? "[x] " : "[ ] ") + x[0]; }).join("\n") : ""; };
+      return function () { return list.some(function (x) { return x[1].checked; }) ? list.map(function (x) { return x[1].checked ? "[x] " + x[0] : "[ ] " + x[0] + "\n    To do: " + x[2]; }).join("\n") : ""; };
     },
 
     score: function (box, s) {
-      var moved = false, say = el("div", "verdict"), list = s.items.map(function (it) {
-        var row = box.appendChild(el("div", "slider")), id = "t" + (++ids), l = row.appendChild(el("label", "", it[0])), o = row.appendChild(el("output", "", "5")), f = document.createElement("input");
+      var say = el("div", "verdict"), list = s.items.map(function (it) {
+        var row = box.appendChild(el("div", "slider")), id = "t" + (++ids), l = row.appendChild(el("label", "", it[0])), o = row.appendChild(el("output", "", "?")), f = document.createElement("input"), x = [it, f, false];
         l.htmlFor = o.htmlFor = f.id = id; f.type = "range"; f.min = 1; f.max = 10; f.value = 5;
         row.appendChild(f);
-        f.addEventListener("input", function () { o.textContent = f.value; moved = true; run(); });
-        return [it, f];
+        function scored() { if (x[2] && o.textContent === f.value) return; x[2] = true; o.textContent = f.value; run(); }
+        f.addEventListener("input", scored); f.addEventListener("click", scored);  // A click keeps it at 5.
+        f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scored(); } });
+        return x;
       });
       box.insertBefore(el("p", "hint", s.scale || "1 is low, 10 is high."), box.querySelector(".slider"));
       say.setAttribute("role", "status");
@@ -249,7 +275,8 @@
       }
       function run() {
         say.textContent = "";
-        if (!moved) { say.appendChild(el("p", "", "Move the sliders to see where to start.")); return; }
+        var left = list.filter(function (x) { return !x[2]; }).length;
+        if (left) { say.appendChild(el("p", "", left === list.length ? "Score each one, and you'll see " + (s.high ? "which way it leans." : "where to start.") : "Score " + (left === 1 ? "the last one" : "the other " + left) + " too. If it's a 5, tap the slider.")); return; }
         var nums = list.map(function (x) { return Number(x[1].value); }), least = Math.min.apply(null, nums), most = Math.max.apply(null, nums), end = s.high ? most : least;
         var first = list.filter(function (x, i) { return nums[i] === end; }), even = first.length === list.length && list.length > 1, several = first.length > 1;
         if (s.high && even) { say.appendChild(el("p", "lead", "It's a tie at " + end + ". Give it a day and score it again.")); return; }
@@ -259,7 +286,7 @@
         first.forEach(function (x) { advise(x, several); });
       }
       run();
-      return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
+      return function () { return list.every(function (x) { return x[2]; }) ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
     },
 
     // Practice: a moment and three replies, one round at a time. The first reply in the data is the one that fits.
@@ -397,10 +424,31 @@
       var total = s.minutes * 60, left = total, tick = null, until = 0, done = false;
       var cue = box.appendChild(el("p", "cue")), clock = box.appendChild(el("p", "clock")), bar = box.appendChild(el("div", "bar")), fill = bar.appendChild(document.createElement("i")), say = live("say");
       var round = s.cues.reduce(function (t, c) { return t + c[1]; }, 0);
-      var go = button("Start", "btn", function () { if (tick) stop(); else { if (done || left <= 0) reset(); until = Date.now() + left * 1000; tick = setInterval(run, 200); go.textContent = "Pause"; say.textContent = ""; run(); } });
-      var row = el("div", "row"); row.appendChild(go); row.appendChild(button("Start over", "btn quiet", function () { stop(); reset(); }));
+      var go = button("Start", "btn", function () { if (tick) stop(); else { if (done || left <= 0) reset(); until = Date.now() + left * 1000; tick = setInterval(run, 200); go.textContent = "Pause"; say.textContent = ""; run(); bell(true); awake(true); } });
+      var row = el("div", "row"); row.appendChild(go); row.appendChild(button("Start over", "btn quiet", function () { stop(); bell(false); reset(); }));
       box.appendChild(say); box.appendChild(row);
-      function stop() { clearInterval(tick); tick = null; go.textContent = left < total && left > 0 ? "Keep going" : "Start"; }
+      var ring = field(box, "Play a soft sound when it ends", "", "tick"), Sound = window.AudioContext || window.webkitAudioContext, audio = null, tones = [], lock = null, title = document.title;
+      if (!Sound) ring.parentNode.hidden = true;
+      ring.addEventListener("change", function () { if (tick) bell(true); });
+      // The sound is set for the end when you press Start, so it's on time even if you're in another tab.
+      function bell(on) {
+        tones.forEach(function (o) { o.disconnect(); }); tones = [];
+        if (!on || !ring.checked || !Sound) return;
+        audio = audio || new Sound(); audio.resume();
+        [0, 0.8, 1.6].forEach(function (d) {
+          var o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + Math.max(0, (until - Date.now()) / 1000) + d;
+          o.frequency.value = 528; o.connect(g); g.connect(audio.destination);
+          g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.25, at + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, at + 1.4);
+          o.start(at); o.stop(at + 1.5); tones.push(g);
+        });
+      }
+      // Keeps a phone's screen on while you follow along.
+      function awake(on) {
+        if (lock) { lock.release(); lock = null; }
+        if (on && s.cues.length && navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { if (tick) lock = l; else l.release(); }, function () {});
+      }
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) { document.title = title; if (tick) awake(true); } });
+      function stop() { if (left > 0) bell(false); clearInterval(tick); tick = null; awake(false); go.textContent = left < total && left > 0 ? "Keep going" : "Start"; }
       function reset() { left = total; done = false; say.textContent = ""; draw(); go.textContent = "Start"; }
       function draw() {
         var whole = Math.ceil(left - 0.001), at = (total - left) % (round || 1), i = 0;
@@ -411,7 +459,7 @@
         var words = left === total ? "Ready when you are." : left <= 0 ? "Done." : s.cues[i][0];
         if (cue.textContent !== words) put(cue, words);
       }
-      function run() { left = Math.max(0, (until - Date.now()) / 1000); draw(); if (left <= 0) { done = true; stop(); put(say, s.after || "Time's up."); } }
+      function run() { left = Math.max(0, (until - Date.now()) / 1000); draw(); if (left <= 0) { done = true; stop(); put(say, s.after || "Time's up."); if (document.hidden) document.title = "Time's up: " + title; } }
       reset();
       return function () { return ""; };
     },

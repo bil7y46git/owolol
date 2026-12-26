@@ -63,6 +63,7 @@ for (const slug of tools) {
   if (t.read && !books[t.read]) bad(`points to a book that isn't there: ${t.read}`);
   t.turn = [].concat(practice[slug] || [], t.turn || []);
   for (const w of t.turn.filter((x) => x.type === "talk")) if (w.rounds.length !== 3 || w.rounds.some((r) => r.length !== 4 || r.slice(1).some((x) => x.length !== 2))) bad("needs three practice rounds with three replies each");
+  for (const w of t.turn.filter((x) => x.type === "check")) if (w.items.some((x) => x.length !== 2)) bad("needs something to do for every tick box");
   t.mins = minutes(t.time);
   // A rating can send the reader to another tool. The page needs its name too.
   for (const w of t.turn.filter((x) => x.type === "score")) w.items = w.items.map(([label, act, to]) => {

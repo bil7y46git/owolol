@@ -3,7 +3,7 @@
 
 // Guided questions. opts: intro, words (a word limit for the first answer).
 export const ask = (title, questions, opts = {}) => ({ type: "ask", title, questions, ...opts });
-// Tick boxes. done is what it says once every box is ticked.
+// Tick boxes. items: [what's true when it's done, what to do if it isn't]. done is what it says once every box is ticked.
 export const check = (title, items, done, opts = {}) => ({ type: "check", title, items, done, ...opts });
 // Sliders from 1 to 10. items: [label, what to do if it's the lowest, a tool that helps (optional slug)].
 // opts.high points at the highest score instead. opts.low is said when every score is 3 or under, opts.good when every score is 8 or over.

@@ -176,7 +176,7 @@ export default {
     gain: "Your real attendance, not the one in your head", time: "One minute a day",
     steps: [["Decide what counts as showing up.", "Being there and doing the minimum. That's all."], ["Count the chances.", "Four classes a week is about sixteen in a month."], ["Mark every time you're there.", "Good day or bad day, it counts the same."], ["Look at the count each month.", "Then try to beat it by one."]],
     eg: ["You feel like you go to the gym a lot. You count. You went 6 times out of 16.", "You don't try to train harder. You try to get to 8. By fall you're at 13, and without doing anything special you're the strongest you've ever been."],
-    turn: calc("rate", { start: { what: "Times I could have shown up", yes: "I was there and did the minimum", tries: 16, wins: 6, goal: 12 } }),
+    turn: calc("shows"),
     law: "large",
   },
   "keep-the-hobby-a-hobby": {
@@ -291,7 +291,7 @@ export default {
     steps: [["Go through the list.", "Tick what's already true on a normal night."], ["Pick one empty box.", "The easiest, not the most important."], ["Fix it for a week.", "Then add another."], ["Ask for help if it doesn't work.", "If you snore hard, stop breathing or can't sleep for weeks, see a doctor."]],
     eg: ["You wake up tired and blame the mattress. You go through the list. The room is dark and cool. You go to bed at 10 on weekdays and at 1 on weekends, with the phone in your hand.", "You start with the phone. It charges in the kitchen now. Next week you'll work on Saturday."],
     dose: ["You sleep when there's nothing left to watch.", "Same time, dark, cool and quiet, most nights.", "You track it so closely that you lie awake worrying about the score."],
-    turn: check("On a normal night", ["I go to bed and get up at about the same time, weekends too", "The room is dark", "The room is cool", "Screens are off well before bed", "I have a wind-down routine", "I get daylight soon after I wake up"], "All six. If you're still tired, talk to a doctor."),
+    turn: check("On a normal night", [["I go to bed and get up at about the same time, weekends too", "Pick one time to get up and keep it for a week, weekend included."], ["The room is dark", "Cover the window and anything that glows. An eye mask works too."], ["The room is cool", "Turn the heat down a little tonight, or take off a blanket."], ["Screens are off well before bed", "Charge your phone in another room tonight."], ["I have a wind-down routine", "Do the same quiet thing for the last 20 minutes before bed, like a few pages of a book."], ["I get daylight soon after I wake up", "Go outside for 10 minutes soon after you get up tomorrow."]], "All six. If you're still tired, talk to a doctor."),
   },
   "practice-mental-hygiene": {
     gain: "A few quiet minutes, today", time: "Three minutes",

@@ -355,3 +355,14 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Read the trend line, not the day now draws your line from three scores and says what to do next.
 - GREEAATT is on hold, so its page didn't change.
 - The book calls all of them tools. It may want one line about exercises. That's David's call.
+
+## D-063. Every tool tested (Dec 26, 2026, David: "Test all tools.")
+- `toolqa.mjs` in the project's website/source folder works every tool the way a reader would: every reply, every path through the decision guides, odd entries in every box, copy and print. It checks the calculators against sums worked out another way, and all 124 exercise pages.
+- Nothing crashed and the sums were right. These were wrong or weak, and are fixed:
+  - The six checklists only counted your ticks. Now each empty box has something to do, and the page shows the next one.
+  - Ratings gave advice on sliders you hadn't touched. Now they wait until you've scored them all.
+  - Count your show-ups used the sales calculator, so it talked about tries and yeses. It has its own count now.
+  - Keep it to two pizzas split a team of 30 into two teams of 15. Now it splits into teams of seven or fewer.
+  - Protect the play called one year of weekends "a lot."
+  - Timers ended without a sound. There's a tick box for one, off until you pick it, and a phone's screen stays on for the ones you follow along with.
+- The new checklist lines are proposals until David has read them.
