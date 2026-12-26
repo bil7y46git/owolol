@@ -546,3 +546,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-094. Educate, then stop is a practice and nothing else (Dec 26, 2026, David: "41. Lots more scenarios would be good. Get rid of the text box questions the user inputs.")
 - It has 12 practice rounds, up from three, and no text boxes.
+
+## D-095. Reverse the risk is cut (Dec 26, 2026, David: "42 Keep / 43 delete / 44 keep / 45 keep / 46 Keep")
+- Its address leads to Prepare for objections. Risk reversal stays on the laws page and points there too.
+- The site now has 42 tools and 122 exercises.

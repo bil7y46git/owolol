@@ -2064,27 +2064,6 @@
   ]
  },
  {
-  "slug": "reverse-the-risk",
-  "name": "Reverse the risk",
-  "plain": "Take the risk off your customer",
-  "ch": [
-   15
-  ],
-  "tags": [
-   "sell",
-   "biz"
-  ],
-  "when": "A buyer is nervous.",
-  "idea": "People say yes more easily when a mistake won't cost them.",
-  "breaks": "you can't afford to honor it.",
-  "related": [
-   "trojan-horse-marketing",
-   "ask-and-then-what",
-   "run-the-worst-case-drill"
-  ],
-  "credit": "Jay Abraham"
- },
- {
   "slug": "know-your-walk-away",
   "name": "Know your walk-away",
   "ch": [
@@ -2287,7 +2266,7 @@
   "when": "Your customers all live on someone else's platform.",
   "idea": "A platform can change its rules. A list is yours.",
   "related": [
-   "reverse-the-risk",
+   "educate-then-stop",
    "trojan-horse-marketing",
    "the-specific-thank-you"
   ]
@@ -3171,7 +3150,7 @@
   "when": "You want people to notice your work.",
   "idea": "People come for something free and real, and stay because it helped.",
   "related": [
-   "reverse-the-risk",
+   "educate-then-stop",
    "own-your-list",
    "make-one-deposit-a-day"
   ]

@@ -131,7 +131,7 @@ export const laws = {
   platinum: { name: "The Platinum Rule", line: "Adjust to how the other person likes to be treated, not to how you do.", ch: 15, from: "Tony Alessandra", by: ["Tony Alessandra"] },
   cow: { name: "The purple cow", line: "If nobody would mention it to a friend, it's easy to miss.", ch: 15, from: "Seth Godin", by: ["Seth Godin"], book: "Purple Cow" },
   permission: { name: "Permission marketing", line: "Market to people who asked to hear from you.", ch: 15, from: "Seth Godin", by: ["Seth Godin"] },
-  reversal: { name: "Risk reversal", line: "Take the risk off the buyer, and more people say yes.", ch: 15, from: "Jay Abraham", by: ["Jay Abraham"] },
+  reversal: { name: "Risk reversal", line: "Take the risk off the buyer, and more people say yes.", ch: 15, from: "Jay Abraham", by: ["Jay Abraham"], also: "prepare-for-objections" },
   drops: { name: "Trust is built in drops and lost in buckets", line: "One broken promise can undo a lot of kept ones.", ch: 15, idea: "trust" },
   pushy: { name: "Pushy lives on a spectrum", line: "Too pushy loses the sale, and so does not pushy enough.", ch: 15, idea: "spectrum" },
   interests: { name: "Interests, not positions", line: "Find what each side needs behind what it says it wants.", ch: 15, from: "Roger Fisher and William Ury", by: ["Roger Fisher", "William Ury"], book: "Getting to Yes" },

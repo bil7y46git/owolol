@@ -1,4 +1,4 @@
-import { ask, pick, calc, weigh } from "./kit.js";
+import { ask, pick, weigh } from "./kit.js";
 
 export default {
   // Chapter 14
@@ -117,14 +117,6 @@ export default {
     steps: [["List what you bring.", "Results, not duties."], ["Put a dollar figure on it where you can.", "Money made, money saved or hours given back. Be ready to show how you got the figure."], ["Look up what others charge or earn.", "So you know the range."], ["Pick your number before you talk.", "Write it down."], ["Say it in dollars, then stop.", "\"I saved the team $40,000.\" It lands harder than a percentage."]],
     eg: ["\"I'm a hard worker and a team player.\" So is everyone.", "\"I rebuilt the ordering system. It saves two people five hours a week. At their pay, that's about $18,000 a year.\" Now you're talking about what you're worth, not what you cost."],
     law: "usp", read: "Getting to Yes",
-  },
-  "reverse-the-risk": {
-    gain: "A promise you can afford to keep, and what it costs", time: "15 minutes",
-    steps: [["Ask what they're afraid of.", "Wasting money, looking foolish or being stuck with it?"], ["Take that risk onto your side.", "A trial, a guarantee or an easy way out."], ["Work out what it costs you.", "Count the bad month too."], ["Make it simple to use.", "No forms and no fine print."], ["Honor it with a smile.", "Every time."]],
-    eg: ["People like your cooking class, but they worry they'll hate it. You say, \"Come to the first one. If you don't have a good time, you don't pay.\"", "One person in 25 takes you up on it. Sign-ups go up by a third. You'd make that trade every month."],
-    dose: ["The buyer carries all the risk.", "A clear promise you can honor in a bad month.", "A promise that could sink you."],
-    turn: [calc("risk"), ask("My promise", ["-What are they afraid of?", "-The promise, in one sentence", "-How will they use it?"])],
-    law: "reversal", read: "Guerrilla Marketing",
   },
   "know-your-walk-away": {
     gain: "What you'll do if there's no deal", time: "20 minutes",

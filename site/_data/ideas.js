@@ -301,7 +301,7 @@ const list = [
     "ch": 15,
     "where": "Selling",
     "says": "People buy from people they trust.",
-    "tool": "reverse-the-risk"
+    "tool": "educate-then-stop"
    },
    {
     "ch": 18,

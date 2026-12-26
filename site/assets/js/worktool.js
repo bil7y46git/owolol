@@ -101,12 +101,6 @@
       note: "This is a starting point for a talk with a licensed professional. It leaves out inflation, taxes and what savings could earn.",
       work: function (v) { var t = v.n * v.y + v.d, g = t - v.h; return { out: [["They'd need about", money(t)], ["You already have", money(v.h)], ["The gap", money(Math.max(0, g))]], say: [g > 0 ? "The gap is a rough size for a term policy." : "On these numbers, what you have already covers it."] }; },
     },
-    risk: {
-      title: "What the guarantee costs",
-      fields: [["s", "Sales a month", 100, "", 1, 1e7], ["p", "Profit on each sale, in dollars", 40, "", 0.01, 1e7], ["u", "Out of 100 buyers, how many would use it?", 5, "", 0, 100], ["c", "Cost each time, in dollars", 60, "", 0, 1e7]],
-      note: "Your guess about how many will use it is the weak spot. Test it small first.",
-      work: function (v) { var c = v.s * v.u / 100 * v.c, net = v.p - v.u / 100 * v.c, more = c ? net > 0 ? Math.ceil(c / net - 1e-9) : 0 : 0; return { out: [["Cost each month", money(c)], ["Extra sales to cover it", c && !more ? "It can't" : plain(more)], ["Cost if twice as many use it", money(Math.min(v.s * v.c, c * 2))]], say: [c && !more ? "On these numbers the promise costs more than you make on each sale, so extra sales can't cover it. Make it smaller, or find out why so many would use it." : c ? "If the promise brings at least " + count(more, "extra sale") + " a month, it pays for itself. Could you still honor it in the bad month?" : "On this guess, the promise costs you nothing. Try a higher guess and see if you could still keep it."] }; },
-    },
     march: {
       title: "My 20-mile march",
       fields: [["what", "What are you counting?", "minutes of guitar", "text"], ["lo", "The least you'll do on your worst day", 10, "", 0.01, 1e6], ["hi", "The most you'll do on your best day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7]],
