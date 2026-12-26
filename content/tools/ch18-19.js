@@ -28,7 +28,7 @@ export default {
     eg: ["You've been moving to a new booking system for a year, and half the staff still use the old one. Is the new one right? Yes. If it breaks, can you survive a week on paper? Yes.", "You pick a date and turn off the old one. There are two loud days. By Friday nobody mentions it."],
     dose: ["You keep every exit open, and nobody commits.", "Two yeses, then no way back.", "You burn the only boat on a hunch."],
     turn: pick("Strike the match?", {
-      a: ["Is the mission right? Would you still want it if it took twice as long?", ["Yes", "b"], ["I'm not sure", "wait"], ["No", "no"]],
+      a: ["Is the mission right, even if it takes twice as long?", ["Yes", "b"], ["I'm not sure", "wait"], ["No", "no"]],
       b: ["If you're wrong, will you and the people who count on you be OK?", ["Yes", "c"], ["No", "ship"]],
       c: ["Does everyone know why you're doing it?", ["Yes", "burn"], ["Not yet", "tell"]],
       burn: { t: "Strike the match.", p: "Do the thing that can't be undone, and say it out loud. Once the way back is gone, people stop debating whether and start working on how." },

@@ -27,13 +27,13 @@ export default {
   },
   "good-or-great": {
     gain: "A decision about how much effort a job deserves", time: "Two minutes",
-    steps: [["Decide before you start.", "Good and done, or truly great?"], ["Ask who will notice the difference.", "If nobody will, it's good and done."], ["Set the finish line.", "Write down what \"done\" looks like, and stop there."], ["Save great for the few.", "You only have so much great in a week."]],
+    steps: [["Decide before you start.", "Good and done, or truly great?"], ["Ask what depends on it.", "If it isn't money, safety or trust and nobody will notice, it's good and done."], ["Set the finish line.", "Write down what \"done\" looks like, and stop there."], ["Save great for the few.", "You only have so much great in a week."]],
     eg: ["You've spent two hours on the font for an internal memo. Nobody will notice. That's a good-and-done job.", "The proposal due Friday decides whether you hire two people. That's a great job. You move the two hours."],
     dose: ["Everything is rushed, including the thing that mattered.", "Most jobs good and done, a few truly great.", "You polish everything and finish nothing."],
     turn: pick("Good or great?", {
-      a: ["Will the person it's for notice the difference?", ["Yes", "b"], ["Probably not", "good"]],
-      b: ["Does a lot depend on it?", ["Yes, money, safety or trust", "c"], ["Not really", "good"]],
-      c: ["Can it be fixed easily later?", ["Yes", "good2"], ["No", "great"]],
+      a: ["Does a lot depend on it?", ["Yes, money, safety or trust", "b"], ["Not really", "c"]],
+      b: ["Can it be fixed easily later?", ["Yes", "good2"], ["No", "great"]],
+      c: ["Will the person it's for notice the difference?", ["Yes", "good2"], ["Probably not", "good"]],
       good: { t: "Good and done.", p: "Write down what \"done\" looks like, set a time limit and stop when you get there." },
       good2: { t: "Good now, better later.", p: "Get a solid version out. Then improve it with what people tell you." },
       great: { t: "Make it great.", p: "This is one of the few. Clear time for it, get feedback and do the last ten percent." },

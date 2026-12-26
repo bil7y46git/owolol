@@ -154,7 +154,7 @@ export default {
       c: ["Have they made it right since?", ["Yes", "forgive"], ["No", "push"]],
       nice: { t: "Cooperate.", p: "Go first. Be fair and generous, and tell them that's how you like to work." },
       askit: { t: "Ask before you answer.", p: "One misread can start a feud. Say what you saw, and ask what happened." },
-      push: { t: "Push back, once.", p: "Match the size of what they did and no more. Tell them what you're doing, and exactly what would end it." },
+      push: { t: "Push back, once.", p: "Match the size of what they did and no more. Tell them what you're doing, and exactly what would end it. If they keep doing it, stop dealing with them." },
       forgive: { t: "Let it go.", p: "They've come back, so you come back too. Don't bring it up again." },
     }),
     law: "tft", read: "Getting to Yes",

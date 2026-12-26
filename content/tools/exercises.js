@@ -120,6 +120,7 @@ export default {
   "mask-first": "Decide how many hours you'll give this month and stop there. The next time you're asked for more, say, \"I can't this month.\"",
   "give-your-skill": "Ask one group you care about what they need. Offer one clear thing you can finish in a weekend.",
   "ask-now": "Call the person you just thought of. Ask the question you'd regret never asking, then say \"tell me more.\"",
+  "take-the-scorekeeping-test": "Before your next favor, ask if you'd be annoyed to get nothing back. If you would, tell them what you'd like in return, or don't do it.",
   "give-while-you-live": "Pick one thing you've been saving for later, like a gift, a compliment or a visit. Give it today.",
   "trojan-horse-marketing": "Give one useful thing away this week, like a class, a tip or an hour of help. Don't mention what you sell unless they ask.",
 };

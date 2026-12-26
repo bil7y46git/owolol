@@ -393,3 +393,9 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The Toolbox page opens with twelve pages under "Start here". The list is `site/_data/first.js`. Keep it at twelve.
 - Turned down, with reasons, in the project's "Tools review, round 3" doc. Most of the calculator problems in the second review were already handled.
 - The new words are proposals until David has read them, except where he read them in the plan.
+
+## D-068. Last fixes from the third outside review (Dec 26, 2026, David: "Yes, do all four")
+- Take the scorekeeping test is an exercise. The site has 67 tools and 100 exercises, and Chapter 21 has exercises only.
+- Good or great? asks what depends on it first, so a safety or money job can't come out as "Good and done" because nobody would notice.
+- Play tit for tat says to stop dealing with someone who keeps doing it. The first question in The burn-the-ships test is one sentence.
+- Left out: five more plain lines, all four of Kindra Hall's stories (her full list), "a prayer" and two optional practice replies.

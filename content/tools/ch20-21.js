@@ -61,15 +61,8 @@ export default {
   },
   "take-the-scorekeeping-test": {
     gain: "Whether it's a gift or a trade", time: "30 seconds",
-    steps: [["Ask what you expect back.", "Money, a favor or something later?"], ["If you expect something, call it a trade.", "There's nothing wrong with a trade. Say it out loud."], ["If you'd do it anyway, it's a gift.", "Give it and forget it."], ["Check again in a month.", "If you're annoyed they never paid you back, you were counting."]],
+    steps: [["Ask what you expect back.", "Money, a favor or something later?"], ["If you expect something, call it a trade.", "There's nothing wrong with a trade. Say it out loud, because a secret ledger turns into a grudge."], ["If you'd do it anyway, it's a gift.", "Give it and forget it."], ["Check again in a month.", "If you're annoyed they never paid you back, you were counting."]],
     eg: ["You help a friend move, and you're thinking about your own move in June. That's a trade. So you say, \"I'll help you now if you'll help me in June.\" Everyone's happy.", "You shovel your neighbor's walk, and she never mentions it. You do it again the next time it snows. That one's a gift."],
-    turn: pick("Gift or trade?", {
-      a: ["If they never paid you back, would you be annoyed?", ["Yes", "b"], ["No", "gift"]],
-      b: ["Do they know you're expecting something?", ["Yes", "trade"], ["No", "say"]],
-      gift: { t: "It's a gift.", p: "Go ahead, then forget about it." },
-      trade: { t: "It's a trade.", p: "That's fine. You both know the terms." },
-      say: { t: "It's a trade they don't know about.", p: "Tell them what you'd like in return, or give it freely. A secret ledger turns into a grudge." },
-    }),
     law: "otherish", read: "Give and Take",
   },
   "couple-it": {
