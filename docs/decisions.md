@@ -333,3 +333,6 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-058. Not to scale (Dec 26, 2026, David: "do it")
 - The note on every wave drawing becomes "Just an illustration, not to scale. Real life waves are far more complex." The line at the top of The Shape of a Life says the same. The alt text changes along with the new drawings.
+
+## D-059. The happiness check leaves the home page (Dec 26, 2026, David: "seems to have no point," then "take it off")
+- The button under the spectrum is now Follow the search for happiness. The four-part happiness check stays in the toolbox as a Chapter 1 tool. It's about a bad week at work, so don't present it as a check on your whole life.
