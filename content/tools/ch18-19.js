@@ -168,10 +168,9 @@ export default {
     law: "diversify", read: "The Millionaire Next Door",
   },
   "cover-the-people-who-count-on-you": {
-    gain: "A rough number to bring to a professional", time: "20 minutes",
-    steps: [["Ask who'd be stuck without your paycheck.", "If nobody would, you may not need this."], ["Work out a rough number.", "Years of support, plus debts, minus what you have."], ["Get quotes for term life insurance.", "It covers a set number of years and nothing else."], ["Read the fees.", "Be careful with anything that mixes insurance and investing."], ["Tell them where the papers are.", "A policy nobody can find doesn't help."]],
-    eg: ["You have two kids and a mortgage. Your partner would need about $50,000 a year for 15 years, and you'd want $200,000 of debt gone. You've got $100,000 saved.", "The rough gap is $850,000. You take that number to three companies and compare the price of the same policy."],
-    turn: calc("insure"),
+    gain: "What to ask a licensed professional", time: "20 minutes",
+    steps: [["Ask who'd be stuck without your paycheck.", "If nobody would, you may not need this."], ["Write down what they'd need.", "How much each year, for how long, and which debts you'd want gone."], ["Take it to a licensed professional.", "Ask how much coverage fits. Ask about term life insurance, which covers a set number of years and nothing else."], ["Read the fees.", "Be careful with anything that mixes insurance and investing."], ["Tell them where the papers are.", "A policy nobody can find doesn't help."]],
+    eg: ["You have two kids and a mortgage. Your partner would need about $50,000 a year for 15 years, and you'd want the mortgage gone.", "You write that on one page and take it to a licensed agent. Then you ask two more companies for a price on the same policy."],
     law: "costs", read: "The Millionaire Next Door",
   },
 };

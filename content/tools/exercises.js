@@ -128,11 +128,13 @@ export default {
   "redirect-the-hamster": "Write down every idea you have today and share none of them. Tomorrow, pick the one you still like and test it small.",
   "make-a-rasci-card-then-walk-around": "Pick one project and ask everyone on it who answers for the result. If you hear two names, fix that today.",
   // Chapter 19
+  "cover-the-people-who-count-on-you": "Write down who depends on your paycheck and what they'd need. Then call a licensed professional and set up a time to go over it.",
   "draw-your-line": "Go through last month's statement with a pen and mark each line \"need\" or \"extra.\" Cancel one extra you didn't miss.",
   "defer-the-tax": "Ask your employer one question this week: \"Do you match what I put in for retirement, and how much?\"",
   "build-a-passive-core": "Look up the yearly fee on one fund you own, or one you're thinking about. If you can't find it in five minutes, ask.",
   "set-your-mix": "Add up what you have in each kind of asset today. Put one date on next year's calendar to look again, and leave it alone until then, unless your life changes.",
   // Chapter 20
+  "let-them-fall": "Pick one small thing you always rescue them from, like a forgotten lunch. Let it go once this week, and stay close.",
   "play-the-hand-youre-dealt": "Do one thing with your kid today that suits who they are, not who you expected. Then tell another parent they're doing fine.",
   "take-the-eisenhower-test-at-home": "Pick one order you give every day and ask your kid how they'd like to do it instead. Try it their way for a week.",
   "wait-for-the-window": "Write down the advice you're dying to give and put it in a drawer. Spend an hour this week on something they like.",

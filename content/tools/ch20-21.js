@@ -1,4 +1,4 @@
-import { ask, pick, calc } from "./kit.js";
+import { ask, calc } from "./kit.js";
 
 export default {
   // Chapter 20
@@ -14,14 +14,6 @@ export default {
     steps: [["Stop before you fix it.", "Hands in your pockets."], ["Ask what the fall would cost.", "A cold walk, a bad grade or a missed bus?"], ["If it can be undone, let it happen.", "Small falls now are cheap lessons."], ["Be there after.", "\"That stinks. What will you do next time?\""], ["If it's safety or health, step in.", "Every time."]],
     eg: ["Your son forgot his lunch again. You've driven it to school four times this month. Today you don't.", "He's hungry by three, and annoyed. On Tuesday the lunch is by the door before you're up. It cost him one sandwich."],
     dose: ["You leave them on their own with something too big.", "Small falls, with you nearby.", "You catch everything, and they never learn to land."],
-    turn: pick("Step in, or let it happen?", {
-      a: ["Could someone get seriously hurt, or is somebody being bullied?", ["Yes", "step"], ["No", "b"]],
-      b: ["Could it be undone, or get better with time?", ["Yes", "c"], ["No", "step"]],
-      c: ["Have they had a fair chance to handle it?", ["Yes", "fall"], ["Not yet, they don't know how", "teach"]],
-      step: { t: "Step in.", p: "This isn't a cheap lesson. Keep them safe now, and talk about it later." },
-      teach: { t: "Show them once.", p: "Teach them how, then step back. Next time it's theirs." },
-      fall: { t: "Let it happen.", p: "Stay close and stay quiet. Afterward, ask what they'd do differently, and don't say \"I told you.\"" },
-    }, { flips: "The stakes. If someone could get seriously hurt, step in, whatever you decided a minute ago." }),
     law: "parentdose",
   },
   "take-the-eisenhower-test-at-home": {

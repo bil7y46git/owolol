@@ -95,12 +95,6 @@
       note: "Use your own numbers. A lender may approve more than you can comfortably carry.",
       work: function (v) { var h = v.m + v.o + v.r, left = v.i - h - v.b; return { out: [["The house, each month", money(h)], ["Share of your pay", plain(h / v.i * 100, 0) + "%"], ["Left for everything else", (left < 0 ? "-" : "") + money(Math.abs(left))]], say: [left < 0 ? "The bills are bigger than the paycheck. This house carries you." : money(left) + " a month has to cover food, fun, savings and surprises. Could you do that for years?"] }; },
     },
-    insure: {
-      title: "A rough coverage number",
-      fields: [["n", "Dollars a year they'd need", 50000, "", 0, 1e7], ["y", "For how many years?", 15, "", 0, 80], ["d", "Debts you'd want paid off", 200000, "", 0, 1e9], ["h", "Savings and life insurance you have", 100000, "", 0, 1e9]],
-      note: "This is a starting point for a talk with a licensed professional. It leaves out inflation, taxes and what savings could earn.",
-      work: function (v) { var t = v.n * v.y + v.d, g = t - v.h; return { out: [["They'd need about", money(t)], ["You already have", money(v.h)], ["The gap", money(Math.max(0, g))]], say: [g > 0 ? "The gap is a rough size for a term policy." : "On these numbers, what you have already covers it."] }; },
-    },
     march: {
       title: "My 20-mile march",
       fields: [["what", "What are you counting?", "minutes of guitar", "text"], ["lo", "The least you'll do on your worst day", 10, "", 0.01, 1e6], ["hi", "The most you'll do on your best day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7]],

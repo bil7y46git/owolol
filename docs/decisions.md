@@ -555,3 +555,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Build a business in a box has 18 checks, up from eight. The new ones cover what you sell, what good work looks like, opening and closing, bills, contracts, who does what, a new person's first week, what people can decide, unhappy customers and backups.
 - Give it your rules, and verify everything is an exercise.
 - The site now has 41 tools and 123 exercises.
+
+## D-097. The tool review is done (Dec 26, 2026, David: "keep all but 58 and 59 are excercises.")
+- Cover the people who count on you and Let them fall are exercises. The insurance page no longer works out a number. It has you write down what your family would need and take it to a licensed professional.
+- Every tool on the site has now been called by David, or moved to an exercise under his standing rule (D-093). GREEAATT is still on hold.
+- The site has 39 tools and 125 exercises.
