@@ -318,3 +318,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-054. Two stamps trade pictures, and a clearer rescue (Dec 26, 2026, David: "The old stamps were better. Just make the switch to show the current unlearner as the new Smart quitter. And the old smart quitter as the new unlearner.")
 - The Unlearner is now the wing foiler, for the surfer who has to unlearn the back foot. The Smart Quitter is now the windsurfer in a forward roll, for the windsurfing David kept as a joy. Newly drawn versions of both were turned down.
 - Pay It Forward is redrawn so the swimmer shows, with Mount Fuji kept behind them at David's ask. It's made by `stamps/story.py` in the project's graphics folder.
+
+## D-055. The new Shape of a Life drawing (Dec 26, 2026, David: "approved")
+- The approved version 9 replaces the old drawing on Read the trend line, not the day, the one page that shows it at full size. It dips deeper after "Death of a loved one," dips again after "Fired from a job," and carries David's note, "Just an illustration. Real life waves are far more complex."
+- The other new wave drawings aren't on the site yet.
