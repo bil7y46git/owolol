@@ -11,7 +11,7 @@
       '<div><dt>See the chapter</dt><dd><a href="/chapters/' + part[1] + '/">Chapter ' + part[1] + ", " + part[2] + "</a></dd></div></dl>" +
       (x.note ? '<p class="note">' + x.note + "</p>" : "") +
       '<div class="nudge"><p>' + (x.enough ? "That's enough for today. " : "") + "<b>" + n[0] + "</b> " + n[1] + "</p></div>" +
-      '<p>Did it for real? <a href="/stamps/">Earn a stamp</a>. Or see <a href="/play/">all the games</a>.</p>';
+      '<p>Did it for real? <a href="/stamps/">Earn a stamp</a>. Or see <a href="/gym/">all the games</a>.</p>';
     box.appendChild(el);
   };
 })();

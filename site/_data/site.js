@@ -9,6 +9,8 @@ const hashOf = (f) => createHash("sha1").update(readFileSync(new URL(`../assets/
 export default {
   name: "owolol",
   tagline: "Outwork. Outlearn. Outlast.",
+  // The gym's name, used on every page (David, Dec 26, 2026). Change it here only.
+  gym: "Judgment Gym",
   // Public contact address (David, Dec 25, 2026).
   contact: "happy@owolol.com",
   // Where shared links lead. Staging shares its own address, so a test link works before launch.

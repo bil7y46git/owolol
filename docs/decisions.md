@@ -299,3 +299,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-050. LinkedIn joins Share and Follow (Dec 25, 2026, David: "We'll have our own page and we'll want content sharing to that Platform.")
 - LinkedIn is in the Share list on every page that has one, and in the Follow list. This replaces the line in D-039 that left it out. The Follow link stays hidden on the live site until the page's address is in `site/_data/site.js`.
 - Still a plain link with no LinkedIn code. LinkedIn takes only the page's address and builds the preview itself.
+
+## D-051. Two key features: learn, and the gym (Dec 26, 2026, David: "owolol - a gym for developing judgment... One is information sharing and education and then the gym is the other key feature.")
+- The home page shows the two side by side, under the happiness lead and the spectrum. This replaces Four ways in. The same four links are still there.
+- Play is now the Gym in the menu, at `/gym/`. The old `/play/` address leads there. David agreed to the split ("The separation you have outlined is good. Go ahead and implement it.") and named it. The site says Judgment Gym, without "the," in the book's spelling. The name is set once, as `gym` in `site/_data/site.js`.
+- The rule for what goes where is in `docs/owolol - Instructions.md`.

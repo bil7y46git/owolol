@@ -42,9 +42,10 @@ const game = JSON.parse(readFileSync(join(out, "three-o/index.html"), "utf8").ma
 const asked = new Set(game.days.flat().map((x) => Number(x.ch.match(/\d+/)[0])));
 for (let n = 1; n <= 21; n++) if (!asked.has(n)) fail(`Three-O has no question from Chapter ${n}`);
 
-// 4. Every game on the Play page explains how to play.
-const cards = readFileSync(join(out, "play/index.html"), "utf8").match(/<div class="games">.*?<\/div>\s*<\/div>/s)[0];
-for (const [, url] of cards.matchAll(/class="btn" href="([^"]+)"/g)) {
+// 4. Every game on the gym page explains how to play.
+const cards = [...readFileSync(join(out, "gym/index.html"), "utf8").matchAll(/class="btn" href="([^"]+)"/g)];
+if (cards.length !== 6) fail(`The gym page has ${cards.length} games, not 6`);
+for (const [, url] of cards) {
   if (!readFileSync(join(out, url, "index.html"), "utf8").includes('class="how"')) fail(`${url} has no How to play`);
 }
 

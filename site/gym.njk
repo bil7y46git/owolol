@@ -1,8 +1,9 @@
 ---
 layout: layouts/page.njk
-title: Play
-lead: Practice the ideas in the book, and your own judgment.
-permalink: /play/
+eleventyComputed:
+  title: "{{ site.gym }}"
+lead: A gym for developing judgment. Practice on small calls, so you're ready for the big ones.
+permalink: /gym/
 ---
 <section class="part" id="daily"><h2>Daily workout</h2>
 <p>A few minutes a day.</p>
@@ -46,4 +47,10 @@ permalink: /play/
     <p><a class="btn" href="/stack-the-odds/">Get in the water</a></p>
   </div>
 </div></section>
-<p>Want to use an idea for real? <a href="/stamps/">Earn a stamp</a> or <a href="/toolbox/">pick a tool</a>.</p>
+<section class="part" id="real"><h2>Take it outside</h2>
+<p>Judgment grows when you use it. Pick something real.</p>
+<ul class="links">
+  <li><a href="/stamps/">Earn a stamp</a> <span>Do the task, write down what you did, print the stamp.</span></li>
+  <li><a href="/toolbox/">Pick a tool</a> <span>Each one has something to try today.</span></li>
+  <li><a href="/check-in/">Life check-in</a> <span>Ten questions, about every three months.</span></li>
+</ul></section>
