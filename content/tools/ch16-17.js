@@ -1,4 +1,4 @@
-import { ask, check, loop } from "./kit.js";
+import { check, loop } from "./kit.js";
 
 export default {
   // Chapter 16
@@ -46,7 +46,26 @@ export default {
     gain: "A list of what goes in the box, and what's missing", time: "30 minutes to start",
     steps: [["Picture handing someone a box.", "They open it, and they can run the business."], ["List what would have to be in it.", "Every process, tool and phone number, and where the passwords are kept."], ["Tick what's already written.", "Be strict. \"It's in my head\" is a no."], ["Pack one item a week.", "Start with the one that would hurt most if you were gone."], ["Test it.", "Take a week off and don't answer the phone."]],
     eg: ["You own a small cleaning company. You get the flu, and for four days nobody knows which key opens which house.", "The next week you pack the first item. A page with every house, key, alarm code and dog, kept locked up. By summer you take ten days off and get two calls."],
-    turn: check("Is it in the box?", [["How we get customers", "Write one page on where your customers come from and what you say to them first."], ["How we do the work, step by step", "Do the job once and write down each step as you go."], ["How we price and bill", "Write down how you set a price and when the bill goes out."], ["Who we buy from, and their numbers", "List everyone you buy from, with a name, a number and what you order."], ["Where every key, tool and account is (stored safely)", "Make one list of every key, tool and account, and keep it locked up."], ["What to do when something goes wrong", "Write down the last three things that went wrong and what fixed them."], ["The numbers to check each week", "Pick three or four numbers to check each week, and write down where to find them."], ["One small check that shows the box is being followed", "Pick one small detail that shows the steps are being followed, and check it every week."]], "It's all in there. Now take a week off and find out."),
+    turn: check("Is it in the box?", [
+      ["What we sell, and who it's for", "Write three lines on what you sell, who buys it and why they pick you."],
+      ["How we get customers", "Write one page on where your customers come from and what you say to them first."],
+      ["How we do the work, step by step", "Do the job once and write down each step as you go."],
+      ["What a good job looks like", "Take a photo of finished work you're proud of, and list what makes it right."],
+      ["How we open and close each day", "Write down what you do first and last tomorrow, in order."],
+      ["How we price and bill", "Write down how you set a price and when the bill goes out."],
+      ["Who we buy from, and their numbers", "List everyone you buy from, with a name, a number and what you order."],
+      ["Which bills we pay, and when", "List every regular bill, the date it's due and how it gets paid. Payroll goes first."],
+      ["Where every key, tool and account is (stored safely)", "Make one list of every key, tool and account, and keep it locked up."],
+      ["Contracts, insurance and licenses, with their dates", "Put them in one folder and write down when each one runs out."],
+      ["Who does what", "Write each person's name and the three things they own. Circle anything only one person can do."],
+      ["What a new person does in the first week", "Write a plan for day one through day five, and use it with your next hire."],
+      ["What people can decide without asking me", "Pick a dollar amount anyone can spend to fix a customer's problem, and tell them today."],
+      ["How we handle an unhappy customer", "Write what to say first, what you can offer and when to call you."],
+      ["What to do when something goes wrong", "Write down the last three things that went wrong and what fixed them."],
+      ["The numbers to check each week", "Pick three or four numbers to check each week, and write down where to find them."],
+      ["A backup of everything that lives on a computer", "Copy it somewhere else today. Then open one file to make sure the copy works."],
+      ["One small check that shows the box is being followed", "Pick one small detail that shows the steps are being followed, and check it every week."],
+    ], "It's all in there. Now take a week off and find out."),
     law: "system", read: "The Personal MBA",
   },
   "design-for-the-newest-person": {
@@ -97,10 +116,9 @@ export default {
     law: "second", read: "The Personal MBA",
   },
   "give-it-your-rules-and-verify-everything": {
-    gain: "Rules to give it, and a checklist for what comes back", time: "20 minutes",
-    steps: [["Take out anything private.", "Do it before you share. Once it's in, you can't get it back."], ["Give it your material and your rules.", "Your notes, your numbers and examples of your own work. How it should sound, what to leave out and when to say it doesn't know."], ["Check what comes back.", "Every name, number, quote and source."], ["When it makes a mistake twice, write a rule.", "Your list will grow."], ["Keep the understanding.", "If you couldn't explain it yourself, you're not done."]],
+    gain: "Rules to give it, and what to check when it comes back", time: "20 minutes",
+    steps: [["Take out anything private.", "Do it before you share. Once it's in, you can't get it back."], ["Give it your material and your rules.", "Your notes, your numbers and examples of your own work. How it should sound, what to leave out and when to say it doesn't know."], ["Check what comes back.", "Every name, number, quote and source. Then look for what it left out."], ["When it makes a mistake twice, write a rule.", "Your list will grow."], ["Keep the understanding.", "If you couldn't explain it yourself, you're not done."]],
     eg: ["You ask for a summary of a contract, and it reads beautifully. It says you can cancel any time. You check the page. It's any time after the first year.", "It didn't sound unsure. You add a rule. \"Quote the exact line for every claim.\" And you still read the contract."],
-    turn: [ask("My rules for it", [["What I'll leave out", "Names, account numbers and anything I wouldn't post in public."], ["Rules", "How it should sound, what it must never do, what to do when it isn't sure."]]), check("Before I use it", [["I checked every number", "Check each number against the place it came from."], ["I checked every name, quote and source", "Look up every name, quote and source yourself. If you can't find one, take it out."], ["I looked for what it left out", "List what you'd expect to see, then look for what's missing."], ["I could explain it without looking", "Explain it out loud without looking. Where you get stuck, go read that part."]], "You can put your name on it.")],
     law: "nextword",
   },
 };

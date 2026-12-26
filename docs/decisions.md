@@ -550,3 +550,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-095. Reverse the risk is cut (Dec 26, 2026, David: "42 Keep / 43 delete / 44 keep / 45 keep / 46 Keep")
 - Its address leads to Prepare for objections. Risk reversal stays on the laws page and points there too.
 - The site now has 42 tools and 122 exercises.
+
+## D-096. A fuller business in a box, and the AI checklist is an exercise (Dec 26, 2026, David: "47 Keep and add more / 48 excercise / 49keep / 50 keep / 51 keep / 52 keep")
+- Build a business in a box has 18 checks, up from eight. The new ones cover what you sell, what good work looks like, opening and closing, bills, contracts, who does what, a new person's first week, what people can decide, unhappy customers and backups.
+- Give it your rules, and verify everything is an exercise.
+- The site now has 41 tools and 123 exercises.

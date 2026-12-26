@@ -113,6 +113,7 @@ export default {
   "blame-the-system-first": "The next time something goes wrong, ask what in the setup let it happen before you ask who did it. Change one thing about the setup that day.",
   "lead-the-change-and-keep-a-debt-ledger": "Before you announce the next change, explain why to one person who'll have to live with it. Fix whatever they didn't understand. Then write down one shortcut you've taken and what it will cost to fix.",
   // Chapter 17
+  "give-it-your-rules-and-verify-everything": "Take one answer an AI tool gave you this week and check three things in it at the source. Write a rule for whatever it got wrong.",
   "run-the-rhyme-check": "Ask someone older what people said when the last big thing showed up. Listen for what sounds the same.",
   "take-the-kodak-test": "Ask your newest or youngest customer what they'd use if you closed tomorrow. Go try it yourself this week.",
   "judge-the-new-tool-at-its-best": "Ask someone who's good with the tool to show you their best trick with it. Watch for 10 minutes before you say anything.",
