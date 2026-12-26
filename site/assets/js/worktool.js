@@ -48,10 +48,11 @@
         if (v.tries % 1 || v.wins % 1 || v.goal % 1) return "Use whole numbers.";
         if (v.wins > v.tries) return "You can't have more yeses than tries. Check the two numbers.";
         if (!v.wins) return "No yeses yet, so there isn't a ratio to work out. Keep counting, and change one thing.";
-        var rate = v.wins / v.tries * 100, full = Math.round(rate), need = Math.ceil(v.goal * v.tries / v.wins);
+        var rate = v.wins / v.tries * 100, full = Math.round(rate), each = Math.round(v.tries / v.wins), once = Math.round((1 - Math.pow(1 - rate / 100, each)) * 100), need = Math.ceil(v.goal * v.tries / v.wins);
         return {
           out: [["Tries for each yes, about", plain(v.tries / v.wins)], ["Success rate", plain(rate) + "%"], ["No's behind you", plain(v.tries - v.wins)]], dots: full,
-          say: [full < 1 ? "Fewer than 1 in every 100 tries is a yes." : "About " + full + " in every 100 tries " + (full === 1 ? "is a yes." : "are yeses.")].concat(v.goal ? ["At this ratio, " + v.goal + (v.goal === 1 ? " yes takes" : " yeses take") + " about " + count(need, "try", "tries") + "."] : []),
+          say: [full < 1 ? "Fewer than 1 in every 100 tries is a yes." : "About " + full + " in every 100 tries " + (full === 1 ? "is a yes." : "are yeses.")].concat(v.goal ? ["At this ratio, " + v.goal + (v.goal === 1 ? " yes takes" : " yeses take") + " about " + count(need, "try", "tries") + "."] : [])
+            .concat(each > 1 ? ["Average isn't a guarantee. Make " + count(each, "try", "tries") + " and the odds of at least one yes are about " + once + "%, if every try has the same chance."] : []),
         };
       },
     },
@@ -537,7 +538,7 @@
       function read(a, b, c) { // Which way it's going, then what to do about it.
         if (c > a && c > b) return ["Your line is rising.", b < a ? "It dropped, and you've climbed past where you were. Whatever you started doing in the last year, keep doing it." : "Today is one point on it. Keep doing what got you here, and add one new thing this week."];
         if (c > a && c === b) return ["Your line rose, then went flat.", "You're ahead of three years ago, but the last year held still. One new thing this week is how it starts up again."];
-        if (c > a) return ["It looks like a dip on a rising line.", "Three points can't tell you for sure. You're lower than last year and still higher than three years ago. Don't change the whole plan over a dip. Score it again in a month. If it's still dropping, find out what changed."];
+        if (c > a) return ["You're above where you were three years ago and below last year.", "Is this a bad day or a longer slide? Three points can't tell you, but you may know. If it's a bad day, don't change the whole plan over it. If it's been sliding for months, find out what changed. Score it again in a month."];
         if (c === a && b === a) return ["Your line is flat.", "Steady is fine if this is where you want it. If it isn't, the same weeks will keep giving you the same line. Add one new thing this week."];
         if (c === a) return b > a ? ["You went up, then came back down.", "Think about what you were doing a year ago that you've stopped. Start with that."] : ["You dropped, and you've climbed back.", "You already know how to climb. Keep doing what turned it around."];
         if (c > b) return ["Your line has turned up.", "You're not back to where you were three years ago, but you've been climbing for a year. Keep doing what turned it around."];

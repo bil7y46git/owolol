@@ -86,7 +86,7 @@ for (const file of walk(out).filter((f) => f.endsWith("index.html"))) {
 // The newsletter (D-069): when a page links to it, the page is there, and its form never carries an address in the web address.
 const news = load0("newsletter/index.html");
 if (load0("index.html").includes('href="/newsletter/"') !== Boolean(news)) fail("the newsletter link and its page don't match");
-if (news && (!news.includes('id="news" method="post"') || (news.match(/name="tag"/g) || []).length !== 2)) fail("the newsletter form isn't right");
+if (news && (!news.includes('id="news" method="post"') || (news.match(/type="checkbox"/g) || []).length !== 2)) fail("the newsletter form isn't right");
 
 // 9. The knowledge framework (D-045): every link between a tool, a law, a book and a teacher works, and runs both ways.
 const page = {};

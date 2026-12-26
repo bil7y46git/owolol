@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 // Short content hash for an asset, added to its URL so browsers and caches fetch the new file after each change.
 const hashOf = (f) => createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 10);
 
-// The newsletter (D-069). Put the Buttondown account name between the quotes to turn the form on. Empty: staging shows a preview and the live site shows nothing.
-const newsletter = "";
+// The newsletter (D-069). The four values come from the form's Simple HTML code in Brevo (docs/runbook.md). No action: staging shows a preview and the live site shows nothing.
+const newsletter = { action: "", field: "", weekly: "", monthly: "" };
 
 // SITE_ENV is "staging" unless the deploy sets it to "production".
 // Staging is never indexed by search engines.
@@ -28,7 +28,7 @@ export default {
     { name: "LinkedIn", url: "" },
   ],
   newsletter,
-  newsOn: Boolean(newsletter) || process.env.SITE_ENV !== "production",
+  newsOn: Boolean(newsletter.action) || process.env.SITE_ENV !== "production",
   env: process.env.SITE_ENV || "staging",
   // Ads and affiliate links were approved in principle on Dec 7, 2026.
   // No ads at launch (D-018), so slots render nothing until this is true.

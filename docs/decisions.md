@@ -403,6 +403,16 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-069. A newsletter signup with a weekly and a monthly (Dec 26, 2026, David: "Lets add a newsletter signup feature to the site.")
 - David wants two choices. The weekly is "3 things" and the monthly is "more focused on new stuff or changes." The weekly's three are one each for Outwork, Outlearn and Outlast, drawn from the site (David: "that works"). Readers pick one or both.
 - owolol's own server still sends no email and stores no addresses. The form posts to an outside mail service. This is the one exception to "no outbound email", and to asking for personal data. The home page, Help and the privacy page say so.
-- Recommended service: Buttondown. Its form is plain HTML, so no outside script runs on owolol. Tracking is off by default, readers confirm by email, and they can switch lists themselves. It needs the $9 a month plan (up to 1,000 readers, $90 a year) for two lists. The service and the cost wait on David.
+- The service is Brevo (David: "brevo"). Its Simple HTML form code needs no JavaScript, so no outside script runs on owolol. It's free up to 300 emails a day with Brevo's logo on them. The paid plans start at $9 a month (checked Dec 26, 2026). Moving to a paid plan waits on David.
+- Brevo's anonymous tracking is on. We get counts of opens and clicks with no email or IP address attached, which fits David's rule of data "not tied to any one person."
 - Porchlight's HubSpot isn't used. The book stays separate.
-- Until `newsletter` in `site/_data/site.js` has the account name, staging shows a preview that sends nothing and the live site shows no trace of it.
+- Until `newsletter` in `site/_data/site.js` has the form's address, staging shows a preview that sends nothing and the live site shows no trace of it.
+
+## D-070. Round 3 review, section 4 (Dec 26, 2026, David: "implement the 6 do items")
+- David is taking the Round 3 review one section at a time. Sections 1 to 3 asked for nothing.
+- Read the trend line no longer calls a drop a dip. It says what the scores show and asks if it's a bad day or a longer slide.
+- Respect the pain wall stops for new, unusual or worsening symptoms, not only sharp ones. It goes on the medical reviewer's list.
+- Get more at-bats adds the odds of at least one yes. An average of one yes isn't a sure one.
+- The dose check and Dip or dead end? ask what it's costing you first, so harm comes before every other answer.
+- Give it your rules moves the privacy check to before anything is shared.
+- Skipped: a way back in The burn-the-ships test (the tool already says to keep a ship when a miss could sink you), and changes to Draw your flywheel (it already works the way they asked).

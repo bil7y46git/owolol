@@ -151,8 +151,9 @@ export default {
     eg: ["You ran three days a week and felt great. You went to five and felt better. You went to seven, and now you're slow, sore and grumpy.", "The answer isn't more grit. You go back to five and get faster."],
     dose: ["You barely try it and say it doesn't work.", "You add a little, watch, and stop where it peaks.", "It stopped working a while ago and you keep adding more."],
     turn: [pick("More, less or the same?", {
-      a: ["The last time you added more, what happened?", ["It got better", "b"], ["Nothing changed", "hold"], ["It got worse", "less"], ["I've never tried more", "try"]],
-      b: ["Is it costing you something else, like sleep, money or people?", ["Yes", "hold"], ["No", "more"]],
+      a: ["Is it costing you something else, like sleep, health, money or people?", ["Yes", "cost"], ["No", "b"]],
+      b: ["The last time you added more, what happened?", ["It got better", "more"], ["Nothing changed", "hold"], ["It got worse", "less"], ["I've never tried more", "try"]],
+      cost: { t: "Cut back.", p: "Even a good thing can cost too much. Go down one step for two weeks and see what you get back." },
       more: { t: "Add a little.", p: "You may have room for a little more. Go up one small step, give it two weeks and look again." },
       hold: { t: "Hold here.", p: "You may be close to the peak. Keep this amount and put new effort somewhere else." },
       try: { t: "Try one small step and see.", p: "You can't know yet. Add a little for two weeks, then come back and answer again." },

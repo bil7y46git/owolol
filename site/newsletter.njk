@@ -3,22 +3,23 @@
   layout: "layouts/page.njk",
   title: "Newsletter",
   lead: "Good advice by email, as often as you want it.",
-  // On the live site the page waits until the mail service's name is in site/_data/site.js.
+  // On the live site the page waits until the mail service's form is in site/_data/site.js.
   permalink: (d) => (d.site.newsOn ? "/newsletter/" : false)
 }
 ---
 <p class="sample-line"><span class="sample-tag">DRAFT</span> Wording may change before the site opens to the public.</p>
-<form class="box" id="news" method="post"{% if site.newsletter %} action="https://buttondown.com/api/emails/embed-subscribe/{{ site.newsletter }}"{% endif %}>
+<form class="box" id="news" method="post"{% if site.newsletter.action %} action="{{ site.newsletter.action }}"{% endif %}>
   <fieldset aria-describedby="news-problem">
     <legend>Pick one or both</legend>
-    <label><input type="checkbox" name="tag" value="weekly"> <span><b>The weekly.</b> Three things to do this week. One to outwork, one to outlearn and one to outlast.</span></label>
-    <label><input type="checkbox" name="tag" value="monthly"> <span><b>The monthly.</b> What's new on owolol and what changed.</span></label>
+    <label><input type="checkbox" name="{{ site.newsletter.field or "list" }}" value="{{ site.newsletter.weekly or "weekly" }}"> <span><b>The weekly.</b> Three things to do this week. One to outwork, one to outlearn and one to outlast.</span></label>
+    <label><input type="checkbox" name="{{ site.newsletter.field or "list" }}" value="{{ site.newsletter.monthly or "monthly" }}"> <span><b>The monthly.</b> What's new on owolol and what changed.</span></label>
   </fieldset>
   <label for="news-email">Your email</label>
-  <input type="email" id="news-email" name="email" required maxlength="254" autocomplete="email" aria-describedby="news-note">
+  <input type="email" id="news-email" name="EMAIL" required maxlength="254" autocomplete="email" aria-describedby="news-note">
   <p class="hint" id="news-note">You'll get one email to confirm. Nothing else comes until you click the link in it.</p>
-  <input type="hidden" name="embed" value="1">
-  <p><button type="{% if site.newsletter %}submit{% else %}button{% endif %}" class="btn">Sign me up</button></p>
+  {% if site.newsletter.action %}<input type="text" name="email_address_check" value="" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="locale" value="en">{% endif %}
+  <p><button type="{% if site.newsletter.action %}submit{% else %}button{% endif %}" class="btn">Sign me up</button></p>
   <p class="news-say" id="news-problem" role="status"></p>
 </form>
 <h2>What you're signing up for</h2>
@@ -31,7 +32,7 @@
 <p>You don't need the newsletter to use owolol. Every tool and game is free without it. The <a href="/privacy/#newsletter">privacy page</a> has the details.</p>
 <script>
   (function () {
-    var form = document.getElementById("news"), picks = form.querySelectorAll("[name=tag]"), email = form.elements.email, say = document.getElementById("news-problem"), button = form.querySelector("button");
+    var form = document.getElementById("news"), picks = form.querySelectorAll("[type=checkbox]"), email = form.elements.EMAIL, say = document.getElementById("news-problem"), button = form.querySelector("button");
     function check(e) {
       say.textContent = "";
       if (!picks[0].checked && !picks[1].checked) { if (e) e.preventDefault(); say.textContent = "Pick the weekly, the monthly or both."; picks[0].focus(); return false; }

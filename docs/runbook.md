@@ -106,9 +106,10 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - Twice a year, click the links. A new edition gets a new number, and an old one can show as unavailable.
 
 ## The newsletter
-- **Turn it on:** in Buttondown, make two tags named `weekly` and `monthly`, set both so subscribers can edit them, add the mailing address, and check that open and click tracking are off and that new readers must confirm. Then put the account name in `newsletter` in `site/_data/site.js`, build, check and push. Sign up on staging with a test address and pick both.
-- **Send:** write the issue in Buttondown, send it to one tag, and use Schedule to load issues ahead.
-- **Turn it off:** empty `newsletter`. The live site drops the page and every link to it.
+- **Set up Brevo:** make two lists, Weekly and Monthly. Turn on anonymous tracking (Settings, Default settings, Tracking). Verify owolol.com as the sending domain. Make a signup form with an email field and a multi-list block with both lists shown as checkboxes, and set it to double opt-in. Make a profile update form with the same block, and link it in every issue so readers can switch.
+- **Turn it on:** open the form's Simple HTML code. Copy the form's `action`, the checkbox `name`, and the two checkbox values into `newsletter` in `site/_data/site.js`. Check that the email and hidden field names match `site/newsletter.njk`. Build, check and push. Then sign up on staging with a test address, pick both, confirm, switch and unsubscribe.
+- **Send:** write the issue in Brevo, send it to one list, and schedule it. The free plan sends 300 emails a day, so a list past 300 readers needs a paid plan.
+- **Turn it off:** empty the `action`. The live site drops the page and every link to it.
 - US law (CAN-SPAM) requires a postal address in every issue. A post office box is fine.
 
 ## Share and Follow
