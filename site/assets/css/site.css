@@ -724,3 +724,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .part.learning .links b { color: var(--text); }
 .learning li:target { background: var(--sand); color: var(--navy); }
 .part.learning .links li:target :is(b, span) { color: var(--navy); }
+/* The Shape of a Life */
+.a-wave .pics { max-width: 52rem; margin: 1rem 0; }
+.a-wave .pics a { display: block; border-radius: 4px; }
+.a-wave .pics img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.a-wave .pair { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .a-wave .pair { grid-template-columns: 1fr 1fr; max-width: none; } }
+.get-help { max-width: 46rem; border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; }

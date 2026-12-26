@@ -322,3 +322,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-055. The new Shape of a Life drawing (Dec 26, 2026, David: "approved")
 - The approved version 9 replaces the old drawing on Read the trend line, not the day, the one page that shows it at full size. It dips deeper after "Death of a loved one," dips again after "Fired from a job," and carries David's note, "Just an illustration. Real life waves are far more complex."
 - The other new wave drawings aren't on the site yet.
+
+## D-056. The Shape of a Life page (Dec 26, 2026, David: "both," to this page and a mockup of Draw your wave)
+- `/shape-of-a-life/` shows the approved wave drawings: a whole life, one day, morning and evening person, the good and bad company pair, and one wave moving another. Each has one line, a tool and a chapter. It's on the Learn side. The words are in `site/_data/waves.js` and are proposals until David has read them.
+- Two drawings about illness and addiction wait for a medical review: Two Mindsets and The Early Turn. The Early Turn needs a line about where to get help when it goes up.
+- One Wave Moves Another shows addiction in a family, so it has a help line beside it: SAMHSA's National Helpline, 1-800-662-4357, checked on SAMHSA's site on Dec 26, 2026. Check it again before launch.

@@ -17,6 +17,7 @@ permalink: /ideas/
         <p>{{ s.says | safe }}</p>
         <p>Use it: <a href="/tools/{{ s.tool.slug }}/">{{ s.tool.name }}</a></p>
       </li>{% endfor %}</ul>
+      {% if x.id == "shape-of-a-life" %}<p><a href="/shape-of-a-life/">See it drawn as waves</a></p>{% endif %}
       {% if x.notes.length %}<p class="from">{{ x.notes | join(" ") }}</p>{% endif %}
     </details>{% endfor %}
   </section>

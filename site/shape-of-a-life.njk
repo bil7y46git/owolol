@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: The Shape of a Life
+lead: Read the trend line, not the day.
+permalink: /shape-of-a-life/
+---
+<p class="sample-line"><span class="sample-tag">SAMPLE</span> Wording may change until the final book is in.</p>
+<p>A life moves in waves. Each of these pictures looks at the same idea from a different distance.</p>
+<p class="note">They're just illustrations. Real life waves are far more complex. Tap a picture to see it full size.</p>
+{% for w in waves %}<section class="part a-wave" id="{{ w.id }}"><h2>{{ w.name }}</h2>
+  <p>{{ w.line }}</p>
+  <div class="pics{% if w.pics.length > 1 %} pair{% endif %}">{% for p in w.pics %}<a href="{{ p.file | drawing }}"><img src="{{ p.file | drawing }}" alt="{{ p.alt }}" width="1500" height="{{ p.h }}"{% if not loop.first or not loop.parent.loop.first %} loading="lazy"{% endif %}></a>{% endfor %}</div>
+  {% if w.help %}<p class="get-help"><b>If addiction is part of your family's story, you don't have to handle it alone.</b> In the US, <a href="https://www.samhsa.gov/find-help/helplines/national-helpline" target="_blank" rel="noopener">SAMHSA's National Helpline</a> is free, confidential and open 24 hours a day, for family members too. Call <a href="tel:+18006624357">1-800-662-4357</a>. Outside the US, <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find a Helpline</a> lists numbers by country.</p>{% endif %}
+  {% set t = tools | toolBy(w.tool) %}<p>Try this tool: <a href="/tools/{{ t.slug }}/">{{ t.name }}</a>. Read more in <a href="/chapters/{{ w.ch }}/">Chapter {{ w.ch }}</a>.</p>
+</section>
+{% endfor %}
+<p>The same idea shows up all over the book. <a href="/ideas/#shape-of-a-life">Follow it from chapter to chapter</a>.</p>

@@ -15,7 +15,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
   // Pages with a Share button: tools, chapters, free pieces, games and stamps.
-  eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps)\/$/.test(url || ""));
+  eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps|shape-of-a-life)\/$/.test(url || ""));
   eleventyConfig.addFilter("endStop", (s) => (/[.?!]$/.test(s) ? s : s + "."));
   eleventyConfig.addFilter("withLink", (list) => list.filter((f) => f.url));
   // Finds a tool by its slug or its name.
@@ -53,6 +53,7 @@ export default function (eleventyConfig) {
     ["/paths/", "Pick your path", "Six ways to read the book.", "reading paths order where to start", "Page"],
     ["/nugget/", "Find a nugget", "Discover something you weren't looking for.", "random surprise idea", "Page"],
     ["/toolbox/by-need/", "Toolbox by need", "Every tool, grouped by what you're dealing with.", "need calm habit people money health sell lead family", "Page"],
+    ["/shape-of-a-life/", "The Shape of a Life", "Read the trend line, not the day.", "wave waves sine trend line season low bad day morning evening person company friends addiction parent child", "Page"],
     ["/quiver/", "The Quiver", "The books to read cover to cover.", "tier 1 books buy bookshop bookstore shop marketplace bookshelf read", "Page"],
     ["/gym/", "Judgment Gym", "Six games to practice your judgment.", "play games train brain practice", "Page"],
     ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.filter((x) => x[0] !== "Book").flatMap((x) => [x[1], x[2]])).join(" ") + " book video read", "Page"],
