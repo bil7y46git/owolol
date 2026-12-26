@@ -112,15 +112,6 @@
       fields: [["n", "People on the team", 12, "", 2, 10000]],
       work: function (v) { if (v.n % 1) return "Use a whole number of people."; var f = function (n) { return n * (n - 1) / 2; }, teams = Math.ceil(v.n / 7), lo = Math.floor(v.n / teams), hi = Math.ceil(v.n / teams); return { out: [["People", plain(v.n)], ["Pairs to keep in the loop", plain(f(v.n))]], say: [v.n < 8 ? "That's a small team. Keep it that way." : "Split into " + plain(teams) + " teams of " + (lo === hi ? lo : lo + " or " + hi) + ", and each one has " + (lo === hi ? "" : "at most ") + plain(f(hi)) + " pairs to keep in the loop."] }; },
     },
-    fraction: {
-      title: "The number behind the number",
-      fields: [["a", "How many before?", 2, "", 0, 1e12], ["b", "How many after?", 4, "", 0, 1e12], ["n", "Out of how many?", 10000, "", 1, 1e12]],
-      work: function (v) {
-        if (v.a > v.n || v.b > v.n) return "The total has to be the biggest number.";
-        var d = v.b - v.a, ch = v.a ? Math.round(d / v.a * 1000) / 10 : null, word = d === 0 ? "No change" : d > 0 ? "up" : "down";
-        return { out: [["The headline", d === 0 ? "No change" : ch === null ? "Up from zero" : (d > 0 ? "Up " : "Down ") + plain(Math.abs(ch)) + "%"], ["The count", d === 0 ? "0" : plain(Math.abs(d)) + (d > 0 ? " more" : " fewer")], ["The share", plain(v.a / v.n * 100, 2) + "% to " + plain(v.b / v.n * 100, 2) + "%"]], say: ["Same facts, three ways to say them. Out of " + plain(v.n) + ", it went from " + plain(v.a) + " to " + plain(v.b) + "."] };
-      },
-    },
     march: {
       title: "My 20-mile march",
       fields: [["what", "What are you counting?", "minutes of guitar", "text"], ["lo", "The least you'll do on your worst day", 10, "", 0.01, 1e6], ["hi", "The most you'll do on your best day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7]],

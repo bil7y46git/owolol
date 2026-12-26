@@ -55,7 +55,7 @@ const days = [
   ],
   [
     ["You need to go to the gym but don't feel like it. What helps most?", "Pair it with something you want", "Promise yourself you'll go tomorrow", "Read about the benefits", "Pairing a should with a want makes the should easier to start. The good audiobook only plays at the gym.", "bundle-it"],
-    ["Someone shows you an impressive number. What do you ask first?", "What's on the top and the bottom of it?", "Can we share it?", "Is it higher than it was at this time last year?", "Numbers can mislead without lying. Ask what was counted, how many there were and what else could explain it.", "ask-three-questions-of-any-number"],
+    ["Someone shows you an impressive number. What do you ask first?", "Compared with what?", "Can we share it?", "Is it higher than it was at this time last year?", "Numbers can mislead without lying. Ask what it's compared with, who was counted and what else could explain it.", "ask-three-questions-of-any-number"],
     ["Small damage has been there for months and nothing has broken. When do you fix it?", "Now, while things are calm", "When it gets worse", "When the big load comes", "A small nick is where the break happens when the load comes. Fix it while the water is flat.", "check-the-tube"],
   ],
   [

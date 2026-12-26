@@ -136,11 +136,11 @@ export default {
     law: "measured", read: "Moneyball",
   },
   "ask-three-questions-of-any-number": {
-    gain: "Three questions that show what a number leaves out", time: "Five minutes",
-    steps: [["What's on top, and what's on the bottom?", "Every percentage is a fraction in disguise. Whoever picks the two numbers picks the answer."], ["How many, and who?", "Four people or four thousand? Which ones were left out?"], ["What else could explain it?", "Two things that move together may both be moved by a third."], ["Then decide how much it should move you.", "Maybe a lot. Maybe not at all."]],
+    gain: "Three questions to ask before you believe it", time: "Five minutes",
+    steps: [["Ask, \"Compared with what?\"", "\"Doubled\" can mean it went from one to two. Ask for the counts, not only the percent."], ["Ask, \"Who did you count?\"", "Then ask who got left out."], ["Ask, \"What else could explain it?\"", "Two things can move together because a third is moving them both."], ["Then make up your mind.", "Maybe it still impresses you. Now you know why."]],
     eg: ["A headline says a food doubles your risk of a rare illness. You find the numbers. It went from 2 people in 10,000 to 4 in 10,000.", "\"Doubled\" is true. So is \"two more people in ten thousand.\" You still get to decide, and now you know what you're deciding about."],
     dose: ["You believe any number with a decimal point.", "Three questions, then you make up your mind.", "You trust no number at all, including the good ones."],
-    turn: [calc("fraction"), ask("The three questions", ["-The number I was shown", "What's on top, and what's on the bottom?", "How many, and who?", "What else could explain it?"])],
+    turn: ask("Your number", ["-The number I was shown", "-Compared with what?", "-Who did they count, and who got left out?", "-What else could explain it?"]),
     law: "correlation", read: "How to Lie with Statistics",
   },
   "run-the-incentive-check": {
@@ -150,10 +150,9 @@ export default {
     law: "incentives", read: "Freakonomics",
   },
   "score-the-how": {
-    gain: "An honest score for the win", time: "Five minutes",
+    gain: "An honest look at the win", time: "Five minutes",
     steps: [["Enjoy it first.", "You won."], ["Ask who paid for it.", "Your team, your family, a supplier or your health?"], ["Ask if they'd do it again.", "With you. Better yet, ask them."], ["Make it right.", "Rest, thanks, credit or a different plan next time."]],
     eg: ["You hit the deadline and the client is thrilled. Two of your people worked every weekend for a month, and one of them missed a birthday.", "It wasn't a clean win. You tell them so, give them the week off, and turn down the next deadline that would need the same thing."],
-    turn: [score("How clean was the win?", [["My team would do it again", "Ask them what it cost, then give something back. Time off is a good start."], ["The people at home would do it again", "Tell them you know what it cost, and plan something with them this week."], ["The other side feels fairly treated", "Call them. Ask what would have made it better."], ["I'd be fine with everyone knowing how I did it", "Fix the part you wouldn't want told."]]), ask("Making it right", ["-Who paid for this win?", "-What will I do about it this week?"])],
     law: "respect", read: "Freakonomics",
   },
 };

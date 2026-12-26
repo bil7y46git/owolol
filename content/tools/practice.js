@@ -200,4 +200,18 @@ export default {
       ["Honk, so they know you saw it.", "It feels fair, but it won't tell you why, and you'll carry it for another mile."],
       ["They were rushing to a hospital.", "It's a kinder story, and it can help. You still don't know, and you don't need to."]],
   ]),
+  "ask-three-questions-of-any-number": talk("Practice: which question would you ask?", [
+    ["A neighbor says, \"Break-ins on our street doubled this year.\"",
+      ["\"Doubled from what to what?\"", "From one to two. It's true, and it's a lot less scary once you hear the counts."],
+      ["\"Where did you hear that?\"", "Good sources can be right and still scare you for no reason. Ask for the counts first."],
+      ["\"Is that worse than last year?\"", "They already told you that. What you don't know is how many there were."]],
+    ["A gym's website says, \"Nine out of ten members love it here.\"",
+      ["\"Who did you ask?\"", "They asked people who still belong. Anyone who hated it has already quit."],
+      ["\"How many people did you ask?\"", "It's worth knowing, but a thousand happy members still leaves out everyone who left."],
+      ["\"What do they love about it?\"", "You've already accepted the number. Find out who's in it first."]],
+    ["A school says, \"People who take our course earn 30 percent more.\"",
+      ["\"What were they earning before?\"", "Maybe they were already ahead, and that's how they could afford the course. Something else could explain the 30 percent."],
+      ["\"How soon do they see the raise?\"", "That assumes the course is what did it. You don't know that yet."],
+      ["\"How many people have taken it?\"", "A big class can still mislead you. If they all started out ahead, a bigger group won't show you what the course did."]],
+  ]),
 };

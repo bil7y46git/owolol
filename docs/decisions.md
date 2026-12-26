@@ -524,3 +524,14 @@ David: "list all the quotes and any other material you have copyright issues wit
 - "The idea behind it" now says where the name comes from, in one line.
 - If it still doesn't land, it comes off. Lead its links to Pick a daily number or Stack your 1%s.
 - The site now has 56 tools and 110 exercises.
+
+## D-091. Ask three questions of any number is reworked, and Score the how and Diagnose the fall are exercises (Dec 26, 2026, David: "22. needs to be reworked. / 23. excercise" and "24 keep / 25 excercise")
+- The calculator asked for a before, an after and a total, which is what nobody shows you. It's gone.
+- The three questions are ones you can say out loud now: Compared with what? Who did you count? What else could explain it? There's a practice round for each, then four short boxes for a number of your own.
+- The Three-O question about it matches.
+- Diagnose the fall's steps now explain the four kinds in plain words, since the guide that did it is gone.
+- The site now has 54 tools and 112 exercises.
+
+## D-092. Three more exercises from Chapter 12 (Dec 26, 2026, David: "27 excercise / 28 keep / 29 excercise / 30 excercise")
+- Do the regret math, Keep the hobby a hobby and Check the tube are exercises now. Dip or dead end? stays.
+- The site now has 51 tools and 115 exercises.

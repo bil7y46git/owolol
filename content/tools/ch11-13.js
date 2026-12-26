@@ -1,4 +1,4 @@
-import { ask, check, score, pick, calc, timer } from "./kit.js";
+import { check, score, pick } from "./kit.js";
 
 export default {
   // Chapter 11
@@ -94,17 +94,8 @@ export default {
   },
   "diagnose-the-fall": {
     gain: "Which kind of failure it was, and the fix that fits", time: "10 minutes",
-    steps: [["Say what happened.", "Two sentences and no excuses."], ["Name the kind.", "Ignorance, unintended ignorance, luck or ineptitude."], ["Use the matching fix.", "Learn, prepare, stay the course or practice."], ["Try again.", "With one thing changed."]],
+    steps: [["Say what happened.", "Two sentences and no excuses."], ["Name the kind.", "You couldn't have known, you missed something you could have found, you knew and couldn't do it yet, or it was bad luck."], ["Use the matching fix.", "In the same order, that's learn it, do more homework, practice, or stay the course."], ["Try again.", "With one thing changed."]],
     eg: ["Your first catering job runs out of food at 7:30. Did you not know how much people eat? No, you knew. Did the headcount change without warning? No.", "The host had sent an updated number, and you never opened the email. The answer was there and you missed it. The fix isn't more cooking. It's a checklist for the day before."],
-    turn: pick("What kind of fall was it?", {
-      a: ["Did you do the right things, and it still went wrong?", ["Yes", "luck"], ["No", "b"]],
-      b: ["Did you know what you needed to do?", ["Yes, but I couldn't do it well enough", "skill"], ["No", "c"]],
-      c: ["Was the answer out there, where you could have found it with a little homework?", ["Yes", "un"], ["No, I couldn't have known", "ig"]],
-      luck: { t: "Luck. Stay the course.", p: "Your decision was sound. Don't change a good plan because of one bad roll. If it keeps happening, look again." },
-      skill: { t: "Ineptitude. Practice.", p: "It's an ugly word for a common problem. You knew what to do and couldn't do it yet. Pick the weak piece and drill it." },
-      un: { t: "Unintended ignorance. Prepare and ask.", p: "The answer was there and you missed it. Next time, do the homework and ask what you might be missing." },
-      ig: { t: "Ignorance. Learn.", p: "You didn't know, and couldn't have. Now you do. Write it down so you only pay for this lesson once." },
-    }, { flips: "An outside view. Ask someone who knows the work before you call it luck." }),
     law: "fourfails", read: "Thinking, Fast and Slow",
   },
   "run-the-worst-case-drill": {
@@ -131,7 +122,6 @@ export default {
     gain: "A look at the choice from ten years out", time: "Five minutes",
     steps: [["Picture yourself ten years from now.", "Looking back at this week."], ["Picture that you tried and it failed.", "How much does it still sting?"], ["Picture that you never tried.", "How often do you wonder?"], ["Check that you'd survive the miss.", "If you would, lean toward trying."]],
     eg: ["You want to ask someone out, and you've been putting it off since spring. You try, and they say no. In ten years, that's a funny story.", "You never ask. In ten years, you're still wondering. You pick up the phone."],
-    turn: [score("In ten years, how much would I regret it?", [["Trying and failing", "Never trying looks easier to live with. Is that caution, or is it fear?"], ["Never trying", "Then lean toward trying, as long as you'd survive the miss."]], { high: true, scale: "1 is hardly at all, 10 is every day." }), ask("My answer", ["-What am I deciding?", "-Could I survive the miss?", "-What will I do, and by when?"])],
     law: "regret", read: "Stumbling on Happiness",
   },
   "set-your-quit-point-before-you-start": {
@@ -167,22 +157,12 @@ export default {
     gain: "A decision about whether to go pro or go play", time: "10 minutes",
     steps: [["Remember why you started.", "Before anyone paid you or kept score."], ["Look at the last month.", "How often did you enjoy it?"], ["Ask what the pay is worth.", "Money, praise or status. Would you do it without them?"], ["If it's ruining the thing you love, give it back to yourself.", "That isn't failure. It's a good trade."]],
     eg: ["You loved baking, so you started selling cakes. Now it's 40 orders a month, and you haven't baked anything for fun since last year.", "You finish the orders you've promised and close the shop. In March you bake a lopsided cake for a friend, and you remember what this was."],
-    turn: pick("Pro or play?", {
-      a: ["When you're doing it, do you still enjoy most of it?", ["Yes", "b"], ["No", "c"]],
-      b: ["Do you want to spend more time on the business side of it?", ["Yes", "pro"], ["No, just the doing", "side"]],
-      c: ["Is it a rough month, or has it been like this for a long time?", ["A rough month", "rest"], ["A long time", "play"]],
-      pro: { t: "Go for it.", p: "You like the thing and the work around it. Keep one small piece of it that's only for you." },
-      side: { t: "Keep it small.", p: "Take the jobs you enjoy and turn down the rest. You don't have to grow it." },
-      rest: { t: "Take a break.", p: "Step away for two weeks. If you miss it, you'll know." },
-      play: { t: "Turn it back into a hobby.", p: "Finish what you promised, then stop charging for it. Not everything you're good at has to pay." },
-    }, { flips: "Your life around it. If you come to need the money, or the fun comes back, answer again." }),
   },
   "check-the-tube": {
     gain: "The small nick to fix before the big load comes", time: "10 minutes, once a season",
     steps: [["Do it when things are calm.", "Flat water is the time to look."], ["Run your hand down each part.", "Health, money, work, a relationship."], ["Find the nick you've been ignoring.", "You probably thought of it already."], ["Ask what load would break it.", "A bad month, a sick parent or a busy season."], ["Fix it this week.", "Small now. Not small later."]],
     eg: ["Life is good. You go through the list. Health is fine and work is fine. Money is fine, except that you never moved the backup files, and there's one copy of everything on an old laptop.", "It's a nick. Nothing has happened. On the day the laptop dies, right before the audit, it's a break. You buy a $60 drive on Tuesday."],
     dose: ["You don't look until something snaps.", "A calm look each season, and one fix.", "You inspect everything, all the time, and never get on the water."],
-    turn: [score("Run your hand down the tube", [["Health", "Book the checkup, or make the call you've been putting off."], ["Money", "Open the statement, the bill or the account you've been avoiding."], ["Work", "Fix the one thing you hope nobody asks about."], ["Relationships", "Reach out to the person you just thought of."]], { scale: "1 has a nick I've been ignoring, 10 is smooth." }), ask("The nick", ["-What have I been ignoring?", "-What load would break it?", "-What will I do about it this week?"])],
     law: "stress", read: "Antifragile",
   },
   "take-stress-in-doses": {

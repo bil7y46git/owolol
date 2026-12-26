@@ -58,6 +58,7 @@ export default {
   // Chapter 10
   "keep-a-numbers-notebook": "Get a notebook and write down one number today. Write the same number down again on the same day next week.",
   "find-your-on-base-percentage": "Ask someone who's very good at what you do which number they'd watch if they could only watch one. Track it for a month.",
+  "score-the-how": "Think of your last win and pick the person who paid the most for it. Ask them this week if they'd do it again with you.",
   "run-the-incentive-check": "Pick one thing people keep doing that makes no sense to you. Ask one of them what they'd lose if they stopped.",
   // Chapter 11
   "pick-a-daily-number": "Pick a number you could hit on a travel day, like ten pages. Do it today at a time you can keep, and again tomorrow at the same time.",
@@ -71,6 +72,10 @@ export default {
   "run-an-unlearning-audit": "Pick one thing you learned more than 10 years ago. Look it up today and see if it's still true.",
   "check-your-heading": "Open last month's calendar and count the hours that went to what you say matters most. Move one hour this week.",
   // Chapter 12
+  "diagnose-the-fall": "Pick one thing that failed this year and name which kind it was. Then ask someone who saw it happen if they agree.",
+  "do-the-regret-math": "Name one thing you've been putting off out of nerves. If you'd survive the miss, take the first small step before Friday.",
+  "keep-the-hobby-a-hobby": "Do the thing you love for one hour this week with no pay, no post and no score. Notice how it feels.",
+  "check-the-tube": "Name the one nick you've been ignoring in your health, money, work or relationships. Fix it, or book the fix, before the week is out.",
   "ask-what-you-failed-at-this-week": "Ask it at dinner tonight, and answer first. Make your answer a real one.",
   "run-the-worst-case-drill": "Take the risk you've been putting off and write down the worst that could happen. Beside it, write how you'd repair it. Then take the first small step.",
   "set-your-quit-point-before-you-start": "Write your line down before you begin, with a date or a number in it. Give it to a friend and ask them to hold you to it.",
