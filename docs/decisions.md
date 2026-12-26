@@ -428,3 +428,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Three easy wrong answers are now close ones, in Go in curious, The specific thank-you and A reputation to live up to.
 - The window and the mirror now owns the miss and also states the other error, without naming anyone. Owning it doesn't mean leaving out a fact.
 - Check the story asks its second question more clearly. Ask for the next step no longer says a customer who likes something has decided to buy it.
+
+## D-073. Round 3 review, section 7 (Dec 26, 2026, David: "Lets do theses")
+- Learn to breathe lets the reader pick an easy count. Redirect the autopilot names the emergencies in its safety note, above the timer.
+- Earn the sundae no longer treats the treat as something that undoes the work. Brace says to act now if someone isn't safe. Get an outside view asks for the hard part only if you trust the person.
+- Left as they are: The Stockdale check, "a prayer" in Practice mental hygiene, Find your water, and the cyclic sighing note, which already says our breath is a simpler version.

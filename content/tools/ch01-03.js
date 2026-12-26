@@ -133,7 +133,7 @@ export default {
   },
   "brace": {
     gain: "A plan for before the hit and during it", time: "15 minutes",
-    steps: [["Get low early.", "When you see it coming, don't wait until you're going over."], ["Put off big decisions.", "A storm is a bad time to sell the house or quit the job."], ["Protect the basics.", "Sleep, food, movement and the bills that matter most."], ["Lean on your people.", "Tell someone what's going on this week, not after it's over."], ["Build the next brace in calm water.", "Reserves, rest and relationships take time to put in place."]],
+    steps: [["Get low early.", "When you see it coming, don't wait until you're going over."], ["Put off big decisions.", "A storm is a bad time to sell the house or quit the job. If someone isn't safe, act now."], ["Protect the basics.", "Sleep, food, movement and the bills that matter most."], ["Lean on your people.", "Tell someone what's going on this week, not after it's over."], ["Build the next brace in calm water.", "Reserves, rest and relationships take time to put in place."]],
     eg: ["Rumors of layoffs start at work. You don't know if it'll be you.", "You cut the extras this month, update your résumé, call two people in your field and go to bed on time. If nothing happens, you've lost nothing. If it does, you're already low and steady."],
     dose: ["You ignore the water until you're in it.", "You get low early, ride it out, then stand back up.", "You stay braced all year and never enjoy the calm."],
     law: "swirl", read: "Antifragile",

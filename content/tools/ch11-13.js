@@ -232,7 +232,7 @@ export default {
   },
   "earn-the-sundae": {
     gain: "A treat you planned and can enjoy", time: "Five minutes",
-    steps: [["Pick the treat.", "One you love, not the one that's nearest."], ["Tie it to an effort.", "The long hike, the finished project or the hard week."], ["Decide the size ahead of time.", "Small enough that it doesn't undo the work."], ["Enjoy every bite.", "No guilt. That was the deal."]],
+    steps: [["Pick the treat.", "One you love, not the one that's nearest."], ["Tie it to an effort.", "The long hike, the finished project or the hard week."], ["Decide the size ahead of time.", "Then enjoy it."], ["Enjoy every bite.", "No guilt. That was the deal."]],
     eg: ["There's a box of cookies at work, and you eat three without tasting them. That isn't a treat. That's Tuesday.", "This week you pass on the box. On Saturday after the big hike, you sit outside with a real sundae and take your time over it."],
     dose: ["You never let yourself have it, and then you have all of it.", "Planned, earned, small and enjoyed.", "Every day is a reward day."],
     law: "energy",
