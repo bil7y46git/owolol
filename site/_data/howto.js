@@ -18,6 +18,16 @@ export default {
     ],
     know: "No clock. Your place is saved in this browser, so you can stop and come back.",
   },
+  draw: {
+    goal: "See your highs and lows as one wave, then decide what a low really is.",
+    steps: [
+      ["Pick how far back to look.", "A week, a year or your whole life."],
+      ["Tap the picture to add a moment.", "Higher feels better, lower feels harder. Drag it to move it."],
+      ["Name it if you want to.", "A word or two is plenty. Leave out anything you'd rather not write."],
+      ["Make the judgment call.", "Is that low a bad day, a low season or a turn in the long arc?"],
+    ],
+    know: "No score and no wrong answers. Nothing is kept unless you press Keep my wave.",
+  },
   dose: {
     goal: "Decide if each situation is too little, the right dose or too much.",
     steps: [

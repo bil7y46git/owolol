@@ -1,0 +1,17 @@
+---js
+{
+  layout: "layouts/page.njk",
+  title: "Draw your wave",
+  lead: "Put in a few highs and lows. See the shape they make.",
+  // Staging only, until David says it's ready.
+  permalink: process.env.SITE_ENV === "production" ? false : "/draw-your-wave/",
+}
+---
+{# A mockup for David to try (D-057). It's on staging only, and nothing links to it. #}
+<p class="sample-line"><span class="sample-tag">MOCKUP</span> Only people with this link can find this page. It isn't in the {{ site.gym }} yet.</p>
+{% set how = howto.draw %}{% include "how-to-play.njk" %}
+<div id="draw" class="game draw" hidden></div>
+<noscript><p>Draw your wave needs JavaScript. You can do it with a pencil too, with <a href="/tools/read-the-trend-line-not-the-day/">Read the trend line, not the day</a>.</p></noscript>
+<p class="get-help"><b>If this brings up something heavy, you don't have to handle it alone.</b> In the US, call or text <a href="tel:988">988</a>, any time, day or night. Outside the US, <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find a Helpline</a> lists numbers by country.</p>
+<p class="note">What you put in stays on your device. owolol never sees it. This isn't medical advice.</p>
+<script src="/assets/js/draw.js?v={{ site.assetVersion.draw }}" defer></script>

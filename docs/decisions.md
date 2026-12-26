@@ -327,3 +327,9 @@ David: "list all the quotes and any other material you have copyright issues wit
 - `/shape-of-a-life/` shows the approved wave drawings: a whole life, one day, morning and evening person, the good and bad company pair, and one wave moving another. Each has one line, a tool and a chapter. It's on the Learn side. The words are in `site/_data/waves.js` and are proposals until David has read them.
 - Two drawings about illness and addiction wait for a medical review: Two Mindsets and The Early Turn. The Early Turn needs a line about where to get help when it goes up.
 - One Wave Moves Another shows addiction in a family, so it has a help line beside it: SAMHSA's National Helpline, 1-800-662-4357, checked on SAMHSA's site on Dec 26, 2026. Check it again before launch.
+
+## D-057. Draw your wave, a mockup (Dec 26, 2026, David: "both")
+- `/draw-your-wave/` is on staging only. Nothing links to it, and the live site leaves it out until David says it's ready. The switch is `permalink` in `site/draw-your-wave.njk`.
+- The reader puts in up to ten highs and lows, sees one wave, then decides if a low is a bad day, a low season or a turn in the long arc. No score and no right answer. The page never tells readers what their life means.
+- People may put in painful things. So nothing is kept unless they press Keep my wave, it's only ever kept in their browser, nothing they type is sent, and a help line is always on the page (988 in the US, checked on SAMHSA's site on Dec 26, 2026).
+- **When it goes live:** link it from the gym, change "six games" to seven, add it to Search, Help and the privacy page's list of what stays in the browser, and take off the MOCKUP line.
