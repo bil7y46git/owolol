@@ -41,29 +41,46 @@ description: What do you want to get better at today? Free tools for a successfu
 </section>
 
 <section class="wrap ways-in" aria-labelledby="ways-title">
-  <h2 id="ways-title">Four ways in</h2>
-  <ul class="ways">
-    <li><a href="/problems/"><strong>Solve a problem</strong><span>Three tools, one thing to do today</span></a></li>
-    <li><a href="/play/"><strong>Train your brain</strong><span>Six games to practice with</span></a></li>
-    <li><a href="/toolbox/"><strong>Build your toolbox</strong><span>Learn. Try. Practice.</span></a></li>
-    <li><a href="/explore/"><strong>Explore and learn</strong><span>Chapters, paths and nuggets</span></a></li>
-  </ul>
+  <h2 id="ways-title">A place to learn. A gym for your judgment.</h2>
+  <div class="two">
+    <div class="play-card">
+      <h3>Learn what works</h3>
+      <p>Good advice, sorted and ready to use.</p>
+      <ul>
+        <li><a href="/problems/">Solve a problem</a> <span>Three tools, one thing to do today</span></li>
+        <li><a href="/toolbox/">Build your toolbox</a> <span>Learn. Try. Practice.</span></li>
+        <li><a href="/explore/">Explore the chapters</a> <span>Paths, nuggets and big ideas</span></li>
+        <li><a href="/learning-list/">Go to the sources</a> <span>Books, videos and teachers</span></li>
+      </ul>
+    </div>
+    <div class="play-card sand">
+      <h3>Train your judgment</h3>
+      <p>owolol is a gym for developing judgment.</p>
+      <ul>
+        <li><a href="/gym/#daily">Daily workout</a> <span>A few minutes a day</span></li>
+        <li><a href="/gym/#judgment">Judgment calls</a> <span>Decide what fits</span></li>
+        <li><a href="/gym/#challenge">Challenges</a> <span>When you have more time</span></li>
+        <li><a href="/stamps/">Stamps</a> <span>Do it for real and earn one</span></li>
+      </ul>
+    </div>
+  </div>
   <p class="no-data"><b>Free, with no account. We don't want your personal data.</b> <a href="/privacy/">See what we count</a></p>
 </section>
 
-<section class="wrap play" aria-label="Play and earn">
+<section class="wrap play" aria-labelledby="gym-title">
+  <h2 class="wide-title" id="gym-title">Today in the gym</h2>
   <div class="play-card wide">
-    <h2>When Good Advice Collides</h2>
+    <h3>When Good Advice Collides</h3>
     <p>Two pieces of good advice. One situation. Which one fits? Then one thing changes.</p>
     <p><a class="btn" href="/collide/">Make the call</a></p>
   </div>
   <div class="play-card">
-    <h2>Play today's Three-O</h2>
+    <h3>Play today's Three-O</h3>
     <p>Three quick questions. One for Outwork, one for Outlearn, one for Outlast.</p>
-    <p><a class="btn" href="/three-o/">Play now</a> <a class="also" href="/play/">See all six games</a></p>
+    <p><a class="btn" href="/three-o/">Play now</a> <a class="also" href="/gym/">Go to the gym</a></p>
   </div>
   <div class="play-card patches">
-    <h2>Earn your stamp</h2>
+    <h3>Earn your stamp</h3>
     <p>Pick one, do the task for real, write down what you did and print your stamp.</p>
     <div class="patch-row" aria-hidden="true">{% for b in badges.list %}{% if b.id in ["campground-keeper", "smart-quitter", "pay-it-forward"] %}{% include "patch.njk" %}{% endif %}{% endfor %}</div>
     <p><a class="btn" href="/stamps/">Pick a stamp</a></p>

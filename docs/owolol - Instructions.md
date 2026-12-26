@@ -1,6 +1,6 @@
 # owolol - Instructions
 
-The master build guide for owolol. Plain and short. Updated Dec 24, 2026.
+The master build guide for owolol. Plain and short. Updated Dec 26, 2026.
 
 A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two in sync. When they differ, this project folder copy wins, then copy it to the repo.
 
@@ -11,6 +11,15 @@ A copy lives in the site repo at `docs/owolol - Instructions.md`. Keep the two i
 - The wiki exists to institutionalize the book's lessons and improve them through community contributions.
 - The book is a snapshot in time. The wiki is where the toolkit lives and improves. Each year the book is updated from approved wiki changes.
 - It is a gym for life skills: help people discover, learn, apply, reflect and share, not merely read.
+
+### The two key features (David, Dec 26, 2026)
+
+"owolol - a gym for developing judgment. Lets capture that as a key feature of the site. One is information sharing and education and then the gym is the other key feature."
+
+1. **Learn.** Information sharing and education: Solve a problem, tools, chapters, paths, ideas that travel, laws, teachers, learning list, free reading.
+2. **The gym.** A gym for developing judgment: the six games and the stamps, at `/gym/`.
+
+Every new page belongs to one of the two. A gym page asks the reader to make a call. A learning page helps them make a better one. The happiness lead stays at the top of the home page, above both.
 
 ## Settled rules (do not reopen)
 
