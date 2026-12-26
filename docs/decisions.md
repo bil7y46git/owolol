@@ -366,3 +366,6 @@ David: "list all the quotes and any other material you have copyright issues wit
   - Protect the play called one year of weekends "a lot."
   - Timers ended without a sound. There's a tick box for one, off until you pick it, and a phone's screen stays on for the ones you follow along with.
 - The new checklist lines are proposals until David has read them.
+
+## D-064. Three priorities is an exercise (Dec 26, 2026, David: "make it an excercise")
+- Its worksheet was only a list that stopped you at three. The site now has 80 tools and 125 exercises.

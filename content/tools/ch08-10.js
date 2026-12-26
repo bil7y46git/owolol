@@ -15,7 +15,6 @@ export default {
     steps: [["Write down everything that feels important.", "Get it all out of your head."], ["Cut until there are three.", "If you have more than three priorities, you don't have any."], ["Put them on the calendar.", "Real blocks of time, before anything urgent gets there."], ["Say no with the list.", "When something new shows up, ask which of the three it replaces."]],
     eg: ["You write down nine things. The new website, hiring, taxes, a sick parent, the marathon and four more. You cut to three. Hiring, your parent and the taxes.", "The website doesn't disappear. It waits. On Monday morning there's a two-hour block that says \"hiring,\" and when a meeting request lands on it, you say no."],
     dose: ["Everything matters, so whoever shouts loudest wins.", "Three, written down, with time set aside.", "You guard the three so hard that you ignore a real emergency."],
-    turn: rows("My three priorities", "Priority", [["The priority", "text"], ["When I'll work on it this week", "text"]], { max: 3, fits: "Three or fewer. Now put them on your calendar.", over: "Cut until there are three.", start: [[""], [""], [""], [""], [""]], intro: "Write down what's competing for you, then remove the ones that can wait." }),
     law: "switching", read: "The Essential Drucker",
   },
   "find-your-20": {

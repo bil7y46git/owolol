@@ -42,6 +42,7 @@ export default {
   "grow-it-before-you-judge-it": "Put the first two hours on your calendar this week. Don't decide anything about it until you've done them all.",
   "be-a-pro-at-whats-in-front-of-you": "Do one ordinary task today the way a pro would, start to finish. Do it that way again tomorrow.",
   // Chapter 8
+  "three-priorities": "Write down everything on your plate tonight and cross things off until three are left. Put the first one on tomorrow's calendar before you go to bed.",
   "pour-gasoline-on-it": "Run the smallest version of your idea this week, with one customer, one page or one afternoon. Say the number that means \"it's working\" before you start.",
   "all-work-is-honorable": "Do the job you usually avoid, all the way to the end. Then thank the person who usually does it.",
   "write-your-job-down": "Write the steps for one thing only you know how to do. Hand them to someone and watch them try it.",
