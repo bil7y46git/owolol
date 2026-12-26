@@ -706,6 +706,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .spectrum .start-here { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.8rem 1.6rem; padding-top: 1.4rem; }
 .hero .mixed + h1 + .hero-search { margin-top: 0.7rem; }
 .spectrum .start-here { --btn-bg: #F8ECD2; --btn-text: #14284C; }
+.start-here .btn { white-space: normal; max-width: 100%; text-align: center; }
 .spectrum .also { color: var(--cream); }
 /* Learning list */
 .to-chapter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0 2rem; }
