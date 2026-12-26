@@ -1,13 +1,13 @@
-import { ask, check, score, rows, pick, calc, timer } from "./kit.js";
+import { ask, score, pick, calc, timer } from "./kit.js";
 
 export default {
   // Chapter 8
   "the-think-pause": {
-    gain: "A yes, a no or a simpler way", time: "Five minutes",
-    steps: [["Stop before you start.", "Hands off the keyboard. Five minutes, no phone."], ["Ask if it's the right thing to do.", "What happens if nobody does it?"], ["Ask if there's a simpler way.", "Could you do a smaller version, or use something that already exists?"], ["Then do it hard.", "You've decided. Stop deciding."]],
-    eg: ["You're about to build a spreadsheet to track every customer request. It'll take a week. You stop for five minutes.", "What happens if nobody builds it? Not much. The team only needs the ten requests that came up twice. You write them on a whiteboard before lunch."],
-    dose: ["You jump in and find out on Thursday it was the wrong job.", "Five minutes, then full effort.", "You think about it for a month."],
-    turn: [timer("Five minutes to think", 5, [], { after: "Time's up. What did you decide?" }), ask("Before I start", ["-What am I about to do?", "Is it the right thing to do? What happens if nobody does it?", "Is there a simpler way?", "-So what will I do?"])],
+    gain: "A yes, a no or a simpler way", time: "One minute",
+    steps: [["Stop before you start.", "Hands off the keyboard. One minute, no phone."], ["Ask if it's the right thing to do.", "What happens if nobody does it?"], ["Ask if there's a simpler way.", "Could you do a smaller version, or use something that already exists?"], ["Then do it hard.", "You've decided. Stop deciding."]],
+    eg: ["You're about to build a spreadsheet to track every customer request. It'll take a week. You stop for one minute.", "What happens if nobody builds it? Not much. The team only needs the ten requests that came up twice. You write them on a whiteboard before lunch."],
+    dose: ["You jump in and find out on Thursday it was the wrong job.", "One minute, then full effort.", "You think about it for a month."],
+    turn: [timer("One minute to think", 1, [], { after: "Time's up. What did you decide?" }), ask("Before I start", ["-What am I about to do?", "Is it the right thing to do? What happens if nobody does it?", "Is there a simpler way?", "-So what will I do?"])],
     law: "drucker", read: "The Essential Drucker",
   },
   "three-priorities": {
@@ -22,7 +22,6 @@ export default {
     steps: [["List your tasks, customers or products.", "Ten or so is enough."], ["Put a number on each one.", "What does it produce? Dollars, results or thank-yous. Pick one measure and use it for every line."], ["Circle the few carrying the load.", "It's often a short list."], ["Feed the few.", "Give them your freshest hours."], ["Deal with the rest.", "Cut it, shrink it or hand it off."]],
     eg: ["You run a landscaping business with 20 customers. You add up last year. Four of them brought in most of the money. Three of the smallest made most of the angry calls.", "You call the four to ask what else they need. You raise the price for the three. Two of them leave, and you get your Fridays back."],
     dose: ["Every task gets the same hour.", "The few get your freshest hours, and the rest gets less.", "You skip small things that matter, like the last lines of a safety check."],
-    turn: rows("What each one produces", "Item", [["Task, customer or product", "text"], ["What it produces (same measure for all)", "num"]], { share: 1, start: [["Customer A", 9000], ["Customer B", 5200], ["Customer C", 1100], ["Customer D", 800], ["Customer E", 400]], intro: "These are samples. Type over them with yours." }),
     law: "pareto", read: "The 4-Hour Workweek",
   },
   "good-or-great": {
@@ -30,14 +29,6 @@ export default {
     steps: [["Decide before you start.", "Good and done, or truly great?"], ["Ask what depends on it.", "If it isn't money, safety or trust and nobody will notice, it's good and done."], ["Set the finish line.", "Write down what \"done\" looks like, and stop there."], ["Save great for the few.", "You only have so much great in a week."]],
     eg: ["You've spent two hours on the font for an internal memo. Nobody will notice. That's a good-and-done job.", "The proposal due Friday decides whether you hire two people. That's a great job. You move the two hours."],
     dose: ["Everything is rushed, including the thing that mattered.", "Most jobs good and done, a few truly great.", "You polish everything and finish nothing."],
-    turn: pick("Good or great?", {
-      a: ["Does a lot depend on it?", ["Yes, money, safety or trust", "b"], ["Not really", "c"]],
-      b: ["Can it be fixed easily later?", ["Yes", "good2"], ["No", "great"]],
-      c: ["Will the person it's for notice the difference?", ["Yes", "good2"], ["Probably not", "good"]],
-      good: { t: "Good and done.", p: "Write down what \"done\" looks like, set a time limit and stop when you get there." },
-      good2: { t: "Good now, better later.", p: "Get a solid version out. Then improve it with what people tell you." },
-      great: { t: "Make it great.", p: "This is one of the few. Clear time for it, get feedback and do the last ten percent." },
-    }),
     law: "pareto", read: "Good to Great",
   },
   "pour-gasoline-on-it": {
@@ -77,11 +68,11 @@ export default {
 
   // Chapter 9
   "set-your-20-mile-march": {
-    gain: "A floor, a ceiling and a plan you can print", time: "10 minutes",
-    steps: [["Pick one thing to march on.", "Pages, miles, calls, dollars saved or minutes of practice."], ["Set the floor.", "What you can hit on your worst day, busy and tired. If you're not sure, go lower."], ["Set the ceiling.", "The most you'll allow on a great day, so you have something left for tomorrow."], ["Write both down.", "Print the plan and tape it up."], ["March.", "Every scheduled day, somewhere between the two. If you're sick or hurt, rest. Start again at the floor."]],
+    gain: "A pace you can keep, and a plan you can print", time: "Five minutes",
+    steps: [["Pick one thing you keep starting and stopping.", "Writing, running, saving or practice."], ["Set the floor.", "The least you'll do, even on your worst day. If you're not sure, go lower."], ["Set the ceiling.", "The most you'll do, even on a great day. Stop there, so you have something left for tomorrow."], ["Keep going.", "Every day you planned, land anywhere between the two. If you're sick or hurt, rest. Then start again at the floor."]],
     eg: ["You want to write a book. Last time you wrote ten pages on a Saturday and nothing for a month. Now your floor is 200 words and your ceiling is 1,000.", "On a bad day you write 200 in the parking lot. On a great day you stop at 1,000 even though you could keep going. Five days a week, even the floor alone gives you 52,000 words in a year."],
     dose: ["You go when you feel like it.", "Between the floor and the ceiling, in any weather.", "You go as hard as you can on the good days and need a week to recover."],
-    turn: [calc("march"), ask("The rest of my plan", ["-When and where will I do it?", "-What will I do on the worst day?", "-Who will I show this to?"])],
+    turn: [calc("march"), ask("The rest of my plan", ["-When and where will I do it?", "-Who will I show this to?"])],
     law: "march", read: "Great by Choice",
   },
   "first-things-first-and-the-end-in-mind": {
@@ -127,7 +118,6 @@ export default {
     steps: [["Take the habit you keep dropping.", "Name the size you've been trying."], ["Shrink it to five minutes.", "If you'd still skip that, go to two."], ["Do it every day for two weeks.", "The point is showing up."], ["Then check the size.", "If five minutes gives you what you want, keep it there. If you want more, add a little."]],
     eg: ["You planned to practice piano for an hour a day. You did it twice in March.", "Now it's five minutes, right after dinner. Most days it stays five. Some days it turns into thirty. In April you've played every day, and you know a song."],
     dose: ["An hour a day that never happens.", "Five minutes, every day, and more only if the goal needs it.", "You want to play the concert, and you're still at five minutes a year from now."],
-    turn: [timer("Start now", 5, [], { after: "That counts. Same time tomorrow?" }), ask("My five minutes", ["-The habit", "-When will I do it each day?", "-Is five minutes enough for what I want?"])],
     law: "gradual", read: "Atomic Habits",
   },
 

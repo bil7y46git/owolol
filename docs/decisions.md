@@ -511,3 +511,16 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Redirect the autopilot's fourth step is "Breathe again" in place of the grimace, on the page, in the one-minute guide and on Solve a problem.
 - Check the story, The window and the mirror and Learn to breathe stay as they are.
 - The site now has 60 tools and 106 exercises.
+
+## D-089. Four more exercises, and a one-minute THINK pause (Dec 26, 2026, David: "14 is an excercise / 15, change to 1 minute / 16 Is an excercise / 17 is an excercise / 18 keep / 19 keep" and "21 excercise")
+- Take the journey test, Find your 20, Good or great? and Five minutes, every day are exercises now. The list math only Find your 20 used is gone.
+- The THINK pause is one minute everywhere: its timer, steps and example, Solve a problem, and its Three-O question.
+- Take the journey test keeps its place in the Start here row, which already holds one other exercise.
+- Weigh the detour against the distance and Run a balance check stay as they are.
+
+## D-090. Set your 20-mile march is reworked (Dec 26, 2026, David: "there is a typo and it needs a rework to make more sense or its a delete")
+- The typo was the missing hyphen in 20-mile. The address stays the same.
+- It asks for the least on a worst day, the most on a best day and how many days a week, in those words. The answer says what to do on a bad day, where to stop on a great one and what the bad days alone add up to in a year. Weeks and the ceiling total are gone.
+- "The idea behind it" now says where the name comes from, in one line.
+- If it still doesn't land, it comes off. Lead its links to Pick a daily number or Stack your 1%s.
+- The site now has 56 tools and 110 exercises.

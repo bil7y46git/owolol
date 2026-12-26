@@ -34,6 +34,7 @@ export default {
   "find-your-water": "Block out one hour this week for the thing that makes you lose track of time. Leave your phone in another room.",
   "get-an-outside-view": "Call a friend who tells you the truth. Tell them what happened, as much as you're comfortable sharing, then ask, \"Am I being fair to myself?\"",
   // Chapter 7
+  "take-the-journey-test": "Live one ordinary day of it this week, early start and all. That night, ask yourself if you'd be glad to do it again tomorrow.",
   "write-your-why-in-one-sentence": "Write it on a sticky note. If it doesn't fit, keep cutting until it does. Put the note where you'll see it on a hard morning.",
   "run-the-three-circle-check": "Draw the three circles on a napkin and show them to someone who knows you well. Ask what they'd put in the middle.",
   "find-your-daily-ikigai": "Tell yourself three small things you're looking forward to before you fall asleep tonight. Make sure one of them happens tomorrow.",
@@ -41,10 +42,13 @@ export default {
   "do-a-one-rig-audit": "Pick one pile today and let go of three things in it. Use the one you kept for the rest of the week.",
   "grow-it-before-you-judge-it": "Put the first two hours on your calendar this week. Don't decide anything until you've done all the hours you set.",
   // Chapter 8
+  "find-your-20": "Write down your last ten tasks or customers and what each one produced. Circle the top two and give them your first hour tomorrow.",
+  "good-or-great": "Look at tomorrow's list and mark each job good or great. If you marked more than one great, choose again.",
   "three-priorities": "Write down everything on your plate tonight and cross things off until three are left. Put the first one on tomorrow's calendar before you go to bed.",
   "pour-gasoline-on-it": "Run the smallest version of your idea this week, with one customer, one page or one afternoon. Say the number that means \"it's working\" before you start.",
   "write-your-job-down": "Write the steps for one thing only you know how to do. Hand them to someone and watch them try it.",
   // Chapter 9
+  "five-minutes-every-day": "Do five minutes of it today, right after something you already do, like dinner. Do it again tomorrow in the same place.",
   "first-things-first-and-the-end-in-mind": "Pick tomorrow's one thing before you go to bed. Do it in the morning before you open your email.",
   "design-the-practice": "Spend your next practice on the one piece you're bad at. Make it hard enough that you miss some.",
   "bundle-it": "Save your next episode, podcast or good coffee for the thing you keep putting off. Do the two together once this week.",

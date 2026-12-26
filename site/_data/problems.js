@@ -46,13 +46,13 @@ export default [
     tools: [
       ["Three priorities", "Write yours down. If there are more than three, cut until there aren't. Put them on your calendar before anything urgent gets there.", 8],
       ["Find your 20", "List your tasks and what each one produces. Give the few that carry the load your best hours. Cut, shrink or hand off the rest.", 8],
-      ["The THINK pause", "Before you start anything big, stop for five minutes. Is this the right thing to do? Is there a simpler way? Then do it hard.", 8],
+      ["The THINK pause", "Before you start anything big, stop for one minute. Is this the right thing to do? Is there a simpler way? Then do it hard.", 8],
     ],
     today: "Write down your three priorities. Then look at last week's calendar and mark the hours that went to them." },
   { id: "habit", say: "I can't stick to a habit.", read: [9],
     tools: [
       ["Five minutes, every day", "Shrink the habit until it's too small to skip.", 9, "five minutes isn't moving you toward what you want"],
-      ["Set your 20 mile march", "Pick a floor you can hit on your worst day and a ceiling you won't pass on your best. Write both down.", 9],
+      ["Set your 20-mile march", "Pick a floor you can hit on your worst day and a ceiling you won't pass on your best. Write both down.", 9],
       ["Piggybacking", "Hang the new habit on one you already do.", 9],
     ],
     today: "Pick one habit, not five. Do five minutes of it right after something you already do every day." },

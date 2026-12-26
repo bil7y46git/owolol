@@ -785,7 +785,7 @@
    "focus"
   ],
   "when": "You're about to start something big.",
-  "idea": "Five minutes of thought can save weeks of effort.",
+  "idea": "One minute of thought can save weeks of effort.",
   "related": [
    "do-a-one-rig-audit",
    "first-things-first-and-the-end-in-mind",
@@ -935,8 +935,8 @@
  },
  {
   "slug": "set-your-20-mile-march",
-  "name": "Set your 20 mile march",
-  "plain": "Build a pace you can keep",
+  "name": "Set your 20-mile march",
+  "plain": "Pick a pace you can keep",
   "ch": [
    9
   ],
@@ -945,7 +945,7 @@
    "goal"
   ],
   "when": "You go hard, burn out and stop.",
-  "idea": "Steady progress inside a floor and a ceiling beats bursts of effort.",
+  "idea": "Cover the same steady distance every day, in good weather and bad.",
   "related": [
    "master-your-gas-tank",
    "stack-your-1s",

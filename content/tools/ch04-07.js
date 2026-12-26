@@ -1,4 +1,4 @@
-import { ask, pick, timer } from "./kit.js";
+import { ask, timer } from "./kit.js";
 
 export default {
   // Chapter 4
@@ -146,14 +146,6 @@ export default {
     gain: "A go or a no on the goal other people doubt", time: "10 minutes",
     steps: [["Say the goal and the odds.", "Be honest that most people don't get there."], ["Picture the ordinary days.", "Early mornings, slow progress and nobody watching."], ["Ask the question.", "\"Will the journey itself make me happier, win or lose?\""], ["If yes, go.", "Pack extra persistence. If all the happiness is at the finish line, listen to the crowd."]],
     eg: ["You want to write a novel. Everyone tells you how few get published. You picture two years of writing at six in the morning.", "You smile when you picture it. You'd be glad you did it even if it stays in a drawer. That's a yes."],
-    turn: [pick("Is the road worth it?", {
-      a: ["If you never reach it, would you still be glad you spent the years?", ["Yes", "b"], ["Not really", "crowd"], ["I don't know", "try"]],
-      b: ["Can you and the people who count on you afford the attempt?", ["Yes", "go"], ["Not yet", "small"]],
-      go: { t: "Go.", p: "You win something either way. Pack extra persistence, because the crowd will keep talking." },
-      crowd: { t: "Listen to the crowd.", p: "All the happiness is at the finish line, and most people don't reach it. Look for a goal whose ordinary days you'd enjoy." },
-      try: { t: "Try the ordinary days.", p: "Live the routine for two weeks. Early mornings and all. Then ask again." },
-      small: { t: "Start small.", p: "Keep the goal and shrink the first step. Do it on the side until the numbers work." },
-    }, { flips: "Living the routine. Two weeks of ordinary days will tell you more than picturing them." }), ask("The ordinary days", ["-The goal", "What does a normal Tuesday look like on this road?"])],
     law: "ensue", read: "The War of Art",
   },
   "build-your-stack-then-master-it": {

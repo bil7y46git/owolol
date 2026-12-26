@@ -71,7 +71,7 @@ export const laws = {
   switching: { name: "The cognitive switching penalty", line: "Every jump between tasks costs time, and more for hard tasks.", ch: 8 },
   balance: { name: "Balance is a correction, not a state", line: "Life never sits level, so you tip it back, and sometimes you overshoot.", ch: 8, idea: "spectrum" },
   // Chapter 9
-  march: { name: "The 20 mile march", line: "Consistent progress inside a floor and a ceiling beats bursts of effort.", ch: 9, from: "Jim Collins and Morten Hansen", by: ["Jim Collins", "Morten Hansen"], book: "Great by Choice" },
+  march: { name: "The 20-mile march", line: "The first team to reach the South Pole covered about 15 to 20 miles a day, in good weather and bad. A steady pace beats bursts of effort.", ch: 9, from: "Jim Collins and Morten Hansen", by: ["Jim Collins", "Morten Hansen"], book: "Great by Choice" },
   past: { name: "Past behavior predicts future behavior", line: "It's strongest for habits repeated in a stable setting. Change the setting to change the prediction.", ch: 9 },
   deliberate: { name: "Deliberate practice", line: "Practice designed to improve, at the edge of your ability, with feedback.", ch: 9, from: "Geoff Colvin", by: ["Geoff Colvin"], book: "Talent Is Overrated", idea: "practice" },
   delay: { name: "Delayed gratification", line: "Technique matters more than raw willpower. Put the temptation out of sight and waiting gets easier.", ch: 9 },

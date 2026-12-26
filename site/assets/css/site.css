@@ -35,6 +35,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0; text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 .wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.3rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nobr { white-space: nowrap; }
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
 .skip-link:focus { left: 1rem; }
 .env-banner { background: var(--red); color: #FFFFFF; text-align: center; font-weight: 600; font-size: 0.78rem; padding: 0.25rem; }

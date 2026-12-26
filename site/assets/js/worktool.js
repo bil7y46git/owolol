@@ -122,12 +122,12 @@
       },
     },
     march: {
-      title: "My 20 mile march",
-      fields: [["what", "What are you counting?", "minutes of practice", "text"], ["lo", "Floor: your worst day", 10, "", 0.01, 1e6], ["hi", "Ceiling: your strongest day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7], ["w", "Weeks", 12, "", 1, 520]],
+      title: "My 20-mile march",
+      fields: [["what", "What are you counting?", "minutes of guitar", "text"], ["lo", "The least you'll do on your worst day", 10, "", 0.01, 1e6], ["hi", "The most you'll do on your best day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7]],
       work: function (v) {
-        if (v.hi < v.lo) return "The ceiling has to be at least as high as the floor.";
-        var n = v.d * v.w, u = v.what || "minutes";
-        return { out: [["Days on the march", plain(n)], ["At your floor", plain(v.lo * n, 0)], ["At your ceiling", plain(v.hi * n, 0)]], say: ["Hit the floor every time and you'll have " + plain(v.lo * n, 0) + " " + u + " after " + count(v.w, "week") + ".", v.hi / v.lo > 10 ? "Your ceiling is far above your floor. Bring it down so a good day doesn't cost you the next one." : "On a great day, stop at " + plain(v.hi) + ". Save some for tomorrow."] };
+        if (v.hi < v.lo) return "The most has to be at least as big as the least.";
+        var year = plain(v.lo * v.d * 52, 0) + " " + (v.what || "minutes");
+        return { out: [["On a bad day, do", plain(v.lo)], ["On a great day, stop at", plain(v.hi)], ["In a year, at least", plain(v.lo * v.d * 52, 0)]], say: ["Even if every day is a bad day, you'll have " + year + " in a year.", v.lo > v.hi / 2 ? "Could you really do " + plain(v.lo) + " when you're sick of it and short on time? If not, go lower." : v.hi / v.lo > 10 ? "The most is a long way above the least. Bring it down so a good day doesn't cost you the next one." : "When it's going well, stop at " + plain(v.hi) + " so you want to come back tomorrow."] };
       },
     },
     visits: {
@@ -377,7 +377,7 @@
     },
 
     rows: function (box, s) {
-      var tally = s.max || s.ticked || s.share !== undefined ? live("tally") : null, list = el("div", "rows"), all = [];
+      var tally = s.max || s.ticked ? live("tally") : null, list = el("div", "rows"), all = [];
       if (tally) box.appendChild(tally);
       box.appendChild(list);
       function run() {
@@ -389,12 +389,7 @@
           n = all.filter(function (r) { return r.f.some(function (f) { return val(f); }); }).length;
           put(tally, !n ? "Nothing written yet." : n > s.max ? n + " is too many. " + (s.over || "Cut " + (n - s.max) + ".") : s.fits); return;
         }
-        if (s.ticked) { put(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked); return; }
-        var nums = all.map(function (r) { return [val(r.f[0]), number(r.f[s.share])]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
-        var sum = nums.reduce(function (t, x) { return t + x[1]; }, 0);
-        if (nums.length < 3) { put(tally, "Add numbers to at least three to see who carries the load."); return; }
-        var part = 0, k = 0; while (part < sum * 0.7) part += nums[k++][1];
-        put(tally, k + " of " + nums.length + (k === 1 ? " brings" : " bring") + " in " + Math.round(part / sum * 100) + "% of the total: " + nums.slice(0, k).map(function (x) { return x[0] || "(no name)"; }).join(", ") + ".");
+        put(tally, all.filter(function (r) { return r.f[tick].checked; }).length + " of " + n + " " + s.ticked);
       }
       function add(values) {
         var r = { box: el("div", "work-row") }, top = r.box.appendChild(el("div", "top"));
@@ -413,7 +408,7 @@
         var out = all.map(function (r) {
           return r.f.some(function (f) { return f.type !== "checkbox" && val(f); }) ? s.cols.map(function (c, i) { return c[0] + ": " + (c[1] === "tick" ? (r.f[i].checked ? "yes" : "not yet") : val(r.f[i]) || "(blank)"); }).join("\n") : "";
         }).filter(Boolean);
-        return out.length ? out.concat(tally && s.share !== undefined ? [tally.textContent] : []).join("\n\n") : "";
+        return out.join("\n\n");
       };
     },
 

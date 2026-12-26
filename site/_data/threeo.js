@@ -14,7 +14,7 @@ const days = [
     ["Halfway through a workout you feel a sharp pain in your knee. What do you do?", "Stop", "Push through, because pain means progress", "Speed up so you finish sooner", "Fatigue and injury feel different. Push through ordinary fatigue, and stop for sharp pain.", "respect-the-pain-wall"],
   ],
   [
-    ["You're about to start something big. What's the first five minutes for?", "Asking whether it's the right thing to do", "Getting an early win", "Telling people, so you have to follow through", "Five minutes of thought can save weeks of effort. Think first, then do it hard.", "the-think-pause"],
+    ["You're about to start something big. What's the first minute for?", "Asking whether it's the right thing to do", "Getting an early win", "Telling people, so you have to follow through", "One minute of thought can save weeks of effort. Think first, then do it hard.", "the-think-pause"],
     ["You made a good decision and it went badly. What do you do next time?", "Make the same kind of decision", "Do the opposite", "Stop trusting your judgment", "A good decision can lose and a bad one can win. Judge the decision apart from the result.", "run-a-luck-or-skill-review"],
     ["You've worked hard at something and it isn't getting better. What do you ask?", "Would more effort make this better?", "How much have you already put in?", "What will people think if you stop?", "If more effort helps, it's a dip, so push. If no amount of effort changes it, it's a dead end, so put the effort somewhere else.", "dip-or-dead-end"],
   ],
