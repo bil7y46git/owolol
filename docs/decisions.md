@@ -486,3 +486,6 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-083. Invest in your crew is only the number (Dec 26, 2026, David: "2. fix it")
 - The "My crew" list is gone. The visits you have left with one person is the whole tool, and it sits right under the idea, the same as Have I done the work?
 - The steps match it now: pick one person, look at the number, text them, make it repeat.
+
+## D-084. The four-part happiness check is an exercise (Dec 26, 2026, David: "3, is an exercise.")
+- The sliders are gone. The four parts are the steps, each with one thing to do when that part is low. The site has 65 tools and 102 exercises.

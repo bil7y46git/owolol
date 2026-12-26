@@ -6,6 +6,7 @@ export default {
   "write-your-own-definitions": "Write both sentences on one card tonight. Tape it where you brush your teeth, and read it every morning for a week. Change any word that doesn't sound like you.",
   "check-your-comparison": "Take one result that's bothering you. Say out loud where you started, then where you are now. Carry that comparison for the rest of the day.",
   "shorten-the-distance": "Ask one person who uses your work if you can watch them use it for an hour. Send the message today.",
+  "the-four-part-happiness-check": "Think back over this week and pick the part that was weakest. Do its one thing before the week is out. If the same part stays low for a month, it needs a bigger change. If all four stay low, talk to someone you trust.",
   "find-the-bite": "Stop once today when something is a little bit good. Stay with it for three slow breaths before you do anything else.",
   // Chapter 2
   "run-a-luck-or-skill-review": "Take your last big win or loss and draw a line down a sheet of paper. Put what you decided on the left and what the dice decided on the right. Keep one good decision and change one bad one.",
