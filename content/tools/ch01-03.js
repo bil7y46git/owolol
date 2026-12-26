@@ -64,11 +64,12 @@ export default {
     law: "adapt", read: "Stumbling on Happiness",
   },
   "invest-in-your-crew": {
-    gain: "Real time on the calendar with people who matter", time: "10 minutes",
-    steps: [["Name three people.", "Go with the ones you'd call at two in the morning, or wish you could."], ["Put time on the calendar.", "Treat it like a meeting you won't cancel."], ["Join something that meets.", "A team, a choir, a class or a crew. Showing up on a schedule does the remembering for you."], ["Bring something.", "Teach what you know, help with what you can, and expect nothing back."]],
+    top: true,
+    gain: "The number of visits you have left at today's pace", time: "Two minutes, and one text",
+    steps: [["Pick one person.", "Go with someone you'd call at two in the morning, or wish you could."], ["Look at the number.", "It's only your current pace, and you can change it."], ["Text them now.", "Offer a day and a time. Treat it like a meeting you won't cancel."], ["Make it repeat.", "Set a regular day, or join something that meets, like a team, a choir or a class. The schedule does the remembering for you."]],
     eg: ["You and an old friend keep saying \"we should get together.\" That was two years ago.", "You text, \"First Thursday of every month, tacos, 7 p.m. Are you in?\" Now it happens whether or not either of you remembers to plan it."],
     dose: ["\"We should get together\" is as far as it goes.", "A few people, on a schedule, for years.", "You say yes to everyone and nobody gets much of you."],
-    turn: [calc("visits"), rows("My crew", "Person", [["Name", "text"], ["When we'll get together next", "text"], ["It's on the calendar", "tick"]], { ticked: "on the calendar" })],
+    turn: [calc("visits")],
     law: "relate", read: "The Good Life",
   },
   "the-four-part-happiness-check": {

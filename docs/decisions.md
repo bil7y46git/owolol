@@ -478,7 +478,11 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Staging shows it. The live site hides it until Porchlight's compliance person has approved it, which is Claude's default and David's to change.
 
 ## D-082. Have I done the work? asks earlier and asks more (Dec 26, 2026, David: "The question panel should move up. Are there more questions of readiness we could include. Can we make the text not be the day before but more like with enough time to be ready?")
-- The questions sit right under the idea, before the summary box and the steps. A tool does this when its content says `top: true`. Only this one does so far.
+- The questions sit right under the idea, before the summary box and the steps. A tool does this when its content says `top: true`.
 - Seven questions became twelve. The new ones are the hours put in, someone who's done it before, the rules and time limit, the weakest part, an honest look from someone else, and a plan for what goes wrong. Rest and gear share one line.
 - The page no longer says to ask the day before. It says to ask early, fix what takes longest first and ask again as the day gets closer.
 - The book's Chapter 1 toolkit still says "the day before." That's David's call.
+
+## D-083. Invest in your crew is only the number (Dec 26, 2026, David: "2. fix it")
+- The "My crew" list is gone. The visits you have left with one person is the whole tool, and it sits right under the idea, the same as Have I done the work?
+- The steps match it now: pick one person, look at the number, text them, make it repeat.
