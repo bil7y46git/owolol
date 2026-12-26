@@ -231,7 +231,7 @@
     },
 
     score: function (box, s) {
-      var moved = false, say = live("verdict"), list = s.items.map(function (it) {
+      var moved = false, say = el("div", "verdict"), list = s.items.map(function (it) {
         var row = box.appendChild(el("div", "slider")), id = "t" + (++ids), l = row.appendChild(el("label", "", it[0])), o = row.appendChild(el("output", "", "5")), f = document.createElement("input");
         l.htmlFor = o.htmlFor = f.id = id; f.type = "range"; f.min = 1; f.max = 10; f.value = 5;
         row.appendChild(f);
@@ -239,16 +239,27 @@
         return [it, f];
       });
       box.insertBefore(el("p", "hint", s.scale || "1 is low, 10 is high."), box.querySelector(".slider"));
+      say.setAttribute("role", "status");
       box.appendChild(say);
+      function name(x) { return x[0][0].split(":")[0]; }
+      // One part: what to do this week, and a tool that helps.
+      function advise(x, named) {
+        var p = say.appendChild(el("p", "", (named ? name(x) + ". " : "") + x[0][1]));
+        if (x[0][2]) { p.appendChild(document.createTextNode(" A tool that helps: ")); var a = p.appendChild(el("a", "", x[0][2][1])); a.href = "/tools/" + x[0][2][0] + "/"; p.appendChild(document.createTextNode(".")); }
+      }
       function run() {
-        if (!moved) { put(say, "Move the sliders to see where to start."); return; }
-        var nums = list.map(function (x) { return Number(x[1].value); }), end = (s.high ? Math.max : Math.min).apply(null, nums);
-        var first = list.filter(function (x, i) { return nums[i] === end; });
-        if (first.length === list.length && list.length > 1) { put(say, "They're all even at " + end + ". Pick the one that would help the others most."); return; }
-        put(say, (first.length > 1 ? "Tied: " + first.map(function (x) { return x[0][0].split(":")[0]; }).join(", ") + ". Start with the first. " : (s.high ? "The higher one: " : "Start here: ") + "\"" + first[0][0][0].split(":")[0] + "\" at " + end + ". ") + first[0][0][1]);
+        say.textContent = "";
+        if (!moved) { say.appendChild(el("p", "", "Move the sliders to see where to start.")); return; }
+        var nums = list.map(function (x) { return Number(x[1].value); }), least = Math.min.apply(null, nums), most = Math.max.apply(null, nums), end = s.high ? most : least;
+        var first = list.filter(function (x, i) { return nums[i] === end; }), even = first.length === list.length && list.length > 1, several = first.length > 1;
+        if (s.high && even) { say.appendChild(el("p", "lead", "It's a tie at " + end + ". Give it a day and score it again.")); return; }
+        if (!s.high && least >= 8) { say.appendChild(el("p", "lead", s.good || "Nothing is low right now. Keep doing what you're doing.")); return; }
+        if (!s.high && most <= 3 && s.low) { say.appendChild(el("p", "lead", s.low)); list.forEach(function (x) { advise(x, true); }); return; }
+        say.appendChild(el("p", "lead", even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
+        first.forEach(function (x) { advise(x, several); });
       }
       run();
-      return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + say.textContent : ""; };
+      return function () { return moved ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
     },
 
     // Practice: a moment and three replies, one round at a time. The first reply in the data is the one that fits.

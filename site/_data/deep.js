@@ -52,6 +52,12 @@ for (const slug of tools) {
   t.turn = [].concat(practice[slug] || [], t.turn);
   for (const w of t.turn.filter((x) => x.type === "talk")) if (w.rounds.length !== 3 || w.rounds.some((r) => r.length !== 4 || r.slice(1).some((x) => x.length !== 2))) bad("needs three practice rounds with three replies each");
   t.mins = minutes(t.time);
+  // A rating can send the reader to another tool. The page needs its name too.
+  for (const w of t.turn.filter((x) => x.type === "score")) w.items = w.items.map(([label, act, to]) => {
+    const x = to && shelf.find((y) => y.slug === to);
+    if (to && !x) bad(`sends people to a tool that isn't there: ${to}`);
+    return x ? [label, act, [to, x.name]] : [label, act];
+  });
   for (const w of t.turn.filter((x) => x.type === "pick")) {
     const next = Object.values(w.nodes).filter(Array.isArray).flatMap((n) => n.slice(1).map((x) => x[1]));
     for (const n of next) if (!w.nodes[n]) bad(`has an answer that leads nowhere: ${n}`);

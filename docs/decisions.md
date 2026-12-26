@@ -336,3 +336,4 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-059. The happiness check leaves the home page (Dec 26, 2026, David: "seems to have no point," then "take it off")
 - The button under the spectrum is now Follow the search for happiness. The four-part happiness check stays in the toolbox as a Chapter 1 tool. It's about a bad week at work, so don't present it as a check on your whole life.
+- Same day, David: "even for happiness at work it doesn't seem to give any direction based on the input." It gave one short line. Now each part has a fuller first step and a tool that helps, a week that's low all around gets its own answer, and so does a good week. The other rating tools stop saying "start here" when nothing is low.

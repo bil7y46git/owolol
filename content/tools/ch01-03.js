@@ -81,7 +81,12 @@ export default {
     gain: "The weak spot in your week, and one thing to move it", time: "Five minutes",
     steps: [["Score the four parts.", "Control, progress, connection and meaning. Think about this week, not your whole life."], ["Find the lowest.", "That's usually where the bad week came from."], ["Do one thing to move it.", "One small thing, this week."], ["Score it again next week.", "If the same part stays low for a month, it needs a bigger change."]],
     eg: ["The week felt terrible and you can't say why. You score it. Control 6, progress 7, meaning 7, connection 2.", "You worked alone at home for five days. The job isn't the problem. You ask someone to lunch on Tuesday."],
-    turn: score("My week in four parts", [["Control: I had a say in what I did", "Find one thing you can decide for yourself this week, even a small one."], ["Progress: I moved something forward", "Pick one task you can finish by tomorrow, and finish it."], ["Connection: I felt close to people", "Call or have a meal with someone this week."], ["Meaning: the work mattered to me", "Go see or talk to a person your work helps."]]),
+    turn: score("My week in four parts", [
+      ["Control: I had a say in what I did", "Pick one thing this week that you get to decide, like when you do it, how you do it or what goes first. If it isn't yours to decide, ask for it.", "first-things-first-and-the-end-in-mind"],
+      ["Progress: I moved something forward", "Pick one task you can finish by tomorrow. Do it before you open your messages.", "find-your-20"],
+      ["Connection: I felt close to people", "Pick one person and put a call or a meal on the calendar today.", "invest-in-your-crew"],
+      ["Meaning: the work mattered to me", "Talk to one person your work helps. Ask what's different because of it.", "shorten-the-distance"],
+    ], { low: "That was a hard week all around. Don't try to fix everything. Pick the one below that feels easiest. If most of your weeks feel like this, talk to someone you trust.", good: "That was a good week. Write down what made it good, so you can do it again." }),
     law: "progress", read: "Delivering Happiness",
   },
 
