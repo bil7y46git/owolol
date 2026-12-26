@@ -437,3 +437,9 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-074. Round 3 review, section 8 (Dec 26, 2026, David: "Do the 4.")
 - The review's eight test cases for the money calculators all gave the expected answer, so no math changed.
 - Four labels are clearer: paychecks a year, the mortgage payment without taxes and insurance, fees as a percent a year, and life insurance named in what you already have.
+
+## D-075. Round 3 review, sections 9 to 13 (Dec 26, 2026, David: "Make these 7")
+- No more cuts. 167 pages, now 66 tools and 101 exercises, because Pick a daily number is an exercise. Its calculator only multiplied.
+- Five more plain subtitles: Brace, Shorten the distance, Score the how, Find your 20 and Master your gas tank.
+- Run a balance check takes the place of Weigh the detour against the distance in the "Start here" row.
+- This closes the Round 3 review. The one open item is a medical review of Respect the pain wall.

@@ -51,6 +51,7 @@ export default {
   "find-your-on-base-percentage": "Ask someone who's very good at what you do which number they'd watch if they could only watch one. Track it for a month.",
   "run-the-incentive-check": "Pick one thing people keep doing that makes no sense to you. Ask one of them what they'd lose if they stopped.",
   // Chapter 11
+  "pick-a-daily-number": "Pick a number you could hit on a travel day, like ten pages. Do it today at a time you can keep, and again tomorrow at the same time.",
   "disguise-the-hard-work": "Take the dull thing you need to practice and turn it into a game with a friend this week. Keep score.",
   "quiet-the-teller": "Pick one thing to notice in your next practice, like the sound of the ball. Take 10 tries without telling yourself what to do.",
   "teach-it": "Explain something you're learning to a friend or a kid today. When you get stuck, go learn that part and explain it again.",

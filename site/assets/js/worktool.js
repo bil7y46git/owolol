@@ -165,11 +165,6 @@
         return { out: [["The headline", d === 0 ? "No change" : ch === null ? "Up from zero" : (d > 0 ? "Up " : "Down ") + plain(Math.abs(ch)) + "%"], ["The count", d === 0 ? "0" : plain(Math.abs(d)) + (d > 0 ? " more" : " fewer")], ["The share", plain(v.a / v.n * 100, 2) + "% to " + plain(v.b / v.n * 100, 2) + "%"]], say: ["Same facts, three ways to say them. Out of " + plain(v.n) + ", it went from " + plain(v.a) + " to " + plain(v.b) + "."] };
       },
     },
-    daily: {
-      title: "My daily number",
-      fields: [["what", "What are you counting?", "pages", "text"], ["n", "How many a day?", 10, "", 0.1, 1e5], ["d", "Days a week", 7, "", 1, 7], ["s", "How many finish one book or course?", 300, "", 1, 1e6]],
-      work: function (v) { var y = v.n * v.d * 52, w = v.what || "pages"; return { out: [["In a month, about", plain(y / 12, 0)], ["In a year", plain(y, 0)], ["Finished in a year, about", plain(y / v.s)]], say: [plain(v.n) + " " + w + " a day is " + plain(y, 0) + " " + w + " a year."] }; },
-    },
     march: {
       title: "My 20 mile march",
       fields: [["what", "What are you counting?", "minutes of practice", "text"], ["lo", "Floor: your worst day", 10, "", 0.01, 1e6], ["hi", "Ceiling: your strongest day", 40, "", 0.01, 1e6], ["d", "Days a week", 5, "", 1, 7], ["w", "Weeks", 12, "", 1, 520]],

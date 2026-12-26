@@ -75,6 +75,7 @@
  {
   "slug": "shorten-the-distance",
   "name": "Shorten the distance",
+  "plain": "See who your work helps",
   "ch": [
    1
   ],
@@ -279,6 +280,7 @@
  {
   "slug": "brace",
   "name": "Brace",
+  "plain": "Get ready for a hard stretch",
   "ch": [
    3
   ],
@@ -837,6 +839,7 @@
  {
   "slug": "find-your-20",
   "name": "Find your 20",
+  "plain": "Find the work that produces the most",
   "ch": [
    8
   ],
@@ -1188,6 +1191,7 @@
  {
   "slug": "score-the-how",
   "name": "Score the how",
+  "plain": "Judge how you won, not only that you won",
   "ch": [
    10
   ],
@@ -1673,6 +1677,7 @@
  {
   "slug": "master-your-gas-tank",
   "name": "Master your gas tank",
+  "plain": "Learn to pace yourself",
   "ch": [
    13
   ],
