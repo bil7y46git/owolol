@@ -10,7 +10,6 @@ export const quotes = {
   // Chapter 2
   "get-more-at-bats": ["You miss 100% of the shots you don't take.", "Wayne Gretzky"],
   // Chapter 3
-  "the-mail-it-back-test": ["Lying makes a problem part of the future; truth makes a problem part of the past.", "Rick Pitino, <cite>Lead to Succeed</cite>"],
   "make-one-deposit-a-day": ["Trust is something that is built in drops and gets lost in buckets.", "Kevin Plank (2018)"],
   "brace": ["If you want to change the world, get over being a sugar cookie and keep moving forward.", "Admiral William H. McRaven, University of Texas at Austin (2014)"],
   "stay-rigged": ["Luck is what happens when preparation meets opportunity.", "Often credited to Seneca"],
@@ -18,7 +17,6 @@ export const quotes = {
   // Chapter 4
   "run-the-maybe-test": ["Remember that not getting what you want is sometimes a wonderful stroke of luck.", "Often credited to the Dalai Lama"],
   "check-the-story": ["Men are disturbed not by things, but by the opinions about things.", "Epictetus, <cite>Enchiridion</cite>"],
-  "run-the-no-upside-test": ["I am convinced that life is 10 percent what happens to me and 90 percent how I react to it.", "Charles R. Swindoll"],
   "stay-and-talk": ["No one can make you feel inferior without your consent.", "Often credited to Eleanor Roosevelt"],
   // Chapter 5
   "the-stockdale-check": ["The pessimist complains about the wind; the optimist expects it to change; the realist adjusts the sails.", "Often credited to William Arthur Ward"],
@@ -38,7 +36,6 @@ export const quotes = {
   "the-window-and-the-mirror": ["It is amazing what you can accomplish if you do not care who gets the credit.", "Often credited to Harry Truman"],
   // Chapter 9
   "set-your-20-mile-march": ["Discipline is the bridge between goals and accomplishment.", "Jim Rohn"],
-  "write-it-down": ["It's only a dream until you write it down, and then it becomes a goal.", "Emmitt Smith, quoting his high school coach Dwight Thomas"],
   "design-the-practice": ["The harder I practice, the luckier I get.", "Gary Player"],
   "nothing-new-on-race-day": ["We do not rise to the level of our expectations. We fall to the level of our training.", "Often credited to Archilochus"],
   "five-minutes-every-day": ["The journey of a thousand miles begins with a single step.", "Lao Tzu, <cite>Tao Te Ching</cite>"],
@@ -46,12 +43,9 @@ export const quotes = {
   "keep-a-numbers-notebook": ["People do what you inspect, not what you expect.", "Louis Gerstner"],
   "ask-three-questions-of-any-number": ["Lies, damned lies, and statistics.", "Popularized by Mark Twain"],
   "run-the-incentive-check": ["Show me the incentive and I will show you the outcome.", "Often credited to Charlie Munger"],
-  "keep-a-list-of-what-you-cant-count": ["It is wrong to suppose that if you can't measure it, you can't manage it, a costly myth.", "W. Edwards Deming"],
   "score-the-how": ["You haven't won the race if in winning the race you have lost the respect of your competitors.", "Often credited to Paul Elvstrøm"],
   // Chapter 11
   "run-the-merit-badge-test": ["I have never let my schooling interfere with my education.", "Often credited to Mark Twain"],
-  "write-a-learning-plan": ["Learning is not compulsory; it's voluntary. Improvement is not compulsory; it's voluntary. But to survive, we must learn.", "W. Edwards Deming"],
-  "stack-the-channels": ["You hear, you forget. You see, you remember. You do, you understand.", "Mike Krzyzewski"],
   "teach-it": ["I was still learning when I taught my first class.", "Often credited to Claude Fuess"],
   "find-your-surfskis": ["You are the average of the five people you spend the most time with.", "Often credited to Jim Rohn"],
   "borrow-a-mistake": ["Those who cannot remember the past are condemned to repeat it.", "George Santayana"],
@@ -69,15 +63,11 @@ export const quotes = {
   "the-fear-stairway": ["The very cave you are afraid to enter turns out to be the source of what you are looking for.", "Joseph Campbell"],
   // Chapter 14
   "go-in-curious": ["It occurs to me, Jim, that you spend too much time trying to be interesting. Why don't you invest more time being interested?", "John Gardner, as told by Jim Collins"],
-  "be-present": ["The opposite of talking isn't listening. The opposite of talking is waiting.", "Fran Lebowitz"],
   "say-it-back-and-get-a-yes": ["Most people do not listen with the intent to understand; they listen with the intent to reply.", "Stephen R. Covey"],
   "have-the-conversation": ["A person's success in life can usually be measured by the number of uncomfortable conversations he or she is willing to have.", "Tim Ferriss"],
-  "weigh-both-sides": ["Fight as if you are right; listen as if you are wrong.", "Karl Weick"],
   "know-your-sponsors-and-be-one": ["Your brand is what other people say about you when you're not in the room.", "Often credited to Jeff Bezos"],
   // Chapter 15
   "research-before-you-show": ["One of the best ways to persuade others is with your ears, by listening to them.", "Dean Rusk"],
-  "persuade-without-pushing": ["To win an argument is to lose a sale.", "Alfred Fuller"],
-  "tether-and-thank": ["Under promise. Over deliver.", "Tom Peters"],
   "ask-why": ["Same bed, different dreams.", "Chinese proverb"],
   // Chapter 16
   "blame-the-system-first": ["A bad system will beat a good person every time.", "W. Edwards Deming"],

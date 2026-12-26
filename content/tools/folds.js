@@ -12,6 +12,7 @@ export default {
     ["read-the-wave", "Read the wave", 3, "Something in your life is rising or falling fast.", "Ask how big the swing is, how often it comes and what it's lining up with. If it passes by itself, ride it. If it feeds on itself, push back the other way."],
     ["trust-your-immune-system", "Trust your immune system", 4, "Something bad happened and it feels permanent.", "Think of something else that felt permanent once and isn't anymore. You'll probably feel better sooner than you guess, so hold off on any big decision."],
     ["zoom-out", "Zoom out", 6, "One bad day is taking up the whole picture.", "Put your whole life on one long line and count what's on it. People, work you're proud of, hard things you got through. Today is one point."],
+    ["change-the-input", "Change the input", 4, "The headlines have you worried.", "Find a chart on the same subject that covers at least 20 years. Compare the day with the direction. Then put your energy into one thing you have some control over."],
   ],
   "stay-and-talk": [
     ["choose-to-belong-anyway", "Choose to belong anyway", 4, "You walk into a room and feel like an outsider.", "Expect the feeling. It isn't evidence. Do one thing early that people can see, like asking a question or introducing yourself. The first ten minutes are usually the worst ones."],
@@ -24,9 +25,6 @@ export default {
   ],
   "get-an-outside-view": [
     ["give-the-lecture", "Give the lecture", 4, "You're in the middle of something hard.", "Picture a room a few years from now, where people have come to hear how you got through this. Tell them what happened and what you learned. Then take the next step you just told them about."],
-  ],
-  "turn-down-the-inputs": [
-    ["change-the-input", "Change the input", 4, "The headlines have you worried.", "Find a chart on the same subject that covers at least 20 years. Compare the day with the direction. Then put your energy into one thing you have some control over."],
   ],
   "write-your-why-in-one-sentence": [
     ["start-with-why", "Start with why", 15, "You have a pitch or an interview.", "Say why you do this work the way you'd say it to a friend. Lead with that sentence, before the product, the price or your job history."],

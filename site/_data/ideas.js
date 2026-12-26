@@ -80,7 +80,7 @@ const list = [
     "ch": 13,
     "where": "Health",
     "says": "A body gets stronger from small doses it can recover from. Even water has a dose.",
-    "tool": "build-your-plan"
+    "tool": "respect-the-pain-wall"
    },
    {
     "ch": 14,
@@ -190,7 +190,7 @@ const list = [
     "ch": 13,
     "where": "Health",
     "says": "You can do everything right and still get a bad break. You can still improve your odds every day.",
-    "tool": "build-your-plan"
+    "tool": "check-all-three-legs"
    }
   ]
  },
@@ -227,7 +227,7 @@ const list = [
     "ch": 15,
     "where": "Selling",
     "says": "At one end is the salesperson who bullies you into something you don't need. Where you should stand is a judgment call.",
-    "tool": "persuade-without-pushing"
+    "tool": "educate-then-stop"
    },
    {
     "ch": 18,
@@ -332,7 +332,7 @@ const list = [
     "ch": 5,
     "where": "Promises to yourself",
     "says": "Every promise you keep to yourself is a deposit.",
-    "tool": "five-minutes-early-voice-down-first"
+    "tool": "the-five-cs-audit"
    },
    {
     "ch": 8,
@@ -424,7 +424,7 @@ const list = [
     "ch": 16,
     "where": "Running a business",
     "says": "Optimism gets you to open the doors. Honesty keeps them open.",
-    "tool": "face-one-brutal-fact"
+    "tool": "find-your-brown-m-m"
    }
   ]
  },

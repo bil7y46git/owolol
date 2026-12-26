@@ -47,26 +47,12 @@ export default {
     dose: ["You bet everything on an idea nobody has tried.", "Small tests, then all in on what works.", "It's working, and you're still running tiny tests."],
     law: "bricolage", read: "The 4-Hour Workweek",
   },
-  "tight-deadlines": {
-    gain: "A shorter deadline and a clear finish line", time: "Two minutes",
-    steps: [["Guess how long it needs.", "Your first honest guess."], ["Cut it.", "Try taking a third off."], ["Write what \"done\" means.", "Without that, the task will grow to fill any space."], ["Start the clock.", "Tell someone when it'll be ready."]],
-    eg: ["You give yourself all day to write a one-page update, and it takes all day. Next week you give yourself 45 minutes and set a timer.", "It's done in 40. It's shorter too, and for the first time people read the whole thing."],
-    dose: ["\"Whenever it's ready\" turns into never.", "A little less time than feels comfortable.", "So little time that the quality goes."],
-    turn: [ask("My deadline", ["-The task", "-How long would I normally give it?", "-How long will I give it now?", "-What does \"done\" look like?"]), timer("A 25-minute block", 25, [], { after: "Time. Is it done? If not, what's the one thing left?" })],
-    law: "parkinson", read: "The 4-Hour Workweek",
-  },
   "weigh-the-detour-against-the-distance": {
     gain: "Whether the long way around pays off", time: "10 minutes",
     steps: [["Measure what's left.", "How many years, months or miles do you have to go?"], ["Measure the detour.", "Include the time it takes to get back up to speed."], ["Guess how much faster you'd go after.", "Be modest. Try the math with half that number too."], ["Compare.", "A year at the start of a 30-year career is a bargain. The same year a month from the end isn't."]],
     eg: ["You're 35 and thinking about a one-year program. You have about 30 working years left. If it makes you even 10 percent faster, the year pays for itself almost three times over.", "Your uncle is 64 and thinking about the same program so he can earn more before he retires at 65. The arithmetic says no. If he'd love the classes, that's a different question."],
     turn: calc("detour"),
     law: "drucker",
-  },
-  "all-work-is-honorable": {
-    gain: "One small job done well this week", time: "15 minutes",
-    steps: [["Notice the job you avoid.", "The one that feels beneath you."], ["Do it once, all the way.", "As if somebody you respect were going to check it."], ["Learn how it works.", "Ask the person who usually does it to show you."], ["Thank them.", "You know what it takes now."]],
-    eg: ["The office kitchen is a mess and everyone walks past it. You're the department head. You wash the mugs.", "Nobody makes a speech about it. But the next week two other people wash theirs, and you've learned that the dishwasher has been broken for a month."],
-    law: "respect", read: "Coach Wooden's Leadership Game Plan for Success",
   },
   "write-your-job-down": {
     gain: "A page someone else could follow", time: "30 minutes to start",
@@ -103,12 +89,6 @@ export default {
     steps: [["Ask where you're going.", "The end in mind. One line."], ["Ask what moves you there today.", "One thing, small enough to finish."], ["Do it first.", "Before email, before the news and before anyone needs you."]],
     eg: ["You're building a business on the side. Most mornings vanish into email.", "Today you ask the two questions. Going to ten paying customers. Today's thing is to call the two people who asked for a price. It's done by 8:20, and the rest of the day can be as messy as it likes."],
     law: "delay", read: "The 8th Habit",
-  },
-  "write-it-down": {
-    gain: "One page with your goal, your steps and your daily floor", time: "15 minutes",
-    steps: [["Write the big goal.", "With a number and a date."], ["Write three mini goals.", "The markers you'd pass on the way."], ["Write the daily floor.", "The smallest thing you'll do every day."], ["Put it where you'll see it.", "On paper, on a wall."]],
-    eg: ["In your head it was \"get out of debt.\" On paper it's \"Pay off the $4,800 card by December 1.\"", "The mini goals are $3,600, $2,400 and $1,200. The daily floor is no takeout on weekdays. Now you can look at the page and know if you're on track."],
-    law: "compound", read: "The 8th Habit",
   },
   "design-the-practice": {
     gain: "A practice session aimed at the weak spot", time: "10 minutes to design",
@@ -172,12 +152,6 @@ export default {
     eg: ["Every gym in town counts new members. You look at your books and see that the money is in the people who stay past month six.", "So you count how many new members came at least eight times in their first month. It's a dull little number. When it goes up, everything else follows."],
     law: "measured", read: "Moneyball",
   },
-  "show-up": {
-    gain: "One thing you'll show up for, signed up today", time: "Five minutes",
-    steps: [["Name what you're talking yourself out of.", "The race, the job, the pitch or the cleanup."], ["Ask what you'd need to be ready.", "Then ask if you'd need that, or just want it."], ["Sign up now.", "Before you finish the list of reasons not to."], ["Go.", "You don't have to lead it, and you don't have to be good at it."]],
-    eg: ["There's a local 10K, and you've decided you're too slow. You look up last year's results. People your age finished in every time from 45 minutes to two hours.", "You sign up. You finish somewhere in the middle, and a volunteer hands you a banana. Next year you'll know what to work on."],
-    law: "large",
-  },
   "ask-three-questions-of-any-number": {
     gain: "Three questions that show what a number leaves out", time: "Five minutes",
     steps: [["What's on top, and what's on the bottom?", "Every percentage is a fraction in disguise. Whoever picks the two numbers picks the answer."], ["How many, and who?", "Four people or four thousand? Which ones were left out?"], ["What else could explain it?", "Two things that move together may both be moved by a third."], ["Then decide how much it should move you.", "Maybe a lot. Maybe not at all."]],
@@ -191,12 +165,6 @@ export default {
     steps: [["Name the behavior.", "What do people keep doing?"], ["Find what it's rewarded for.", "Money, praise, less work or staying out of trouble."], ["Before you set a reward, picture what it will buy.", "Include the sneaky version."], ["Check what you might crowd out.", "Some people already do it for a better reason."]],
     eg: ["You pay your support team for every call they close. Calls closed goes up. So do repeat calls.", "Of course. You're paying for hang-ups. You switch to paying for problems that stay solved for a week, and the calls get longer and rarer."],
     law: "incentives", read: "Freakonomics",
-  },
-  "keep-a-list-of-what-you-cant-count": {
-    gain: "The things to look after that aren't on any report", time: "10 minutes a month",
-    steps: [["List what matters and has no number.", "Trust, morale, how your customers feel."], ["Write a sign for each one.", "What would you see or hear if it were slipping?"], ["Go look.", "Walk around, call three people or eat lunch with someone new."], ["Give it time on the agenda.", "Right next to the numbers."]],
-    eg: ["Sales are up and costs are down. On paper it's a great quarter. You ask yourself how the team is.", "The sign you wrote for morale was \"people stop joking.\" It's been quiet for three weeks. You find out why before two people quit."],
-    law: "measured", read: "How to Lie with Statistics",
   },
   "score-the-how": {
     gain: "An honest score for the win", time: "Five minutes",

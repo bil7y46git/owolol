@@ -16,12 +16,6 @@ export default {
     eg: ["Your friend says the new job is fine. You're about to talk about yours. You say, \"Tell me more.\"", "\"Well, it's lonely, honestly.\" That was under \"fine\" the whole time."],
     law: "empathic", read: "How to Win Friends and Influence People",
   },
-  "be-present": {
-    gain: "One conversation with all of you in it", time: "10 minutes",
-    steps: [["Put the phone away.", "Not face down on the table. Away."], ["Turn toward them.", "Eyes up, shoulders square."], ["Listen to the answer.", "Not to the question you're about to ask."], ["If you drift, say so.", "\"Sorry, I lost you for a second. Say that again?\""]],
-    eg: ["Your kid is telling you about a game while you answer an email. \"Uh-huh.\" They stop talking. You didn't notice when.", "You close the laptop. \"Start again. Who had the ball?\" It takes six minutes, and it's the part of the day they'll remember."],
-    law: "empathic", read: "The Dictionary of Body Language",
-  },
   "say-it-back-and-get-a-yes": {
     gain: "Proof that you understood", time: "30 seconds",
     steps: [["Listen all the way to the end.", "Don't plan your answer."], ["Say it back in your own words.", "\"Here's what I think you said.\""], ["Ask, \"Is that right?\"", "Then be quiet."], ["If it's a no, try again.", "Don't move on until you hear yes."], ["Now make your point.", "They're ready to hear it."]],
@@ -66,13 +60,6 @@ export default {
     dose: ["You say nothing, and it leaks out as sarcasm.", "Facts first, then what you want, then listen.", "You unload a year of complaints in ten minutes."],
     turn: ask("The one I've been avoiding", ["-Who is it with?", ["What do I really want?", "For me, for them and for us."], ["The facts I'll start with", "What a camera would have seen."], "-How it looks to me", "-The question I'll ask", "-When will we talk?"], { intro: "If you're not safe with this person, skip this and get help from someone you trust." }),
     law: "crucial", read: "Crucial Conversations",
-  },
-  "weigh-both-sides": {
-    gain: "What's true on their side, and where you land", time: "10 minutes",
-    steps: [["Name what's true on their side.", "Out loud, and mean it."], ["Put a rough weight on it.", "70/30 is enough. You're not in a lab."], ["Say where you land.", "\"You're right about that part, and here's why I still land over here.\""], ["Re-trim when the facts change.", "Changing your mind for a good reason is a strength."]],
-    eg: ["You think the team should be in the office. Your coworker wants to work from home. You've had this fight four times.", "\"You're right that you get more done at home. I'd put it at 60/40 your way for quiet work. For new people, I still land on the office. What about two days?\" The fifth talk takes ten minutes."],
-    dose: ["You're 100 percent right, and so are they.", "You give them their part and still land somewhere.", "\"There are good points on both sides,\" and nothing gets decided."],
-    law: "seek", read: "Crucial Conversations",
   },
   "know-your-sponsors-and-be-one": {
     gain: "Who speaks up for you, and who you'll speak up for", time: "15 minutes",
@@ -125,19 +112,6 @@ export default {
     turn: ask("My ask", ["-Who am I asking?", "-What's the next step I want?", "-When should it happen?", "-The words I'll use", "-What will I say if it's \"not yet\"?"]),
     law: "pushy", read: "To Sell Is Human",
   },
-  "persuade-without-pushing": {
-    gain: "Which style they are, and how to talk to them", time: "10 minutes",
-    steps: [["Read the style.", "Do they want the bottom line, or do they want the data?"], ["Adjust to them, not to you.", "You already like your own style."], ["Swap \"but\" for \"and.\"", "\"It costs more, and it lasts twice as long.\""], ["Give the honest drawback.", "They'll trust the rest of what you say."], ["Use feel, felt, found.", "\"I understand how you feel. Others felt the same. Here's what they found.\" Only if it's true."]],
-    eg: ["You love detail, so you give everyone detail. This buyer looks at her watch after one minute. She's a director.", "You stop. \"Two options. This one's cheaper and this one's faster. Which matters more?\" She picks in ten seconds. Next time you'll start there."],
-    dose: ["You give up at the first \"hmm.\"", "You match their style, tell the truth and leave them room.", "You win the argument and lose the person."],
-    turn: pick("What style are they?", {
-      a: ["What do they seem to want first?", ["The bottom line, fast", "dir"], ["The facts, all of them", "thi"], ["Something else", "ask"]],
-      dir: { t: "A director.", p: "Keep it short. Give them two options and let them choose. Don't tell the long story." },
-      thi: { t: "A thinker.", p: "Bring the data and the worst case. Send it ahead of time, and don't rush the answer." },
-      ask: { t: "Ask them.", p: "\"What would help you decide?\" Then slow down and follow their lead. Directors and thinkers are two of Tony Alessandra's four styles. The Platinum Rule has the rest." },
-    }),
-    law: "platinum", read: "To Sell Is Human",
-  },
   "know-your-value": {
     gain: "What you bring, in dollars and in plain words", time: "20 minutes",
     steps: [["List what you bring.", "Results, not duties."], ["Put a dollar figure on it where you can.", "Money made, money saved or hours given back."], ["Look up what others charge or earn.", "So you know the range."], ["Pick your number before you talk.", "Write it down."], ["Say it in dollars, then stop.", "\"I saved the team $40,000.\" It lands harder than a percentage."]],
@@ -151,13 +125,6 @@ export default {
     dose: ["The buyer carries all the risk.", "A clear promise you can honor in a bad month.", "A promise that could sink you."],
     turn: [calc("risk"), ask("My promise", ["-What are they afraid of?", "-The promise, in one sentence", "-How will they use it?"])],
     law: "reversal", read: "Guerrilla Marketing",
-  },
-  "tether-and-thank": {
-    gain: "A follow-up plan for the people who said yes", time: "10 minutes",
-    steps: [["Say thank you the same day.", "Name something from the conversation."], ["Check in within two weeks.", "\"How's it working out?\" Ask for nothing."], ["Fix what's wrong, fast.", "It's the quickest way to earn a customer for life."], ["Stay in touch.", "Send something useful a few times a year."]],
-    eg: ["You sell someone a used guitar. Two weeks later you text, \"How's it sounding?\" The strings buzz. You fix it in ten minutes for free.", "In the spring they send you two friends. You never asked."],
-    dose: ["The sale closes and they never hear from you.", "A thank-you, a check-in, then a few useful notes a year.", "Three emails a week and a survey."],
-    law: "drops", read: "The Retail Sales Bible",
   },
   "know-your-walk-away": {
     gain: "What you'll do if there's no deal", time: "20 minutes",

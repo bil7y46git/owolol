@@ -248,6 +248,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* One tool */
 .page .idea { font: 800 clamp(1.3rem, 2.6vw, 1.65rem)/1.4 var(--head); text-wrap: pretty; }
 .tool .idea { margin: 0 0 0.6rem; }
+.page .plain { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.5rem; }
+.page .numbers .flips { margin-top: 0.8rem; }
 .tool h2 { font-size: 1.3rem; margin: 1.8rem 0 0.3rem; }
 .tool p { margin: 0; }
 .tool .note, .tool .from, .tool .sample-line { margin-top: 1.4rem; }

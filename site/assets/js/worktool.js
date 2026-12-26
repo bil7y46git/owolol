@@ -159,12 +159,6 @@
       note: "This is a starting point for a talk with a licensed professional. It leaves out inflation, taxes and what savings could earn.",
       work: function (v) { var t = v.n * v.y + v.d, g = t - v.h; return { out: [["They'd need about", money(t)], ["You already have", money(v.h)], ["The gap", money(Math.max(0, g))]], say: [g > 0 ? "The gap is a rough size for a term policy." : "On these numbers, what you have already covers it."] }; },
     },
-    advice: {
-      title: "What the advice costs",
-      fields: [["a", "Dollars they'd manage", 500000, "", 1, 1e10], ["f", "Yearly fee, in %", 1, "", 0, 10]],
-      note: "Ask for every fee in writing, including the fees inside the investments.",
-      work: function (v) { var y = v.a * v.f / 100; return { out: [["Each year", money(y)], ["Each month", money(y / 12)], ["Over ten years, if nothing grows", money(y * 10)]], say: ["What would they have to do for you to be worth " + money(y) + " a year?"] }; },
-    },
     risk: {
       title: "What the guarantee costs",
       fields: [["s", "Sales a month", 100, "", 1, 1e7], ["p", "Profit on each sale, in dollars", 40, "", 0.01, 1e7], ["u", "Out of 100 buyers, how many would use it?", 5, "", 0, 100], ["c", "Cost each time, in dollars", 60, "", 0, 1e7]],
@@ -284,6 +278,7 @@
         if (!s.high && most <= 3 && s.low) { say.appendChild(el("p", "lead", s.low)); list.forEach(function (x) { advise(x, true); }); return; }
         say.appendChild(el("p", "lead", even ? "They're all even at " + end + ". Pick the one that would help the most." : several ? first.map(name).join(", ").replace(/, ([^,]*)$/, " and $1") + " came out the same, at " + end + ". Pick one." : (s.high ? "The higher one: " : "Start here: ") + "\"" + name(first[0]) + "\" at " + end + "."));
         first.forEach(function (x) { advise(x, several); });
+        if (!s.high && !several) say.appendChild(el("p", "", "If a different one matters more to you right now, start there."));
       }
       run();
       return function () { return list.every(function (x) { return x[2]; }) ? list.map(function (x) { return x[0][0] + ": " + x[1].value + " out of 10"; }).join("\n") + "\n\n" + Array.prototype.map.call(say.children, function (p) { return p.textContent; }).join("\n") : ""; };
@@ -337,12 +332,13 @@
           end = n;
           var b = area.appendChild(el("div", "numbers")), t = b.appendChild(el("h3", "", n.t)); t.tabIndex = -1;
           b.appendChild(el("p", "", n.p));
+          if (s.flips) { var w = b.appendChild(el("p", "flips")); w.appendChild(el("b", "", "What would change this. ")); w.appendChild(document.createTextNode(s.flips)); }
         }
         if (path.length) area.appendChild(button("Go back one", "remove", function () { show(path.pop()[0], true); }));
         if (focus) area.querySelector("h3").focus();
       }
       show(keys[0]);
-      return function () { return path.length ? path.map(function (p) { return p[1] + " " + p[2]; }).concat(end ? ["", end.t, end.p] : []).join("\n") : ""; };
+      return function () { return path.length ? path.map(function (p) { return p[1] + " " + p[2]; }).concat(end ? ["", end.t, end.p] : [], end && s.flips ? ["What would change this. " + s.flips] : []).join("\n") : ""; };
     },
 
     rows: function (box, s) {

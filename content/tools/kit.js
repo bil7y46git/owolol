@@ -9,7 +9,8 @@ export const check = (title, items, done, opts = {}) => ({ type: "check", title,
 // opts.high points at the highest score instead. opts.low is said when every score is 3 or under, opts.good when every score is 8 or over.
 export const score = (title, items, opts = {}) => ({ type: "score", title, items, ...opts });
 // A decision guide. Questions: id: [question, [answer, next id]...]. Results: id: { t: heading, p: text }. Starts at the first one.
-export const pick = (title, nodes) => ({ type: "pick", title, nodes });
+// opts.flips is one line on what would change the answer. It shows under every result.
+export const pick = (title, nodes, opts = {}) => ({ type: "pick", title, nodes, ...opts });
 // A list you build. cols: [label, "text" | "long" | "num" | "tick"]. opts: intro, start (rows of values), max, over, ticked, share.
 export const rows = (title, item, cols, opts = {}) => ({ type: "rows", title, item, cols, ...opts });
 // A calculator. The kinds are in worktool.js. opts.start changes the sample numbers.

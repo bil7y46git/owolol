@@ -24,33 +24,11 @@ export default {
     turn: ask("Three stories", [["What would a camera have seen?", "Facts only. No reasons."], "The story I'm telling myself", "Another story that could be true", "And one more", "-What could I ask them?"]),
     law: "attribution", read: "Dare to Lead",
   },
-  "run-the-no-upside-test": {
-    gain: "A reason to answer, or permission to let it go", time: "30 seconds",
-    steps: [["Notice you're about to react.", "Your jaw is tight or you're typing fast."], ["Ask what's in it for you.", "Then ask what's in it for anyone else."], ["If the answer is nothing, let it go.", "Close the window, wave at the driver, change the subject."]],
-    eg: ["Someone cuts you off in traffic. You could lean on the horn and chase them to the next light.", "What's in it for you? A higher heart rate. For them? Nothing. You let them go, and by the next song you've forgotten."],
-    dose: ["You react to everything, and it costs you every time.", "You save your reactions for things you can change.", "You swallow things that really do need to be said."],
-    turn: pick("Is there an upside?", {
-      a: ["If you react, does anything get better for you?", ["Yes", "b"], ["No", "c"]],
-      c: ["Does it get better for anyone else?", ["Yes", "b"], ["No", "drop"]],
-      b: ["Is now the right moment, or are you still hot?", ["I'm calm enough", "say"], ["Still hot", "wait"]],
-      drop: { t: "Let it go.", p: "Nobody wins, so you don't have to play. Spend the energy on something that can pay you back." },
-      say: { t: "Say it.", p: "There's a real reason. Keep it short, stick to what happened, and say what you'd like instead." },
-      wait: { t: "Wait, then say it.", p: "It's worth saying and it'll land better in an hour. Take a walk first." },
-    }),
-    law: "accounts",
-  },
   "grieve-first": {
     gain: "Permission to not be OK, and some company", time: "As long as it takes",
     steps: [["Don't look for the lesson yet.", "Some things are just a loss."], ["Let yourself feel it.", "Cry, sit, walk or say it out loud. There's no right way."], ["Take breaks from it.", "You can laugh at something this afternoon. It doesn't mean you've stopped caring."], ["Lean on your people.", "Let someone bring dinner. Tell them what helps."], ["Let your life grow around it.", "It may not get smaller. Your life can get bigger."]],
     eg: ["You lose someone you love. A kind person tells you everything happens for a reason. You don't have to agree, and you don't have to argue.", "You say, \"Thank you for coming.\" You take a week. You eat what people bring. The rest can wait until you're ready for it."],
     law: "reappraise", read: "Man's Search for Meaning",
-  },
-  "neutral-thinking": {
-    gain: "The facts, and your next move", time: "One minute",
-    steps: [["Drop the grade.", "It isn't good and it isn't bad. It's a thing that happened."], ["Say the facts.", "\"We're down by ten with a quarter left.\""], ["Ask what this moment needs.", "Look at the next play, not the final score."], ["Make the next play.", "Then do it again."]],
-    eg: ["You forget your place in the middle of a speech. The cheerful voice says you're doing great. The gloomy one says it's over.", "Neutral says, \"I lost my place. My next point is on the card.\" You look down, find it and keep going."],
-    turn: ask("Neutral", [["-What happened? (facts only)", "Leave out \"good,\" \"bad\" and \"always.\""], "-What do I have to work with?", "-What's the next play?"]),
-    law: "reappraise",
   },
 
   // Chapter 5
@@ -95,12 +73,6 @@ export default {
     eg: ["You keep track for a day. You were warm on the client call. An hour later you barely looked up at the person who fixed the printer.", "Tomorrow you'll learn their name. It isn't a trick to look good. It's who you'd like to be when nobody's keeping score."],
     law: "waiter", read: "How to Win Friends and Influence People",
   },
-  "five-minutes-early-voice-down-first": {
-    gain: "Two small habits that show respect", time: "Five minutes",
-    steps: [["Work backward from five minutes early.", "Add the parking, the elevator and the bad traffic."], ["Use the five minutes.", "Breathe, read your notes or greet the first person in."], ["Bring your voice down first.", "When a talk heats up, go lower and slower. The other person usually follows."]],
-    eg: ["The meeting is at 9:00. You used to leave at 8:40 and walk in at 9:03 with an apology. Now you leave at 8:30.", "At 8:55 you're in your seat, saying hello by name. Later someone raises their voice about the budget. You lower yours. Within a minute the room is quieter."],
-    law: "respect", read: "Coach Wooden's Leadership Game Plan for Success",
-  },
   "the-window-and-the-mirror": {
     gain: "Who to thank, or what to own, in words you can say", time: "Five minutes",
     steps: [["After a win, look out the window.", "Name who made it happen. Say it out loud, where others can hear."], ["After a miss, look in the mirror.", "Start the sentence with \"I.\""], ["Leave out the \"but.\"", "\"I missed the date, but the vendor...\" is a window in disguise."], ["Say what happens next.", "Owning it includes fixing it."]],
@@ -114,12 +86,6 @@ export default {
     steps: [["Don't leave.", "Being new isn't the same as being unwanted."], ["Find something to contribute.", "Carry a table, bring the coffee, fix the thing nobody wants to fix."], ["Then sit down next to someone.", "Side by side is easier than face to face."], ["Ask about them.", "How long have you been coming? How did you start?"]],
     eg: ["You join a running club where everyone has been friends for years. After the first run they head for coffee and you head for your car.", "The second week you bring a bag of oranges, and you stay. \"How long have you all been doing this?\" By the fourth week someone saves you a seat."],
     law: "belong", read: "How to Win Friends and Influence People",
-  },
-  "be-approachable": {
-    gain: "Three habits that can make you easier to talk to", time: "Practice for a week",
-    steps: [["Look up and smile.", "People decide whether to talk to you before you say a word."], ["Say hello first.", "Everyone is waiting for someone else to do it."], ["Bring the new person in.", "\"This is Sam. Sam just moved here. We were talking about the trail.\""]],
-    eg: ["At the school pickup line you usually look at your phone. This week you put it in your pocket and say hello to whoever is closest.", "By Friday you know four names, and a parent who just moved to town has someone to ask about the bus."],
-    law: "respect", read: "How to Win Friends and Influence People",
   },
 
   // Chapter 6
@@ -163,13 +129,6 @@ export default {
     eg: ["You lost your temper with your kid and you've decided you're a terrible parent. You tell a friend the whole thing.", "\"You yelled once this month and then you apologized,\" they say. \"Would you call me a terrible parent for that?\" You wouldn't."],
     law: "view",
   },
-  "turn-down-the-inputs": {
-    gain: "One input turned down for a week", time: "Five minutes, then a week",
-    steps: [["List what you take in.", "Feeds, news, shows, podcasts and group chats."], ["Mark how each one leaves you.", "Better, the same or worse?"], ["Pick the one that leaves you worst.", "Delete it, mute it or move it off your first screen."], ["Check on Sunday.", "If you don't miss it, leave it off."]],
-    eg: ["You check the news in bed and lie there with your heart going. You mark it \"worse.\"", "For a week you read it once, at lunch, standing up. You know everything you need to know, and you sleep."],
-    dose: ["You take in whatever the phone hands you.", "You choose what comes in and when.", "You cut everything off and lose touch with people you care about."],
-    law: "trained", read: "The Art of Happiness",
-  },
 
   // Chapter 7
   "write-your-why-in-one-sentence": {
@@ -203,7 +162,7 @@ export default {
       crowd: { t: "Listen to the crowd.", p: "All the happiness is at the finish line, and most people don't reach it. Look for a goal whose ordinary days you'd enjoy." },
       try: { t: "Try the ordinary days.", p: "Live the routine for two weeks. Early mornings and all. Then ask again." },
       small: { t: "Start small.", p: "Keep the goal and shrink the first step. Do it on the side until the numbers work." },
-    }), ask("The ordinary days", ["-The goal", "What does a normal Tuesday look like on this road?"])],
+    }, { flips: "Living the routine. Two weeks of ordinary days will tell you more than picturing them." }), ask("The ordinary days", ["-The goal", "What does a normal Tuesday look like on this road?"])],
     law: "ensue", read: "The War of Art",
   },
   "build-your-stack-then-master-it": {
@@ -226,11 +185,5 @@ export default {
     eg: ["You try tennis twice, miss every ball and decide it isn't for you.", "You give it 20 hours instead. Around hour 12 you have your first real rally. At hour 20 you can't wait for Saturday. Or you can, and now you know."],
     dose: ["You quit after two bad tries.", "A set number of hours, then an honest look.", "The hours keep telling you no and you don't listen."],
     law: "growth", read: "Talent Is Overrated",
-  },
-  "be-a-pro-at-whats-in-front-of-you": {
-    gain: "A higher bar for the job you have today", time: "10 minutes",
-    steps: [["Pick one part of today's job.", "Even one you don't like."], ["Decide what a pro would do.", "How fast, how clean, how kind?"], ["Measure yourself.", "One number you can check each day."], ["Raise the bar a notch.", "When you hit it for two weeks, move it up."]],
-    eg: ["You answer phones and it isn't the job you want. A pro would answer by the second ring, use the caller's name and never make them repeat the story.", "You start counting how many callers you help without a transfer. By spring you hold the record, and the team you wanted to join has noticed."],
-    law: "logo", read: "The War of Art",
   },
 };

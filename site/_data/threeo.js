@@ -29,17 +29,17 @@ const days = [
     ["Which pace gets you further over a year?", "A steady amount with a floor and a ceiling", "All out on good days, with breaks when you need them", "Whatever each day allows", "A floor keeps you moving on a bad day. A ceiling keeps a good day from wearing you out.", "set-your-20-mile-march"],
   ],
   [
-    ["You run a small business. When do you look at sales, expenses and cash?", "Every week, on the same day", "When something feels off", "At tax time", "A few numbers, checked often, warn you early.", "check-the-gauges-every-week"],
+    ["You run a small business. When do you look at sales, expenses and cash?", "Every week, on the same day", "When something feels off", "At tax time", "A few numbers, checked often, warn you early.", "keep-a-numbers-notebook"],
     ["A customer walks in. What comes first?", "Finding out what they need", "Showing them what sells the most", "Telling them about the discount", "You can't match a solution to a need you haven't heard. Ask before you show.", "research-before-you-show"],
     ["What makes a hard stretch easier to carry?", "A reason you can say in one sentence", "A more detailed list of everything left to do", "Trying not to think about why", "A clear reason makes hard days easier to carry. Put it where you'll see it.", "write-your-why-in-one-sentence"],
   ],
   [
-    ["A two-hour job always seems to take all day. What do you change?", "Give it less time", "Start it earlier", "Add more detail", "Work swells to fill the time you give it. A tight deadline makes you choose what matters.", "tight-deadlines"],
+    ["A two-hour job always seems to take all day. What do you change?", "Give it less time", "Start it earlier", "Add more detail", "Work swells to fill the time you give it. A tight deadline makes you choose what matters.", "good-or-great"],
     ["You practice a skill every week but you've stopped improving. What's missing?", "Work on the part you're bad at, with feedback", "More hours of the same practice", "Better equipment, so nothing is holding you back", "Practice works when it's aimed at the edge of what you can do and someone or something tells you how it went.", "design-the-practice"],
     ["Which part of stress makes you stronger?", "The recovery after it", "Having no breaks", "Avoiding it altogether", "Stress plus recovery builds you up. Stress alone wears you down.", "take-stress-in-doses"],
   ],
   [
-    ["Your job isn't the one you want. What helps you get to a better one?", "Doing this one like a professional", "Saving your effort for the next one", "Telling people it's beneath you", "Doing today's work well is how better work finds you.", "be-a-pro-at-whats-in-front-of-you"],
+    ["Your job isn't the one you want. What helps you get to a better one?", "Doing this one like a professional", "Saving your effort for the next one", "Telling people it's beneath you", "Doing today's work well is how better work finds you.", "shorten-the-distance"],
     ["Someone on your team brings you bad news. What do you do first?", "Thank them", "Ask whose fault it is", "Ask why they didn't tell you sooner", "Punish bad news once and you'll stop hearing it.", "thank-the-messenger"],
     ["What does most of the work in long-term saving?", "Time", "Finding the right moment to start", "Checking on it every day", "Compounding needs years. Starting small and early gives it more of them.", "start-the-clock"],
   ],
@@ -79,7 +79,7 @@ const days = [
     ["What tends to win a whole season?", "Showing up", "One great day", "Raw talent", "Talent wins races. Showing up wins seasons.", "count-your-show-ups"],
   ],
   [
-    ["Which workout is most likely to happen?", "The one on your calendar", "The one you'll do when you feel like it", "The hardest one you can think of", "A workout on the calendar happens more often than one in your head.", "build-your-plan"],
+    ["Which workout is most likely to happen?", "The one on your calendar", "The one you'll do when you feel like it", "The hardest one you can think of", "A workout on the calendar happens more often than one in your head.", "come-out-and-play"],
     ["How do you know you understood someone?", "They tell you that you did", "You could finish their sentence", "You didn't need to ask anything", "Say back what you heard and ask if it's right. Don't move on until you hear yes.", "say-it-back-and-get-a-yes"],
     ["You've tried something new twice and don't love it yet. What now?", "Give it real hours before you decide", "Drop it, because passion is instant", "Buy better gear", "Passion often comes after the hours, not before. If the hours keep telling you no, listen.", "grow-it-before-you-judge-it"],
   ],
@@ -90,12 +90,12 @@ const days = [
   ],
   [
     ["You led the team and it missed the goal. Which word starts your sentence?", "\"I\"", "\"They\"", "\"Unfortunately\"", "Look out the window to give credit. Look in the mirror to take blame.", "the-window-and-the-mirror"],
-    ["Someone else is leading today. How closely do you listen?", "As if you'll have to lead later", "Enough to follow along", "Closely, once your part comes up", "The person who was listening is the one who can lead when the plan breaks.", "be-present"],
+    ["Someone else is leading today. How closely do you listen?", "As if you'll have to lead later", "Enough to follow along", "Closely, once your part comes up", "The person who was listening is the one who can lead when the plan breaks.", "say-it-back-and-get-a-yes"],
     ["You love helping people, but lately you resent it. What does that tell you?", "You're giving more than you can spare", "You need to give more", "The people you help don't deserve your time", "You can't help anyone once you've run out. Give from your surplus, not from your rent or your health.", "mask-first"],
   ],
   [
     ["Most of your jobs need to be what?", "Good and done", "Perfect", "Fast, whatever the quality", "Most jobs need to be good and done. A few need to be great. Decide which one this is before you start.", "good-or-great"],
-    ["You want something you learned to stick. What do you do?", "Take it in two ways, then use it", "Read it twice and highlight the main points", "Save it for later", "Seeing it, hearing it and then doing it helps it stay.", "stack-the-channels"],
+    ["You want something you learned to stick. What do you do?", "Take it in two ways, then use it", "Read it twice and highlight the main points", "Save it for later", "Seeing it, hearing it and then doing it helps it stay.", "teach-it"],
     ["Something surprising happens and your gut says disaster. What do you say?", "\"Maybe\"", "\"Why me?\"", "\"It's fine\"", "You usually can't know yet whether an event is good or bad. Saying maybe gives you time to find out.", "run-the-maybe-test"],
   ],
   [
@@ -111,7 +111,7 @@ const days = [
   [
     ["You have a big plan. What do you check before you start?", "Whether the right people are on it", "Whether the plan has enough detail", "Whether it has a good name", "The right people can fix a poor plan. The reverse is rare.", "who-before-what"],
     ["In a negotiation they say, \"That's my price.\" What do you want to know?", "Why that number matters to them", "Whether they're bluffing", "How long you can hold out before you give in", "A position is what they say they want. The interest is the reason behind it.", "ask-why"],
-    ["Someone cuts you off in traffic. What do you ask yourself before you react?", "What good would it do anyone?", "How do I let them know they were wrong?", "Did anyone else see that?", "Some reactions cost you and help nobody. If there's no upside, let it go.", "run-the-no-upside-test"],
+    ["Someone cuts you off in traffic. What do you ask yourself before you react?", "What good would it do anyone?", "How do I let them know they were wrong?", "Did anyone else see that?", "Some reactions cost you and help nobody. If there's no upside, let it go.", "check-the-story"],
   ],
   [
     ["You set a goal in January. What keeps it from becoming a wish?", "Checking the number every week", "Telling everyone about it", "Setting it higher so it pushes you", "A goal you never check is a wish.", "keep-a-numbers-notebook"],

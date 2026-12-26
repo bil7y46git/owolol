@@ -43,13 +43,6 @@ export default {
     dose: ["You only see the numbers and forget who's behind them.", "You see the people you serve up close, on a regular basis.", "You take every problem home and can't sleep."],
     law: "near", read: "Delivering Happiness",
   },
-  "name-the-trap": {
-    gain: "The trap in plain words, and a first step out", time: "15 minutes",
-    steps: [["Name it.", "Finish the sentence \"I feel trapped because.\" Money, family, fear and pride are all honest answers."], ["Write what would have to be true.", "\"Six months of savings.\" \"A license.\" \"My partner on board.\""], ["Pick the one you can start on.", "Small counts. You're building a door."], ["Work on it every week.", "A little at a time, until staying is a choice again."]],
-    eg: ["You want to leave your job, and two kids depend on your paycheck. That's a good reason to be careful. It isn't a life sentence.", "You write it down. \"I could move if I had six months of expenses saved and one certificate.\" You set up a transfer on Friday and sign up for the course that starts next month."],
-    dose: ["You complain about it for years and never write it down.", "You name it, list the exits and work on one each week.", "You quit on a Tuesday with no plan and new problems."],
-    law: "growth", read: "The Psychology of Money",
-  },
   "find-the-bite": {
     gain: "One good thing, caught while it's happening", time: "One minute a day",
     steps: [["Stop once a day.", "Pick any moment that's a little bit good."], ["Name it to yourself.", "\"This coffee is hot and nobody needs me yet.\""], ["Stay for three breaths.", "Don't reach for your phone. A good thing you only remember later is half the bite."]],
@@ -110,23 +103,11 @@ export default {
       cover: { t: "Cover.", p: "Match the move. You're in front, so you don't need to be original. You need to make sure this doesn't pass you." },
       threat: { t: "Cover the real threat.", p: "You can't match everyone. Use what you know to pick the one most likely to work, and cover that one." },
       hold: { t: "Hold your position.", p: "Do the basics well and keep watching. The time to act is when somebody moves." },
-    }),
+    }, { flips: "Your position. If you gain ground, lose ground or a rival moves, answer again." }),
     law: "rol", read: "Great by Choice",
   },
 
   // Chapter 3
-  "the-mail-it-back-test": {
-    gain: "A clear yes or no before you cut the corner", time: "30 seconds",
-    steps: [["Stop before you do it.", "The extra change, the padded expense, the small lie."], ["Ask the question.", "\"Would I someday want to mail this back with an apology?\""], ["If yes, skip it now.", "It's cheaper today than it will be in ten years."], ["Already did it?", "Give it back, or say it. A late fix still counts."]],
-    eg: ["The cashier hands you change for a fifty. You paid with a twenty. Nobody noticed.", "You picture remembering it at the same store next year. You hand it back. It takes ten seconds and you never think about it again."],
-    turn: pick("Would you mail it back?", {
-      a: ["Picture yourself ten years from now. Would you want to send it back with an apology?", ["Yes, or maybe", "skip"], ["No, I'd be fine with it", "b"]],
-      b: ["Would you be fine telling the person it affects, today?", ["Yes", "go"], ["No", "skip"]],
-      skip: { t: "Skip it.", p: "If part of you would want to give it back, give it back now. You get to stop thinking about it." },
-      go: { t: "Go ahead.", p: "You'd say it out loud to the person it touches. That's a good sign you have nothing to mail back." },
-    }),
-    law: "secret", read: "The 8th Habit",
-  },
   "make-one-deposit-a-day": {
     gain: "One kind thing done today, with nothing asked back", time: "Five minutes a day",
     steps: [["Pick someone.", "A coworker, a neighbor, a stranger or someone you've lost touch with."], ["Make it small and real.", "An introduction, a favor or a kind word that's specific."], ["Ask for nothing back.", "If you're waiting for a return, it's a trade."], ["Keep your boundaries.", "You're allowed to say no to someone who only takes."]],
@@ -134,33 +115,12 @@ export default {
     dose: ["You're kind when it's easy or when you need something.", "One small deposit a day, with boundaries.", "You give to everyone who asks and have nothing left."],
     law: "givers", read: "Give and Take",
   },
-  "empty-a-secret": {
-    gain: "A decision about who to tell, or how to fix it", time: "10 minutes to decide",
-    steps: [["Notice what keeps coming back.", "The thing you think about in the shower and at two in the morning."], ["Ask if you can fix it.", "If you can put it right, start there."], ["If you can't, pick one person.", "Someone you trust, who can keep it and won't be hurt by it."], ["Say the first sentence.", "\"There's something I've been carrying and I want to tell you.\""]],
-    eg: ["You made an error on a report months ago. Nobody caught it, and you think about it every time your boss calls.", "You tell your boss, with the fix in your hand. It's an awkward five minutes, and then the phone is just a phone again."],
-    turn: pick("What should I do with it?", {
-      a: ["Can you put it right?", ["Yes", "fix"], ["Partly", "both"], ["No", "b"]],
-      b: ["Is there someone you trust who can hear it?", ["Yes", "tell"], ["Not that I can think of", "pro"]],
-      fix: { t: "Fix it.", p: "Choose the first step and do it this week. Once it's put right, there's nothing left to hide." },
-      both: { t: "Fix what you can, and tell someone.", p: "Repair the part you're able to. Then say the rest out loud to a person you trust." },
-      tell: { t: "Tell them.", p: "You don't need advice back. Say, \"I don't need you to fix it. I just want to stop carrying it alone.\"" },
-      pro: { t: "Try someone whose job is to listen.", p: "A counselor, a doctor or a support line can hear it in private. If someone could get hurt, don't wait." },
-    }),
-    law: "secret",
-  },
   "cut-one-negative-first": {
     gain: "One thing you'll stop saying for a week", time: "Five minutes, then a week",
     steps: [["Listen to yourself for a day.", "What do you keep saying about yourself, your job or your situation?"], ["Pick one line.", "\"I'm terrible with names.\" \"This place is a mess.\""], ["Drop it for a week.", "You don't need a replacement. Silence is fine."], ["When you slip, start again.", "Then try for a month."]],
     eg: ["You notice you open every meeting with \"sorry, it's been crazy.\" You say it four times on Monday.", "You drop it for a week. Nobody misses it, and by Friday you feel less crazy too."],
     dose: ["You pile good habits on top of a bad one that cancels them.", "One negative line, gone for a week.", "You police every word and stop saying true, hard things."],
     law: "bad", read: "Psycho-Cybernetics",
-  },
-  "make-a-vision-board": {
-    gain: "Pictures that remind you what the work is for", time: "30 minutes",
-    steps: [["Pick three or four things you want.", "A place, a skill, a way of living. Be specific."], ["Find a picture for each.", "Print it, cut it out or use your own photos."], ["Put them where you'll look every day.", "By the desk, on the fridge or on your phone."], ["Write the work next to each one.", "A picture points. You still have to walk."], ["Change it when you change.", "Take down what you've reached or stopped wanting."]],
-    eg: ["You want to hike a long trail next summer. You tape up a photo of the ridge.", "Under it you write, \"Saturday, five miles.\" Now the picture does two jobs. It shows you where, and it tells you what to do this weekend."],
-    dose: ["The goal is in your head, and you lose sight of it by March.", "A few pictures you see every day, each with work beside it.", "You spend more time on the board than on the work."],
-    law: "reversed", read: "The Science of Getting Rich",
   },
   "stack-your-1s": {
     gain: "A stack of small edges, and what they add up to", time: "10 minutes",

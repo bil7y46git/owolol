@@ -16,19 +16,6 @@ export default {
     turn: ask("Naming it", ["-Who?", "-What do I want to see more of?", "When did I really see it?", ["-The sentence", "Start with \"You're the kind of person who\"."], "-When will I say it?"]),
     law: "three", read: "Leading with the Heart",
   },
-  "know-their-domain-before-you-direct-it": {
-    gain: "Enough of their world to follow the conversation", time: "An hour a week",
-    steps: [["Pick the expert whose work you understand least.", "You know who it is."], ["Ask them to teach you for an hour.", "\"Show me what a good day looks like.\""], ["Learn 20 words.", "The ones they use every day."], ["Ask what people like you get wrong.", "Then don't do that."], ["Respect the expert.", "You're learning to follow, not to do their job."]],
-    eg: ["You manage engineers, and you came from sales. You've been nodding for six months.", "You ask one of them for an hour. She shows you why the \"quick change\" you asked for takes three weeks. You never say \"quick change\" again, and people start telling you things."],
-    dose: ["You give orders about work you don't understand.", "You can follow the talk, and you trust the expert.", "You learned a little, and now you're correcting them."],
-    law: "servant", read: "Extreme Ownership",
-  },
-  "the-face-check": {
-    gain: "The signal you want to send, chosen ahead of time", time: "10 seconds",
-    steps: [["Know they're looking.", "When something goes wrong, every eye goes to you."], ["Breathe out first.", "It softens your face."], ["Pick the signal.", "Calm? Serious? \"We've got this\"?"], ["Then talk.", "Say what you know, what you don't and what happens next."]],
-    eg: ["The system goes down in the middle of the biggest sale of the year. Twelve people turn and look at you.", "Your stomach drops. Your face doesn't. \"OK. Sam, how long? Rita, tell the customers. Everyone else, coffee.\" They were waiting to see if this was a disaster. You told them it wasn't."],
-    law: "culture", read: "Extreme Ownership",
-  },
   "eat-last": {
     gain: "One place to go last this week", time: "All week",
     steps: [["Notice who goes first.", "At lunch, for vacation dates, in the good parking spot."], ["Let the team go ahead of you.", "Don't announce it."], ["When there's a cut, start with your own.", "Your budget, your bonus or your trip."], ["When there's credit, take yours last.", "If there's any left."]],
@@ -49,7 +36,7 @@ export default {
       ship: { t: "Keep a ship.", p: "The mission may be right, but this bet could sink you. Make it smaller or build a reserve, then ask again." },
       wait: { t: "Not yet.", p: "Run a small test and find out. You don't burn ships to discover where you're going." },
       no: { t: "Put the matches away.", p: "Commitment won't fix the wrong mission." },
-    }),
+    }, { flips: "What a miss would cost. If you learn it could sink you or the people who count on you, keep a ship." }),
     law: "commit", read: "Extreme Ownership",
   },
   "disagree-then-commit": {
@@ -67,7 +54,7 @@ export default {
       stop: { t: "Don't commit. Speak up.", p: "Tell the person who decided, then go above them if you need to. Write down what you saw." },
       new: { t: "Bring the new fact.", p: "Take it to the person who decided, not to the hallway. Then back whatever they choose." },
       commit: { t: "Commit.", p: "Back it out loud, as if it had been your idea. The team can only move one way at a time." },
-    }),
+    }, { flips: "New facts, or finding out it's unethical or unsafe. Still not liking it isn't a new fact." }),
     law: "commit", read: "Extreme Ownership",
   },
   "thank-the-messenger": {
@@ -83,13 +70,6 @@ export default {
     eg: ["The meeting ends in 20 minutes with no questions. You think it went well. In the hallway four people are saying the plan won't work.", "Next time you go last. You say, \"Tell me what's wrong with this. I'll start.\" It takes an hour, and the plan gets fixed in the room."],
     turn: score("How honest are our meetings?", [["People disagree with me out loud", "Next meeting, give your opinion last."], ["I hear bad news early", "Thank the next messenger in front of everyone."], ["Quiet people get heard", "Go around the table, and start with the quietest."], ["What's said in the hall gets said in the room", "Open with \"What are we not saying?\" Then wait."]]),
     law: "culture", read: "Leading with the Heart",
-  },
-  "hire-slow": {
-    gain: "What the job needs, and how you'll find out who has it", time: "30 minutes",
-    steps: [["Write what the person will get done in a year.", "Not a list of duties. Results."], ["Pick three things they must have.", "Everything else can be learned."], ["See them work.", "A small paid project tells you more than an hour of talking."], ["Call people they've worked with.", "Ask, \"Would you hire them again?\""], ["If you're not sure, keep looking.", "An empty chair costs less than the wrong person in it."]],
-    eg: ["You're short a cook, and the first person who applies can start tomorrow. You're tired. You nearly say yes.", "You ask him to work one paid shift. He's fast, and he's rude to the dishwasher. You keep looking. The person you hire two weeks later is still there four years on."],
-    dose: ["You hire whoever can start Monday.", "Clear results, a real try, honest references.", "Nine interviews, and the good ones took other jobs."],
-    law: "sixty", read: "Extreme Ownership",
   },
   "once-a-mistake-twice-a-talk-three-times-a-pattern": {
     gain: "What to do about it this time", time: "Five minutes",
@@ -204,12 +184,5 @@ export default {
     eg: ["You have two kids and a mortgage. Your partner would need about $50,000 a year for 15 years, and you'd want $200,000 of debt gone. You've got $100,000 saved.", "The rough gap is $850,000. You take that number to three companies and compare the price of the same policy."],
     turn: calc("insure"),
     law: "costs", read: "The Millionaire Next Door",
-  },
-  "hire-help-when-the-numbers-get-big": {
-    gain: "What the advice would cost, and what to ask", time: "20 minutes",
-    steps: [["Ask if you need it yet.", "Early on, a budget, index funds and a retirement account carry most people."], ["Look for a fiduciary.", "That means they have to put your interests first. Ask for it in writing."], ["Work out the cost in dollars.", "A percentage hides it."], ["Ask what you'd get.", "Taxes, an estate plan, someone to stop you from panicking?"], ["Check that it's worth more than it costs.", "Every year."]],
-    eg: ["You inherit $500,000 and feel out of your depth. An advisor charges 1 percent. That's $5,000 a year.", "You ask what you'd get. A tax plan, a will, and a call when the market drops. For you, this year, that's worth it. You put a reminder in the calendar to ask again next year."],
-    turn: [calc("advice"), check("Before I hire them", [["They'll say in writing that they're a fiduciary, all the time", "Ask, \"Are you a fiduciary, all the time?\" Get the answer in writing."], ["I know every way they get paid", "Ask for a list of every way they get paid, including from anything they sell you."], ["I looked them up with the regulator", "Look them up on the regulator's website. In the US, start with the SEC's adviser search and FINRA's BrokerCheck."], ["They explained something hard in plain words", "Ask them to explain one thing you don't understand. If they can't make it plain, keep looking."], ["I know how to leave", "Ask what it costs to leave and how long it takes."]], "Good questions. Now trust your read of the person.")],
-    law: "costs", read: "The Psychology of Money",
   },
 };

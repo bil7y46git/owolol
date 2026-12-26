@@ -8,26 +8,6 @@ export default {
     eg: ["You run a small print shop. You draw the money in, and it's easy. You draw the work, and one box has seven arrows going into it. That box is you.", "Now you know why it feels messy. It isn't the customers. Every job waits for the same person."],
     law: "system", read: "The Personal MBA",
   },
-  "back-a-builder": {
-    gain: "One local business you'll help this month", time: "10 minutes to plan",
-    steps: [["Pick one.", "Local, small and run by someone you could talk to."], ["Buy from them.", "At full price."], ["Send a friend.", "By name. \"Tell Rosa I sent you.\""], ["Tell them the truth.", "What's great, and the one thing that nearly kept you from coming back."]],
-    eg: ["There's a new noodle shop on your corner, and it's always empty at seven. You go. The food's great. You nearly didn't go in, because it looked closed.", "You tell the owner, \"I couldn't tell you were open.\" The next week there's a light in the window and a sign. You bring four friends."],
-    law: "system",
-  },
-  "check-the-gauges-every-week": {
-    gain: "Four numbers, the same day every week", time: "20 minutes a week",
-    steps: [["Pick the day.", "The same one each week. Friday at nine works."], ["Write down four numbers.", "Sales, expenses, cash in the bank and what it costs to win a customer."], ["Compare with last week and last month.", "You're looking for a turn, not a perfect score."], ["Ask about the one that moved.", "Why?"], ["Do one thing about it.", "Before the next Friday."]],
-    eg: ["Sales look great all summer. In week three of checking the gauges, you see that cash in the bank has dropped three weeks in a row.", "Your biggest customer has stopped paying on time. You call them in July. Without the gauges, you'd have found out in September, on payday."],
-    dose: ["You find out when the card gets declined.", "Four numbers, once a week, one action.", "Forty numbers a day, and you stop talking to customers."],
-    law: "system", read: "The Personal MBA",
-  },
-  "face-one-brutal-fact": {
-    gain: "The thing you've been avoiding, and what you'll do", time: "15 minutes a month",
-    steps: [["Ask what you'd hate for someone to bring up.", "That's probably it."], ["Write it in one plain sentence.", "With a number, if there is one."], ["Write what happens if you do nothing for a year.", "Honestly."], ["Decide.", "Fix it, stop it or plan for it."], ["Tell one person.", "Now it's real."]],
-    eg: ["\"Our second product has lost money for three years.\" You've known it for two of them.", "You say it out loud at the Monday meeting. The room goes quiet, and then someone says, \"Thank you.\" You give it one more quarter, with a number to hit. It doesn't hit it. You let it go, and the whole team can breathe."],
-    dose: ["Everyone knows, and nobody says it.", "One a month, said plainly, with a decision.", "Nothing but bad news, until people stop believing you'll make it."],
-    law: "indigestion", read: "Good to Great",
-  },
   "who-before-what": {
     gain: "Whether you have the people before you make the plan", time: "20 minutes",
     steps: [["List the people the plan needs.", "By role first, then by name."], ["Ask if each one is right for the bus.", "Do you trust them, and do they care about this?"], ["Ask if they're in the right seat.", "A good person in the wrong job looks like a bad hire."], ["Fill the gaps first.", "Then finish the plan. They'll make it better."]],
@@ -49,12 +29,6 @@ export default {
     dose: ["Every sale starts from zero.", "One loop, pushed in the same direction for years.", "A new loop every quarter, and none of them get up to speed."],
     turn: loop("My flywheel", ["We make good coffee", "Regulars come back", "Regulars bring friends", "Beans are always fresh"], { intro: "This one is a sample. Type over it with yours." }),
     law: "flywheel", read: "Turning the Flywheel",
-  },
-  "purpose-then-model": {
-    gain: "One sentence for why, and one for how it pays", time: "20 minutes",
-    steps: [["Write the purpose.", "One sentence. Who's better off because you exist?"], ["Write the model.", "Who pays, how much, how often and what's left over?"], ["Check that one feeds the other.", "Does doing more of the purpose bring in more of the money?"], ["Fix the weak half.", "A purpose with no money ends. Money with no purpose gets old."]],
-    eg: ["You started a tutoring center for kids who can't afford tutors. The purpose is clear. The model is \"we'll find donations,\" and you're tired of asking.", "You add paid lessons for families who can afford them. Two paid hours cover one free one. Now every paying family helps you do the thing you started for."],
-    law: "system", read: "Built to Last",
   },
   "own-your-list": {
     gain: "A way for people to ask to hear from you", time: "30 minutes to set up",

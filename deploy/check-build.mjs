@@ -104,11 +104,11 @@ for (const url of shelves) for (const [, block] of load(url).matchAll(/<li id="(
     else if (shelves.includes(to) && !entry(load(to), hash).includes(`href="${url}#${id}"`)) fail(`${url}#${id} links to ${to}#${hash}, which doesn't link back`);
   }
 }
-if (links < 1400) fail(`the knowledge framework has only ${links} links`);
+if (links < 1200) fail(`the knowledge framework has only ${links} links`);
 // The laws page never leaves a law without a tool.
 for (const [, block] of load("/laws/").matchAll(/<li id="(.*?)<\/li>/gs)) if (!block.includes('href="/tools/')) fail(`the law ${block.split('"')[0]} has no tool`);
 
-// Tools that were cut or folded in still lead somewhere (D-060, D-061).
+// Tools that were cut or folded in still lead somewhere (D-060, D-061, D-065).
 const moved = [...readFileSync(join(out, ".htaccess"), "utf8").matchAll(/"\^\/tools\/\(?([^)/]+)\)?\/\?\$" "([^"#]+)(?:#([^"]+))?"/g)];
 if (moved.length < 30) fail(`only ${moved.length} old tool addresses lead somewhere`);
 for (const [, old, to, id] of moved) {

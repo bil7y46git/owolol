@@ -21,7 +21,7 @@ export default {
       step: { t: "Step in.", p: "This isn't a cheap lesson. Keep them safe now, and talk about it later." },
       teach: { t: "Show them once.", p: "Teach them how, then step back. Next time it's theirs." },
       fall: { t: "Let it happen.", p: "Stay close and stay quiet. Afterward, ask what they'd do differently, and don't say \"I told you.\"" },
-    }),
+    }, { flips: "The stakes. If someone could get seriously hurt, step in, whatever you decided a minute ago." }),
     law: "parentdose",
   },
   "take-the-eisenhower-test-at-home": {
@@ -36,12 +36,6 @@ export default {
     eg: ["Your son is about to buy a terrible car. You've said so twice. You stop. You ask him to show you how the engine works.", "Two weeks later, in the driveway, he says, \"Do you think I should get it checked first?\" There's your window. \"Yeah. I know a guy.\""],
     dose: ["You never say it, even when they ask.", "You stay close, wait, then say one thing.", "You say it every day until they stop hearing you."],
     law: "timing",
-  },
-  "change-yourself-first": {
-    gain: "One thing you'll change, with nothing asked back", time: "15 minutes",
-    steps: [["Write what you wish they'd change.", "Get it all out."], ["Look in the mirror.", "What's your part in it?"], ["Accept them as they are for a week.", "No hints and no sighs."], ["Change one thing of your own.", "Don't announce it."], ["See what's different.", "In you first."]],
-    eg: ["You wish your partner would talk more at dinner. You've said so, often. You notice that you ask with your phone in your hand.", "For a week the phone stays in the hall, and you don't mention it. On Thursday you're still at the table at nine."],
-    law: "ninety", read: "The Good Life",
   },
   "run-the-90-10-check": {
     gain: "What you share, next to what you fight about", time: "15 minutes, alone or together",

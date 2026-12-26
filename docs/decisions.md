@@ -369,3 +369,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-064. Three priorities is an exercise (Dec 26, 2026, David: "make it an excercise")
 - Its worksheet was only a list that stopped you at three. The site now has 80 tools and 125 exercises.
+
+## D-065. Thirty-five obvious pages are cut (Dec 26, 2026, David: "my general direction is less of everything and more focused. Obvious stuff dilutes from the valuable." Then "Yes, cut and fix.")
+- 9 tools and 26 exercises are off the site. The test was whether you could guess the advice from the name, or whether another page already did the job. That leaves 170 pages, 71 tools and 99 exercises. The full list is in `site/.htaccess`, and the reasons are in the project's "Tools review" doc.
+- Old addresses go to the closest page that stays, or to the chapter. Problems, games, stamps, weekly picks and laws use another page in their place. Change the input moved to Read the trend line, not the day.
+- Ten approved quotes left with their pages. They stay approved, so they can be used again. The build check now expects at least 1,200 links between tools, laws and books.
+- Four fixes from the same review: eight decision guides say what would change the answer (`flips` in kit.js), 16 tools with unusual names have a plain line under the name that search reads too (`plain` in tools.json), Respect the pain wall is more careful and has an "I'm not sure" answer, and ratings say to start with a different one if it matters more. The new lines are proposals until David has read them.
+- Left out on purpose: a "put it to work" box on every result, sliders for importance, turning exercises back into tools, and softer versions of David's plain lines. Five ideas are parked for version 2.

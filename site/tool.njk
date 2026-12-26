@@ -10,6 +10,7 @@
 {% from "mark.njk" import mark %}
 <div class="tool deep">
   {{ mark(marks.of[tool.slug]) }}
+  {% if tool.plain %}<p class="plain">{{ tool.plain }}</p>{% endif %}
   <p class="idea">{{ tool.idea | safe }}</p>
   {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
   <dl class="glance">

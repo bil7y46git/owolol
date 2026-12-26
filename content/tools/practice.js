@@ -200,18 +200,4 @@ export default {
       ["Catch up and see who it is.", "It won't tell you why, and it could get someone hurt."],
       ["They were rushing to a hospital.", "It's a kinder story, and it can help. You still don't know, and you don't need to."]],
   ]),
-  "neutral-thinking": talk("Practice neutral", [
-    ["You failed the driving test. Which one is neutral?",
-      ["\"I missed the parallel park. I can take it again in two weeks.\"", "Facts and a next step. No grade on you."],
-      ["\"I'm terrible at this.\"", "That's a verdict on you, from one try at one skill."],
-      ["\"Everything happens for a reason!\"", "It's cheerful, and it doesn't tell you what to practice."]],
-    ["You're behind by two goals at halftime. What do you tell the team?",
-      ["\"We're down two with 45 minutes left. Win the next ball.\"", "They know where they are and what to do next."],
-      ["\"We've got this! No problem!\"", "They can see the score. It's hard to trust a voice that can't."],
-      ["\"This is a disaster, so play like it.\"", "The fear might wake them up. It won't tell them what to do."]],
-    ["A sales call goes really well. Which one is neutral?",
-      ["\"They asked for a quote. I'll send it by noon.\"", "Neutral works on good days too. It keeps you on the next play."],
-      ["\"This one is in the bag.\"", "You've skipped to the final score. The quote still has to go out."],
-      ["\"It'll probably fall through.\"", "You're guarding against a letdown. The facts are fine as they are."]],
-  ]),
 };

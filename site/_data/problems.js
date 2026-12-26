@@ -16,7 +16,7 @@ export default [
     tools: [
       ["Stay and talk", "Don't leave. Find something to contribute, then sit down next to someone and talk. Contributing is how you come to feel you deserve the spot.", 5],
       ["Choose to belong anyway", "Show up as yourself. Ask the question. Raise your hand. The feeling may not go away, but it doesn't get to decide for you.", 4],
-      ["Be approachable", "It's a skill. Smile, say hello and invite the new person in.", 5],
+      ["Go in curious", "Set one goal before you walk in. Learn something about one person that you didn't know.", 14],
     ],
     today: "In the next room where you feel like an outsider, stay a little longer than you want to and ask one person a question." },
   { id: "unlucky", say: "I keep getting unlucky.", read: [2, 3],
@@ -73,7 +73,7 @@ export default [
   { id: "shape", say: "I'm out of shape.", read: [13],
     tools: [
       ["Come out and play", "Pick an activity you'd do even if it burned zero calories. Ask a friend to join you.", 13],
-      ["Build your plan", "Pick something, schedule it, do it and track it. Once it's a pattern, grow it.", 13],
+      ["Five minutes, every day", "Start with a version so small you can't skip it. Let it grow once it's a habit.", 9],
       ["Check all three legs", "Engine, frame and fuel. If your week has cardio but no strength, balance or stretching, add the missing piece.", 13],
     ],
     today: "Message a friend and pick a day this week to do something active together.",
@@ -110,7 +110,7 @@ export default [
   { id: "home", say: "Things are tense at home.", read: [20],
     tools: [
       ["Run the 90/10 check", "List what you agree on and what you don't. If it's 90 to 10, stop letting the 10 run the show.", 20],
-      ["Change yourself first", "If you're trying to change your partner, look in the mirror. Accept them as they are, and see what changes in you.", 20],
+      ["Say it back, and get a yes", "Before you answer, say what you heard in your own words. Keep going until they say yes, that's it.", 14],
       ["Protect the play", "Put the phone away at dinner. Go to the game. Name one good thing from the day.", 20],
     ],
     today: "Put your phone away at dinner tonight and name one good thing from the day.",
@@ -118,7 +118,7 @@ export default [
   { id: "give", say: "I want to give back but don't have much.", read: [21],
     tools: [
       ["Give your skill", "List what you're good at, then find one cause that needs exactly that. A skill is often worth more than a check.", 21],
-      ["Show up", "You don't have to lead it. Most good work gets done by people who simply came.", 21],
+      ["Couple it", "Match something you already want to do with someone who could use the help. A park cleanup is a workout with company.", 21],
       ["Mask first", "Set a budget of money, time and skill from your surplus, not from your rent or your health. If resentment shows up, you've given too much.", 21],
     ],
     today: "List three things you're good at. Message one group that could use one of them." },

@@ -9,8 +9,8 @@ export default {
     ["Explore", "Lay out two or three options, then ask what they think. A \"no\" to one of them tells you something and costs you nothing.", "Offer a couple of ways you could help, and watch which one they lean toward.", "offer-good-better-best"],
     ["Ask", "When you've done the work and have the right solution, ask. The goal isn't to force the sale. It's to agree on a next step.", "Ask what the next step is and when you'll hear.", "ask-for-the-next-step"],
     ["Add-ons", "Show only what helps them get more out of what they chose. One thing at a time. Respect the no.", "Name the extra value you bring that they didn't ask for."],
-    ["Tether", "Stay in touch. A newsletter, a follow or an invitation to the next event.", "Send the thank-you note. Check in later, even if you didn't get the job.", "tether-and-thank"],
-    ["Thank", "Thank them and congratulate them. People remember how you made them feel on the way out the door.", "Thank them for their time, and mean it.", "tether-and-thank"],
+    ["Tether", "Stay in touch. A newsletter, a follow or an invitation to the next event.", "Send the thank-you note. Check in later, even if you didn't get the job.", "own-your-list"],
+    ["Thank", "Thank them and congratulate them. People remember how you made them feel on the way out the door.", "Thank them for their time, and mean it.", "the-specific-thank-you"],
   ],
   questions: [
     ["Open", "\"Tell me about what you like to do.\" You get a story, and the needs are in the story."],
