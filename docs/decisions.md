@@ -489,3 +489,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-084. The four-part happiness check is an exercise (Dec 26, 2026, David: "3, is an exercise.")
 - The sliders are gone. The four parts are the steps, each with one thing to do when that part is low. The site has 65 tools and 102 exercises.
+
+## D-085. Invest in your crew goes back, and the happiness check gets a timeframe (Dec 26, 2026, David: "2. It was better before. 3. add a timeframe to the 1-4 this past week or month for example.")
+- Invest in your crew is exactly as it was before D-083, with the list and the steps first.
+- Each of the four parts now asks about "this past week."
