@@ -65,7 +65,7 @@ description: What do you want to get better at today? Free tools for a successfu
       </ul>
     </div>
   </div>
-  <p class="no-data"><b>Free, with no account. We don't want your personal data.</b> <a href="/privacy/">See what we count</a></p>
+  <p class="no-data"><b>Free, with no account. We don't want your personal data.</b> {% if site.newsOn %}The one exception is your email, if you ask for the newsletter. {% endif %}<a href="/privacy/">See what we count</a></p>
 </section>
 
 <section class="wrap play" aria-labelledby="gym-title">
@@ -114,7 +114,13 @@ description: What do you want to get better at today? Free tools for a successfu
   </div>
 </section>
 
-<section class="wrap suggest" aria-labelledby="suggest-title">
+{% if site.newsOn %}<section class="wrap suggest" aria-labelledby="news-title">
+  <h2 id="news-title">Get it by email</h2>
+  <p>A weekly with three things to do, one each to outwork, outlearn and outlast. A monthly with what's new. Pick one or both.</p>
+  <p><a class="btn" href="/newsletter/">Pick your newsletter</a></p>
+</section>
+
+{% endif %}<section class="wrap suggest" aria-labelledby="suggest-title">
   <h2 id="suggest-title">Have an idea?</h2>
   <p>A new idea, a better way to use a tool, a real example or a fix. Drop it in.</p>
   <p><a class="btn" href="/suggestion-box/">Open the suggestion box</a></p>

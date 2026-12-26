@@ -399,3 +399,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Good or great? asks what depends on it first, so a safety or money job can't come out as "Good and done" because nobody would notice.
 - Play tit for tat says to stop dealing with someone who keeps doing it. The first question in The burn-the-ships test is one sentence.
 - Left out: five more plain lines, all four of Kindra Hall's stories (her full list), "a prayer" and two optional practice replies.
+
+## D-069. A newsletter signup with a weekly and a monthly (Dec 26, 2026, David: "Lets add a newsletter signup feature to the site.")
+- David wants two choices. The weekly is "3 things" and the monthly is "more focused on new stuff or changes." The weekly's three are one each for Outwork, Outlearn and Outlast, drawn from the site (David: "that works"). Readers pick one or both.
+- owolol's own server still sends no email and stores no addresses. The form posts to an outside mail service. This is the one exception to "no outbound email", and to asking for personal data. The home page, Help and the privacy page say so.
+- Recommended service: Buttondown. Its form is plain HTML, so no outside script runs on owolol. Tracking is off by default, readers confirm by email, and they can switch lists themselves. It needs the $9 a month plan (up to 1,000 readers, $90 a year) for two lists. The service and the cost wait on David.
+- Porchlight's HubSpot isn't used. The book stays separate.
+- Until `newsletter` in `site/_data/site.js` has the account name, staging shows a preview that sends nothing and the live site shows no trace of it.

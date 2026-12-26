@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import folds from "./content/tools/folds.js";
+import site from "./site/_data/site.js";
 
 const folded = Object.entries(folds).flatMap(([slug, list]) => list.map(([at, name, ch, when, idea]) => ({ slug, at, name, ch, when, idea })));
 
@@ -76,6 +77,7 @@ export default function (eleventyConfig) {
     ["/stamps/", "Stamps", "Do it, write it down, print the stamp.", "badge patch seal certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
     ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],
+    ...(!site.newsOn ? [] : [["/newsletter/", "Newsletter", "Pick the weekly, the monthly or both.", "email signup sign up subscribe weekly monthly unsubscribe mailing list", "Page"]]),
     ["/suggestion-box/", "Suggestion box", "Have an idea that would make owolol better? Drop it in.", "suggest feedback contact mistake fix error typo contribute improve", "Page"],
     ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
   ]);

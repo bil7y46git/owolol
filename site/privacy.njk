@@ -6,7 +6,7 @@ permalink: /privacy/
 ---
 <p class="sample-line"><span class="sample-tag">DRAFT</span> Wording may change before the site opens to the public.</p>
 <h2>The short version</h2>
-<p>We don't want your personal data. There are no reader accounts, no ads and no tracking cookies. We count how the site is used, and none of it is tied to you. owolol doesn't ask for your email. The only things you can send us are a note in the <a href="#suggestions">suggestion box</a> and an <a href="#email">email</a>, if you choose to write.</p>
+<p>We don't want your personal data. There are no reader accounts, no ads and no tracking cookies. We count how the site is used, and none of it is tied to you. {% if site.newsOn %}You only give us your email if you want the <a href="#newsletter">newsletter</a>. The only other things you can send us are{% else %}owolol doesn't ask for your email. The only things you can send us are{% endif %} a note in the <a href="#suggestions">suggestion box</a> and an <a href="#email">email</a>, if you choose to write.</p>
 
 <h2 id="counts">What we count</h2>
 <p>We keep monthly totals so we can see what's useful and fix what isn't.</p>
@@ -41,7 +41,13 @@ permalink: /privacy/
 <p>It's saved in a private folder on the hosting company's server. It isn't on a public page. If we use your idea, the idea and the name you gave may be published. Leave out anything private.</p>
 <p>The box uses one cookie, so the server knows the form came from your browser. It goes away when you close your browser. To stop spam, the server also counts ideas using a scrambled version of your IP address. It isn't saved with your idea, and it's cleared the next time someone sends an idea on a later day.</p>
 
-<h2 id="email">If you email us</h2>
+{% if site.newsOn %}<h2 id="newsletter">The newsletter</h2>
+<p>It's optional. If you sign up, we keep your email address and which newsletter you picked, the weekly, the monthly or both. We use them to send it and for nothing else.</p>
+<p>A mail company called <a href="https://buttondown.com/legal/privacy">Buttondown</a> keeps the list and sends the emails for us. When you sign up, your browser goes to Buttondown's site, and it can record your IP address and details about your browser. Its own privacy rules apply there.</p>
+<p>We keep open and click tracking turned off, so we don't see who read what. Your email isn't connected to how you use owolol.</p>
+<p>You won't get anything until you click the link in the first email. Every issue has a link to unsubscribe. To have your address deleted, unsubscribe and write to <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
+
+{% endif %}<h2 id="email">If you email us</h2>
 <p>You can write to <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>. We'll see your email address and what you wrote. We use them to answer you, and we don't put you on a mailing list.</p>
 
 <h2>What the server sees</h2>

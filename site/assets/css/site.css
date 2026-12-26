@@ -647,8 +647,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .box fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .box legend, .box > label { display: block; font-weight: 600; margin: 1.3rem 0 0.4rem; padding: 0; }
 .box fieldset label { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; cursor: pointer; }
-.box input[type="radio"] { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); }
-.page .box input[type="text"] { width: 100%; min-width: 0; font: 1rem/1.5 var(--body); color: var(--text); background: var(--surface); border: 1.5px solid var(--muted); border-radius: 4px; padding: 0.6rem 0.8rem; min-height: 48px; }
+.box input:is([type="radio"], [type="checkbox"]) { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); }
+.page .box input:is([type="text"], [type="email"]) { width: 100%; min-width: 0; font: 1rem/1.5 var(--body); color: var(--text); background: var(--surface); border: 1.5px solid var(--muted); border-radius: 4px; padding: 0.6rem 0.8rem; min-height: 48px; }
 .page .box textarea { display: block; resize: vertical; }
 .box .hint { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
 .box .btn { margin-top: 1.2rem; }
@@ -658,6 +658,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .box-check dd { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
 .box-check .words { white-space: pre-line; }
 .box-problem { max-width: 40rem; border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-weight: 600; }
+.news-say { min-height: 1.6em; font-weight: 600; margin: 0.8rem 0 0; }
 .suggest { padding-block: 0 3.5rem; }
 /* When Good Advice Collides */
 .game .why + .which { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }

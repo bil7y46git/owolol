@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 const out = "_site";
 let failures = 0;
+const load0 = (f) => (statSync(join(out, f), { throwIfNoEntry: false }) ? readFileSync(join(out, f), "utf8") : "");
 const fail = (m) => { console.error("FAIL: " + m); failures++; };
 
 // 1. Contrast of the palette pairs used for text (WCAG AA, 4.5:1).
@@ -81,6 +82,11 @@ for (const file of walk(out).filter((f) => f.endsWith("index.html"))) {
   if (/<i>/.test(html)) fail(`${file} has a word in italics. Math words are plain on the site (D-040)`);
   if (html.includes('href=""')) fail(`${file} has an empty link`);
 }
+
+// The newsletter (D-069): when a page links to it, the page is there, and its form never carries an address in the web address.
+const news = load0("newsletter/index.html");
+if (load0("index.html").includes('href="/newsletter/"') !== Boolean(news)) fail("the newsletter link and its page don't match");
+if (news && (!news.includes('id="news" method="post"') || (news.match(/name="tag"/g) || []).length !== 2)) fail("the newsletter form isn't right");
 
 // 9. The knowledge framework (D-045): every link between a tool, a law, a book and a teacher works, and runs both ways.
 const page = {};

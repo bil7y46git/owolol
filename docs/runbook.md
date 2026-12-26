@@ -105,6 +105,12 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - **Turn on paid links:** when Bookshop.org gives David an affiliate number, put it in `bookshopId` in `site/_data/site.js`. Every link changes, each one says "Paid," and the notes on the page and the privacy page appear. Then click one link on staging and check that Bookshop.org shows owolol as the affiliate.
 - Twice a year, click the links. A new edition gets a new number, and an old one can show as unavailable.
 
+## The newsletter
+- **Turn it on:** in Buttondown, make two tags named `weekly` and `monthly`, set both so subscribers can edit them, add the mailing address, and check that open and click tracking are off and that new readers must confirm. Then put the account name in `newsletter` in `site/_data/site.js`, build, check and push. Sign up on staging with a test address and pick both.
+- **Send:** write the issue in Buttondown, send it to one tag, and use Schedule to load issues ahead.
+- **Turn it off:** empty `newsletter`. The live site drops the page and every link to it.
+- US law (CAN-SPAM) requires a postal address in every issue. A post office box is fine.
+
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
 - **After launch, test the preview:** Facebook, X and LinkedIn can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger, LinkedIn's Post Inspector and a draft post on X, and check the picture and the words.
