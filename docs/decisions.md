@@ -465,3 +465,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-079. Two quotes in their accurate wording (Dec 26, 2026, David's standing rule on quote wording)
 - Check the story now quotes Epictetus as George Long translated him. Play the hand you're dealt uses the documented form of the proverb about wind and sails.
 - Still to verify at the source: the "absence of conflict" line on Disagree, then commit, and the Covey line on Say it back.
+
+## D-080. The last five from the full review (Dec 26, 2026, David: "All A")
+- Grow it before you judge it says to finish all the hours you set. Teach it and Find the reason now say their point in full. The nail-biting example no longer mentions a wedding.
+- Score the how now links to Respect multiplies, and the Eisenhower test at home to The four roles of a leader. Crowding out moved to Ask "and then what?", whose example is a fine for being late.
+- This closes the review of the 66 tools and 101 exercises.

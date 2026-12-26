@@ -28,7 +28,7 @@ export default {
     gain: "One order you could turn into a want", time: "10 minutes",
     steps: [["List the orders you give in a day.", "Shoes. Teeth. Homework. Bed."], ["Pick one.", "Would they do it if you weren't there?"], ["Find a reason they'd care about.", "Theirs, not yours."], ["Let them have a say in it.", "When, how or in what order."], ["Keep some orders.", "\"Don't run into the street\" isn't up for a vote."]],
     eg: ["\"Clean your room!\" You say it every day, and it works for an hour.", "You ask, \"What would make it easy to have friends over on Saturday?\" She thinks about it. \"If you could see the floor.\" On Friday night you hear the vacuum."],
-    law: "timing",
+    law: "roles",
   },
   "wait-for-the-window": {
     gain: "What you'll save for later, and how you'll stay close", time: "10 minutes",

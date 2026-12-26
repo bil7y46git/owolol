@@ -119,7 +119,7 @@ export default {
   "label-reframe-picture-replace": {
     gain: "A plan for the next time the urge hits", time: "15 minutes",
     steps: [["Label it.", "Say it plainly. \"I check my phone every time I'm bored.\""], ["Reframe it.", "What does it get you? Comfort, a break or company?"], ["Picture the new way.", "See yourself doing it, and how it feels after."], ["Replace it.", "When the urge comes, do the other thing. Most urges pass in a few minutes."]],
-    eg: ["\"I bite my nails when I'm on hard calls.\" It gets you something to do with your hands.", "You picture a call with a smooth stone in your palm and your nails looking fine at the wedding. You put the stone by the phone. On the next hard call, you pick it up."],
+    eg: ["\"I bite my nails when I'm on hard calls.\" It gets you something to do with your hands.", "You picture a call with a smooth stone in your palm and your nails looking fine. You put the stone by the phone. On the next hard call, you pick it up."],
     law: "reversed", read: "Psycho-Cybernetics",
   },
   "five-minutes-every-day": {
@@ -164,6 +164,6 @@ export default {
     steps: [["Enjoy it first.", "You won."], ["Ask who paid for it.", "Your team, your family, a supplier or your health?"], ["Ask if they'd do it again.", "With you. Better yet, ask them."], ["Make it right.", "Rest, thanks, credit or a different plan next time."]],
     eg: ["You hit the deadline and the client is thrilled. Two of your people worked every weekend for a month, and one of them missed a birthday.", "It wasn't a clean win. You tell them so, give them the week off, and turn down the next deadline that would need the same thing."],
     turn: [score("How clean was the win?", [["My team would do it again", "Ask them what it cost, then give something back. Time off is a good start."], ["The people at home would do it again", "Tell them you know what it cost, and plan something with them this week."], ["The other side feels fairly treated", "Call them. Ask what would have made it better."], ["I'd be fine with everyone knowing how I did it", "Fix the part you wouldn't want told."]]), ask("Making it right", ["-Who paid for this win?", "-What will I do about it this week?"])],
-    law: "crowding", read: "Freakonomics",
+    law: "respect", read: "Freakonomics",
   },
 };

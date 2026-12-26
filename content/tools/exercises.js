@@ -34,7 +34,7 @@ export default {
   "find-your-daily-ikigai": "Tell yourself three small things you're looking forward to before you fall asleep tonight. Make sure one of them happens tomorrow.",
   "build-your-stack-then-master-it": "Ask three people what they'd come to you for. Look for two answers that don't usually go together.",
   "do-a-one-rig-audit": "Pick one pile today and let go of three things in it. Use the one you kept for the rest of the week.",
-  "grow-it-before-you-judge-it": "Put the first two hours on your calendar this week. Don't decide anything about it until you've done them all.",
+  "grow-it-before-you-judge-it": "Put the first two hours on your calendar this week. Don't decide anything until you've done all the hours you set.",
   // Chapter 8
   "three-priorities": "Write down everything on your plate tonight and cross things off until three are left. Put the first one on tomorrow's calendar before you go to bed.",
   "pour-gasoline-on-it": "Run the smallest version of your idea this week, with one customer, one page or one afternoon. Say the number that means \"it's working\" before you start.",

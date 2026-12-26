@@ -85,7 +85,7 @@ export const laws = {
   correlation: { name: "Correlation is not causation", line: "Two things moving together doesn't mean one causes the other.", ch: 10 },
   hawthorne: { name: "The Hawthorne effect", line: "People may change what they do when they know they're being watched. It's contested, and worth knowing.", ch: 10, also: "keep-a-numbers-notebook" },
   incentives: { name: "Incentives predict behavior", line: "People do what they're rewarded for.", ch: 10 },
-  crowding: { name: "Crowding out", line: "A fine is a price. Pay it, and the guilt is gone. Be careful what you put a price on.", ch: 10 },
+  crowding: { name: "Crowding out", line: "A fine is a price. Pay it, and the guilt is gone. Be careful what you put a price on.", ch: 10, also: "ask-and-then-what" },
   feedback: { name: "The feedback loop", line: "Measure, adjust, measure again. Each turn makes you better.", ch: 10, idea: "feedback", also: "keep-a-numbers-notebook" },
   science: { name: "The scientific method", line: "Treat a belief as a hypothesis, test it, and go with the results.", ch: 10 },
   // Chapter 11

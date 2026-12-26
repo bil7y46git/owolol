@@ -1296,7 +1296,7 @@
    "people"
   ],
   "when": "You think you understand something.",
-  "idea": "Explaining it out loud shows you where you don't.",
+  "idea": "Explaining it out loud shows you what you don't understand yet.",
   "related": [
    "give-your-skill",
    "learn-one-new-thing-every-month",
@@ -2497,7 +2497,7 @@
    "learn"
   ],
   "when": "The easy fix hasn't been done and you can't see why.",
-  "idea": "There's often a reason. Find it before you spend the money.",
+  "idea": "There's often a reason nobody has done it. Find it before you spend the money.",
   "breaks": "\"why\" becomes a reason never to build.",
   "related": [
    "ask-why",
