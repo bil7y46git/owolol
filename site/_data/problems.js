@@ -36,7 +36,7 @@ export default [
     note: PRO },
   { id: "stress", say: "I'm stressed or anxious.", read: [6],
     tools: [
-      ["Redirect the autopilot", "Don't try to think your way out. Go through the body first. Breathe, wiggle your toes, yawn and grimace before you say a word.", 6],
+      ["Redirect the autopilot", "Don't try to think your way out. Go through the body first. Breathe, wiggle your toes, yawn and breathe again before you say a word.", 6],
       ["Learn to breathe", "In through the nose and out through the mouth, with the exhale about three times longer than the inhale.", 6],
       ["Get an outside view", "Tell the story out loud to someone you trust and ask, \"Am I being fair to myself?\" Pick someone who will tell you the truth.", 6],
     ],

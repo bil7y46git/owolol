@@ -24,6 +24,7 @@ export default {
   // Chapter 5
   "the-stockdale-check": "Take the hardest thing in front of you and write two lines. First the brutal facts, then why you'll still prevail. Act on one of them before tomorrow night.",
   "the-five-cs-audit": "Pick one of the five and go the whole day tomorrow without it. If you slip, start again from that minute.",
+  "the-spinach-rule": "Think of one thing someone needs to know and nobody has told them. Get them alone this week and say it in one sentence.",
   "name-it-to-tame-it": "Try it on something small today, like traffic or a slow line. Name the feeling in one word and notice what happens to it.",
   "the-waiter-test": "Learn the name of someone who helps you today, like a cashier, a driver or a janitor. Use it when you say thank you.",
   "stay-and-talk": "The next time you want to leave, stay 10 more minutes. Do one useful thing, then ask the person next to you how they got started.",

@@ -505,3 +505,9 @@ David: "list all the quotes and any other material you have copyright issues wit
 - It was two scores from 1 to 10. Now it's the book's three pairs, Outworking to Chilling Out, Outlearning to Zoning Out and Outlasting to Checking Out, with two markers on each: now, and what the next couple of weeks need.
 - It answers with the widest gap, which way to lean, one thing to do this week and a tool that helps. When every gap is about zero it says to leave it alone.
 - "ing" and "the next couple of weeks" are David's wording. The site now has 61 tools and 105 exercises.
+
+## D-088. The spinach rule is an exercise, and the autopilot gets a second breath (Dec 26, 2026, David: "10. is an excercise," "12. Make #4 breathe again and get rid of grimace")
+- The spinach rule loses its decision guide and boxes. It keeps its steps and has one thing to go do.
+- Redirect the autopilot's fourth step is "Breathe again" in place of the grimace, on the page, in the one-minute guide and on Solve a problem.
+- Check the story, The window and the mirror and Learn to breathe stay as they are.
+- The site now has 60 tools and 106 exercises.

@@ -50,15 +50,6 @@ export default {
     steps: [["Check that it's for them.", "Do they need to know, or do you just not like it?"], ["Get them alone.", "Nobody wants to hear it in front of the group."], ["Say it soon and say it plainly.", "One sentence. Don't bury it in compliments."], ["Help if you can.", "\"I have a mirror.\" \"Want me to look at the next one with you?\""]],
     eg: ["A new coworker keeps calling a client by the wrong name. Everyone has noticed and nobody has said a word.", "You catch them in the hall. \"Quick thing before the next call. It's Marta, not Maria. I'd want to know.\" It takes eight seconds and saves them months."],
     dose: ["You stay quiet and call it being nice.", "Private, kind and soon, about something they need.", "You give everyone your opinion on everything."],
-    turn: [pick("Should I say something?", {
-      a: ["Is it something they need to know, and not only your taste?", ["Yes", "b"], ["It's more my taste than their need", "no"]],
-      b: ["Can they still do something about it?", ["Yes", "c"], ["No, it's done", "later"]],
-      c: ["Can you get them alone soon?", ["Yes", "now"], ["Not right away", "soon"]],
-      no: { t: "Keep it to yourself.", p: "This one is about you. Let them have their own taste." },
-      now: { t: "Tell them now.", p: "Private, kind and one sentence long. If you stay quiet to spare their feelings, you're sparing yours." },
-      soon: { t: "Set a time today.", p: "Send a note asking for two minutes. Don't put the news in the message." },
-      later: { t: "Save it for next time.", p: "If it could happen again, tell them before the next one. If it can't, let it go." },
-    }), ask("What I'll say", ["-The one sentence", "-How I'll offer to help"])],
     law: "ruinous", read: "Radical Candor",
   },
   "name-it-to-tame-it": {
@@ -91,9 +82,9 @@ export default {
   // Chapter 6
   "redirect-the-autopilot": {
     gain: "A way to settle your body in about a minute", time: "One minute",
-    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "Nobody yawns when they're about to be eaten."], ["Grimace, then let go.", "Scrunch up your whole face, hold it and release."], ["Now talk.", "Calm the body first. The mind often follows."]],
+    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "Nobody yawns when they're about to be eaten."], ["Breathe again.", "Same as the first one. In through the nose, and a long way out."], ["Now talk.", "Calm the body first. The mind often follows."]],
     eg: ["You're next to speak and your heart is pounding. Trying to think your way out of it isn't working.", "You breathe out slowly, wiggle your toes and yawn behind your hand. The pounding eases a little. You still have nerves. Now you also have your first sentence."],
-    turn: timer("The flight-response kit", 1, [["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Wiggle your toes", 10], ["Yawn on purpose", 8], ["Scrunch up your face", 5], ["Let it go", 5], ["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Look around the room", 8]], { after: "That's it. Go say your first line.", intro: "Press Start and follow along." }),
+    turn: timer("The flight-response kit", 1, [["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Wiggle your toes", 10], ["Yawn on purpose", 8], ["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Breathe in again", 3], ["Breathe out slowly", 9], ["Look around the room", 6]], { after: "That's it. Go say your first line.", intro: "Press Start and follow along." }),
     law: "flight",
   },
   "water-your-own-grass": {
