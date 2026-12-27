@@ -576,4 +576,4 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-100. Why Zebras Don't Get Ulcers joins The Quiver (Dec 27, 2026, David: "Add it to the list tier one and put it on list for chapter 6 and 13")
 - Robert Sapolsky's book is in Tier 1 of My Curated List, so it is on The Quiver, under Mindset and getting better. The rack and the one line about it are Claude's and wait for David's read.
-- It is on the learning lists for Chapters 6 and 13. Chapter 13 had no list before.
+- It is on the learning list for Chapter 6. David took it off Chapter 13 minutes later ("skip 13 learning list take it off"), so Chapter 13 still has no list.
