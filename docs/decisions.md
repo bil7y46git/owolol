@@ -573,3 +573,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The book now runs Introduction, How to Read This Book, Pick Your Problem, Chapter 1. The site's free pieces are listed in that order on the home page, Free reading and Help, and each one's Next button follows it.
 - The text of the three pieces is refreshed from the working documents. The Introduction no longer points back to How to Read This Book, and both now name the Judgment Gym.
 - The order comes from free.py in website/source.
+
+## D-100. Why Zebras Don't Get Ulcers joins The Quiver (Dec 27, 2026, David: "Add it to the list tier one and put it on list for chapter 6 and 13")
+- Robert Sapolsky's book is in Tier 1 of My Curated List, so it is on The Quiver, under Mindset and getting better. The rack and the one line about it are Claude's and wait for David's read.
+- It is on the learning lists for Chapters 6 and 13. Chapter 13 had no list before.

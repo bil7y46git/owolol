@@ -393,6 +393,11 @@
 "Daniel Gilbert"
 ],
 [
+"Book",
+"Why Zebras Don't Get Ulcers",
+"Robert Sapolsky"
+],
+[
 "Video",
 "Luckiest man",
 "Lou Gehrig speech, Yankee Stadium, July 4, 1939, newsreel"
@@ -686,7 +691,13 @@
 },
 {
 "n": 13,
-"items": []
+"items": [
+[
+"Book",
+"Why Zebras Don't Get Ulcers",
+"Robert Sapolsky"
+]
+]
 },
 {
 "n": 14,

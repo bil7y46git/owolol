@@ -23,6 +23,7 @@ const racks = [
     ["The 8th Habit", "Stephen Covey", "9780743287937", "Find your voice, then help other people find theirs."],
     ["Outliers", "Malcolm Gladwell", "9780316017930", "How timing, place and practice add up to success."],
     ["The Answer", "John Assaraf and Murray Smith", "9781416562009", "How to train your thinking, then build a business with it."],
+    ["Why Zebras Don't Get Ulcers", "Robert Sapolsky", "9780805073690", "What stress does to your body, and how to turn it down."],
   ]],
   ["Leading people", [
     ["Coach Wooden's Leadership Game Plan for Success", "John Wooden and Steve Jamison", "9780071626149", "Lessons on leading, from a coach who taught character first."],
