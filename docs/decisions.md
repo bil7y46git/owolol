@@ -577,3 +577,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-100. Why Zebras Don't Get Ulcers joins The Quiver (Dec 27, 2026, David: "Add it to the list tier one and put it on list for chapter 6 and 13")
 - Robert Sapolsky's book is in Tier 1 of My Curated List, so it is on The Quiver, under Mindset and getting better. The rack and the one line about it are Claude's and wait for David's read.
 - It is on the learning list for Chapter 6. David took it off Chapter 13 minutes later ("skip 13 learning list take it off"), so Chapter 13 still has no list.
+
+## D-101. A clarity pass over the games, exercises and tools (Dec 27, 2026, David: "do a check of all the games and excercises for clarity of language. Some read as unclear and I'd like them improved to be more clear as to the questions and the answers. No need for cards just fix them.")
+- Every game question, answer and reason was read, and every exercise and tool page. About 190 lines were reworded. No right answer changed, no decision path changed, and nothing was added or cut.
+- Most fixes swap a figure of speech for the plain thing it stands for: "the direction of the line" is "where things have been heading for months," "get low early" is "get ready early," "the nick" is "the small problem," "engine, frame and fuel" is "heart and lungs, strength and food."
+- A tool's own name stays, and its page now says what the name means the first time it is used (flyer, cover, edge, flub, Knievel, requirement, catalyst, security blanket).
+- Game answers that only made sense after reading the reason now stand without it. Second rounds in The Right Dose say what carried over from the first.
+- GREEAATT is on hold and was not touched.

@@ -4,7 +4,7 @@ export default {
   // Chapter 8
   "the-think-pause": {
     gain: "A yes, a no or a simpler way", time: "One minute",
-    steps: [["Stop before you start.", "Hands off the keyboard. One minute, no phone."], ["Ask if it's the right thing to do.", "What happens if nobody does it?"], ["Ask if there's a simpler way.", "Could you do a smaller version, or use something that already exists?"], ["Then do it hard.", "You've decided. Stop deciding."]],
+    steps: [["Stop before you start.", "Hands off the keyboard. One minute, no phone."], ["Ask if it's the right thing to do.", "What happens if nobody does it?"], ["Ask if there's a simpler way.", "Could you do a smaller version, or use something that already exists?"], ["Then give it full effort.", "You've decided. Stop deciding."]],
     eg: ["You're about to build a spreadsheet to track every customer request. It'll take a week. You stop for one minute.", "What happens if nobody builds it? Not much. The team only needs the ten requests that came up twice. You write them on a whiteboard before lunch."],
     dose: ["You jump in and find out on Thursday it was the wrong job.", "One minute, then full effort.", "You think about it for a month."],
     turn: [timer("One minute to think", 1, [], { after: "Time's up. What did you decide?" }), ask("Before I start", ["-What am I about to do?", "Is it the right thing to do? What happens if nobody does it?", "Is there a simpler way?", "-So what will I do?"])],
@@ -18,23 +18,23 @@ export default {
     law: "switching", read: "The Essential Drucker",
   },
   "find-your-20": {
-    gain: "The few things carrying the load", time: "20 minutes",
-    steps: [["List your tasks, customers or products.", "Ten or so is enough."], ["Put a number on each one.", "What does it produce? Dollars, results or thank-yous. Pick one measure and use it for every line."], ["Circle the few carrying the load.", "It's often a short list."], ["Feed the few.", "Give them your freshest hours."], ["Deal with the rest.", "Cut it, shrink it or hand it off."]],
+    gain: "The few things that produce most of your results", time: "20 minutes",
+    steps: [["List your tasks, customers or products.", "Ten or so is enough."], ["Put a number on each one.", "What does it produce? Dollars, results or thank-yous. Pick one measure and use it for every line."], ["Circle the few that produce the most.", "It's often a short list."], ["Put your effort there.", "Give those few your freshest hours."], ["Deal with the rest.", "Cut it, shrink it or hand it off."]],
     eg: ["You run a landscaping business with 20 customers. You add up last year. Four of them brought in most of the money. Three of the smallest made most of the angry calls.", "You call the four to ask what else they need. You raise the price for the three. Two of them leave, and you get your Fridays back."],
     dose: ["Every task gets the same hour.", "The few get your freshest hours, and the rest gets less.", "You skip small things that matter, like the last lines of a safety check."],
     law: "pareto", read: "The 4-Hour Workweek",
   },
   "good-or-great": {
     gain: "A decision about how much effort a job deserves", time: "Two minutes",
-    steps: [["Decide before you start.", "Good and done, or truly great?"], ["Ask what depends on it.", "If it isn't money, safety or trust and nobody will notice, it's good and done."], ["Set the finish line.", "Write down what \"done\" looks like, and stop there."], ["Save great for the few.", "You only have so much great in a week."]],
+    steps: [["Decide before you start.", "Good and done, or truly great?"], ["Ask what depends on it.", "If it isn't money, safety or trust and nobody will notice, it's good and done."], ["Set the finish line.", "Write down what \"done\" looks like, and stop there."], ["Save great for the few.", "You only have the time and energy for a few great jobs each week."]],
     eg: ["You've spent two hours on the font for an internal memo. Nobody will notice. That's a good-and-done job.", "The proposal due Friday decides whether you hire two people. That's a great job. You move the two hours."],
     dose: ["Everything is rushed, including the thing that mattered.", "Most jobs good and done, a few truly great.", "You polish everything and finish nothing."],
     law: "pareto", read: "Good to Great",
   },
   "pour-gasoline-on-it": {
     gain: "A small test, and the sign that says go big", time: "15 minutes to plan",
-    steps: [["Shrink the idea to a cheap test.", "One customer, one weekend, one process or one page."], ["Decide what \"working\" means.", "Pick the number before you start."], ["Run it more than once.", "One lucky win isn't a trend."], ["If it catches, go all in.", "Move the money, the people and your own hours to it."], ["If it doesn't, stop.", "It cost you little and taught you something."]],
-    eg: ["You think people would pay for home-cooked lunches at the office park. You don't rent a kitchen. You make 20 lunches on three Tuesdays and see what happens.", "You sell 6, 14 and then 20, with a waiting list. That's a fire. Now you rent the kitchen."],
+    steps: [["Shrink the idea to a cheap test.", "One customer, one weekend, one process or one page."], ["Decide what \"working\" means.", "Pick the number before you start."], ["Run it more than once.", "One lucky win isn't a trend."], ["If it works, go all in.", "Move the money, the people and your own hours to it."], ["If it doesn't, stop.", "It cost you little and taught you something."]],
+    eg: ["You think people would pay for home-cooked lunches at the office park. You don't rent a kitchen. You make 20 lunches on three Tuesdays and see what happens.", "You sell 6, 14 and then 20, with a waiting list. It's working. Now you rent the kitchen."],
     dose: ["You bet everything on an idea nobody has tried.", "Small tests, then all in on what works.", "It's working, and you're still running tiny tests."],
     law: "bricolage", read: "The 4-Hour Workweek",
   },
@@ -77,15 +77,15 @@ export default {
   },
   "first-things-first-and-the-end-in-mind": {
     gain: "The one thing to do first today", time: "Two minutes each morning",
-    steps: [["Ask where you're going.", "The end in mind. One line."], ["Ask what moves you there today.", "One thing, small enough to finish."], ["Do it first.", "Before email, before the news and before anyone needs you."]],
+    steps: [["Ask where you're going.", "Write the goal you're working toward in one line."], ["Ask what moves you there today.", "One thing, small enough to finish."], ["Do it first.", "Before email, before the news and before anyone needs you."]],
     eg: ["You're building a business on the side. Most mornings vanish into email.", "Today you ask the two questions. Going to ten paying customers. Today's thing is to call the two people who asked for a price. It's done by 8:20, and the rest of the day can be as messy as it likes."],
     law: "delay", read: "The 8th Habit",
   },
   "design-the-practice": {
     gain: "A practice session aimed at the weak spot", time: "10 minutes to design",
-    steps: [["Pick one sharp piece.", "Not \"get better at tennis.\" The second serve."], ["Work at the edge.", "You should miss some. If you never miss, it's too easy."], ["Get feedback right away.", "A coach, a video, a timer or a score."], ["Practice in race conditions.", "Tired, watched or on the clock, the way it'll really happen."], ["Rest.", "Work at the edge needs recovery."]],
+    steps: [["Pick one small, specific piece.", "Not \"get better at tennis.\" The second serve."], ["Work at the edge of what you can do.", "You should miss some. If you never miss, it's too easy."], ["Get feedback right away.", "A coach, a video, a timer or a score."], ["Practice under real conditions.", "Tired, watched or on the clock, the way it'll really happen."], ["Rest.", "Hard practice needs recovery."]],
     eg: ["You've played guitar for ten years and you're no better than you were at year three. You play the songs you know.", "You pick one thing. The chord change that always buzzes. You play only that, slowly, for ten minutes with a metronome, and record it. In two weeks it's clean."],
-    dose: ["You repeat what you're already good at.", "One sharp piece, at the edge, with feedback and rest.", "All grind and no recovery, and you start to hate it."],
+    dose: ["You repeat what you're already good at.", "One specific piece, hard enough that you miss some, with feedback and rest.", "All grind and no recovery, and you start to hate it."],
     law: "deliberate", read: "Talent Is Overrated",
   },
   "bundle-it": {
@@ -102,8 +102,8 @@ export default {
   },
   "tie-yourself-to-the-mast": {
     gain: "A commitment that's hard to wiggle out of", time: "10 minutes",
-    steps: [["Do it while you're thinking clearly.", "Sunday afternoon, not Friday night."], ["Pick a lock.", "Pay up front, set an automatic transfer or tell a friend who'll ask."], ["Make breaking it cost something.", "Money, a promise or a little embarrassment."], ["Leave one honest exit.", "If you get sick or things truly change, you can stop."]],
-    eg: ["You always mean to go to the early class, and you always sleep in. On Sunday you pay for ten classes and text a friend. \"I'll pick you up at 6:15 on Tuesday.\"", "Tuesday at 5:50 you'd love to stay in bed. But someone's standing on a porch."],
+    steps: [["Do it while you're thinking clearly.", "Sunday afternoon, not Friday night."], ["Pick something that locks you in.", "Pay up front, set an automatic transfer or tell a friend who'll ask."], ["Make breaking it cost something.", "Money, a promise or a little embarrassment."], ["Leave one honest exit.", "If you get sick or things truly change, you can stop."]],
+    eg: ["You always mean to go to the early class, and you always sleep in. On Sunday you pay for ten classes and text a friend. \"I'll pick you up at 6:15 on Tuesday.\"", "Tuesday at 5:50 you'd love to stay in bed. But your friend is waiting on the porch."],
     dose: ["You trust tomorrow's you to be stronger.", "Locked in ahead of time, with one honest exit.", "You've locked yourself into something that no longer makes sense."],
     law: "ulysses", read: "Nudge",
   },
@@ -145,7 +145,7 @@ export default {
   },
   "run-the-incentive-check": {
     gain: "What the reward is really buying", time: "10 minutes",
-    steps: [["Name the behavior.", "What do people keep doing?"], ["Find what it's rewarded for.", "Money, praise, less work or staying out of trouble."], ["Before you set a reward, picture what it will buy.", "Include the sneaky version."], ["Check what you might crowd out.", "Some people already do it for a better reason."]],
+    steps: [["Name the behavior.", "What do people keep doing?"], ["Find what rewards it.", "Money, praise, less work or staying out of trouble."], ["Before you set a reward, picture what it will buy.", "Include the sneaky version."], ["Check what the reward might push out.", "Some people already do it because they care. Paying for it can replace that reason."]],
     eg: ["You pay your support team for every call they close. Calls closed goes up. So do repeat calls.", "Of course. You're paying for hang-ups. You switch to paying for problems that stay solved for a week, and the calls get longer and rarer."],
     law: "incentives", read: "Freakonomics",
   },

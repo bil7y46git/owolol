@@ -20,7 +20,7 @@ export default {
       ask: ["The first one: what did you do?", "The second one: what did you do?", "The third one: what did you do?"], tools: ["police-the-campground"], alt: "Mount Fuji" },
     { id: "unlearner", name: "The Unlearner", task: "Take something you've believed for a long time and look hard for the case against it. Then decide what you believe now.",
       ask: ["What did you believe, and what was the strongest case against it?", "What do you believe now, and why?"], tools: ["run-an-unlearning-audit", "hunt-for-the-case-against"], alt: "a wing foiler riding above a wave" },
-    { id: "odds-stacker", name: "Odds Stacker", task: "Think in probability on five decisions. Write your odds before you know how each one turns out.",
+    { id: "odds-stacker", name: "Odds Stacker", task: "Before each of five decisions, write down the odds you give it. Then see how each one turns out.",
       ask: ["Decision 1: your odds, and what happened?", "Decision 2: your odds, and what happened?", "Decision 3: your odds, and what happened?", "Decision 4: your odds, and what happened?", "Decision 5: your odds, and what happened?"], tools: ["stack-your-1s", "run-a-luck-or-skill-review"], alt: "rows of dots with a few filled in" },
     { id: "pay-it-forward", name: "Pay It Forward", task: "Teach three ideas to three people.",
       ask: ["The first idea: who learned it, and what did they do with it?", "The second idea: who learned it, and what did they do with it?", "The third idea: who learned it, and what did they do with it?"], tools: ["teach-it", "pay-it-forward"], alt: "a paddler reaching down with both hands to pull someone out of the water, with Mount Fuji behind" },

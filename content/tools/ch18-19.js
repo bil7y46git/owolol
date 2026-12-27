@@ -24,18 +24,18 @@ export default {
   },
   "the-burn-the-ships-test": {
     gain: "All in, or not yet", time: "10 minutes",
-    steps: [["Ask if the mission is right.", "Would you still want it if it took twice as long?"], ["Ask if the bet is survivable.", "If you're wrong, is everyone still standing?"], ["Two yeses? Strike the match.", "Sign the lease. Announce the date. Turn off the old system."], ["One no? Keep a ship.", "Fix the no first."]],
+    steps: [["Ask if the mission is right.", "Would you still want it if it took twice as long?"], ["Ask if the bet is survivable.", "If you're wrong, is everyone still standing?"], ["Two yeses? Burn the ships.", "Do the thing that can't be undone. Sign the lease. Announce the date. Turn off the old system."], ["One no? Keep a ship.", "Keep a way back, and fix the no first."]],
     eg: ["You've been moving to a new booking system for a year, and half the staff still use the old one. Is the new one right? Yes. If it breaks, can you survive a week on paper? Yes.", "You pick a date and turn off the old one. There are two loud days. By Friday nobody mentions it."],
     dose: ["You keep every exit open, and nobody commits.", "Two yeses, then no way back.", "You burn the only boat on a hunch."],
-    turn: pick("Strike the match?", {
+    turn: pick("Burn the ships?", {
       a: ["Is the mission right, even if it takes twice as long?", ["Yes", "b"], ["I'm not sure", "wait"], ["No", "no"]],
       b: ["If you're wrong, will you and the people who count on you be OK?", ["Yes", "c"], ["No", "ship"]],
       c: ["Does everyone know why you're doing it?", ["Yes", "burn"], ["Not yet", "tell"]],
-      burn: { t: "Strike the match.", p: "Do the thing that can't be undone, and say it out loud. Once the way back is gone, people stop debating whether and start working on how." },
+      burn: { t: "Burn the ships.", p: "Do the thing that can't be undone, and say it out loud. Once the way back is gone, people stop debating whether and start working on how." },
       tell: { t: "Tell them first.", p: "Explain the why this week. Then set the date and go." },
-      ship: { t: "Keep a ship.", p: "The mission may be right, but this bet could sink you. Make it smaller or build a reserve, then ask again." },
+      ship: { t: "Keep a ship.", p: "Keep a way back. The mission may be right, but this bet could sink you. Make it smaller or build a reserve, then ask again." },
       wait: { t: "Not yet.", p: "Run a small test and find out. You don't burn ships to discover where you're going." },
-      no: { t: "Put the matches away.", p: "Commitment won't fix the wrong mission." },
+      no: { t: "Don't burn anything.", p: "Commitment won't fix the wrong mission." },
     }, { flips: "What a miss would cost. If you learn it could sink you or the people who count on you, keep a ship." }),
     law: "commit", read: "Extreme Ownership",
   },
@@ -78,20 +78,20 @@ export default {
   },
   "ask-and-then-what": {
     gain: "A guess at how people will respond to your rule", time: "15 minutes",
-    steps: [["Write the rule.", "And the problem it's meant to fix."], ["Ask, \"And then what?\"", "What will people really do?"], ["Ask it again.", "What will that lead to?"], ["Picture the clever person having a bad day.", "How do they get around it?"], ["Look for a rule to take away.", "Before you add this one."]],
+    steps: [["Write the rule.", "And the problem it's meant to fix."], ["Ask, \"And then what?\"", "What will people really do?"], ["Ask it again.", "What will that lead to?"], ["Picture a clever person who doesn't like the rule.", "How do they get around it?"], ["Look for a rule to take away.", "Before you add this one."]],
     eg: ["People come late to meetings. The new rule is that late people pay five dollars. And then what? They pay it. And then what? Now being late costs five dollars, and nobody feels bad about it.", "You drop the rule. You start on time with the most interesting item, and you don't repeat it for people who come in late."],
     dose: ["No rules, and everyone guesses.", "A few rules that earn their place.", "A rule for everything one person did once."],
     law: "rules", read: "The Checklist Manifesto",
   },
   "redirect-the-hamster": {
     gain: "One idea with a plan, and the rest in a safe place", time: "20 minutes",
-    steps: [["Write down all the ideas.", "Get them off the wheel."], ["Pick one.", "The one you'd still like in a month."], ["Write a plan on one page.", "What, who, how much and by when."], ["Run a small test.", "Then bring the results, not another idea."], ["Park the rest.", "They'll keep."]],
+    steps: [["Write down all the ideas.", "Get them out of your head."], ["Pick one.", "The one you'd still like in a month."], ["Write a plan on one page.", "What, who, how much and by when."], ["Run a small test.", "Then bring the results, not another idea."], ["Save the rest for later.", "They'll still be there."]],
     eg: ["You send your team links at 11 at night. New product! New name! New podcast! They've stopped opening them.", "You put 14 ideas in a list and pick one, a Saturday class. You run it twice and bring the numbers on Monday. They read that one."],
     law: "essential", read: "Leading with the Heart",
   },
   "make-a-rasci-card-then-walk-around": {
     gain: "One card that says who does what", time: "15 minutes",
-    steps: [["Write the work at the top.", "One project or decision."], ["Fill in five lines.", "Who does it. Who answers for the result. Who helps. Who gets asked. Who gets told."], ["Only one person answers for it.", "If there are two, there are none."], ["Show everyone the card.", "At the start, before the first argument."], ["Then walk around.", "Ask, listen and leave."]],
+    steps: [["Write the work at the top.", "One project or decision."], ["Fill in five lines.", "Who does it. Who answers for the result. Who helps. Who gets asked. Who gets told."], ["Only one person answers for it.", "If two people answer for it, nobody does."], ["Show everyone the card.", "At the start, before the first argument."], ["Then walk around.", "Ask, listen and leave."]],
     eg: ["The office move is three weeks behind, and four people each think someone else is choosing the desks.", "You write a card. Does it, Ana. Answers for it, Ben. Helps, facilities. Gets asked, the team leads. Gets told, everyone. The desks are ordered by lunch."],
     law: "walk", read: "Extreme Ownership",
   },
@@ -105,7 +105,7 @@ export default {
   // Chapter 19
   "start-the-clock": {
     gain: "What time could do with a small amount", time: "10 minutes",
-    steps: [["Pick an amount you won't miss.", "Small counts."], ["See what time does to it.", "Use the calculator below. Then change the years and watch."], ["Look at the cost of waiting.", "That's the number most people never see."], ["Start this week.", "Then leave it alone. You only get the last years if you stay in."]],
+    steps: [["Pick an amount you won't miss.", "Small counts."], ["See what time does to it.", "Use the calculator below. Then change the years and watch."], ["Look at the cost of waiting.", "That's the number most people never see."], ["Start this week.", "Then leave it alone. Most of the growth comes in the last years, so stay in."]],
     eg: ["$100 a month for 30 years is $36,000 of your own money. At a steady 7 percent, it would come to about $122,000. Real returns aren't steady, so take it as a picture and not a promise.", "Wait ten years to start and it's about $52,000. You put in $12,000 less and end up with about $70,000 less."],
     dose: ["\"I'll start when I earn more.\"", "A small amount, early, left alone.", "You put in so much that you have to pull it out in March."],
     turn: calc("grow"),
@@ -162,7 +162,7 @@ export default {
   "let-the-house-work-for-you": {
     gain: "What the house really costs, and what's left", time: "20 minutes",
     steps: [["Add up the whole cost.", "Payment, property tax, insurance, dues and repairs."], ["Take it from your take-home pay.", "Not from the bigger number before taxes."], ["Look at what's left.", "Food, savings, fun and surprises all have to fit."], ["Plan to stay a while.", "Buying and selling are both expensive."], ["Let the payment build savings.", "Each month you owe a bit less."]],
-    eg: ["The bank says you can borrow enough for the big house. You run the numbers on both.", "The big one leaves you $400 a month for everything else. The smaller one leaves $1,900. You buy the smaller one, and five years later you still like opening the mail."],
+    eg: ["The bank says you can borrow enough for the big house. You run the numbers on both.", "The big one leaves you $400 a month for everything else. The smaller one leaves $1,900. You buy the smaller one, and five years later the bills still don't worry you."],
     dose: ["You wait for the perfect moment to buy, for years.", "A home you can comfortably carry.", "A payment that squeezes everything else."],
     turn: calc("house"),
     law: "diversify", read: "The Millionaire Next Door",

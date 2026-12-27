@@ -93,7 +93,7 @@
       title: "What's left after the house",
       fields: [["i", "Take-home pay each month", 6000, "", 1, 1e7], ["m", "Mortgage payment, without taxes and insurance", 1700, "", 0, 1e7], ["o", "Property tax, insurance and dues", 500, "", 0, 1e7], ["r", "Set aside for repairs", 200, "", 0, 1e7], ["b", "Other bills you must pay", 1500, "", 0, 1e7]],
       note: "Use your own numbers. A lender may approve more than you can comfortably carry.",
-      work: function (v) { var h = v.m + v.o + v.r, left = v.i - h - v.b; return { out: [["The house, each month", money(h)], ["Share of your pay", plain(h / v.i * 100, 0) + "%"], ["Left for everything else", (left < 0 ? "-" : "") + money(Math.abs(left))]], say: [left < 0 ? "The bills are bigger than the paycheck. This house carries you." : money(left) + " a month has to cover food, fun, savings and surprises. Could you do that for years?"] }; },
+      work: function (v) { var h = v.m + v.o + v.r, left = v.i - h - v.b; return { out: [["The house, each month", money(h)], ["Share of your pay", plain(h / v.i * 100, 0) + "%"], ["Left for everything else", (left < 0 ? "-" : "") + money(Math.abs(left))]], say: [left < 0 ? "The bills are bigger than the paycheck. You can't afford this house on these numbers." : money(left) + " a month has to cover food, fun, savings and surprises. Could you do that for years?"] }; },
     },
     march: {
       title: "My 20-mile march",

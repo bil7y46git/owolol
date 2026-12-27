@@ -16,16 +16,16 @@ const days = [
   [
     ["You're about to start something big. What's the first minute for?", "Asking whether it's the right thing to do", "Getting an early win", "Telling people, so you have to follow through", "One minute of thought can save weeks of effort. Think first, then do it hard.", "the-think-pause"],
     ["You made a good decision and it went badly. What do you do next time?", "Make the same kind of decision", "Do the opposite", "Stop trusting your judgment", "A good decision can lose and a bad one can win. Judge the decision apart from the result.", "run-a-luck-or-skill-review"],
-    ["You've worked hard at something and it isn't getting better. What do you ask?", "Would more effort make this better?", "How much have you already put in?", "What will people think if you stop?", "If more effort helps, it's a dip, so push. If no amount of effort changes it, it's a dead end, so put the effort somewhere else.", "dip-or-dead-end"],
+    ["You've worked hard at something and it isn't getting better. What do you ask?", "Would more effort make this better?", "How much have I already put in?", "What will people think if I stop?", "If more effort helps, it's a dip, so push. If no amount of effort changes it, it's a dead end, so put the effort somewhere else.", "dip-or-dead-end"],
   ],
   [
-    ["There's a cut to make on your team. Where do you start?", "With your own share", "With the newest person", "With whoever complains the least", "People follow leaders who take care of them first. When there's a cut, start with your own.", "eat-last"],
+    ["Your team has to take a pay or budget cut. Where do you start?", "With your own share", "With the newest person", "With whoever complains the least", "People follow leaders who take care of them first. When there's a cut, start with your own.", "eat-last"],
     ["An AI tool gives you a confident answer. What do you do with it?", "Check it before you use it", "Use it, because it sounds sure", "Ask the tool if it's sure", "AI can be wrong and sound sure. The understanding has to stay with you.", "give-it-your-rules-and-verify-everything"],
     ["You're tense and your heart is racing. Which breath helps you settle?", "One with a long, slow exhale", "A quick, deep gasp", "Holding it as long as you can", "A long, slow exhale helps your body settle. Make the exhale about three times longer than the breath in.", "learn-to-breathe"],
   ],
   [
     ["You keep skipping a new habit. What's the better fix?", "Shrink it until it's too small to skip", "Wait until you feel motivated", "Double it to make up for lost days", "A habit too small to skip gets done. You can grow it later.", "five-minutes-every-day"],
-    ["You've fallen in love with a plan. What do you look for?", "The best case against it", "More people who agree", "A faster way to start", "We notice what agrees with us and miss what doesn't. Go looking for the other side before you commit.", "hunt-for-the-case-against"],
+    ["You've fallen in love with a plan. What do you look for?", "The strongest argument against it", "More people who agree", "A faster way to start", "We notice what agrees with us and miss what doesn't. Go looking for the other side before you commit.", "hunt-for-the-case-against"],
     ["Which pace gets you further over a year?", "A steady amount with a floor and a ceiling", "All out on good days, with breaks when you need them", "Whatever each day allows", "A floor keeps you moving on a bad day. A ceiling keeps a good day from wearing you out.", "set-your-20-mile-march"],
   ],
   [
@@ -34,19 +34,19 @@ const days = [
     ["What makes a hard stretch easier to carry?", "A reason you can say in one sentence", "A more detailed list of everything left to do", "Trying not to think about why", "A clear reason makes hard days easier to carry. Put it where you'll see it.", "write-your-why-in-one-sentence"],
   ],
   [
-    ["A two-hour job always seems to take all day. What do you change?", "Give it less time", "Start it earlier", "Add more detail", "Work swells to fill the time you give it. A tight deadline makes you choose what matters.", "good-or-great"],
+    ["A two-hour job always seems to take all day. What do you change?", "Give it a two-hour deadline", "Start it earlier", "Plan it in more detail", "Work swells to fill the time you give it. A tight deadline makes you choose what matters.", "good-or-great"],
     ["You practice a skill every week but you've stopped improving. What's missing?", "Work on the part you're bad at, with feedback", "More hours of the same practice", "Better equipment, so nothing is holding you back", "Practice works when it's aimed at the edge of what you can do and someone or something tells you how it went.", "design-the-practice"],
     ["Which part of stress makes you stronger?", "The recovery after it", "Having no breaks", "Avoiding it altogether", "Stress plus recovery builds you up. Stress alone wears you down.", "take-stress-in-doses"],
   ],
   [
     ["Your job isn't the one you want. What helps you get to a better one?", "Doing this one like a professional", "Saving your effort for the next one", "Telling people it's beneath you", "Doing today's work well is how better work finds you.", "shorten-the-distance"],
     ["Someone on your team brings you bad news. What do you do first?", "Thank them", "Ask whose fault it is", "Ask why they didn't tell you sooner", "Punish bad news once and you'll stop hearing it.", "thank-the-messenger"],
-    ["What does most of the work in long-term saving?", "Time", "Finding the right moment to start", "Checking on it every day", "Compounding needs years. Starting small and early gives it more of them.", "start-the-clock"],
+    ["In long-term saving, what does most of the work?", "The years you leave the money alone", "Picking the perfect moment to start", "Checking on it every day", "Compounding needs years. Starting small and early gives it more of them.", "start-the-clock"],
   ],
   [
     ["You have seven priorities. How many do you really have?", "None", "Seven", "The most urgent one", "When seven things come first, nothing does. Cut until there are three, then put them on your calendar.", "three-priorities"],
     ["You're about to try something big for the first time. Who do you ask?", "Someone who's already done it", "Someone who'll be excited for you", "Nobody, so you can find your own way", "Someone has already made the mistake you're about to make. Ask what they'd do differently.", "borrow-a-mistake"],
-    ["You had a terrible day in a good year. What do you look at?", "The direction of the line", "The size of the drop", "What everyone else is doing", "One low point tells you little. The direction of the line tells you a lot.", "read-the-trend-line-not-the-day"],
+    ["You had a terrible day in a good year. What do you look at?", "Where things have been heading for months", "How bad today was", "What everyone else is doing", "One bad day tells you little. The direction over months tells you a lot.", "read-the-trend-line-not-the-day"],
   ],
   [
     ["You walk past trash that isn't yours. What do you do?", "Pick it up", "Work out who dropped it", "Leave it for the person whose job it is", "If everyone leaves a place a little better, it stays good for everyone.", "police-the-campground"],
@@ -56,15 +56,15 @@ const days = [
   [
     ["You need to go to the gym but don't feel like it. What helps most?", "Pair it with something you want", "Promise yourself you'll go tomorrow", "Read about the benefits", "Pairing a should with a want makes the should easier to start. The good audiobook only plays at the gym.", "bundle-it"],
     ["Someone shows you an impressive number. What do you ask first?", "Compared with what?", "Can we share it?", "Is it higher than it was at this time last year?", "Numbers can mislead without lying. Ask what it's compared with, who was counted and what else could explain it.", "ask-three-questions-of-any-number"],
-    ["Small damage has been there for months and nothing has broken. When do you fix it?", "Now, while things are calm", "When it gets worse", "When the big load comes", "A small nick is where the break happens when the load comes. Fix it while the water is flat.", "check-the-tube"],
+    ["Your gear has had a small crack for months, and nothing has broken. When do you fix it?", "Now, while things are calm", "When the crack gets bigger", "Right before the next big job", "A small crack is where things break under a heavy load. Fix it while things are calm.", "check-the-tube"],
   ],
   [
     ["Someone helped you. What makes the thank-you land?", "Saying what their help made possible", "Saying it more than once", "Sending it where the whole group can see it", "Naming what the help made possible shows them it mattered.", "the-specific-thank-you"],
     ["How do you find out whether you understand your own business?", "Try to draw it on one page", "Check that everyone is busy", "Read last year's report again", "If you can't draw it, you don't understand it yet. Show where the money comes in, where it goes and what the customer gets.", "draw-your-system"],
-    ["You can see a rough stretch coming. What do you do?", "Get low early and protect the basics", "Fight it head on", "Make your biggest decisions before it hits", "You can't stop every wave. Hold off on big decisions, lean on your people and ride it out.", "brace"],
+    ["You can see a rough stretch coming. What do you do?", "Protect the basics and put off big decisions", "Fight it head on", "Make your biggest decisions before it hits", "You can't stop every wave. Hold off on big decisions, lean on your people and ride it out.", "brace"],
   ],
   [
-    ["How do you add a new habit without having to remember it?", "Hang it on one you already have", "Set five alarms", "Do it at a different time each day", "A habit you already have is a ready-made reminder.", "bundle-it"],
+    ["How do you add a new habit without having to remember it?", "Do it right after a habit you already have", "Set five alarms", "Do it at a different time each day", "A habit you already have is a ready-made reminder.", "bundle-it"],
     ["What do you do with a belief you feel sure about?", "Test it and go with the result", "Defend it", "Ask a few people who already agree with it", "A belief is a guess until you test it.", "test-it-like-a-scientist"],
     ["You're torn between trying and not trying. What do people tend to regret more over time?", "Not trying", "Trying and failing", "Both the same", "Failures sting more now. The things you never tried tend to bother you longer.", "do-the-regret-math"],
   ],
@@ -74,18 +74,18 @@ const days = [
     ["Someone makes the same mistake for the second time. What's fair?", "Talk with them about it", "Let it go again", "Take the job away from them", "Let one mistake go. Talk about the second. Treat the third as a pattern, and check the system before you act on it.", "once-a-mistake-twice-a-talk-three-times-a-pattern"],
   ],
   [
-    ["You feel rushed all day. What do you check?", "Whether you decided the plan or the day did", "Whether you can go faster", "Whether everyone around you is just as rushed", "Quick is a decision. Hurried is what happens when the day decides for you.", "the-think-pause"],
+    ["You feel rushed all day. What do you check?", "Whether you planned the day or only reacted to it", "Whether you can go faster", "Whether everyone around you is just as rushed", "Quick is a decision. Hurried is what happens when the day decides for you.", "the-think-pause"],
     ["You just finished a big project and it went well. What now?", "Ask what you'd change next time", "Move straight to the next one", "Assume the same plan will work again", "A result you learn from is worth more than one you only celebrate. Pick one thing to change.", "run-a-luck-or-skill-review"],
     ["What tends to win a whole season?", "Showing up", "One great day", "Raw talent", "Talent wins races. Showing up wins seasons.", "keep-a-numbers-notebook"],
   ],
   [
     ["Which workout is most likely to happen?", "The one on your calendar", "The one you'll do when you feel like it", "The hardest one you can think of", "A workout on the calendar happens more often than one in your head.", "come-out-and-play"],
-    ["How do you know you understood someone?", "They tell you that you did", "You could finish their sentence", "You didn't need to ask anything", "Say back what you heard and ask if it's right. Don't move on until you hear yes.", "say-it-back-and-get-a-yes"],
+    ["How do you know you understood someone?", "You say it back and they say yes", "You could finish their sentence", "You didn't need to ask anything", "Say back what you heard and ask if it's right. Don't move on until you hear yes.", "say-it-back-and-get-a-yes"],
     ["You've tried something new twice and don't love it yet. What now?", "Give it real hours before you decide", "Drop it, because passion is instant", "Buy better gear", "Passion often comes after the hours, not before. If the hours keep telling you no, listen.", "grow-it-before-you-judge-it"],
   ],
   [
-    ["You want more lucky breaks. What do you count?", "Your tries", "Your wins", "Other people's wins", "More tries give luck more chances to find you.", "get-more-at-bats"],
-    ["How often do you check the beliefs your work runs on?", "Once a year, on purpose", "Only when something fails", "Never, if they've always worked", "Some of what you know has expired. List the big ones and ask when you last checked each.", "run-an-unlearning-audit"],
+    ["You want more lucky breaks. What do you count?", "How many times you try", "How many times you win", "How many times other people win", "More tries give luck more chances to find you.", "get-more-at-bats"],
+    ["How often should you check the beliefs your work depends on?", "Once a year, on purpose", "Only when something fails", "Never, if they've always worked", "Some of what you know has expired. List the big ones and ask when you last checked each.", "run-an-unlearning-audit"],
     ["A fear is stopping you from starting. What do you do with it?", "Write down the worst case and your answer to it", "Ignore it", "Wait until you feel ready, then start with confidence", "A fear you've written down is smaller than one you haven't.", "run-the-worst-case-drill"],
   ],
   [
@@ -94,8 +94,8 @@ const days = [
     ["You love helping people, but lately you resent it. What does that tell you?", "You're giving more than you can spare", "You need to give more", "The people you help don't deserve your time", "You can't help anyone once you've run out. Give from your surplus, not from your rent or your health.", "mask-first"],
   ],
   [
-    ["Most of your jobs need to be what?", "Good and done", "Perfect", "Fast, whatever the quality", "Most jobs need to be good and done. A few need to be great. Decide which one this is before you start.", "good-or-great"],
-    ["You want something you learned to stick. What do you do?", "Take it in two ways, then use it", "Read it twice and highlight the main points", "Save it for later", "Seeing it, hearing it and then doing it helps it stay.", "teach-it"],
+    ["What do most of your jobs need to be?", "Good and done", "Perfect", "Fast, whatever the quality", "Most jobs need to be good and done. A few need to be great. Decide which one this is before you start.", "good-or-great"],
+    ["You want something you learned to stick. What do you do?", "See it, hear it, then use it", "Read it twice and highlight the main points", "Save it for later", "Seeing it, hearing it and then doing it helps it stay.", "teach-it"],
     ["Something surprising happens and your gut says disaster. What do you say?", "\"Maybe\"", "\"Why me?\"", "\"It's fine\"", "You usually can't know yet whether an event is good or bad. Saying maybe gives you time to find out.", "run-the-maybe-test"],
   ],
   [
@@ -104,19 +104,19 @@ const days = [
     ["What's a good use of the last few minutes of your day?", "Writing down what went right", "Going over what went wrong", "One more look at the news", "What you notice at the end of the day shapes how you remember it.", "water-your-own-grass"],
   ],
   [
-    ["You want to break an old habit. What do you change first?", "The cue that sets it off", "How hard you try to resist it", "Your friends", "Habits are tied to where and when they happen. Move the cue and you weaken the habit.", "nudges"],
+    ["You want to break an old habit. What do you change first?", "The thing that triggers it", "How hard you try to resist it", "Your friends", "Habits are tied to where and when they happen. Change the trigger and you weaken the habit.", "nudges"],
     ["You keep telling yourself what to do while you practice, and it's making you worse. What helps?", "Notice one thing and let your body work out the rest", "Give yourself more instructions", "Practice only when you feel confident enough to relax", "Your body can work out a lot when your head stops giving orders.", "quiet-the-teller"],
     ["Something you love became a job and now you dread it. What's a good move?", "Turn it back into a hobby", "Push harder until the love comes back", "Never do it again", "Not everything you're good at has to pay.", "keep-the-hobby-a-hobby"],
   ],
   [
     ["You have a big plan. What do you check before you start?", "Whether the right people are on it", "Whether the plan has enough detail", "Whether it has a good name", "The right people can fix a poor plan. The reverse is rare.", "who-before-what"],
     ["In a negotiation they say, \"That's my price.\" What do you want to know?", "Why that number matters to them", "Whether they're bluffing", "How long you can hold out before you give in", "A position is what they say they want. The interest is the reason behind it.", "ask-why"],
-    ["Someone cuts you off in traffic. What do you ask yourself before you react?", "What good would it do anyone?", "How do I let them know they were wrong?", "Did anyone else see that?", "Some reactions cost you and help nobody. If there's no upside, let it go.", "check-the-story"],
+    ["Someone cuts you off in traffic. What do you ask yourself before you react?", "Would reacting do anyone any good?", "How do I let them know they were wrong?", "Did anyone else see that?", "Some reactions cost you and help nobody. If there's no upside, let it go.", "check-the-story"],
   ],
   [
     ["You set a goal in January. What keeps it from becoming a wish?", "Checking the number every week", "Telling everyone about it", "Setting it higher so it pushes you", "A goal you never check is a wish.", "keep-a-numbers-notebook"],
     ["You've been comfortable at the same level for a year. What do you add?", "Something hard enough that you're a beginner again", "More of what you're good at", "Nothing, because a steady level is hard enough to hold", "Contentedness needs growth, or it turns into standing still.", "learn-one-new-thing-every-month"],
-    ["Something you tried failed. What do you work out first?", "Which kind of failure it was", "Who to blame", "How to start again as soon as you can", "Not knowing, bad luck and lack of practice each need a different fix.", "diagnose-the-fall"],
+    ["Something you tried failed. What do you work out first?", "Why it failed: not knowing, bad luck or too little practice", "Who to blame", "How to start again as soon as you can", "Not knowing, bad luck and lack of practice each need a different fix.", "diagnose-the-fall"],
   ],
   [
     ["You've been putting off a hard conversation. How do you begin it?", "With the facts and what you really want", "With a list of what they've done wrong", "With a hint, and hope they get it", "The talk you put off rarely gets easier. Start with the facts.", "have-the-conversation"],
@@ -124,24 +124,24 @@ const days = [
     ["A child forgets their homework. What teaches more?", "Letting them sort it out with the teacher", "Driving it over, then talking about it after", "A long talk about responsibility", "Small falls now are cheap lessons. Step in when the fall can't be undone, like safety or health.", "let-them-fall"],
   ],
   [
-    ["You've heard no nine times and yes once. What do you know now?", "About how many tries a yes takes", "That you should stop", "That the next one will be a yes", "Your ratio of tries to wins tells you what a yes costs. It doesn't promise the next one. Work on improving the ratio.", "get-more-at-bats"],
+    ["You've heard no nine times and yes once. What do you know now?", "Roughly how many tries one yes takes", "That you should stop", "That the next one will be a yes", "Your ratio of tries to wins tells you what a yes costs. It doesn't promise the next one. Work on improving the ratio.", "get-more-at-bats"],
     ["You drive an hour a day. What's a good use of it?", "Learn something during part of it", "Answer messages", "Find a faster route and get the minutes back", "Dead time can hold something worth learning. Keep your eyes and hands free for the road.", "pick-a-daily-number"],
     ["Things have gone badly wrong. What do you write down?", "The hard facts and why you'll still come through", "Only the good news, so people don't lose heart over it", "Only the bad news", "You need both halves. One without the other is blind optimism or giving up.", "the-stockdale-check"],
   ],
   [
-    ["Which idea deserves your big push?", "The one a small test shows is working", "The one you've already spent the most money on", "The newest one", "Small tests are cheap. Save the big push for what's already burning.", "pour-gasoline-on-it"],
+    ["Which idea deserves your big push?", "The one a small test shows is working", "The one you've already spent the most money on", "The newest one", "Small tests are cheap. Save the big push for what's already working.", "pour-gasoline-on-it"],
     ["Something goes wrong at work. What do you look at first?", "What made the mistake easy to make", "Who did it, and whether they've done it before", "How to keep it quiet", "Most mistakes were easy to make because of how the work was set up. Look at the system first.", "blame-the-system-first"],
     ["Which of these does more for a happy, healthy life?", "Good relationships", "A bigger house with more room", "A better title", "Good relationships do more than almost anything else you can work on. Put time with your people on the calendar.", "invest-in-your-crew"],
   ],
   [
     ["Which is more likely to change your results this year?", "Five small edges added together", "One big break that changes everything", "A new title", "Small edges compound. List five you could add this month.", "stack-your-1s"],
-    ["It's the day of the big presentation and you have a new idea. What do you do?", "Run what you practiced", "Add it, because it's fresh", "Start over", "Under pressure, you do what you've rehearsed. Save the new idea for next time.", "have-i-done-the-work"],
+    ["It's the day of the big presentation and you have a new idea. What do you do?", "Give the version you practiced", "Add it, because it's fresh", "Start over", "Under pressure, you do what you've rehearsed. Save the new idea for next time.", "have-i-done-the-work"],
     ["More effort used to help. Now it's making things worse. What do you try?", "Less", "Even more", "Something completely different", "More helps until it peaks. After that, more hurts. Look for the right dose.", "set-your-20-mile-march"],
   ],
   [
     ["You want to help a cause but money is tight. What can you give?", "A skill they need", "Nothing until you have more", "Your opinion on how they run it", "A skill is often worth more than a check. List what you're good at and find a cause that needs it.", "give-your-skill"],
     ["You're thinking of paying for a certificate. What do you ask?", "Is it required, or will it open a door?", "Will it make me feel more ready?", "Are the other people in my field all getting one?", "A credential can be a requirement, a catalyst or a security blanket. Only the first two are worth paying for.", "run-the-merit-badge-test"],
-    ["The decision went against you. What now?", "Back it with everything", "Keep arguing in the hallway", "Help just enough to look helpful", "Argue hard before the decision and back it after. The exception is a call that crosses an ethical line.", "disagree-then-commit"],
+    ["The decision went against you. What now?", "Support it fully", "Keep arguing in the hallway", "Help just enough to look helpful", "Argue hard before the decision and back it after. The exception is a call that crosses an ethical line.", "disagree-then-commit"],
   ],
 ];
 const names = ["Outwork", "Outlearn", "Outlast"];

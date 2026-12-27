@@ -11,7 +11,7 @@ export default {
     ["Practice", "You practice your talk out loud every day for a week, then rest the night before.", 1, "You did the work and left time to recover.", 
       "It's the same week of practice, but the talk is in a language you're still learning.", 0, "A harder job takes a bigger dose. Start earlier.", "have-i-done-the-work"],
     ["Help", "Your 15-year-old forgot an assignment, so you wrote the email to the teacher for them.", 2, "If you're always the one solving the problem, it's too much. Small falls now are cheap lessons.", 
-      "Your child is six, and it's their first week at a new school.", 1, "A six-year-old can't do this one alone yet. The right dose of help shrinks as they grow.", "let-them-fall"],
+      "Your child is six, it's their first week at a new school, and you wrote the email for them.", 1, "A six-year-old can't do this one alone yet. The right dose of help shrinks as they grow.", "let-them-fall"],
     ["Goals", "You have three priorities, and all three are on your calendar.", 1, "Three is a number you can give real hours to. Seven isn't.", 
       "You had a baby last week, and the same three priorities are still on your calendar.", 2, "Your list stayed the same and your hours didn't. Keep one and move the other two.", "three-priorities"],
 
@@ -20,7 +20,7 @@ export default {
     ["Risk", "You've turned down every new project for two years because one might fail.", 0, "No failures usually means nothing hard was tried. Take a risk you could survive.", 
       "You said yes to the next one and put everything you own into it.", 2, "A good risk is one you could survive. Start with an amount you could lose.", "ask-what-you-failed-at-this-week"],
     ["Measuring", "Once a week you check three numbers, then change one thing.", 1, "A few numbers, checked often, are enough to steer by.", 
-      "You just changed all your prices, and sales are jumping around every day.", 0, "When things move fast, look more often. Go back to once a week when it settles.", "keep-a-numbers-notebook"],
+      "You just changed all your prices, and sales are jumping around every day. You still check once a week.", 0, "When things move fast, look more often. Go back to once a week when it settles.", "keep-a-numbers-notebook"],
     ["Choices", "You show a customer 14 options so they can find exactly the right one.", 2, "Two or three choices help people decide. Too many stop them.", 
       "The customer does this for a living, and they asked to see all 14.", 1, "They know how to choose, and they asked. The right number depends on who's choosing.", "offer-good-better-best"],
     ["Rest", "You haven't taken a full day off in two months, and you're making careless mistakes.", 0, "Rest is part of the work. Take the day before the mistakes get bigger.", 
@@ -38,7 +38,7 @@ export default {
       "You liked how that felt, so now you praise everyone, for everything, every day.", 2, "When everything gets praised, nothing stands out. Save it for what helped.", "the-specific-thank-you"],
 
     ["Rules", "One person came in late, so now the whole team signs in, signs out and explains every gap.", 2, "People respond to rules, and not always the way you meant. Talk with the one person first.", 
-      "Your team runs a hospital pharmacy, and somebody has to be there every minute of the shift.", 1, "A gap there could hurt someone. The rule fits the risk.", "ask-and-then-what"],
+      "It's the same sign-in rule, but your team runs a hospital pharmacy. Somebody has to be there every minute of the shift.", 1, "A gap there could hurt someone. The rule fits the risk.", "ask-and-then-what"],
     ["Asking", "The interview went well. You left without asking what happens next.", 0, "Many people do all the work and never ask. Ask what the next step is and when it happens.", 
       "You asked, and they said two weeks. You've written to them four times in three days.", 2, "They answered. Put the date on your calendar and wait for it.", "ask-for-the-next-step"],
     ["Habit", "You want to start stretching, so you begin with five minutes a day.", 1, "A habit too small to skip gets done. You can grow it later.", 
@@ -58,9 +58,9 @@ export default {
 
     ["You've put $3,000 of repairs into an old car. It broke down again, and the next repair costs more than the car is worth.", 2, "What you've already spent is gone either way. Ask what the next dollar gets you.", "set-your-quit-point-before-you-start"],
     ["Your newsletter had 20 readers in its first month, 35 in its second and 60 in its third.", 0, "The numbers are small and the direction is good. Keep going.", "read-the-trend-line-not-the-day"],
-    ["Flash cards got you through your first year of Spanish. Now you haven't improved in three months.", 1, "The method ran out, not the goal. Start having real conversations.", "design-the-practice"],
+    ["Flash cards got you through your first year of Spanish. Now you haven't improved in three months.", 1, "The method stopped working, not the goal. Start having real conversations.", "design-the-practice"],
     ["You've argued with a stranger online for three days. Neither of you has moved.", 2, "There's no upside here for either of you. Let it go.", "name-it-to-tame-it"],
-    ["You're halfway through a night course. This month is hard, and last month's hard part makes sense now.", 0, "You've been here before and it cleared up. There's a long way left to use what you learn.", "weigh-the-detour-against-the-distance"],
+    ["You're halfway through a night course. This month is hard, and last month's hard part makes sense now.", 0, "Last month's hard part cleared up, and this one can too. You'll use what you learn for years.", "weigh-the-detour-against-the-distance"],
 
     ["Your team has used the same sales pitch for six years. It used to win half the time. Now it wins one time in ten.", 1, "Some of what you know has expired. The customers changed, so the pitch has to.", "run-an-unlearning-audit"],
     ["The committee has met every month for a year. It has never made a decision, and nobody can say what it's for.", 2, "Another meeting won't fix it. Say so out loud, and give everyone the hour back.", "keep-it-to-two-pizzas"],
@@ -71,7 +71,7 @@ export default {
     ["Your first garden lost half its plants. You found out why, and this year you've lost two.", 0, "You worked out what went wrong and it's paying off. Plant again.", "diagnose-the-fall"],
     ["Your child loved your Saturday outings at age 8. At 13, every one ends in an argument.", 1, "They changed, so the plan has to. Let them pick the next one.", "wait-for-the-window"],
     ["You run a side business you used to love. It's been two years, it still loses money, and now you dread it.", 2, "Not everything you're good at has to pay. Close the business and keep the hobby.", "keep-the-hobby-a-hobby"],
-    ["Since you changed your opening line, you've had 12 no's and 3 yeses. Before that, it was 15 no's and no yeses.", 0, "The change is working so far. Keep it and keep counting.", "get-more-at-bats"],
+    ["Since you changed the opening line of your sales call, you've had 12 no's and 3 yeses. Before that, it was 15 no's and no yeses.", 0, "The change is working so far. Keep it and keep counting.", "get-more-at-bats"],
     ["Meetings by video worked when your team was five people. Now it's 25, and three people do all the talking.", 1, "What worked at five doesn't work at 25. Split into small groups.", "keep-it-to-two-pizzas"],
   ],
 };

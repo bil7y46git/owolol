@@ -4,7 +4,7 @@ export default {
   // Chapter 4
   "run-the-maybe-test": {
     gain: "A way to wait before you decide what it means", time: "One minute",
-    steps: [["Say \"maybe\" out loud.", "Do it when your gut says \"disaster\" and when it says \"jackpot.\""], ["Ask the farmer's question.", "\"How could I know whether this is good or bad yet?\""], ["List one way it could turn.", "If it feels bad, one way it could help you. If it feels great, one way it could cost you."], ["Do the next useful thing.", "You can act without knowing how the story ends."]],
+    steps: [["Say \"maybe\" out loud.", "Do it when your gut says \"disaster\" and when it says \"jackpot.\""], ["Ask how you could know yet.", "\"Is it too early to tell whether this is good or bad?\""], ["List one way it could go the other way.", "If it feels bad, one way it could help you. If it feels great, one way it could cost you."], ["Do the next useful thing.", "You can act without knowing how the story ends."]],
     eg: ["Your flight is canceled and you miss a meeting. Disaster. Maybe.", "You take the call from the airport instead, and it's shorter and clearer than the meeting would have been. Or it isn't. Either way, you didn't spend an hour being furious about something you couldn't judge yet."],
     dose: ["Every piece of news is a catastrophe or a miracle.", "You wait to judge and still act.", "You say \"maybe\" to everything and never decide."],
     law: "reappraise", read: "Stumbling on Happiness",
@@ -21,7 +21,7 @@ export default {
     steps: [["Write the facts.", "Only what a camera would have seen."], ["Write the story you're telling.", "\"They ignored me because they don't respect me.\""], ["Write two more that could be true.", "You don't have to believe them. You have to admit you don't know."], ["Ask, or let it go.", "If it matters, ask them what happened."]],
     eg: ["A coworker walks past you without a word. Your story is that they're angry about yesterday.", "Two others. They just got bad news on the phone. Or they didn't have their glasses on. You ask, \"Everything OK?\" It turns out their dog is at the vet."],
     dose: ["You treat your first guess as a fact.", "You hold three stories and ask which is true.", "You explain away a pattern that has happened ten times."],
-    turn: ask("Three stories", [["What would a camera have seen?", "Facts only. No reasons."], "The story I'm telling myself", "Another story that could be true", "And one more", "-What could I ask them?"]),
+    turn: ask("Three stories", [["What would a camera have seen?", "Facts only. No reasons."], "The story I'm telling myself", "A second story that could be true", "A third story that could be true", "-What could I ask them?"]),
     law: "attribution", read: "Dare to Lead",
   },
   "grieve-first": {
@@ -34,20 +34,20 @@ export default {
   // Chapter 5
   "the-stockdale-check": {
     gain: "Two honest lines to stand on", time: "10 minutes",
-    steps: [["Write the brutal facts.", "No spin and no softening. Numbers if you have them."], ["Write why you'll still prevail.", "Reasons, not wishes."], ["Check for a missing half.", "If you can't write the first line, you're the blind optimist. If you can't write the second, you're the pessimist."], ["Act on both.", "Pick one step that deals with the facts and one that feeds the faith."]],
+    steps: [["Write the brutal facts.", "No spin and no softening. Numbers if you have them."], ["Write why you'll still prevail.", "Reasons, not wishes."], ["Check for a missing half.", "If you can't write the first line, you're the blind optimist. If you can't write the second, you're the pessimist."], ["Act on both.", "Pick one step that deals with the facts and one that builds on your reasons."]],
     eg: ["The facts. You have four months of cash, and your largest customer just left. Why you'll prevail. You have 30 other customers who renewed, and you've cut costs this deep before.", "Now you can move. You call the 30 this week and cut two expenses today."],
     dose: ["Only faith. You say it'll work out and don't open the bills.", "Both lines, in writing, looked at every week.", "Only facts. You list everything wrong until you give up."],
     law: "stockdale", read: "Good to Great",
   },
   "the-five-cs-audit": {
     gain: "The one habit to catch tomorrow", time: "Two minutes at night",
-    steps: [["Look back over the day.", "Did you criticize, complain, compare, compete or contend?"], ["Write down what you did.", "Nobody else sees the list."], ["Pick one.", "The one that did the most damage, or shows up most."], ["Catch it tomorrow.", "Before it leaves your mouth, if you can."]],
+    steps: [["Look back over the day.", "Did you criticize, complain, compare, compete or contend? To contend is to argue only to win."], ["Write down what you did.", "Nobody else sees the list."], ["Pick one.", "The one that did the most damage, or shows up most."], ["Catch it tomorrow.", "Before it leaves your mouth, if you can."]],
     eg: ["You run through the day. You compared your house with a friend's. You complained about the same meeting to three people.", "Complaining spread to three others, so that's the one. Tomorrow you'll take it to the person who runs the meeting, or keep it to yourself."],
     law: "cancers", read: "The 8th Habit",
   },
   "the-spinach-rule": {
     gain: "The words to tell them, kindly and soon", time: "Five minutes",
-    steps: [["Check that it's for them.", "Do they need to know, or do you just not like it?"], ["Get them alone.", "Nobody wants to hear it in front of the group."], ["Say it soon and say it plainly.", "One sentence. Don't bury it in compliments."], ["Help if you can.", "\"I have a mirror.\" \"Want me to look at the next one with you?\""]],
+    steps: [["Check that it's for them.", "Do they need to know, or do you just not like it?"], ["Get them alone.", "Nobody wants to hear it in front of the group."], ["Say it soon and say it plainly.", "One sentence. Don't bury it in compliments."], ["Offer to help.", "\"Want me to look at the next one with you?\""]],
     eg: ["A new coworker keeps calling a client by the wrong name. Everyone has noticed and nobody has said a word.", "You catch them in the hall. \"Quick thing before the next call. It's Marta, not Maria. I'd want to know.\" It takes eight seconds and saves them months."],
     dose: ["You stay quiet and call it being nice.", "Private, kind and soon, about something they need.", "You give everyone your opinion on everything."],
     law: "ruinous", read: "Radical Candor",
@@ -66,9 +66,9 @@ export default {
   },
   "the-window-and-the-mirror": {
     gain: "Who to thank, or what to own, in words you can say", time: "Five minutes",
-    steps: [["After a win, look out the window.", "Name who made it happen. Say it out loud, where others can hear."], ["After a miss, look in the mirror.", "Start the sentence with \"I.\""], ["Leave out the \"but.\"", "\"I missed the date, but the vendor...\" is a window in disguise."], ["Say what happens next.", "Owning it includes fixing it."]],
+    steps: [["After a win, look out the window.", "Name who made it happen. Say it out loud, where others can hear."], ["After a miss, look in the mirror.", "Start the sentence with \"I.\""], ["Leave out the \"but.\"", "\"I missed the date, but the vendor...\" puts the blame back on someone else."], ["Say what happens next.", "Owning it includes fixing it."]],
     eg: ["The launch goes well. You tell the room, \"Priya caught the bug on Tuesday that would have sunk us.\"", "The next one ships late. You say, \"I set a date without asking the people doing the work. The new date is the 14th, and they picked it.\""],
-    dose: ["You take the credit and hand out the blame.", "Credit out the window, blame in the mirror.", "You take blame for things you didn't do, and nobody learns what went wrong."],
+    dose: ["You take the credit and hand out the blame.", "You give the credit away and take the blame yourself.", "You take blame for things you didn't do, and nobody learns what went wrong."],
     turn: ask("Window or mirror?", ["-What happened?", ["If it went well: who made it happen, and what exactly did they do?"], ["If it went badly: finish the sentence that starts with \"I\"", "No \"but.\""], "-Who needs to hear this, and when will I say it?"]),
     law: "level5", read: "Good to Great",
   },
@@ -82,7 +82,7 @@ export default {
   // Chapter 6
   "redirect-the-autopilot": {
     gain: "A way to settle your body in about a minute", time: "One minute",
-    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "Nobody yawns when they're about to be eaten."], ["Breathe again.", "Same as the first one. In through the nose, and a long way out."], ["Now talk.", "Calm the body first. The mind often follows."]],
+    steps: [["Breathe.", "In through the nose, and a long way out through the mouth."], ["Wiggle your toes.", "Inside your shoes, where nobody can see. It pulls you out of your head."], ["Yawn on purpose.", "A yawn tells your body there's no danger."], ["Breathe again.", "Same as the first one. In through the nose, and a long way out."], ["Now talk.", "Calm the body first. The mind often follows."]],
     eg: ["You're next to speak and your heart is pounding. Trying to think your way out of it isn't working.", "You breathe out slowly, wiggle your toes and yawn behind your hand. The pounding eases a little. You still have nerves. Now you also have your first sentence."],
     turn: timer("The flight-response kit", 1, [["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Wiggle your toes", 10], ["Yawn on purpose", 8], ["Breathe in through your nose", 3], ["Breathe out slowly", 9], ["Breathe in again", 3], ["Breathe out slowly", 9], ["Look around the room", 6]], { after: "That's it. Go say your first line.", intro: "Press Start and follow along." }),
     law: "flight",
@@ -104,7 +104,7 @@ export default {
     gain: "The activity that holds your whole attention", time: "10 minutes",
     steps: [["Remember when time disappeared.", "Gardening, swimming, playing guitar or fixing a bike."], ["Check that it holds you.", "If you can do it and worry at the same time, keep looking."], ["Do it often.", "A short, regular dose beats one long weekend a year."], ["Come back.", "It's a place to rest, not a place to hide."]],
     eg: ["You try to relax in front of the TV, and your mind keeps running through tomorrow.", "On Saturday you bake bread. For an hour you think about nothing but dough. That's your water. You put it on the calendar for Wednesday nights too."],
-    dose: ["You tell yourself you'll do it when things calm down.", "Often enough to settle you, and then back to life.", "You're out there every day because you don't want to go home."],
+    dose: ["You tell yourself you'll do it when things calm down.", "Often enough to settle you, and then back to life.", "You do it every day so you don't have to go home."],
     law: "body", read: "The Art of Happiness",
   },
   "learn-to-breathe": {
@@ -144,7 +144,7 @@ export default {
   },
   "take-the-journey-test": {
     gain: "A go or a no on the goal other people doubt", time: "10 minutes",
-    steps: [["Say the goal and the odds.", "Be honest that most people don't get there."], ["Picture the ordinary days.", "Early mornings, slow progress and nobody watching."], ["Ask the question.", "\"Will the journey itself make me happier, win or lose?\""], ["If yes, go.", "Pack extra persistence. If all the happiness is at the finish line, listen to the crowd."]],
+    steps: [["Say the goal and the odds.", "Be honest that most people don't get there."], ["Picture the ordinary days.", "Early mornings, slow progress and nobody watching."], ["Ask the question.", "\"Will the journey itself make me happier, win or lose?\""], ["If yes, go.", "Expect to keep at it for a long time. If all the happiness is at the finish line, listen to the people who doubt it."]],
     eg: ["You want to write a novel. Everyone tells you how few get published. You picture two years of writing at six in the morning.", "You smile when you picture it. You'd be glad you did it even if it stays in a drawer. That's a yes."],
     law: "ensue", read: "The War of Art",
   },
@@ -157,9 +157,9 @@ export default {
   },
   "do-a-one-rig-audit": {
     gain: "One setup to keep, and a list to let go", time: "20 minutes",
-    steps: [["Pick a pile.", "Apps, projects, gear, notebooks or subscriptions."], ["List everything in it.", "Seeing it all in one place is half the job."], ["Find the one that's right 80 percent of the time.", "It won't be perfect. It'll be there when you need it."], ["Let the rest go.", "Sell it, delete it or put it in a box with a date on it."], ["Learn the one cold.", "Now you're adjusting your skill, not your gear."]],
+    steps: [["Pick a pile.", "Apps, projects, gear, notebooks or subscriptions."], ["List everything in it.", "Seeing it all in one place is half the job."], ["Find the one that's right 80 percent of the time.", "It won't be perfect. It'll be there when you need it."], ["Let the rest go.", "Sell it, delete it or put it in a box with a date on it."], ["Learn the one you kept, inside and out.", "Now you're improving your skill, not shopping for gear."]],
     eg: ["You have five note-taking apps, and you can never find anything. One of them does most of what you need.", "You move everything there and delete the other four. Within a month you know every shortcut, and you've stopped reading reviews of note-taking apps."],
-    dose: ["You own one thing and it's wrong for half your days.", "One setup for most days, known cold.", "Ten setups, and you spend the good weather choosing."],
+    dose: ["You own one thing and it's wrong for half your days.", "One setup for most days, and you know it well.", "Ten setups, and you spend the good weather choosing."],
     law: "pareto",
   },
   "grow-it-before-you-judge-it": {
