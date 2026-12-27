@@ -568,3 +568,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The Stamps page has "Your panel": eleven squares that fill in the order the stamps were earned, in four groups that end at each level.
 - Levels are Crew at 3, Mate at 6, First Mate at 9 and Skipper at 11. Mate and First Mate are Claude's placeholders, picked with the coordinator. David hasn't named them. They live in site/_data/badges.js.
 - Privacy and Help say how it works now. Test: keepqa.mjs in website/source.
+
+## D-099. The free pieces follow the book's new order (Dec 27, 2026, David, of the book: "should introduction come before how to read?" then "no cards. just make the switch")
+- The book now runs Introduction, How to Read This Book, Pick Your Problem, Chapter 1. The site's free pieces are listed in that order on the home page, Free reading and Help, and each one's Next button follows it.
+- The text of the three pieces is refreshed from the working documents. The Introduction no longer points back to How to Read This Book, and both now name the Judgment Gym.
+- The order comes from free.py in website/source.

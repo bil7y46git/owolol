@@ -18,7 +18,7 @@ export default {
     { push: "Outlast", pushMeans: "Stay in the game", ease: "Check Out", easeMeans: "Walk away from the wrong thing" },
   ],
   // Free to read on the site. The rest of the book is sold (Dec 22, 2026).
-  free: ["How to Read This Book", "Introduction", "Chapter 1: Success is Happiness"],
+  free: ["Introduction", "How to Read This Book", "Chapter 1: Success is Happiness"],
   // Life check-in, ten questions. Question 7 is reworded so it can be rated 1 to 5. The last item is the tool for that area.
   checkin: [
     ["Success and happiness", "Am I pursuing my own definition of success?", "write-your-own-definitions"],

@@ -50,7 +50,7 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 - If the deploy log warns that staging is stale: in Site Tools, open Speed, then Caching, and flush the Dynamic Cache. If it is still stale, check SG_STAGING_PATH.
 
 ## Updating the free pieces
-The text of How to Read This Book, the Introduction and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
+The text of the Introduction, How to Read This Book and Chapter 1 is in `site/_includes/free/`. It is made from the book's working documents, not edited by hand. Export each document as .docx, run `free.py` (kept with the project files, in website/source) with this repo's path and the three files, then build, check and push. The same run updates the section lists in `site/_data/free.json`.
 
 ## The usage count
 - **Read it:** SiteGround Site Tools > Site > File Manager. Open the site's folder, then `owolol-private`, then `counts`. There is one table a month, such as `counts-2027-02.csv`, and it opens in Excel. Each line is what happened, the page and how many times.

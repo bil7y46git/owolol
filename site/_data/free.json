@@ -1,44 +1,5 @@
 [
  {
-  "slug": "how-to-read-this-book",
-  "title": "How to Read This Book",
-  "lead": "A short guide to getting something useful out of it.",
-  "parts": [
-   [
-    "read-the-first-three-chapters-then-go-where-you-need",
-    "Read the first three chapters, then go where you need"
-   ],
-   [
-    "try-one-thing",
-    "Try one thing"
-   ],
-   [
-    "reading-the-credit-lines",
-    "Reading the credit lines"
-   ],
-   [
-    "why-the-math-is-in-italics",
-    "Why the math is in italics"
-   ],
-   [
-    "six-pictures-and-three-symbols",
-    "Six pictures and three symbols"
-   ],
-   [
-    "the-learning-lists",
-    "The learning lists"
-   ],
-   [
-    "take-one-thing-off",
-    "Take one thing off"
-   ],
-   [
-    "pass-it-on",
-    "Pass it on"
-   ]
-  ]
- },
- {
   "slug": "introduction",
   "title": "Introduction",
   "lead": "Where the advice came from and what the book is for.",
@@ -74,6 +35,45 @@
    [
     "leave-the-campground-cleaner",
     "Leave the campground cleaner"
+   ]
+  ]
+ },
+ {
+  "slug": "how-to-read-this-book",
+  "title": "How to Read This Book",
+  "lead": "A short guide to getting something useful out of it.",
+  "parts": [
+   [
+    "read-the-first-three-chapters-then-go-where-you-need",
+    "Read the first three chapters, then go where you need"
+   ],
+   [
+    "try-one-thing",
+    "Try one thing"
+   ],
+   [
+    "reading-the-credit-lines",
+    "Reading the credit lines"
+   ],
+   [
+    "why-the-math-is-in-italics",
+    "Why the math is in italics"
+   ],
+   [
+    "six-pictures-and-three-symbols",
+    "Six pictures and three symbols"
+   ],
+   [
+    "the-learning-lists",
+    "The learning lists"
+   ],
+   [
+    "take-one-thing-off",
+    "Take one thing off"
+   ],
+   [
+    "pass-it-on",
+    "Pass it on"
    ]
   ]
  },
