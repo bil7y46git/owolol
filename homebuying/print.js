@@ -56,13 +56,13 @@
     const level = document.querySelector('.levels [aria-selected=true] b'), rows = ONLY[file] ? [] : inputs();
     const date = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
     P = document.createElement('div'); P.id = 'plprint';
-    P.innerHTML = `<header><b>homebulb</b><span>${date}${level ? ' · ' + esc(text(level)) + ' level' : ''}</span></header><div class="ph1">${esc(title)}</div>
+    P.innerHTML = `<header><b>keylight</b><span>${date}${level ? ' · ' + esc(text(level)) + ' level' : ''}</span></header><div class="ph1">${esc(title)}</div>
       ${PRIVATE[file] ? `<p class="pvt"><strong>${PRIVATE[file].replace(/^(.*?\.) /, '$1</strong> ')}</p>` : ''}
       ${rows.length ? `<div class="ph2">What was entered</div><dl class="pin">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="pout"></div>`;
     const out = P.querySelector('.pout'), all = [...document.querySelectorAll(ONLY[file] || '.card,.panel')].filter(e => !e.closest('aside,.levels'));
     all.filter(e => shows(e) && !all.some(o => o !== e && o.contains(e)) && !e.matches('#notice,.foot,.noprint') && !e.querySelector('#src') && !/^Coming later/.test(text(e.querySelector('h2') || e))).forEach(e => { const c = copy(e); if (text(c).length > 25 && !(c.querySelectorAll('p,h2,h3,table,dl,ul,ol,svg,.hero-num,.kpi,.rows').length < 2 && !c.querySelector('table'))) out.append(c); });
     const foot = document.querySelector('#notice, div.foot'), end = document.createElement('div'); end.className = 'pend';
-    end.innerHTML = (PRICED.includes(file) ? `<p><strong>${REALHEAD}</strong> ${REALTEXT} ${REAL.replace('https://', '')}. ${ANY}</p>` : '') + (foot ? foot.innerHTML : '') + `<p>Education and estimates only. Not a loan offer, an approval or a commitment to lend. Printed from Homebulb, a free education site from Porchlight, on ${date}.</p><p>${LICENSE} Equal Housing Opportunity.</p>`;
+    end.innerHTML = (PRICED.includes(file) ? `<p><strong>${REALHEAD}</strong> ${REALTEXT} ${REAL.replace('https://', '')}. ${ANY}</p>` : '') + (foot ? foot.innerHTML : '') + `<p>Education and estimates only. Not a loan offer, an approval or a commitment to lend. Printed from Keylight, a free education site from Porchlight, on ${date}.</p><p>${LICENSE} Equal Housing Opportunity.</p>`;
     end.querySelectorAll('[id]').forEach(b => b.removeAttribute('id'));
     P.append(end); document.body.append(P);
   }

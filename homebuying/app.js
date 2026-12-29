@@ -5,22 +5,12 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   let CONTACT = 'hello@porchlightup.com'; // the admin panel can change it
   const bySlug = Object.fromEntries(G.sections.map(s => [s.slug, s]));
-  const PHOTO = {
-    ready: ['street.jpg', 'A tree-lined residential street of single-story homes in Lakewood, California'],
-    mortgage: ['tract-home.jpg', 'A two-story stucco home with a two-car garage on a sunny California street'],
-    'pay-income': ['stucco.jpg', 'A large two-story stucco house with a wide driveway'],
-    'self-employed-income': ['bungalow.jpg', 'A craftsman bungalow with a front porch and a manicured lawn in San Jose, California'],
-    certainty: ['tudor.jpg', 'A Tudor-style house with half-timbered gables in the Cheviot Hills neighborhood of Los Angeles'],
-    agents: ['hero-porch.jpg', 'A craftsman bungalow with a deep front porch, red brick steps and a flowering garden'],
-    pitfalls: ['ranch.jpg', 'A long single-story ranch house with a wide front lawn'],
-    process: ['keys.jpg', 'A house key on a house-shaped key ring, left in a white front door lock'],
-    timing: ['bungalow.jpg', 'A craftsman bungalow with a front porch and a manicured lawn in San Jose, California'],
-    wealth: ['tract-home.jpg', 'A two-story stucco home with a two-car garage on a sunny California street'],
-    myths: ['stucco.jpg', 'A large two-story stucco house with a wide driveway'],
-    risks: ['palms-street.jpg', 'A residential street in Maywood, California, lined with palms and parked cars at sunset'],
-    tools: ['street.jpg', 'A tree-lined residential street of single-story homes in Lakewood, California'],
-  };
-  const BY = 'Homebulb is a free education site from Porchlight. '; // on every page that prints alone
+  const PIC = {'front-porch': 'A green older home with a wide front porch and a deep lawn in Los Angeles, California', 'spanish-glendale': 'A white Spanish style home with an arched window and agave plants in Glendale, California', 'blue-eichler': 'A mid-century Eichler home with blue garage doors in San Mateo, California',
+    'desert-palms': 'A mid-century home among tall palms, with a rocky hillside behind it, in Palm Springs, California', 'white-tudor': 'A black and white Tudor style home with a brick driveway in Los Angeles, California', 'brick-tudor': 'A brick Tudor style home under a deep blue sky in Los Angeles, California', 'sunset-street': 'A suburban street with palm trees at sunset in Oceanside, California',
+    'gray-eichler': 'A single-story 1967 Eichler home with a gray metal roof in Sunnyvale, California', 'craftsman-era': 'A large two-story Craftsman-era home behind a brick and iron fence in Los Angeles, California', 'spanish-1930s': 'A white 1930s Spanish style home with a wood balcony, a tile roof and a green lawn in Los Angeles, California',
+    'desert-modern': 'A low, white mid-century home with palms and mountains behind it in Palm Springs, California', 'sf-skyline': 'Victorian row houses in front of the San Francisco skyline', 'manufactured-homes': 'The roofs of a manufactured home community in Orange County, California', keys: 'A house key on a house-shaped key ring, left in a white front door lock'};
+  const PHOTO = {ready: 'front-porch', mortgage: 'spanish-glendale', 'pay-income': 'blue-eichler', 'self-employed-income': 'desert-palms', certainty: 'brick-tudor', process: 'keys', agents: 'craftsman-era', pitfalls: 'gray-eichler', timing: 'sunset-street', wealth: 'white-tudor', risks: 'desert-modern', myths: 'spanish-1930s', tools: 'sf-skyline'};
+  const BY = 'Keylight is a free education site from Porchlight. '; // on every page that prints alone
   const FOOTER = 'Kupono Inc. dba Porchlight, NMLS #2734514, DRE #02341125. David Wells, NMLS #2528751, DRE #02229537. nmlsconsumeraccess.org. Loans made or arranged pursuant to a California Financing Law license, License #60DBO-209937. Porchlight is a licensed mortgage broker, not a lender. Loans are made by Embed Lending dba Pylon, NMLS #2324627. This is not a commitment to lend. Equal Housing Opportunity.';
   const TOOLS = [
     {id: 'quiz', file: 'quiz.html', group: 'start', name: 'Homebuyer quiz', h: 'How well do you know homebuying?', lead: 'Short situations, plain answers, and a reading list built from what you miss. Three levels of eleven questions. It asks nothing about you.', blurb: 'Thirty-three short situations on price, cash, income, letters and offers, with a reading list built from what you miss.', limits: 'Checks general knowledge only. It is not a readiness score and says nothing about whether a loan would be approved.', agent: 'Send it to a buyer before you first meet. What they miss is what to talk about.'},
@@ -52,9 +42,9 @@
     <div class="page-head"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / ${t.group === 'agent' ? '<a href="#for-agents">For agents</a>' : '<a href="#calculators">Tools</a>'} / ${t.name}</div><h1>${t.h}</h1><p class="lead">${t.lead}</p></div></div>
     <div class="wrap" style="padding-block:24px 64px"><iframe class="calc-frame" id="f-${t.id}" title="${t.name}" data-src="${t.file}"></iframe></div></section>`).join('');
   const card = (t, no, p, more) => `<a class="card sec" href="#${t.id}"><div class="body">${no ? `<span class="no">${no}</span>` : ''}<h3>${t.name}</h3><p>${p}</p>${more ? `<span class="count">${more}</span>` : ''}</div></a>`;
-  const TILE = {start: ['tract-home.jpg', 'two'], loan: ['stucco.jpg', ''], invest: ['palms-street.jpg', 'two']};
+  const TILE = {start: ['front-porch', 'two'], loan: ['manufactured-homes', ''], invest: ['desert-palms', 'two']};
   const LV = 'Simple, Explore, Analyze';
-  $('hub').innerHTML = GROUPS.map(([g, title, sub], i) => `<div class="band${i % 2 ? ' alt' : ''}" style="padding-block:40px"><div class="wrap"><div class="band-head" style="margin-bottom:16px"><div><h2>${title}</h2><p class="muted">${sub}</p></div>${g === 'start' ? '<a class="btn outline" href="#strategies">Pick a goal first</a>' : ''}</div><div class="tools">${TOOLS.filter(t => t.group === g).map(t => card(t, '', t.blurb, '')).join('')}${g === 'agent' ? card({id: 'for-agents', name: 'For real estate agents'}, '', 'The buydown strategy explained, and how to use each tool with a client.', '') : g === 'close' ? card({id: 'services', name: 'Services marketplace'}, 'Coming soon', 'Inspectors, insurance, movers and more, with clear rules on who pays whom.', 'Placeholder') : ''}${TILE[g] ? `<img class="tile ${TILE[g][1]}" src="img/${TILE[g][0]}" alt="" loading="lazy">` : ''}</div></div></div>`).join('');
+  $('hub').innerHTML = GROUPS.map(([g, title, sub], i) => `<div class="band${i % 2 ? ' alt' : ''}" style="padding-block:40px"><div class="wrap"><div class="band-head" style="margin-bottom:16px"><div><h2>${title}</h2><p class="muted">${sub}</p></div>${g === 'start' ? '<a class="btn outline" href="#strategies">Pick a goal first</a>' : ''}</div><div class="tools">${TOOLS.filter(t => t.group === g).map(t => card(t, '', t.blurb, '')).join('')}${g === 'agent' ? card({id: 'for-agents', name: 'For real estate agents'}, '', 'The buydown strategy explained, and how to use each tool with a client.', '') : g === 'close' ? card({id: 'services', name: 'Services marketplace'}, 'Coming soon', 'Inspectors, insurance, movers and more, with clear rules on who pays whom.', 'Placeholder') : ''}${TILE[g] ? `<img class="tile ${TILE[g][1]}" src="img/${TILE[g][0]}.jpg" alt="${PIC[TILE[g][0]]}" loading="lazy">` : ''}</div></div></div>`).join('');
   $('agentTools').innerHTML = [...TOOLS].sort((a, b) => (b.group === 'agent') - (a.group === 'agent')).filter(t => t.agent).map(t => card(t, t.id === 'listing' ? 'Start here' : GROUPS.find(g => g[0] === t.group)[1], t.agent, 'Open the tool')).join('');
   $('termsTools').innerHTML = '<thead><tr><th>Tool</th><th>What to keep in mind</th></tr></thead><tbody>' + TOOLS.map(t => `<tr><td><a href="#${t.id}">${t.name}</a></td><td>${t.limits}</td></tr>`).join('') + '</tbody>';
   const SERVICES = [['Title insurance', 'Protects against problems with past ownership.', 0], ['Escrow', 'Holds money and papers until everyone has done their part.', 0], ['Home inspection', 'General, roof, sewer, pest and foundation.', 0], ['Home insurance', 'Required by your lender. Start in the first three days.', 0], ['Home warranty', 'Covers some repairs in the first year.', 0], ['Real estate attorney', 'For contract, title or tax questions about a deal.', 0],
@@ -129,7 +119,7 @@
   $('secGrid').innerHTML = STAGES.map(([t, sub, slugs], i) => `<div class="card stage"><span class="no">Stage ${i + 1}</span><h3>${t}</h3><p>${sub}</p><ul>${slugs.map(k => bySlug[k]).map(s =>
     `<li><a href="#${s.slug}"${s.slug === 'mortgage' ? ' class="core"' : ''}><b>${s.n}. ${esc(s.title)}</b><span>${s.questions.length} questions${s.slug === 'mortgage' ? ' · the core of the guide' : ''}</span></a></li>`).join('')}</ul>${CHECKS[i] ? `<p class="caption" style="margin:12px 0 0"><a href="#checklist-${CHECKS[i][0]}">Print the ${t} checklist</a></p>` : ''}</div>`).join('');
 
-  const shareQ = (slug, q) => PLShare.one(slug, 'q-' + q.id, 'answer', q.q, 'A plain-English answer from Homebulb, a free homebuying guide.');
+  const shareQ = (slug, q) => PLShare.one(slug, 'q-' + q.id, 'answer', q.q, 'A plain-English answer from Keylight, a free homebuying guide.');
   const mythCard = (q, k, lead) => `<article class="card myth${lead === true ? ' lead' : ''}"${typeof k === 'number' ? ` id="q-${q.id}"` : ''}><span class="tag">${lead === true ? 'The myth that costs the most' : 'Myth'}</span><h2 class="t3">${esc(q.q.replace(/^Myth:\s*/, ''))}</h2><span class="real">What is true</span><div class="ans">${q.html}</div>${typeof k === 'number' ? shareQ('myths', q) : ''}</article>`;
   const myths = bySlug.myths.questions;
   $('mythPreview').innerHTML = [0, 1, 2].map(i => myths[i]).filter(Boolean).map(q => mythCard(q)).join('');
@@ -138,7 +128,7 @@
   function renderGuide(slug) {
     const s = bySlug[slug], i = G.sections.indexOf(s);
     $('gTitle').textContent = s.title;
-    $('gPhoto').src = 'img/' + PHOTO[slug][0]; $('gPhoto').alt = PHOTO[slug][1];
+    $('gPhoto').src = `img/${PHOTO[slug]}.jpg`; $('gPhoto').alt = PIC[PHOTO[slug]];
     $('gLead').innerHTML = `<p>${esc(s.blurb)}</p>${PLFigures.line(slug)}`; $('gShare').innerHTML = PLShare.row(slug);
     $('gBrief').innerHTML = `<section class="brief" aria-labelledby="briefH"><h2 id="briefH">The short version</h2><dl>${s.brief.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${s.lead ? `<div class="caption">${s.lead}</div>` : ''}${checkOf(slug) ? `<p class="caption"><a href="#checklist-${checkOf(slug)[0]}">Print the ${checkOf(slug)[2]} checklist</a>, one page</p>` : ''}</section>`;
     $('gNav').innerHTML = STAGES.map(([t, , slugs]) => `<span class="stgrp"><span class="stg">${t}</span>` + slugs.map(k => bySlug[k]).map(x => `<a href="#${x.slug}"${x === s ? ' aria-current="page"' : ''}>${x.n}. ${esc(x.short)}</a>`).join('') + '</span>').join('');
@@ -247,7 +237,7 @@
   const planSet = '<div class="planset"><button type="button" class="btn primary" data-plankeep>Make this my plan</button><p class="caption" data-plankeepnote role="status"></p></div>';
   const stratCard = (g, pre) => ([key, name, how, good, watch, links]) => `<article class="card strat jump" id="${pre}-${key}" data-min="${lvOf(key)}" tabindex="-1"><span class="lvtag">${LV_TAG[lvOf(key)]}</span><${pre === 's' ? 'h3' : 'h2 class="t3"'}>${name}</${pre === 's' ? 'h3' : 'h2'}><p>${how}</p>
       <dl><div><dt>Good when</dt><dd>${good}</dd></div><div><dt>Watch for</dt><dd>${watch}</dd></div></dl>${key in SOON ? `<p class="caption" data-soon="${SOON[key]}"></p>` : ''}
-      <div class="links">${links.map(stratLink).join('')}</div>${PLShare.one('goal-' + g.id, 'gs-' + key, 'strategy', name, 'A buying strategy in plain words, from Homebulb, a free homebuying guide.')}</article>`;
+      <div class="links">${links.map(stratLink).join('')}</div>${PLShare.one('goal-' + g.id, 'gs-' + key, 'strategy', name, 'A buying strategy in plain words, from Keylight, a free homebuying guide.')}</article>`;
   $('stratBody').innerHTML = GOALS.map((g, i) => `<div class="band${i % 2 ? ' alt' : ''} jump" id="goal-${g.id}" tabindex="-1"><div class="wrap">
     <div class="band-head"><div><p class="eyebrow">Goal ${i + 1} of ${GOALS.length}</p><h2>${g.name}</h2><p class="muted">${g.sub} <a href="#goal-${g.id}" aria-label="${g.name}: this goal on its own page">This goal on its own page</a></p></div>${g.id === 'keep' ? planSet : ''}</div>
     <div class="strats">${g.list.map(stratCard(g, 's')).join('')}</div><p class="more" data-more="${g.id}"></p></div></div>`).join('');
@@ -347,7 +337,7 @@
       const on = name === 'guide' ? n === 'guide' : n === name || (n === 'strategies' && name.startsWith('goal-')) || (t && n === (t.group === 'agent' ? 'for-agents' : 'calculators'));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = (name === 'guide' ? bySlug[h].title + ' · ' : name === 'home' ? '' : document.querySelector(`[data-view="${name}"] h1`).textContent + ' · ') + 'Homebulb homebuying guide';
+    document.title = (name === 'guide' ? bySlug[h].title + ' · ' : name === 'home' ? '' : document.querySelector(`[data-view="${name}"] h1`).textContent + ' · ') + 'Keylight homebuying guide';
     window.scrollTo(0, 0);
     showJump();
     if (name === 'guide') showGq(); else gqTo = null;

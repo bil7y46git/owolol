@@ -79,7 +79,7 @@
 <script src="place.js?v=90338b1ba7"></script>
 <script src="glossary.js?v=271439a486"></script>
 <script src="gloss.js?v=2c490cf7a5"></script>
-<script src="print.js?v=77f19da095"></script>
+<script src="print.js?v=50b7045b47"></script>
 <script src="a11y.js?v=2123158839"></script>
 <script>
 (() => {
@@ -139,7 +139,7 @@
   }
   function deck(d) {
     const s = [
-      `<section class="slide cover"><div><span class="eyebrow">Listing strategy</span><h3 class="t4">${esc(d.name)}</h3><p>Three ways to bring in buyers when payments are high, and what each one means for you.</p></div><img src="img/ranch.jpg" alt="A long single-story ranch house with a wide front lawn"></section>`,
+      `<section class="slide cover"><div><span class="eyebrow">Listing strategy</span><h3 class="t4">${esc(d.name)}</h3><p>Three ways to bring in buyers when payments are high, and what each one means for you.</p></div><img src="img/gray-eichler.jpg" alt="A single-story home with a gray metal roof"></section>`,
       `<section class="slide"><span class="eyebrow">What buyers see</span><h3 class="t4">Buyers shop by payment, not only by price</h3><div class="big">${usd(d.std.pay)}</div><p>That is the estimated monthly cost of this home at ${usd(d.price)} with ${num('downPct')}% down. It takes about ${usd(d.a)} of yearly income to fit most loan limits.</p></section>`,
       `<section class="slide"><span class="eyebrow">Your choices</span><h3 class="t4">Three ways to list this home</h3><div class="trio"><div><b>List and wait</b><strong>${usd(d.std.pay)}</strong>a month for the buyer. You keep the full price, if it sells.</div><div><b>Cut the price ${usd(d.X)}</b><strong>${usd(d.cut.pay)}</strong>a month for the buyer. Your lower price becomes a sale neighbors are compared with.</div><div class="hl"><b>Offer a ${usd(d.X)} credit</b><strong>${usd(d.bd.pay)}</strong>a month for the buyer, after a rate buydown. Your price holds.</div></div><p style="font-size:12px;color:var(--muted-foreground)">Monthly costs are estimates on sample pricing.</p></section>`,
       `<section class="slide"><span class="eyebrow">Same dollars, different result</span><h3 class="t4">To match that payment, the price would need to fall</h3><div class="big">${usd(d.eq)}</div><p>You would spend ${usd(d.X)}. You keep about ${usd(d.net)} with the credit and ${usd(d.netCut)} with the price cut, before paying off any loan.</p></section>`,

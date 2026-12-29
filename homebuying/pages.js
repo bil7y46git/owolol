@@ -1,6 +1,6 @@
-window.PLSite = {name: 'Homebulb', base: "https://staging.owolol.com/homebuying", live: false};
+window.PLSite = {name: 'Keylight', base: "https://staging.owolol.com/homebuying", live: false};
 window.PLPages = {
-  home: ['', 'Homebulb homebuying guide', 'A free, plain-English guide to the benefits, costs and risks of owning a home, with tools that estimate the numbers.'],
+  home: ['', 'Keylight homebuying guide', 'A free, plain-English guide to the benefits, costs and risks of owning a home, with tools that estimate the numbers.'],
   ready: ['guide/are-you-ready', 'Is buying right for you right now?', 'How to tell whether you are ready to buy, what you can comfortably afford, and how renting compares.'],
   mortgage: ['guide/mortgage', 'Mortgage preparedness', 'Credit, debt, down payment, documents and why no two buyers get the same price, in plain words.'],
   'pay-income': ['guide/pay-income', 'Income from a job, tips, bonuses, and rental property', 'Which pay, tips, bonuses, rental income and benefits a lender can count, and what often surprises buyers.'],
