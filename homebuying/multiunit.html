@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two to four unit calculator</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Two to four unit calculator</h1><p class="muted">See what it could cost to buy a building with two to four units, live in one, and rent out the rest.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>The building</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>You and the loan</legend><div id="f2" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>Income and running costs</legend><div id="f3" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="analyze"><fieldset><legend>Over the years</legend><div id="f4" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow" id="lab"></div>
+        <div class="hero-num" id="net">$0</div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="note" id="soon" style="margin-top:12px" hidden></div>
+        <div class="kpis" id="kpis"></div>
+        <p class="caption" id="terms" style="margin:16px 0 0"></p>
+      </section>
+      <section class="card"><h2 class="t3">A month, line by line</h2><div class="rows" id="month" style="margin-top:12px"></div></section>
+      <section class="card"><h2 class="t3">Does it fit the rules?</h2><div class="rows" id="tests" style="margin-top:12px"></div><p class="caption" id="testNote" style="margin:12px 0 0"></p></section>
+      <section class="card" data-min="explore"><h2 class="t3">How a lender counts the rent</h2><div class="scroll" style="margin-top:12px"><table class="tight" id="lend"></table></div><p id="lendText" style="margin:12px 0 0"></p><p class="caption" style="margin:8px 0 0">This follows Fannie Mae's rule for a home you live in: 75% of the rent, and with less than a year as a landlord, no more than the home's own payment. You also need a record of paying for your own housing. FHA and VA loans count rent in their own ways, and some VA lenders count none without landlord experience.</p></section>
+      <section class="card" data-min="explore"><h2 class="t3">Three loans, side by side</h2><p class="muted" style="margin:8px 0 12px">Each at the least it allows down for this building, except the loan you chose, which uses your down payment.</p><div class="scroll"><table class="tight" id="vs"></table></div><p class="caption" data-soon="fha va" style="margin:12px 0 0"></p><p class="caption" style="margin:8px 0 0">VA loans are for eligible veterans, service members and some surviving spouses. The VA column assumes a first use and no fee exemption. Where a loan limit is lower than the loan this building needs, the down payment shown is what it takes to get under the limit.</p></section>
+      <section class="card" data-min="explore"><h2 class="t3">If the rent falls short</h2><div class="rows" id="stress" style="margin-top:12px"></div><p id="stressText" style="margin:12px 0 0"></p></section>
+      <section class="card" data-min="analyze"><h2 class="t3" id="yearsT">Over the years you live there</h2><div class="scroll" style="margin-top:12px"><table class="tight" id="years"></table></div><p id="yearsText" style="margin:12px 0 0"></p><p class="caption" id="yearsNote" style="margin:8px 0 0"></p></section>
+      <section class="card" data-min="analyze"><h2 class="t3">When you move out</h2><div class="kpis" id="outK" style="margin-top:12px"></div><p id="outText" style="margin:12px 0 0"></p><p style="margin:12px 0 0"><a class="btn outline" href="investor.html" data-go="investor">Run it as a rental</a></p></section>
+      <section class="card"><h2 class="t3">Before you buy a building with tenants</h2><ul class="list">
+        <li><strong>Tenants stay with the building.</strong> State and local rules limit rent increases and evictions, including when an owner wants to move in. Ask a real estate attorney before you count on an empty unit.</li>
+        <li><strong>You must live there.</strong> These loans are for owners who move in, usually within 60 days, and intend to stay at least a year.</li>
+        <li><strong>You are the landlord.</strong> Repairs, empty months and late rent are yours. Keep a repair fund on top of the savings a lender asks for.</li>
+        <li><strong>Taxes change.</strong> Rent is taxable income, and the rented part of the building is treated differently when you sell. Talk with a tax professional.</li>
+      </ul><p style="margin:12px 0 0"><a href="index.html#strategies" data-go="strategies">See every buying strategy</a></p></section>
+      <section class="card" data-min="analyze"><h2 class="t3">How this is worked out</h2><ul class="list">
+        <li>The payment is principal and interest on a 30-year fixed loan, mortgage insurance where the loan needs it, property tax at your county's rate, and insurance priced for a building with tenants.</li>
+        <li>What living there costs is that payment plus upkeep, less the rent you collect after your vacancy allowance. Utilities and your own unit's bills are not counted.</li>
+        <li>Conventional loans follow Fannie Mae's limits for two, three and four units. FHA limits for more than one unit are estimated from your county's one-unit limit.</li>
+        <li>Mortgage insurance on a two to four unit home often costs more than this sample, which uses the same table as a single home.</li>
+        <li>Over the years, rent and costs grow at the rates you set, and property tax grows by California's 2% cap. The loan payment does not change.</li>
+      </ul></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, select, num, kpi} = T, C = PLCalc, usd = C.usd, R = window.REGION, G = window.GROWTH;
+  const NAME = {conventional: 'Conventional', fha: 'FHA', va: 'VA'}, KINDS = ['conventional', 'fha', 'va'];
+  const UNIT_ADD = window.ASSUME.unitsAddPct;
+  const reserveMonths = (kind, n) => kind === 'fha' ? (n >= 3 ? 3 : 1) : 6;
+  const band = s => s >= 760 ? 'excellent' : s >= 720 ? 'good' : s >= 680 ? 'fair' : 'building';
+  const pc = (x, d = 1) => isFinite(x) ? (x * 100).toFixed(d) + '%' : 'n/a';
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const money = x => x < 0 ? usd(-x) + ' left over' : usd(x);
+
+  $('f1').innerHTML = field('price', 'Price of the building', 'money', {value: 850000, step: 5000, min: 100000}) + select('units', 'Units in the building', [['2', 'Two (a duplex)'], ['3', 'Three'], ['4', 'Four']], '2')
+    + field('rentEach', 'Rent for each unit you rent out, a month', 'money', {value: 2900, step: 50, max: 50000}) + PLPlace.county('county');
+  PLPlace.bind({county: 'county', render: () => T.render()});
+  $('f2').innerHTML = field('cash', 'All the cash you can use', 'money', {value: 110000, step: 1000, hint: 'Count a family gift only if no one expects it back and it can be traced through a bank account. A loan from family usually does not count, and its payment adds to your debts. With less than 20% down on two to four units, a conventional loan also needs 5% from your own funds.'}) + select('kind', 'Loan type', [['conventional', 'Conventional'], ['fha', 'FHA'], ['va', 'VA (if you are eligible)']], 'conventional')
+    + field('downPct', 'Down payment', 'pct', {value: 5, step: 0.5, max: 90}) + '<p class="caption" id="downNote" style="margin:-8px 0 0"></p>'
+    + select('score', 'Credit score', [['760', '760 and up'], ['720', '720 to 759'], ['680', '680 to 719'], ['620', '620 to 679'], ['580', '580 to 619'], ['500', '500 to 579']], '720')
+    + field('rentNow', 'Rent you pay now, a month', 'money', {value: 2800, step: 50, max: 50000}) + PLRate.field('rate');
+  $('f3').innerHTML = field('inc', 'Income before tax, a month', 'money', {value: 16000, step: 100}) + field('debts', 'Monthly debt payments', 'money', {value: 500, step: 25})
+    + select('llord', 'A year or more as a landlord?', [['0', 'No'], ['1', 'Yes']], '0') + field('vac', 'Vacancy allowance', 'pct', {value: window.ASSUME.vacancyPct, step: 1, max: 50, hint: 'The share of the year a unit sits empty or unpaid.'})
+    + field('upkeep', 'Upkeep, share of the price a year', 'pct', {value: R.maintenancePct, step: 0.25, max: 10}) + field('ownRent', 'What your own unit would rent for', 'money', {step: 50, max: 50000, ph: 'Same as the others', hint: 'Used for the FHA rent test and for moving out.'});
+  $('f4').innerHTML = field('yrs', 'Years you plan to live there', 'plain', {value: 5, min: 1, max: 30}) + field('rentG', 'Rent growth a year', 'pct', {value: window.ASSUME.rentIncreasePct, min: -5, max: 15, step: 0.5})
+    + field('homeG', 'Home price growth a year', 'pct', {value: G.homePct, min: -5, max: 12, step: 0.5}) + field('costG', 'Growth in other costs a year', 'pct', {value: G.costPct, min: 0, max: 12, step: 0.5});
+
+  const kindNow = () => $('kind').value;
+  const limits = n => ({base: PLPlace.limitFor(n, R.conformingBaseline), high: PLPlace.limitFor(n), fha: PLPlace.limitFor(n, PLPlace.get().fha)});
+  function minDown(kind, price, n, score) {
+    const L = limits(n), up = x => Math.min(90, Math.ceil(Math.max(0, x) * 10 - 1e-9) / 10), reach = lim => (1 - lim / price) * 100;
+    if (kind === 'va') return 0;
+    if (kind === 'fha') return up(Math.max(score >= 580 ? 3.5 : 10, reach(L.fha)));
+    const big = n === 2 ? 15 : 25, a = Math.max(5, reach(L.base)), b = L.high > L.base ? Math.max(big, reach(L.high)) : Infinity;
+    return up(Math.min(a, b));
+  }
+  function deal(kind, pct) {
+    const price = num('price'), n = +$('units').value, b = band(+$('score').value);
+    const down = price * pct / 100, base = price - down, ltv = base / price;
+    const feePct = kind === 'fha' ? 1.75 : kind === 'va' ? C.vaFee(pct) : 0, amt = base * (1 + feePct / 100);
+    const own = PLRate.get(kind), rate = own ?? C.rateFor(kind, b) + (kind === 'conventional' ? UNIT_ADD : 0), pi = C.pmt(amt, rate);
+    const mi = kind === 'fha' ? base * C.fhaAnnual(base, ltv) / 1200 : kind === 'conventional' && ltv > 0.8 + 1e-9 ? base * C.pmiRate(ltv, b) / 1200 : 0;
+    const miMonths = !mi ? 0 : kind === 'fha' ? (ltv > 0.9 ? 360 : 132) : C.monthsToBalance(amt, rate, 30, price * 0.8);
+    const tax = price * R.propertyTaxPct / 1200, ins = price * C.insPct(R) / 1200 * R.landlordInsuranceMultiplier, pay = pi + mi + tax + ins;
+    const gross = num('rentEach') * (n - 1), vac = num('vac', window.ASSUME.vacancyPct) / 100, rent = gross * (1 - vac), upkeep = price * num('upkeep', R.maintenancePct) / 1200;
+    const closing = price * R.closingCostPct / 100, resM = reserveMonths(kind, n), need = down + closing + resM * pay;
+    return {kind, price, n, pct, down, base, ltv, feePct, fee: base * feePct / 100, amt, rate, own: own != null, pi, mi, miMonths, tax, ins, pay, gross, vac, rent, upkeep, net: pay + upkeep - rent, closing, resM, need,
+      apr: C.apr(base, amt, rate, 30, mi, miMonths)};
+  }
+  function rules(d, score, ownRent) {
+    const L = limits(d.n), out = [], over = x => `${usd(x)} over`;
+    if (d.kind === 'conventional') {
+      const big = d.n === 2 ? 15 : 25, std = d.base <= L.base + 1, hb = !std && d.base <= L.high + 1, needPct = std ? 5 : big;
+      out.push(std ? [1, `Standard loan limit for ${plural(d.n, 'unit')}`, `Within ${usd(L.base)}`] : hb ? [2, 'Loan size', `A larger loan for a high-cost county, up to ${usd(L.high)}`] : [0, `County loan limit for ${plural(d.n, 'unit')}`, `${over(d.base - L.high)}. That is a jumbo loan, which this tool does not cover`]);
+      if (std || hb) out.push(d.pct >= needPct - 0.01 ? [1, `Smallest down payment, ${needPct}%`, `Met, ${usd(d.price * needPct / 100)}`] : [0, `Smallest down payment, ${needPct}%`, `${usd(d.price * needPct / 100 - d.down)} more needed`]);
+      out.push(score >= 620 ? [1, 'Credit score', 'In the range most conventional lenders accept'] : [0, 'Credit score', 'Many lenders look for 620 or more']);
+    } else if (d.kind === 'fha') {
+      const needPct = score >= 580 ? 3.5 : 10, test = 0.75 * (d.gross + ownRent);
+      out.push(d.base <= L.fha + 1 ? [1, `FHA loan limit for ${plural(d.n, 'unit')}`, `Within about ${usd(L.fha)}`] : [0, `FHA loan limit for ${plural(d.n, 'unit')}`, `About ${over(d.base - L.fha)}`]);
+      out.push(d.pct >= needPct - 0.01 ? [1, `Smallest down payment at this score, ${needPct}%`, `Met, ${usd(d.price * needPct / 100)}`] : [0, `Smallest down payment at this score, ${needPct}%`, `${usd(d.price * needPct / 100 - d.down)} more needed`]);
+      if (d.n >= 3) out.push(test >= d.pay ? [1, 'Rent test: 75% of rent from every unit covers the payment', `Passes with ${usd(test - d.pay)} to spare`] : [0, 'Rent test: 75% of rent from every unit covers the payment', `${usd(d.pay - test)} a month short`]);
+      else out.push([1, 'Rent test', 'Not used for two units']);
+    } else {
+      out.push([2, 'Eligibility', 'For eligible veterans, service members and some surviving spouses']);
+      out.push([1, 'Down payment', 'None required with full entitlement']);
+    }
+    const cash = num('cash');
+    out.push(cash >= d.need ? [1, 'Cash for the down payment, closing costs and savings', `Enough, with ${usd(cash - d.need)} left`] : [0, 'Cash for the down payment, closing costs and savings', `${usd(d.need - cash)} short`]);
+    return out;
+  }
+  const row = (ok, a, b) => `<div><i style="background:var(--chart-${ok === 1 ? 7 : ok === 0 ? 2 : 3})"></i><span>${a}</span><b style="white-space:normal;text-align:right">${b}</b></div>`;
+  const line = (a, v, c, cls) => `<div${cls ? ` class="${cls}"` : ''}><i style="background:${c || 'transparent'}"></i><span>${a}</span><b>${v}</b></div>`;
+
+  let autoDown = true, touched = false, incSet = false;
+  document.addEventListener('input', e => { touched = true; if (e.target.id === 'downPct') autoDown = false; if (e.target.id === 'inc') incSet = true; if (e.target.id === 'kind') autoDown = true; }, true);
+  PLRate.bind('rate', {program: kindNow, sample: () => C.rateFor(kindNow(), band(+$('score').value)) + (kindNow() === 'conventional' ? UNIT_ADD : 0), render: () => T.render()});
+
+  function render(level) {
+    PLRate.use('rate');
+    T.soon(kindNow());
+    const kind = kindNow(), price = num('price'), n = +$('units').value, score = +$('score').value, least = minDown(kind, price, n, score);
+    if (autoDown) $('downPct').value = least;
+    $('downNote').textContent = `The least this loan allows here is ${least}%.`;
+    const d = deal(kind, num('downPct', least)), ownRent = $('ownRent').value === '' ? num('rentEach') : num('ownRent'), rentNow = num('rentNow'), others = n - 1;
+    $('lab').textContent = d.net < 0 ? 'What could be left over each month while you live there' : 'What living there could cost you a month';
+    $('net').textContent = usd(Math.abs(d.net));
+    const cmp = !rentNow ? '' : Math.abs(d.net - rentNow) < 1 ? ' That is about what you pay in rent now.' : ` That is ${usd(Math.abs(d.net - rentNow))} ${d.net < rentNow ? 'less' : 'more'} a month than the rent you pay now.`;
+    $('verdict').textContent = `The full payment is ${usd(d.pay)}. Rent from the other ${others === 1 ? 'unit' : others + ' units'} could bring in ${usd(d.rent)} after a ${pc(d.vac, 0)} vacancy allowance, and upkeep adds about ${usd(d.upkeep)}.${cmp}`;
+    $('kpis').innerHTML = kpi('Full payment', usd(d.pay), d.mi ? `Includes ${usd(d.mi)} of mortgage insurance` : 'Loan, property tax and insurance') + kpi('Rent you collect', usd(d.rent), `${usd(d.gross)} before vacancy`)
+      + kpi('With every unit empty', usd(d.pay + d.upkeep), 'Payment plus upkeep') + kpi('Cash needed', usd(d.need), `${+d.pct.toFixed(1)}% down, closing costs and ${plural(d.resM, 'month')} of payments in savings`);
+    $('terms').textContent = `${NAME[kind]} 30-year fixed at ${d.rate.toFixed(3)}% (estimated APR ${d.apr.toFixed(2)}%), based on ${PLRate.source(kind)}.${!d.own && kind === 'conventional' ? ` The sample includes ${UNIT_ADD}% added for a two to four unit home.` : ''} Includes estimated property tax, and insurance for a building with tenants. Actual terms depend on you, the building and the lender.`;
+    $('month').innerHTML = line('Principal and interest', usd(d.pi), 'var(--chart-1)') + (d.mi ? line('Mortgage insurance', usd(d.mi), 'var(--chart-4)') : '') + line('Property tax', usd(d.tax), 'var(--chart-3)') + line('Insurance', usd(d.ins), 'var(--chart-7)')
+      + line('Upkeep', usd(d.upkeep), 'var(--chart-5)') + line('Total going out', usd(d.pay + d.upkeep), '', 'total') + line(`Rent collected, after ${pc(d.vac, 0)} vacancy`, (d.rent >= 0.5 ? '-' : '') + usd(d.rent), 'var(--chart-2)') + line(d.net < 0 ? 'Left over' : 'Your cost to live there', usd(Math.abs(d.net)), '', 'total');
+    const rl = rules(d, score, ownRent), bad = rl.filter(r => r[0] === 0).length;
+    $('tests').innerHTML = rl.map(r => row(...r)).join('');
+    $('testNote').textContent = (bad ? `${plural(bad, 'point')} above would need to change. ` : 'Nothing above rules this out. ') + 'These are the common rules, not an approval. A lender also looks at your income, debts and credit, and may set stricter limits.';
+    const inc = num('inc'), debts = num('debts'), r75 = d.gross * 0.75, exp = $('llord').value === '1', counted = exp ? r75 : Math.min(r75, d.pay), noInc = !(inc > 0);
+    const dti0 = (d.pay + debts) / inc, dti1 = (d.pay + debts) / (inc + counted), need0 = (d.pay + debts) / 0.45, need1 = Math.max(0, need0 - counted);
+    $('lend').innerHTML = '<tr><th>Each month</th><th>Amount</th></tr>' + [['Rent from the other ' + (others === 1 ? 'unit' : others + ' units'), usd(d.gross)], ['75% of it', usd(r75)], [exp ? 'Rent a lender may count' : 'Rent a lender may count, held to the payment', usd(counted)],
+      ['Your income before tax', noInc ? 'Add your income' : usd(inc)], ['Payment plus your other debts', usd(d.pay + debts)]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')
+      + `<tr class="sum"><td>Debt-to-income with the rent</td><td>${noInc ? 'n/a' : pc(dti1)}</td></tr><tr><td>Debt-to-income without it</td><td>${noInc ? 'n/a' : pc(dti0)}</td></tr>`;
+    $('lendText').innerHTML = noInc ? 'Add your income to see your debt-to-income ratio. Carrying this building at a 45% ratio takes about <strong>' + usd(need1) + '</strong> a month of income with the rent counted, or ' + usd(need0) + ' without it.'
+      : `${dti1 <= 0.45 ? 'With the rent counted, your ratio is within the 45% that many conventional loans use.' : dti1 <= 0.5 ? 'With the rent counted, your ratio is above 45%. Some loans go to 50% for a strong file.' : 'Even with the rent counted, your ratio is above the 50% that most loans stop at.'} At 45%, this building takes about <strong>${usd(need1)}</strong> a month of income with the rent, or ${usd(need0)} without it.`;
+    const all = KINDS.map(k => k === kind ? d : deal(k, minDown(k, price, n, score))), fails = all.map(x => rules(x, score, ownRent).filter(r => r[0] === 0).map(r => r[1].split(',')[0].split(':')[0]));
+    const cols = [['Down payment', x => `${+x.pct.toFixed(1)}%, ${usd(x.down)}`], ['Loan with fees', x => usd(x.amt)], ['Rate', x => x.rate.toFixed(3) + '%'], ['Estimated APR', x => x.apr.toFixed(2) + '%'], ['Mortgage insurance a month', x => x.mi ? usd(x.mi) : 'None'],
+      ['Full payment', x => usd(x.pay)], ['Cost to live there', x => money(x.net)], ['Cash needed', x => usd(x.need)]];
+    $('vs').innerHTML = '<tr><td></td>' + all.map(x => `<th>${NAME[x.kind]}${x.kind === kind ? ' (yours)' : ''}</th>`).join('') + '</tr>' + cols.map(c => `<tr><td>${c[0]}</td>${all.map(x => `<td>${c[1](x)}</td>`).join('')}</tr>`).join('')
+      + `<tr class="sum"><td>What stands in the way</td>${fails.map(f => `<td style="white-space:normal">${f.length ? f.join('. ') : 'Nothing in the common rules'}</td>`).join('')}</tr>`;
+    const full = d.pay + d.upkeep - d.gross, one = num('rentEach');
+    $('stress').innerHTML = [['Every unit rented all year', full], ['One unit empty for three months', full + one * 3 / 12], ['Rents 10% lower than you expect', full + d.gross * 0.1], ['A $15,000 repair, spread over a year', full + 1250], ['Every unit empty', d.pay + d.upkeep]]
+      .map(([a, v]) => line(a, money(v), v <= rentNow ? 'var(--chart-7)' : v <= rentNow * 1.25 ? 'var(--chart-3)' : 'var(--chart-2)')).join('');
+    const even = others * (1 - d.vac) > 0 ? (d.pay + d.upkeep - rentNow) / (others * (1 - d.vac)) : 0;
+    $('stressText').innerHTML = rentNow ? (even <= 0 ? 'Even with no rent coming in, this would cost no more than the rent you pay now.' : `Your cost matches the rent you pay now when each rented unit brings in about <strong>${usd(even)}</strong> a month. Green rows cost no more than your rent now, and red rows cost over a quarter more.`) : 'Add the rent you pay now to compare.';
+    const Y = Math.round(num('yrs', 5)), rg = num('rentG', window.ASSUME.rentIncreasePct) / 100, hg = num('homeG', G.homePct) / 100, cg = num('costG', G.costPct) / 100, cap = R.taxValueCapPct / 100;
+    const year = y => { const f = Math.pow(1 + cg, y - 1), miY = d.mi * C.clamp(d.miMonths - 12 * (y - 1), 0, 12) / 12, out = d.pi + miY + d.tax * Math.pow(1 + cap, y - 1) + d.ins * f + d.upkeep * f, rent = d.rent * Math.pow(1 + rg, y - 1);
+      return {y, out, rent, net: out - rent, renting: rentNow * Math.pow(1 + rg, y - 1), value: d.price * Math.pow(1 + hg, y), bal: C.balance(d.amt, d.rate, 30, y * 12)}; };
+    const ys = Array.from({length: Y}, (_, i) => year(i + 1)), show = [...new Set([1, 2, 3, 5, 7, 10, 15, 20, 25, 30].filter(y => y < Y).concat(Y))];
+    $('yearsT').textContent = `Over the ${plural(Y, 'year')} you live there`;
+    $('years').innerHTML = '<tr><th>Year</th><th>Cost to live there a month</th><th>Renting instead</th><th>Building value</th><th>Loan balance</th><th>Equity</th></tr>' + show.map(y => ys[y - 1]).map(x => `<tr><td>${x.y}</td><td>${money(x.net)}</td><td>${usd(x.renting)}</td><td>${usd(x.value)}</td><td>${usd(x.bal)}</td><td>${usd(x.value - x.bal)}</td></tr>`).join('');
+    const paid = ys.reduce((a, x) => a + x.net * 12, 0), rented = ys.reduce((a, x) => a + x.renting * 12, 0), last = ys[Y - 1], eq = last.value - last.bal;
+    $('yearsText').innerHTML = `Over ${plural(Y, 'year')}, living there would ${paid < 0 ? `leave you about <strong>${usd(-paid)}</strong> ahead after the payment` : `cost about <strong>${usd(paid)}</strong>`}, against about ${usd(rented)} of rent if you stayed where you are. You would put in ${usd(d.down + d.closing)} at closing and could hold about <strong>${usd(eq)}</strong> of equity at the end, before the cost of selling.`;
+    $('yearsNote').textContent = `Assumes rent grows ${+(rg * 100).toFixed(1)}% a year, the building ${+(hg * 100).toFixed(1)}%, other costs ${+(cg * 100).toFixed(1)}%, and property tax by California's ${R.taxValueCapPct}% cap. Nobody can predict these. Equity is the building's value less the loan, and selling usually costs about ${R.sellingCostPct}% of the price.`;
+    const nx = year(Y + 1), allRent = (d.gross + ownRent) * Math.pow(1 + rg, Y) * (1 - d.vac), flow = allRent - nx.out;
+    $('outK').innerHTML = kpi(`Rent from all ${plural(n, 'unit')}`, usd(allRent), `In year ${Y + 1}, after vacancy`) + kpi('Payment and upkeep', usd(nx.out), d.mi && d.miMonths > 12 * Y ? 'Mortgage insurance still included' : 'Loan, tax, insurance, upkeep') + kpi(flow < 0 ? 'Short each month' : 'Left each month', usd(Math.abs(flow)), 'Before income tax');
+    $('outText').textContent = `If you move out after ${plural(Y, 'year')} and rent your own unit too, the building could ${flow < 0 ? `fall about ${usd(-flow)} a month short of covering itself` : `bring in about ${usd(flow)} a month after its costs`}. Your loan stays as it is. Most loans ask you to live there for at least the first year, so do not buy with a plan to move out sooner.`;
+    T.save({price: d.price, units: n, kind, pay: Math.round(d.pay), rent: Math.round(d.rent), net: Math.round(d.net), touched});
+  }
+  PLPlace.examples({price: 'price', ratio: true, scale: ['cash', 'inc'], rents: ['rentEach'], rent: 'rentNow'});
+  T.start({id: 'multi-unit', render, levels: {simple: 'Cost to live there, cash, rules', explore: 'How a lender counts rent, loans', analyze: 'Over the years, moving out'},
+    onShared: s => { if (s.income && s.income.used && !incSet) { $('inc').value = s.income.total || s.income.monthly; T.render(); } },
+    notice: 'Rent, vacancy and growth are your assumptions, and nobody can predict them. Loan limits and rules change, and lenders may set stricter ones. Tenant, tax and title questions need a real estate attorney or a tax professional. Porchlight is not affiliated with, endorsed by, or acting for Fannie Mae, HUD, FHA, the VA or any government agency, and may not offer every loan type at all times.'});
+})();
+</script>
+</body>
+</html>

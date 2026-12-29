@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer price and appraisal</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Offer price and appraisal</h1><p class="muted">Compare your offer with the appraised value, and see your options if there is a gap.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>The offer</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>Your loan and cash</legend><div id="f2" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>Seller credit</legend><div id="f3" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow" id="gapLab">Appraisal gap</div>
+        <div class="hero-num" id="gap">$0</div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="note" id="soon" style="margin-top:12px" hidden></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+      <section class="card" id="optCard">
+        <h2 class="t3">Ways to handle the gap</h2>
+        <p class="muted" style="margin:8px 0 0">A lender bases the loan on the lower of the price and the appraised value. These options are compared on cash at closing and monthly payment.</p>
+        <div class="options" id="opts"></div>
+        <p class="muted" style="margin:16px 0 0" id="optNote"></p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">How much of a gap could you cover?</h2>
+        <p id="cover" style="margin:8px 0 0"></p>
+      </section>
+      <section class="card">
+        <h2 class="t3">Check the price against nearby sales</h2>
+        <p class="muted" style="margin:8px 0 16px">Do this before you offer. Appraisers look for at least three closed sales, usually from the last 12 months and the same neighborhood, that the same buyers would consider. Ask your agent for them.</p>
+        <div class="two" style="max-width:420px"><div class="f"><label for="sqft">Living area of this home (sq ft)</label><input id="sqft" type="number" min="0" step="10" value="1500"></div><div class="f" data-min="explore"><label for="trend">Local price change a year</label><div class="pctf"><input id="trend" type="number" step="0.5" value="0"></div></div></div>
+        <div class="scroll" style="margin-top:12px"><table id="comps" class="tight"></table></div>
+        <p id="compText" style="margin:16px 0 0"></p>
+        <p class="caption" data-min="explore" style="margin:8px 0 0">The size adjustment uses half the typical price per square foot, since extra space usually adds less than the average. "Other" is your own dollar adjustment: add when this home is better than the sale, subtract when it is worse. An appraiser uses judgment and data you may not have.</p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Seller credits (concessions)</h2>
+        <p class="muted" style="margin:8px 0 12px">A seller can pay some of your closing costs. Each loan type limits how much, so know your limit before you write the offer.</p>
+        <div class="kpis" id="credK"></div>
+        <p id="credText" style="margin:16px 0 0"></p>
+        <div class="scroll" style="margin-top:12px"><table id="limits" class="tight"></table></div>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">Price cut or credit?</h2>
+        <p class="muted" style="margin:8px 0 12px" id="cutLead"></p>
+        <div class="scroll"><table id="cut" class="tight"></table></div>
+        <p id="cutText" style="margin:12px 0 0"></p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">If the appraisal comes in at other values</h2>
+        <div class="scroll"><table id="stress" class="tight"></table></div>
+        <p class="caption" style="margin:8px 0 0">"Same cash" keeps your down payment as planned and lets mortgage insurance absorb the gap where the loan allows it.</p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Your agent's fee: through the price, or in cash?</h2>
+        <p class="muted" style="margin:8px 0 12px">Your agreement with your agent sets the fee. You can ask the seller to pay it, which is common and always negotiable. The cost then sits in the price and is spread over your loan. Or you can pay it yourself at closing and offer a lower price.</p>
+        <div id="feeBox"></div>
+      </section>
+      <section class="card" id="know"><h2 class="t3">Before you give up a protection</h2><ul class="list">
+        <li><strong>Appraisal contingency.</strong> It lets you renegotiate or cancel if the value comes in low. Without it, your deposit can be at risk.</li>
+        <li><strong>Gap coverage wording.</strong> Some buyers promise to cover a gap up to a set dollar amount. Name a limit you can pay in cash, and have your agent write it.</li>
+        <li><strong>Reconsideration of value.</strong> You may ask your lender once per appraisal to have the appraiser look again. Bring better sales or factual errors, not a target number.</li>
+        <li><strong>FHA and VA.</strong> Both require a clause that lets you leave with your deposit if the appraisal is below the price. You may still choose to go ahead and pay the difference in cash.</li>
+      </ul></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, select, num, kpi} = T, C = PLCalc, usd = C.usd, R = window.REGION;
+  const creditCap = (prog, ltv) => prog === 'fha' ? 6 : prog === 'va' ? 4 : ltv > 0.9 ? 3 : ltv > 0.75 ? 6 : 9;
+  const MIN = {conventional: 3, fha: 3.5, va: 0};
+  $('f1').innerHTML = field('price', 'Your offer price', 'money', {value: 700000, step: 5000, min: 50000}) + field('value', 'Appraised value', 'money', {value: 670000, step: 5000, hint: 'No appraisal yet? Try a value a little below the price.'})
+    + field('down', 'Down payment you planned', 'money', {value: 140000, step: 5000}) + select('band', 'Credit score range', window.PRICING.creditBands.map(b => [b.id, b.label]), 'good') + PLRate.field('rate');
+  $('f2').innerHTML = select('prog', 'Loan type', [['conventional', 'Conventional'], ['fha', 'FHA'], ['va', 'VA']], 'conventional')
+    + field('spare', 'Extra cash you could add', 'money', {value: 15000, step: 1000, hint: 'Beyond the down payment and closing costs, after keeping savings for emergencies.'});
+  PLRate.bind('rate', {program: () => $('prog').value, sample: () => C.rateFor($('prog').value, $('band').value), render: () => T.render()});
+  $('f2').insertAdjacentHTML('beforeend', PLPlace.county('county'));
+  PLPlace.bind({county: 'county', render: () => T.render()});
+  $('f3').innerHTML = field('credit', 'Credit you will ask for', 'money', {value: 12000, step: 500}) + field('costs', 'Your closing costs and prepaid items', 'money', {value: 16000, step: 500})
+    + field('agentFee', 'Your agent\'s fee', 'pct', {value: '', step: 0.25, max: 10, ph: 'From your agreement', hint: 'Use the figure in your buyer agreement. Fees are set by you and your agent, not by law or custom.'})
+    + field('bracket', 'Income tax rate, if you itemize', 'pct', {value: '', step: 1, max: 50, ph: '0 if you do not', hint: 'Interest only lowers your tax if you itemize deductions.'});
+  const DEMO = [[690000, 1520, 2, 0], [655000, 1440, 5, 0], [676000, 1490, 4, 0], ['', '', '', '']];
+  const comps = level => {
+    const ex = level !== 'simple';
+    $('comps').innerHTML = `<tr><th>Closed sale</th><th>Price</th><th>Sq ft</th>${ex ? '<th>Months ago</th><th>Other +/-</th>' : ''}</tr>` + DEMO.map((d, i) => `<tr><td>Sale ${i + 1}</td>${d.slice(0, ex ? 4 : 2).map((v, j) => `<td><input aria-label="Sale ${i + 1} ${['price', 'square feet', 'months ago', 'other adjustment'][j]}" id="c${i}${j}" type="number" value="${v}" style="min-width:${j ? 76 : 116}px"></td>`).join('')}</tr>`).join('');
+  };
+  $('comps').addEventListener('input', e => { const m = e.target.id.match(/^c(\d)(\d)$/); if (m) DEMO[m[1]][m[2]] = e.target.value; });
+  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  function deal(price, down, value) {
+    const prog = $('prog').value, basis = Math.min(price, value), base = Math.max(0, price - down), ltv = basis ? base / basis : 0;
+    const fee = prog === 'fha' ? base * 0.0175 : prog === 'va' ? base * C.vaFee((1 - ltv) * 100) / 100 : 0;
+    const rate = PLRate.use('rate'), loan = base + fee, pi = C.pmt(loan, rate);
+    let mi = 0, months = 0;
+    if (prog === 'conventional' && ltv > 0.8) { mi = base * C.pmiRate(ltv, $('band').value) / 1200; months = C.monthsToBalance(loan, rate, 30, basis * 0.8); }
+    if (prog === 'fha') { mi = base * C.fhaAnnual(base, ltv) / 1200; months = ltv > 0.9 ? 360 : 132; }
+    const high = prog === 'conventional' && base > R.conformingBaseline, limit = prog === 'fha' ? PLPlace.get().fha : PLPlace.get().limit;
+    const maxLtv = 1 - (high ? 5 : MIN[prog]) / 100;
+    return {price, down, base, loan, ltv, rate, pi, mi, months, miTotal: mi * months, pay: pi + mi, ok: ltv <= maxLtv + 1e-9, over: prog !== 'va' && base > limit, maxLtv, basis, apr: C.apr(base, loan, rate, 30, mi, months)};
+  }
+  const pc = x => (x * 100).toFixed(1).replace('.0', '') + '%';
+
+  let lastLevel = '';
+  function render(level) {
+    if (level !== lastLevel && (lastLevel === '' || (level === 'simple') !== (lastLevel === 'simple'))) comps(level);
+    lastLevel = level; T.soon($('prog').value);
+    const price = num('price'), value = num('value'), down = Math.min(num('down'), price), prog = $('prog').value;
+    const gap = Math.max(0, price - value), plan = deal(price, down, price), planLtv = plan.ltv;
+    $('gapLab').textContent = gap ? 'Appraisal gap' : 'No appraisal gap';
+    $('gap').textContent = usd(gap || Math.max(0, value - price));
+    $('verdict').textContent = !price || !value ? 'Enter a price and an appraised value.' : gap ? `The home appraised ${usd(gap)} (${pc(gap / price)}) below your offer. The lender will treat it as a ${usd(value)} home.` : value > price ? 'The appraisal is above your offer, so the loan is based on your price. The difference is a cushion, not cash.' : 'The appraisal matches your offer. The loan works as planned.';
+
+    const same = deal(price, down, value), keep = {...deal(price, price - value * planLtv, value)}, low = deal(value, Math.min(value, value * (1 - planLtv)), value), mid = (price + value) / 2, split = deal(mid, mid - value * planLtv, value);
+    $('kpis').innerHTML = kpi('Loan-to-value you planned', pc(planLtv), 'Loan divided by price') + kpi('Loan-to-value with this appraisal', pc(same.ltv), 'Same down payment, lower value') + kpi('Monthly payment planned', usd(plan.pay), 'Principal, interest and mortgage insurance');
+
+    $('optCard').hidden = !gap;
+    if (gap) {
+      const extra = keep.down - down, note = [];
+      const miLine = d => prog === 'va' ? 'VA loans have no monthly mortgage insurance.' : d.mi > 0 ? `Mortgage insurance of about ${usd(d.mi)} a month for ${d.months >= 360 ? 'the life of the loan' : d.months + ' months'}, about ${usd(d.miTotal)} in all.` : 'No mortgage insurance.';
+      const vaGap = prog === 'va' && same.base > value;
+      const sameOk = same.ok && !vaGap;
+      const cards = [
+        {t: prog === 'conventional' ? 'Keep your cash, add mortgage insurance' : 'Keep the same down payment', big: usd(0), sub: 'extra cash at closing', ok: sameOk, best: sameOk && prog === 'conventional' && extra > 0,
+          p: sameOk ? `Your loan stays at ${usd(same.base)}. Against the lower value that is ${pc(same.ltv)} loan-to-value. ${miLine(same)}` : `Not possible here. The loan would be ${pc(same.ltv)} of the value, and this loan type allows ${pc(same.maxLtv)}. You would need at least ${usd(Math.max(0, price - value * same.maxLtv - down))} more cash.`, pay: same.pay},
+        {t: 'Pay the gap in cash', big: usd(Math.max(0, extra)), sub: 'extra cash at closing', ok: true, p: `Keeps the loan-to-value you planned, ${pc(planLtv)}. ${extra > num('spare') && level !== 'simple' ? `That is ${usd(extra - num('spare'))} more than the extra cash you entered. ` : ''}${miLine(keep)}`, pay: keep.pay},
+        {t: 'Ask the seller to lower the price', big: usd(gap), sub: 'off the price', ok: true, p: `At ${usd(value)} and the same loan-to-value, your down payment is ${usd(low.down)}. ${miLine(low)}`, pay: low.pay},
+        {t: 'Meet in the middle', big: usd(gap / 2), sub: 'off the price', ok: true, p: `Price of ${usd(mid)}. You bring ${usd(Math.abs(split.down - down))} ${split.down >= down ? 'more' : 'less'} than planned to keep the same loan-to-value. ${miLine(split)}`, pay: split.pay},
+      ];
+      $('opts').innerHTML = cards.map(c => `<div class="option${c.best ? ' best' : ''}"><b>${c.t}</b>${c.ok ? `<div><strong>${c.big}</strong> <span class="caption">${c.sub}</span></div>` : '<span class="pill warn">Does not fit this loan</span>'}<p>${c.p}</p>${c.ok ? `<p>Payment about <span style="color:var(--foreground);font-weight:600">${usd(c.pay)}</span> a month</p>` : ''}</div>`).join('');
+      const swap = sameOk && prog === 'conventional' && extra > 0 && same.mi > 0;
+      $('optNote').innerHTML = (swap ? `<strong style="color:var(--foreground)">The trade:</strong> mortgage insurance keeps ${usd(extra)} in your pocket at closing for about ${usd(same.mi - keep.mi)} a month. You can ask to cancel it once the balance reaches 80% of the original value, which here means the appraised ${usd(value)}. ` : '')
+        + `Payments show principal, interest and mortgage insurance at ${same.rate}% on a 30-year fixed loan (estimated APR ${same.apr.toFixed(2)}% on the first option). Based on ${PLRate.source($('prog').value)}. You can also ask for a reconsideration of value, or cancel if your contract allows it.`;
+    }
+    const cash = down + num('spare'), m = plan.maxLtv, minValue = Math.max(0, (price - cash) / m), most = Math.max(0, price - minValue);
+    $('cover').innerHTML = `With ${usd(down)} planned and ${usd(num('spare'))} extra, a ${prog === 'conventional' ? 'conventional' : prog.toUpperCase()} loan could still work down to an appraised value of about <strong>${usd(minValue)}</strong>. That is a gap of up to <strong>${usd(most)}</strong>${prog === 'conventional' ? `, with mortgage insurance and up to ${pc(m)} loan-to-value` : ''}. It is the outer limit, not a goal: near it your payment is highest and you owe almost the full value.`;
+    const list = DEMO.map(d => ({p: +d[0], s: +d[1], m: +d[2] || 0, o: +d[3] || 0})).filter(c => c.p > 0 && c.s > 0), size = num('sqft');
+    if (list.length && size) {
+      const ppsf = median(list.map(c => c.p / c.s)), ex = level !== 'simple';
+      const adj = list.map(c => c.p * (ex ? Math.pow(1 + num('trend') / 100, c.m / 12) : 1) + (size - c.s) * ppsf * 0.5 + (ex ? c.o : 0));
+      const lo = Math.min(...adj), hi = Math.max(...adj), mid2 = median(adj), d = price - mid2;
+      $('compText').innerHTML = `Adjusted for size${ex ? ', time and your changes' : ''}, these sales point to <strong>${usd(lo)} to ${usd(hi)}</strong>, with a middle of <strong>${usd(mid2)}</strong>. Your offer is ${Math.abs(d) < 1000 ? 'right at' : `${usd(Math.abs(d))} ${d > 0 ? 'above' : 'below'}`} the middle${price > hi ? ' and above every sale here, so plan for a possible gap' : ''}.${list.length < 3 ? ' Add at least three sales for a fair picture.' : ''}`;
+    } else $('compText').textContent = 'Enter at least one sale to compare.';
+    const cl = creditCap(prog, same.ltv), capUsd = same.basis * cl / 100, ask = num('credit'), costs = num('costs'), usable = prog === 'va' ? Math.min(ask, capUsd + costs) : Math.min(ask, capUsd, costs), fee = price * num('agentFee') / 100;
+    $('credK').innerHTML = kpi('Your limit', usd(capUsd), prog === 'va' ? '4% of value, on top of ordinary closing costs' : `${cl}% of the lower of price and value`) + kpi('Credit you can use', usd(usable), prog === 'va' ? 'Ordinary costs plus concessions' : 'Lower of the limit and your actual costs') + kpi('Cash still needed for costs', usd(Math.max(0, costs - usable)));
+    const lost = ask - usable;
+    $('credText').innerHTML = (lost > 0 ? `<span class="pill warn">${usd(lost)} would not help you</span> On a conventional or FHA loan, a credit above your costs or your limit cannot come to you as cash. The lender treats the excess as a cut in price and may shrink the loan. Ask for a lower price or a rate buydown instead. ` : '<span class="pill good">Within the limit</span> ')
+      + (fee ? `The ${usd(fee)} agent fee is separate. Fannie Mae, Freddie Mac, FHA and VA guidance does not count a customary seller-paid buyer agent fee toward these limits.` : 'A customary seller-paid buyer agent fee does not count toward these limits under current Fannie Mae, Freddie Mac, FHA and VA guidance.');
+    $('limits').innerHTML = '<tr><th>Loan type (home you live in)</th><th>Most the seller can contribute</th></tr>' + [['Conventional, under 10% down', '3%', prog === 'conventional' && cl === 3], ['Conventional, 10% to under 25% down', '6%', prog === 'conventional' && cl === 6], ['Conventional, 25% or more down', '9%', prog === 'conventional' && cl === 9], ['FHA', '6%', prog === 'fha'], ['VA', '4% in concessions, plus ordinary closing costs', prog === 'va'], ['Rental property, conventional', '2%', false]].map(r => `<tr${r[2] ? ' class="hl"' : ''}><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    if (!fee) $('feeBox').innerHTML = '<p>Enter the fee from your buyer agreement, under Seller credit, to compare both ways.</p>';
+    else {
+      const pctDown = down / price, In = deal(price, down, Math.max(price, value)), Lp = price - fee, Out = deal(Lp, Lp * pctDown, Math.max(Lp, value)), taxM = fee * R.propertyTaxPct / 1200;
+      const more = Out.down + fee - In.down, dPay = In.pay - Out.pay + taxM, br = num('bracket') / 100, years = 10;
+      let int = 0, a = In.loan, b2 = Out.loan; for (let m = 0; m < years * 12; m++) { const ia = a * In.rate / 1200, ib = b2 * Out.rate / 1200; int += ia - ib; a -= In.pi - ia; b2 -= Out.pi - ib; }
+      const owe = a - b2, save = int * br, total = dPay * years * 12 + owe - save - more, easy = num('spare') >= more;
+      $('feeBox').innerHTML = `<div class="scroll"><table class="tight"><tr><td></td><th>Seller pays, through the price</th><th>You pay in cash</th></tr><tr><td>Price</td><td>${usd(price)}</td><td>${usd(Lp)}</td></tr><tr><td>Down payment plus the fee</td><td>${usd(In.down)}</td><td>${usd(Out.down + fee)}</td></tr><tr><td>Loan</td><td>${usd(In.loan)}</td><td>${usd(Out.loan)}</td></tr><tr><td>Payment, with property tax on the difference</td><td>${usd(In.pay + taxM)}</td><td>${usd(Out.pay)}</td></tr></table></div>`
+        + `<p style="margin:12px 0"><span class="pill ${easy ? 'info' : 'good'}">${easy ? 'You have the cash for either' : 'Through the price fits your cash'}</span> Asking the seller to pay keeps <strong>${usd(more)}</strong> in your account at closing, for about <strong>${usd(dPay)}</strong> more a month. ${easy ? `Paying it yourself shrinks the loan. Over ${years} years that is worth about <strong>${usd(Math.max(0, total))}</strong>, before anything your cash could earn elsewhere.` : `With ${usd(num('spare'))} of extra cash, paying it yourself would leave you short, so asking the seller is the natural first choice.`}</p>`
+        + `<ul class="list"><li><strong>Why ask the seller?</strong> Less cash to close. The seller often plans for it, and it does not count toward the seller credit limits above.</li><li><strong>Why pay it yourself?</strong> A smaller loan, less interest, and a lower price for property tax.</li><li><strong>What about the tax deduction?</strong> ${br ? `At a ${num('bracket')}% rate, deducting the added interest would save about ${usd(save)} over ${years} years. That covers part of the interest, never all of it.` : 'Mortgage interest is deductible only if you itemize, within federal limits. It lowers the cost of borrowing but does not erase it. Enter your tax rate to see the effect.'}</li><li><strong>The home still has to appraise</strong> at the higher price. If the seller agrees to less than your agreement says, you may owe the rest.</li></ul>`;
+    }
+    const amt = usable, A = deal(price - amt, down / price * (price - amt), Math.min(value, price)), B = deal(price, down, value), pts = B.base ? amt / B.base * 100 : 0, bd = Math.min(pts * window.ASSUME.pointPct, 1.5), Brate = B.rate - bd, Bpi = C.pmt(B.loan, Brate);
+    $('cutLead').textContent = `The seller gives up ${usd(amt)} either way. What it does for you is very different.`;
+    $('cut').innerHTML = '<tr><th>Use of the money</th><th>Cash you need</th><th>Payment</th></tr>' + [['Lower the price', A.down + costs, A.pay], ['Credit toward closing costs', B.down + costs - amt, B.pay], [`Credit to lower the rate to about ${Brate.toFixed(3)}%`, B.down + costs, Bpi + B.mi]].map(r => `<tr><td>${r[0]}</td><td>${usd(r[1])}</td><td>${usd(r[2])}</td></tr>`).join('');
+    $('cutText').innerHTML = `A price cut saves about ${usd(B.pay - A.pay)} a month. A credit saves ${usd(amt - (B.down - A.down))} more cash at closing. The buydown row assumes one point lowers the rate by about a quarter percent. Real pricing varies by day and lender.`;
+
+    $('stress').innerHTML = '<tr><th>Appraised at</th><th>Gap</th><th>Same cash: LTV</th><th>Same cash: insurance</th><th>Cash to keep planned LTV</th></tr>' + [0, 0.02, 0.04, 0.06, 0.08, 0.1].map(x => { const v = price * (1 - x), s = deal(price, down, v), k = price - v * planLtv - down; return `<tr><td>${usd(v)}</td><td>${usd(price - v)}</td><td>${pc(s.ltv)}</td><td>${!s.ok ? 'Needs more cash' : s.mi ? usd(s.mi) + ' a month' : 'None'}</td><td>${usd(Math.max(0, k))}</td></tr>`; }).join('');
+
+    T.save({price, value, gap, plan: gap ? 'reviewed' : 'none', comps: list.length, creditOk: lost <= 0, touched});
+  }
+  let touched = false;
+  document.addEventListener('input', () => { touched = true; }, true);
+  PLPlace.examples({price: 'price', base: 700000, scale: ['value', 'down', 'spare', 'credit', 'costs']});
+  T.start({id: 'offer', render, levels: {simple: 'Gap and four options', explore: 'Sales, cash, seller credits', analyze: 'Price cut or credit, stress test'},
+    notice: 'This is not an appraisal or an opinion of value. Your contract decides what you may do when an appraisal is low, so read it with your agent, and an attorney where needed.'});
+})();
+</script>
+</body>
+</html>

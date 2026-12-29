@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer to keys planner</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Offer to keys planner</h1><p class="muted">Every date, task and person from accepted offer to your first months at home.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>Your contract</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>Days in your contract</legend><span class="hint">Starting values are common California defaults. Yours may differ, and the signed contract always wins.</span><div id="f2" class="stack-col" style="margin-top:12px"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>What applies to you</legend><div class="checks" id="f3" style="grid-template-columns:1fr"></div></fieldset></div>
+      <div class="card" data-min="analyze"><fieldset><legend>Clocks on your loan file</legend><div id="f4" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow" id="nextLab">Next for you</div>
+        <div class="hero-num" id="nextWhen" style="font-size:clamp(30px,4vw,40px);line-height:1.2"></div>
+        <p class="lead-line" id="nextWhat"></p>
+        <div class="bar"><i id="prog"></i></div>
+        <p class="caption" id="progText" style="margin:8px 0 16px"></p>
+        <div class="kpis" id="kpis"></div>
+      </section>
+      <section class="card">
+        <h2 class="t3">Your path to keys</h2>
+        <p class="muted" style="margin:8px 0 0" id="pathLead"></p>
+        <div id="list"></div>
+        <button class="btn outline" type="button" data-copy="plain" style="margin-top:16px">Copy my dates</button><div id="plain" class="copybox" hidden></div>
+      </section>
+      <section class="card">
+        <h2 class="t3">Before you wire any money</h2>
+        <ol class="list"><li>Get your escrow officer's phone number at the start, from a source you trust, and write it down.</li><li>Call that number before every wire. Confirm the account name and number out loud.</li><li>Treat any emailed change to the instructions as fraud until that call proves otherwise.</li><li>If money went to the wrong place, call your bank at once and ask for a wire recall, then report it at <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a>.</li></ol>
+        <p class="caption" style="margin:8px 0 0">Real estate fraud reported to the FBI cost Americans $275 million in 2025. We never show or store wire instructions here.</p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Before you remove a contingency</h2>
+        <p class="muted" style="margin:8px 0 12px">A contingency does not end because the date passed. You remove it in writing, and after that your deposit can be at risk. Check each line first.</p>
+        <div class="checks" id="gates"></div>
+        <p id="gateText" style="margin:16px 0 0"></p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Late seller disclosures: your right to cancel</h2>
+        <p class="muted" style="margin:8px 0 12px">In California, if the Transfer Disclosure Statement or Natural Hazard Disclosure (or an important change to one) reaches you after you signed the offer, you may cancel in writing within 3 days if it was handed to you, or 5 days if it was mailed or sent electronically.</p>
+        <div class="two" style="max-width:480px"><div class="f"><label for="got">Date you received it</label><input id="got" type="date"></div><div class="f"><label for="how">How it arrived</label><select id="how"><option value="5">Email, mail</option><option value="3">In person</option></select></div></div>
+        <p id="gotText" style="margin:12px 0 0"></p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Who you may hear from</h2>
+        <ul class="list" style="margin-top:8px"><li><strong>Your agent</strong> gives advice, negotiates and explains the contract. Their broker is responsible for the work, including work done by helpers.</li><li><strong>A transaction coordinator</strong> may work for either agent. They can schedule, order reports, collect signatures and track dates. Without a real estate license, they cannot explain a document, discuss terms or negotiate. Take those questions to your agent.</li><li><strong>Your loan advisor and processor</strong> collect your loan papers. The underwriter decides, and you will rarely speak with them.</li><li><strong>The escrow officer</strong> is neutral. They follow the instructions both sides signed and cannot advise you.</li><li><strong>The listing agent</strong> works for the seller. Send messages through your own agent.</li></ul>
+        <p class="caption" style="margin:8px 0 0">Coordinator duties: California Department of Real Estate guidelines for unlicensed assistants.</p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">What you could lose, and when</h2>
+        <div class="kpis" id="risk"></div>
+        <p id="riskText" style="margin:12px 0 0"></p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">If closing slips</h2>
+        <p class="muted" style="margin:8px 0 12px">Several clocks run at once. This shows which ones run out if the closing date moves.</p>
+        <div class="scroll"><table id="slip" class="tight"></table></div>
+        <p class="caption" style="margin:8px 0 0">Document age: Fannie Mae allows credit documents up to four months old on the note date. If Fannie Mae validated your income or job, the approval names a "close by" date.</p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">Who holds each step</h2>
+        <p class="muted" style="margin:8px 0 12px">These are the usual owners. Agents, escrow and lenders divide the work in their own way, so agree on it in the first week.</p>
+        <div class="scroll"><table id="who" class="tight"></table></div>
+      </section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, num, kpi} = T, usd = PLCalc.usd, DAY = 864e5;
+  const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) : null; };
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const nice = t => new Date(t).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const holidays = y => {
+    const nth = (mo, wd, n) => { const f = new Date(Date.UTC(y, mo, 1)).getUTCDay(); return Date.UTC(y, mo, 1 + (wd - f + 7) % 7 + (n - 1) * 7); };
+    const lastMon = (() => { const l = new Date(Date.UTC(y, 5, 0)); return Date.UTC(y, 4, l.getUTCDate() - (l.getUTCDay() + 6) % 7); })();
+    return [Date.UTC(y, 0, 1), nth(0, 1, 3), nth(1, 1, 3), lastMon, Date.UTC(y, 5, 19), Date.UTC(y, 6, 4), nth(8, 1, 1), nth(9, 1, 2), Date.UTC(y, 10, 11), nth(10, 4, 4), Date.UTC(y, 11, 25)];
+  };
+  const hol = {}, isHol = t => { const y = new Date(t).getUTCFullYear(); return (hol[y] ||= new Set(holidays(y))).has(t); };
+  const wd = t => new Date(t).getUTCDay(), open = t => wd(t) % 6 && !isHol(t), lawDay = t => wd(t) && !isHol(t);
+  const walk = (t, n, ok) => { const s = Math.sign(n); for (let i = 0; i < Math.abs(n);) { t += s * DAY; if (ok(t)) i++; } return t; };
+  const roll = t => { while (!open(t)) t += DAY; return t; };
+
+  const today = (() => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); })();
+  const date = (id, l, v, hint) => `<div class="f"><label for="${id}">${l}</label><input id="${id}" type="date" value="${iso(v)}">${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
+  $('f1').innerHTML = date('acc', 'Offer accepted on', today, 'The day the last signature reached the other side.') + date('close', 'Closing date', roll(today + 30 * DAY)) + field('price', 'Purchase price', 'money', {value: 700000, step: 5000}) + field('dep', 'Deposit', 'money', {value: 21000, step: 500});
+  $('f2').innerHTML = field('dDep', 'Deposit due (business days)', 'plain', {value: window.ASSUME.depositDays, max: 365}) + field('dDisc', 'Seller documents due', 'plain', {value: window.ASSUME.disclosureDays, max: 365}) + field('dInsp', 'Inspection contingency', 'plain', {value: window.ASSUME.contingencyDays, max: 365}) + field('dApp', 'Appraisal contingency', 'plain', {value: window.ASSUME.contingencyDays, max: 365}) + field('dLoan', 'Loan contingency', 'plain', {value: window.ASSUME.contingencyDays, max: 365}) + field('dIns', 'Insurance contingency', 'plain', {value: window.ASSUME.contingencyDays, max: 365}) + field('dSign', 'Signing, business days before closing', 'plain', {value: window.ASSUME.signingDays, max: 365});
+  const opt = [['hoa', 'Home is in an HOA', 0], ['old', 'Built before 1978', 1], ['gift', 'Using gift money', 0], ['govt', 'FHA or VA loan', 0], ['solar', 'Solar or other leased equipment', 0], ['sellHome', 'I must sell a home first', 0]];
+  $('f3').innerHTML = opt.map(o => `<label><input type="checkbox" id="o_${o[0]}"${o[2] ? ' checked' : ''}><span>${o[1]}</span></label>`).join('');
+  $('f4').innerHTML = date('lockOn', 'Rate locked on', today + 5 * DAY) + field('lockDays', 'Lock length (days)', 'plain', {value: window.ASSUME.lockDays, max: 365}) + date('stmt', 'Oldest document in your file', today - 30 * DAY, 'Pay stub, bank statement or credit report.') + '<div class="f"><label for="closeBy">Close-by date on your approval, if any</label><input id="closeBy" type="date"></div>';
+  $('got').value = iso(today);
+  const X = () => {
+    const a = parse($('acc').value) ?? today, c = parse($('close').value) ?? a + 30 * DAY, n = id => num(id), sign = walk(c, -n('dSign'), open), o = id => $('o_' + id).checked;
+    const day = k => a + k * DAY, act = k => roll(day(k));
+    return {a, c, sign, P: [
+      ['First week', [
+        ['esc', 'Escrow opens, and you save the officer\'s phone number', 'Escrow, your agent', act(3), 'Ask for the escrow number and call back on a number you looked up yourself.', 1],
+        ['dep', `Send your ${usd(n('dep'))} deposit to escrow`, 'You', walk(a, n('dDep'), open), 'Call to verify, then wire. Keep the receipt.', 1],
+        ['app', 'Give your lender the signed contract and finish the application', 'You', act(1), 'The Loan Estimate is due within three business days of a complete application.', 1],
+        ['pof', 'Lender letter and proof of funds to the seller, if not sent with the offer', 'You, your agent', act(3), 'Show enough for the down payment and costs. Cover account numbers.', 0],
+        ['le', 'Read the Loan Estimate and say you want to proceed', 'You', walk(act(1), 4, open), 'Until you do, a lender may charge only for a credit report.', 1],
+        ['quote', 'Ask for homeowners insurance quotes', 'You', act(3), 'Start now. Some California homes are hard to insure.', 1],
+        ['book', 'Book inspections: general, termite, sewer line, and others the home calls for', 'You, your agent', act(3), 'Ask about roof, foundation, chimney, pool, electrical, and permits for any addition.', 1],
+        o('hoa') && ['hoaO', 'HOA documents ordered', 'Seller, escrow', act(3), 'The association has up to 10 days to answer.', 0],
+        o('gift') && ['gift', 'Gift letter signed, before the money moves', 'You, the giver', act(2), 'Tell your lender first. The letter gives the amount, the giver, the relationship, and that no repayment is expected. If it is really a loan, say so now: it can change your debt-to-income ratio and your approval.', 1],
+        o('gift') && ['giftIn', 'Gift money in a bank account, with both ends of the transfer saved', 'You, the giver', act(5), 'One wire or check for the exact amount in the letter, never cash. Keep proof it left the giver and proof it arrived. Close to closing, ask if it should go straight to escrow.', 1]]],
+      ['Look closely', [
+        ['disc', 'Seller disclosures arrive', 'Seller, listing agent', act(n('dDisc')), 'Transfer Disclosure Statement, seller questionnaire, Natural Hazard Disclosure, and more. Write down the day each one arrives.', 1],
+        ['prelim', 'Preliminary title report arrives', 'Title or escrow, your agent', act(n('dDisc')), 'Look for liens, easements, and an owner name that does not match the seller.', 0],
+        o('old') && ['lead', 'Lead paint disclosure and pamphlet', 'Seller, listing agent', act(n('dDisc')), 'Homes built before 1978. You may test for lead, usually within 10 days.', 0],
+        o('solar') && ['solar', 'Solar or lease contract', 'Seller, listing agent', act(n('dDisc')), 'Ask who owes the balance and whether your lender will count the payment.', 0],
+        ['insp', 'Inspections done and reports read', 'You, inspectors', act(Math.min(10, Math.max(1, n('dInsp') - 5))), 'Leaves time for a specialist to follow up. The seller gets copies.', 1],
+        ['appr', 'Appraisal ordered, or waiver confirmed', 'Lender, appraisal company', act(5), 'Your lender must give you a copy at least three business days before you sign.', 0],
+        ['rep', 'Repair or credit request sent', 'You, your agent', act(Math.max(1, n('dInsp') - 4)), 'Ask your lender for the largest credit allowed first. Read what the form makes you give up.', 1],
+        ['lock', 'Rate lock decided', 'You, loan advisor', act(5), 'Make it last past closing with a cushion.', 0]]],
+      ['Decide', [
+        ['cInsp', 'Inspection contingency: remove, extend or cancel', 'You', act(n('dInsp')), 'In writing. An extension needs both sides.', 1],
+        ['cApp', 'Appraisal contingency: remove, extend or cancel', 'You', act(n('dApp')), 'Know the value first.', 1],
+        ['cIns', 'Insurance contingency: remove, extend or cancel', 'You', act(n('dIns')), 'Only after a company has agreed in writing to insure this home at a price you can pay.', 1],
+        ['cLoan', 'Loan contingency: remove, extend or cancel', 'You', act(n('dLoan')), 'Ask your lender what is still open on your file before you sign.', 1],
+        o('hoa') && ['hoaR', 'HOA budget, rules, minutes and fees reviewed', 'You, your agent', act(Math.max(17, n('dDisc') + 5)), 'Ask for 12 months of minutes. Look at reserves, lawsuits and planned assessments.', 1],
+        o('sellHome') && ['sell', 'Your own home under contract', 'You', act(17), 'Selling first is not automatic protection. It must be written into the contract.', 1]]],
+      ['Get to the table', [
+        ['cond', 'Every lender request answered, complete, the same day', 'You', c - 12 * DAY, 'All pages, no edits, only what was asked for. Tell your lender about any change.', 1],
+        ['vest', 'Choose how you will hold title', 'You', c - 10 * DAY, 'It affects taxes and inheritance. Ask an attorney or tax advisor.', 0],
+        ['bind', 'Insurance policy bound and sent to the lender', 'You, insurer', c - 10 * DAY, 'With the lender named exactly as they ask.', 1],
+        ['voe', 'Final job and debt check', 'Lender', walk(sign, -10, open), 'From about now the lender may call your employer and recheck credit. Do not change jobs or open accounts.', 0],
+        ['util', 'Set up utilities, movers and mail', 'You', c - 8 * DAY, 'Keep the seller\'s utilities on until after the walk-through.', 0],
+        ['cd', 'Receive and open the Closing Disclosure', 'Lender, you', walk(sign, -3, lawDay), 'You must have it three business days before signing. Compare every line with the Loan Estimate. A higher APR beyond the limit, a new loan product or a prepayment penalty restarts the wait.', 1],
+        ['walk', 'Final walk-through', 'You, your agent', Math.max(c - 5 * DAY, sign - DAY), 'Within five days of closing. Run water, heat, appliances. Check repairs and receipts.', 1],
+        ['sign', 'Sign with a notary', 'You', sign, 'Bring government ID that matches your documents. Never sign a blank page.', 1],
+        ['wire', 'Send the rest of your cash, after a call to verify', 'You', walk(c, -1, open), 'Ask escrow for its cutoff. A day early is safer.', 1],
+        ['close', 'Loan funds, deed records, you get the keys', 'Lender, escrow, county', roll(c), 'You own the home when the deed records, not when you sign.', 1]]],
+      ['First months of owning', [
+        ['saveD', 'Save your closing papers', 'You', c + 7 * DAY, 'Keep the final settlement statement for as long as you own the home. It sets your tax basis.', 0],
+        ['pay1', 'Confirm where and when to send the first payment', 'You', c + 21 * DAY, 'If your loan moves to a new servicer, you get notice. A payment sent on time to the old one cannot be treated as late for 60 days.', 1],
+        ['exempt', 'File the homeowners\' exemption', 'You', c + 30 * DAY, 'A one-time form with the county assessor. It takes $7,000 off your taxable value.', 1],
+        ['supp', 'Watch for the supplemental property tax bill', 'You', c + 90 * DAY, 'It comes to you, not your lender. Closings from January to May bring two. It can take months.', 1],
+        ['deed', 'Sign up for county recorder alerts, and ignore deed copy offers', 'You', c + 45 * DAY, 'Mail that charges for a copy of your deed is usually not from the county.', 0]]]]
+      .map(([n2, l]) => [n2, l.filter(Boolean)])};
+  };
+  const GATES = [['g1', 'Inspection reports read, and repairs or credits agreed in writing', 'Inspection'], ['g2', 'All seller documents received and read', 'Inspection'], ['g3', 'Appraisal back, or a gap you can pay in cash', 'Appraisal'], ['g4', 'Insurance quote a company will honor, in writing', 'Insurance'], ['g5', 'Lender says which conditions are left, and none worry you', 'Loan'], ['g6', 'Income and job confirmed by the lender or its system', 'Loan']];
+  $('gates').innerHTML = GATES.map(g => `<label><input type="checkbox" id="${g[0]}"><span>${g[1]}<small>${g[2]} contingency</small></span></label>`).join('');
+  const done = {};
+  $('list').addEventListener('change', e => { if (e.target.dataset.t) { done[e.target.dataset.t] = e.target.checked; touched = true; T.render(); const x = document.querySelector(`[data-t="${e.target.dataset.t}"]`); x && x.focus(); } });
+
+  function render(level) {
+    const {a, c, sign, P} = X(), simple = level === 'simple', all = P.flatMap(p => p[1]), mine = all.filter(t => /You/.test(t[2])), left = mine.filter(t => !done[t[0]]).sort((x, y) => x[3] - y[3]), nx = left[0];
+    const away = t => { const d = Math.round((t - today) / DAY); return d < 0 ? `${-d} day${d < -1 ? 's' : ''} ago` : !d ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`; };
+    $('nextWhen').textContent = nx ? `${nice(nx[3])}` : 'All done';
+    $('nextLab').textContent = nx ? `Next for you, ${away(nx[3]).toLowerCase()}` : 'Congratulations';
+    $('nextWhat').innerHTML = nx ? `<strong>${nx[1]}.</strong> ${nx[4]}` : 'Every step on your list is checked off.';
+    const n = all.filter(t => done[t[0]]).length; $('prog').style.width = n / all.length * 100 + '%'; $('progText').textContent = `${n} of ${all.length} steps done. Check them off below.`;
+    const lastC = Math.max(...['cInsp', 'cApp', 'cIns', 'cLoan'].map(k => all.find(t => t[0] === k)[3])), span = Math.round((c - a) / DAY);
+    $('kpis').innerHTML = kpi('Last contingency date', nice(lastC), away(lastC)) + kpi('Signing', nice(sign), away(sign)) + kpi('Closing', nice(roll(c)), `${span} days after acceptance. The national median is 30.`);
+    $('pathLead').textContent = simple ? 'The steps that matter most to you. Explore shows everyone\'s.' : 'Every step, who owns it, and why it matters. Weekend and holiday deadlines move to the next business day.';
+    $('list').innerHTML = P.map(([name, l]) => { const v = simple ? l.filter(t => t[5]) : l; return `<h3 class="t4">${name}</h3><ul class="steps" style="margin-top:0">${[...v].sort((x, y) => x[3] - y[3]).map(t => `<li class="${done[t[0]] ? 'done' : t[3] < today ? 'late' : ''}"><input type="checkbox" data-t="${t[0]}" id="t_${t[0]}"${done[t[0]] ? ' checked' : ''}><label for="t_${t[0]}"><b>${t[1]}</b><small>${simple ? '' : `<strong style="font-weight:500">${t[2]}.</strong> `}${t[4]}</small></label><span class="when">${nice(t[3])}</span></li>`).join('')}</ul>`; }).join('');
+    $('plain').textContent = P.map(([n2, l]) => n2.toUpperCase() + '\n' + [...l].sort((x, y) => x[3] - y[3]).map(t => `${nice(t[3])}: ${t[1]} (${t[2]})`).join('\n')).join('\n\n');
+
+    const g = GATES.filter(x => !$(x[0]).checked), byC = [...new Set(g.map(x => x[2].toLowerCase()))];
+    $('gateText').innerHTML = byC.length ? `<span class="pill warn">Not ready yet</span> Hold on to the ${byC.join(', ')} contingenc${byC.length > 1 ? 'ies' : 'y'}. If you need more time, ask for a written extension before the date. In most California contracts the seller must give you written notice, usually two days, before canceling over a missed date.` : '<span class="pill good">Your checks are done</span> Talk with your agent, then sign the removal form for each one you are ready to remove.';
+    const got = parse($('got').value), k = +$('how').value;
+    $('gotText').innerHTML = got ? `Your written notice would be due by <strong>${nice(got + k * DAY)}</strong>. This right is separate from your contingencies. Ask your agent or an attorney before relying on it.` : 'Enter the date you received it.';
+
+    const price = num('price'), dep = num('dep'), cap = price * 0.03;
+    $('risk').innerHTML = kpi('Before you remove contingencies', usd(0), 'Deposit comes back if you cancel under one in time') + kpi('After you remove them all', usd(Math.min(dep, cap)), 'Most the seller can usually keep') + kpi('3% of the price', usd(cap), 'California\'s usual limit');
+    $('riskText').innerHTML = `The 3% limit applies to a home of 1 to 4 units you plan to live in, when both sides signed the liquidated damages clause. ${dep > cap ? `Your deposit is ${usd(dep - cap)} above it.` : 'Your deposit is within it.'} Without that clause, a seller may claim actual damages. Money leaves escrow only when both sides sign, or a court or arbitrator decides.`;
+    const lockEnd = (parse($('lockOn').value) ?? a) + num('lockDays') * DAY, st = parse($('stmt').value), sd = new Date(st ?? a), docEnd = Date.UTC(sd.getUTCFullYear(), sd.getUTCMonth() + 4, sd.getUTCDate()), cb = parse($('closeBy').value);
+    const rows = [['Rate lock', lockEnd, c], ['Oldest document (four months)', docEnd, sign]].concat(cb ? [['Close-by date', cb, sign]] : []);
+    $('slip').innerHTML = '<tr><th>Clock</th><th>Runs out</th><th>On time</th><th>7 days late</th><th>14 days late</th><th>21 days late</th></tr>' + rows.map(r => `<tr><td>${r[0]}</td><td>${nice(r[1])}</td>${[0, 7, 14, 21].map(d => `<td>${r[2] + d * DAY <= r[1] ? 'OK' : '<span class="pill warn">Runs out</span>'}</td>`).join('')}</tr>`).join('');
+    const own = {}; all.forEach(t => t[2].split(', ').forEach(w => { const k2 = w[0].toUpperCase() + w.slice(1); (own[k2] ||= []).push(t[1]); }));
+    $('who').innerHTML = '<tr><th>Who</th><th class="l">Steps</th></tr>' + Object.entries(own).sort((x, y) => y[1].length - x[1].length).map(([w, l]) => `<tr><td>${w}</td><td class="l">${l.join('. ')}.</td></tr>`).join('');
+    T.save({done: n, total: all.length, close: iso(c), gates: GATES.length - g.length, touched});
+  }
+  let touched = false; document.addEventListener('input', () => { touched = true; }, true);
+  PLPlace.bind({render: () => T.render()});
+  PLPlace.examples({price: 'price', base: 700000, scale: ['dep']});
+  T.start({id: 'deal', render, levels: {simple: 'Your next step and key dates', explore: 'Every step, every owner', analyze: 'Deposit risk, clocks, delays'},
+    notice: 'Dates are estimates from the numbers you enter. Your signed contract, its counter offers and its amendments decide the real deadlines, and forms change. Confirm every date with your agent, and ask an attorney before you cancel or give up a right. We do not manage your escrow or send notices for you.'});
+})();
+</script>
+</body>
+</html>

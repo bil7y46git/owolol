@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much home can I afford?</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body class="afford">
+<div class="page">
+  <div class="standalone">
+    <h1>How much home can I afford?</h1>
+    <p class="muted">Start with your cash and a monthly payment you are comfortable with.</p>
+    <div class="levels" role="tablist" aria-label="Calculator level">
+      <button role="tab" data-level="simple" aria-selected="true"><b>Simple</b><span>Cash and payment</span></button>
+      <button role="tab" data-level="explore" aria-selected="false"><b>Explore</b><span>DTI, LTV, loan type, costs</span></button>
+      <a role="tab" aria-selected="false" class="btn outline" href="calculator.html" style="border-radius:12px;min-height:0;height:100%"><b style="font-weight:500">Analyze</b></a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>Your starting point</legend>
+        <div id="placeBox"></div>
+        <div id="planBox"></div>
+        <div class="f"><label for="cash">Cash you have for buying</label><div class="money"><input id="cash" type="number" min="0" step="1000" value="120000" inputmode="numeric"></div>
+          <span class="hint">Savings you could put toward a down payment and closing costs. Count a family gift only if no one expects it back and it can be traced through a bank account. A loan from family usually does not count, and its payment adds to your debts.</span></div>
+        <div class="f"><label for="budget">Monthly payment you are comfortable with</label><div class="money"><input id="budget" type="number" min="0" step="50" value="5000" inputmode="numeric"></div>
+          <span class="hint" id="budgetHint"></span></div>
+        <div class="f"><label for="band">Credit score range</label>
+          <select id="band"></select></div>
+        <div class="f"><label for="rate">Your interest rate (optional)</label><div class="pctf"><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.125" aria-describedby="rateNote"></div><span class="hint" id="rateNote"></span></div>
+      </fieldset></div>
+
+      <div class="card" data-lv="explore" hidden><fieldset><legend>Income and debts</legend>
+        <div class="two">
+          <div class="f"><label for="income">Gross monthly income</label><div class="money"><input id="income" type="number" min="0" step="250" value="" placeholder="Optional" inputmode="numeric"></div></div>
+          <div class="f"><label for="debts">Monthly debt payments</label><div class="money"><input id="debts" type="number" min="0" step="25" value="400" inputmode="numeric"></div></div>
+        </div>
+        <span class="hint">Before taxes. Debts are minimum payments on car loans, student loans and cards.</span>
+        <div class="f"><label for="reserves">Cash to keep in savings after closing</label><div class="money"><input id="reserves" type="number" min="0" step="1000" value="10000" inputmode="numeric"></div>
+          <span class="hint">A cushion for moving, repairs and surprises. Many lenders want two or more months of payments in reserve.</span></div>
+      </fieldset></div>
+
+      <div class="card" data-lv="explore" hidden><fieldset><legend>Loan and home costs</legend>
+        <div class="f"><label for="program">Loan type</label>
+          <select id="program"><option value="auto">Automatic</option><option value="conventional">Conventional</option><option value="fha">FHA</option><option value="va">VA</option></select><span class="hint">Automatic picks conventional, or jumbo above the county limit. VA is for eligible veterans and service members.</span></div>
+        <div class="f"><label for="homeKind">Kind of home</label>
+          <select id="homeKind"><option value="0">A single-family house</option><option value="0.19" data-assume="condoAddPct">A condo</option><option value="0.16" data-assume="unitsAddPct">Two to four units</option><option value="0.13" data-assume="manufacturedAddPct">A manufactured home</option></select><span class="hint" id="homeKindHint">The home itself changes the price of a conventional loan.</span></div>
+        <div class="f"><label for="hoa">HOA dues a month</label><div class="money"><input id="hoa" type="number" min="0" step="25" value="0"></div></div>
+        <div class="two">
+          <div class="f"><label for="taxPct">Property tax a year</label><div class="pctf"><input id="taxPct" type="number" min="0" max="5" step="0.05"></div></div>
+          <div class="f"><label for="insPct">Home insurance a year</label><div class="pctf"><input id="insPct" type="number" min="0" max="3" step="0.01"></div></div>
+        </div>
+        <div class="f"><label for="closingPct">Closing costs</label><div class="pctf"><input id="closingPct" type="number" min="0" max="8" step="0.25"></div></div>
+        <span class="hint" id="regionHint"></span>
+      </fieldset></div>
+
+      <div class="card" data-lv="explore" hidden><fieldset><legend>Running the home</legend>
+        <div class="two">
+          <div class="f"><label for="maintPct">Upkeep and repairs a year</label><div class="pctf"><input id="maintPct" type="number" min="0" max="5" step="0.25"></div></div>
+          <div class="f"><label for="utilities">Utilities a month</label><div class="money"><input id="utilities" type="number" min="0" step="25" inputmode="numeric"></div></div>
+        </div>
+        <div class="f"><label for="otherMonthly">Other regular costs a month</label><div class="money"><input id="otherMonthly" type="number" min="0" step="25" value="0" inputmode="numeric"></div>
+          <span class="hint">For example a gardener, pool service, pest control or a home warranty.</span></div>
+        <label class="check"><input type="checkbox" id="countRunning"><span>Fit these costs inside my monthly payment too</span></label>
+        <span class="hint" id="runHint"></span>
+      </fieldset></div>
+    </aside>
+
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Estimated home price</div>
+        <div class="hero-num" id="maxPrice">$0</div>
+        <p id="verdict" style="margin:8px 0 16px"></p>
+        <div class="note" id="soon" style="margin-bottom:16px" hidden></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <div class="cols">
+        <section class="card">
+          <h2 class="t3">Your monthly cost</h2>
+          <div class="stack" id="payStack"></div>
+          <div class="rows" id="payRows"></div>
+        </section>
+        <section class="card">
+          <h2 class="t3">Your cash at closing</h2>
+          <div class="stack" id="cashStack"></div>
+          <div class="rows" id="cashRows"></div>
+        </section>
+      </div>
+
+      <section class="card" data-lv="explore" hidden>
+        <h2 class="t3">How a lender sees it: DTI and LTV</h2>
+        <p class="muted" style="margin-top:8px">Three ratios shape most loan decisions. Two compare your payments to your income, and one compares the loan to the price.</p>
+        <div class="ratios" id="ratios"></div>
+        <p class="muted" id="dtiText" style="margin:16px 0 0"></p>
+        <p class="muted" id="ltvText" style="margin:8px 0 0"></p>
+        <div class="kpis" id="tiers" style="margin-top:16px"></div>
+        <p class="caption" id="tiersNote" style="margin:8px 0 0" hidden>These prices use your income, debts and cash, not the monthly payment you entered. A 50% ratio is not available on every loan.</p>
+      </section>
+
+      <section class="card" data-lv="explore" hidden>
+        <h2 class="t3">The same budget across loan types</h2>
+        <p class="muted" style="margin-top:8px">Each row is a 30-year fixed loan that puts all your spare cash toward the home and keeps the payment within your budget.</p>
+        <div class="scroll"><table id="progTable"></table></div>
+        <p class="caption" data-soon="fha va" style="margin:12px 0 0"></p>
+      </section>
+
+      <section class="card" id="lifeCard" data-lv="simple explore analyze">
+        <h2 class="t3">What it costs over a lifetime</h2>
+        <p class="muted" id="lifeText" style="margin-top:8px"></p>
+        <div class="ctl">
+          <div class="f"><label for="lifeYears">Years you own the home: <strong id="lifeYearsOut">30</strong></label><input id="lifeYears" type="range" min="1" max="40" step="1" value="30"></div>
+          <div class="f" data-lv="explore analyze" hidden><label for="growHome">Home price growth a year</label><div class="pctf"><input id="growHome" type="number" min="-5" max="12" step="0.5"></div></div>
+          <div class="f" data-lv="explore analyze" hidden><label for="growCost">Growth in other costs a year</label><div class="pctf"><input id="growCost" type="number" min="0" max="12" step="0.5"></div></div>
+        </div>
+        <div class="kpis" id="lifeKpis"></div>
+        <div class="cols" data-lv="explore analyze" hidden style="margin-top:16px">
+          <div class="rows" id="lifeOut"></div>
+          <div class="rows" id="lifeIn"></div>
+        </div>
+        <p class="caption" id="lifeNote" style="margin:12px 0 0"></p>
+      </section>
+
+      <section class="card" id="keepCard" hidden>
+        <h2 class="t3">Keeping this home for life</h2>
+        <p class="muted" id="keepText" style="margin-top:8px"></p>
+        <div class="kpis" id="keepKpis"></div>
+        <div id="keepMore" data-lv="explore analyze" hidden>
+          <h3 class="t4">Owning it free and clear sooner</h3>
+          <p class="muted" style="margin:0 0 8px">A home with no loan is easier to keep on retirement income. Extra principal each month ends the loan early.</p>
+          <div class="scroll"><table id="keepTable" class="wide"></table></div>
+          <h3 class="t4">What to plan for</h3>
+          <ul class="list" id="keepList"></ul>
+        </div>
+        <p style="margin:16px 0 0"><button type="button" class="btn outline" id="keepBtn">See the tax paths in Rent or buy</button></p>
+        <p class="caption" style="margin:12px 0 0">General information, not tax, legal or estate planning advice. Tax law can change. Talk with an estate planning attorney and a tax professional before you keep, give away or retitle a home for tax reasons. Source: IRS Publication 551.</p>
+      </section>
+
+      <section class="card" id="miCard" data-lv="simple explore analyze">
+        <h2 class="t3">Mortgage insurance: use it, then drop it</h2>
+        <p class="muted" id="miText" style="margin-top:8px"></p>
+        <div id="miFull" data-lv="explore analyze" hidden>
+          <div id="miConv">
+          <div class="ctl">
+            <div class="f"><label for="extra">Extra paid toward the loan each month</label><div class="money"><input id="extra" type="number" min="0" step="50" value="0" inputmode="numeric"></div></div>
+            <div class="f" data-lv="analyze" hidden><label for="miRate">Rate difference with mortgage insurance</label><div class="pctf"><input id="miRate" type="number" min="-1" max="1" step="0.125" value="0"></div>
+              <span class="hint">Lenders sometimes price a loan with mortgage insurance lower, or higher, than one at 20% down. Enter -0.125 if yours is an eighth lower.</span></div>
+          </div>
+          <div class="scroll"><table id="miTable" class="wide"></table></div>
+          <div class="note" id="miStory" style="margin-top:16px"></div>
+          <h3 class="t4">Getting it removed</h3>
+          <p class="muted" style="margin:0">On a conventional loan you can ask in writing once your balance reaches 80% of the original value, either on schedule or sooner because you paid extra. You need to be current with a good payment history, have no second loan on the home, and the home must not have lost value. It ends by itself at 78% on the original schedule. If the home gains value, many servicers will also look at a new valuation after two years (at 75% of the new value) or five years (at 80%).</p>
+          </div>
+          <h3 class="t4">The tax deduction</h3>
+          <div class="ctl" data-lv="analyze" hidden>
+            <div class="f"><label for="agi">Household income for tax, a year</label><div class="money"><input id="agi" type="number" min="0" step="1000" placeholder="100000" inputmode="numeric"></div></div>
+            <div class="f"><label for="bracket">Federal tax bracket</label><select id="bracket"><option value="12">12%</option><option value="22" selected>22%</option><option value="24">24%</option><option value="32">32%</option><option value="35">35%</option></select></div>
+            <label class="check"><input type="checkbox" id="itemize" checked><span>I itemize deductions</span></label>
+          </div>
+          <p class="muted" id="miTax" style="margin:0"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="t3">Ways to stretch your budget</h2>
+        <div class="ideas" id="ideas" style="margin-top:12px"></div>
+      </section>
+
+      <section class="card" style="display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="flex:1 1 280px"><h2 class="t3" id="nextTitle">Ready for more detail?</h2><p class="muted" id="nextText" style="margin:4px 0 0"></p></div>
+        <button class="btn primary" type="button" id="nextBtn">Go to Explore</button>
+      </section>
+
+      <div class="foot">
+        <p><strong>Estimates only.</strong> This is not a prequalification, a pre-approval, a Loan Estimate or a commitment to lend. Rates are 30-year fixed. We use the rate you enter, or a sample set near <span id="asOf"></span> averages if you leave it blank. Real pricing changes daily. Every loan shown is a 30-year fixed loan. The estimated APR counts mortgage insurance and any FHA or VA fee added to the loan. It does not count lender fees or other closing costs, so the APR on a real Loan Estimate will be higher.</p>
+        <p>Program rules shown are simplified: minimum down payments of 3% (conventional, often limited to first-time buyers; 5% on loans above $<span id="ftBase"></span>), 3.5% (FHA), 0% (VA) and 20% (jumbo, a sample figure). FHA includes a 1.75% upfront premium added to the loan and a yearly premium of 0.50% to 0.75%. VA includes a first-use funding fee of 1.25% to 2.15% added to the loan. Loan limits are the <span id="ftYear"></span> conforming limits (FHFA) and FHA limits (HUD) for a one-unit home; check your county. Mortgage insurance rates are samples.</p>
+        <p>Ratios: front-end DTI is the monthly payment (principal, interest, property tax, insurance, mortgage insurance and HOA) divided by gross monthly income. Back-end DTI adds your other monthly debt payments. LTV is the loan divided by the price, before any FHA or VA fee added to the loan. The guideline figures shown are common published standards, not a lender's decision, and lenders can set tighter limits. Upkeep and utilities are starting estimates (<span id="ftRun"></span>); lenders do not count them in either ratio, and your home and bills will differ.</p>
+        <p>Lifetime figures are in future dollars unless marked, assume a steady growth rate that no market follows, and are not a forecast. Mortgage insurance rules summarize the federal Homeowners Protection Act and Fannie Mae's servicing guide; your servicer sets the steps. The federal deduction applies from tax year 2026 to people who itemize, shrinks by 10% for each $1,000 of adjusted gross income above $100,000 and ends above $109,000 (half those figures if married filing separately). Ask a tax professional.</p>
+        <p>California estimates: property tax <span id="ftTax"></span>, insurance from the state average premium, closing costs <span id="ftClose"></span> of the price. Your county, the home and your insurer will differ.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="goal.js?v=631457485a"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const C = window.PLCalc, R = window.REGION, P = window.PRICING;
+  const $ = id => document.getElementById(id);
+  const val = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+  const {usd} = C, G = window.GROWTH;
+  let level = 'simple';
+  $('band').innerHTML = P.creditBands.map(b => `<option value="${b.id}"${b.id === 'good' ? ' selected' : ''}>${b.label}</option>`).join('');
+  $('placeBox').innerHTML = PLPlace.county('county', 'Where are you buying?');
+  $('planBox').innerHTML = PLGoal.field('plan');
+  $('taxPct').placeholder = R.propertyTaxPct; $('insPct').placeholder = C.insPct(R).toFixed(2); $('closingPct').placeholder = R.closingCostPct;
+  $('growHome').placeholder = G.homePct; $('growCost').placeholder = G.costPct;
+  $('maintPct').placeholder = R.maintenancePct; $('utilities').placeholder = R.utilitiesMonthly;
+  $('ftRun').textContent = 'upkeep at ' + R.maintenancePct + '% of the price a year, utilities at ' + usd(R.utilitiesMonthly) + ' a month';
+  $('regionHint').textContent = R.propertyTaxNote + ' Leave a field blank to use the ' + R.name + ' estimate.';
+  $('asOf').textContent = P.asOf; $('ftYear').textContent = R.loanLimitYear; $('ftTax').textContent = R.propertyTaxPct + '% of the price a year'; $('ftClose').textContent = R.closingCostPct + '%'; $('ftBase').textContent = R.conformingBaseline.toLocaleString('en-US');
+
+  const COLORS = {pi: 'var(--chart-1)', tax: 'var(--chart-3)', ins: 'var(--chart-7)', mi: 'var(--chart-2)', hoa: 'var(--chart-4)', maint: 'var(--chart-5)', utils: 'var(--chart-6)', other: 'var(--muted-foreground)', down: 'var(--chart-1)', closing: 'var(--chart-3)', reserves: 'var(--highlight)'};
+  const stack = (el, rowsEl, items) => {
+    const tot = items.reduce((a, x) => a + x.v, 0) || 1;
+    $(el).innerHTML = items.filter(x => x.v > 0).map(x => `<i style="width:${x.v / tot * 100}%;background:${x.c}" title="${x.k}"></i>`).join('');
+    $(rowsEl).innerHTML = items.map(x => `<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`).join('') +
+      `<div class="total"><i></i><span>Total</span><b>${usd(items.filter(x => !x.ex).reduce((a, x) => a + x.v, 0))}</b></div>`;
+  };
+
+  function inputs(overrides = {}) {
+    const lim = PLPlace.get();
+    const o = {
+      cash: Math.max(0, val('cash') || 0), budget: Math.max(0, val('budget') || 0), band: $('band').value,
+      reserves: Math.max(0, val('reserves') || 0),
+      program: $('program').value, limit: lim.limit, fhaLimit: lim.fha,
+      hoa: Math.max(0, val('hoa') || 0),
+      rate: PLRate.get(overrides.program || $('program').value), taxPct: val('taxPct'), insPct: val('insPct'), closingPct: val('closingPct'),
+      maintPct: val('maintPct'), utilities: val('utilities'), otherMonthly: Math.max(0, val('otherMonthly') || 0),
+      budgetCountsRunning: $('countRunning').checked,
+    };
+    const income = val('income'), debts = Math.max(0, val('debts') || 0);
+    o.income = income; o.debts = debts;
+    Object.assign(o, overrides);
+    if (o.income) {
+      const prog = o.program === 'auto' ? 'conventional' : o.program;
+      o.dtiCap = o.income * C.PROGRAMS[prog].maxDti / 100 - o.debts;
+    }
+    return o;
+  }
+  const clean = o => { const x = {...o}; ['rate', 'taxPct', 'insPct', 'closingPct', 'maintPct', 'utilities'].forEach(k => { if (x[k] == null) delete x[k]; }); return x; };
+  const solve = (over) => C.maxPrice(clean(inputs(over)));
+  const homeKind = () => { window.HOME_ADD = +$('homeKind').value || 0; $('homeKindHint').textContent = window.HOME_ADD ? `Adds about ${window.HOME_ADD.toFixed(2)} to the sample conventional rate with less than 25% down. A rate you typed is not changed.` : 'The home itself changes the price of a conventional loan. A house carries no extra charge.'; };
+  $('homeKind').addEventListener('change', () => { homeKind(); PLRate.bind && render(); }); homeKind();
+  const loanType = () => $('program').value === 'auto' ? 'conventional' : $('program').value;
+  PLRate.bind('rate', {program: loanType, sample: () => C.rateFor(loanType(), $('band').value), render: () => render()});
+
+  PLPlace.bind({county: 'county', render: () => render()});
+  PLGoal.bind({field: 'plan', render: () => render()});
+
+  function render() {
+    PLRate.use('rate'); $('taxPct').placeholder = R.propertyTaxPct; $('ftTax').textContent = R.propertyTaxPct + '% of the price a year';
+    $('tiersNote').hidden = true;
+    { const t = window.loanSoon([$('program').value]); $('soon').textContent = t; $('soon').hidden = !t; }
+    const o = inputs(), r = o.budget > 0 ? solve() : {none: true, why: 'nobudget'};
+    $('budgetHint').textContent = o.budgetCountsRunning ? 'Everything: loan payment, property tax, insurance, mortgage insurance, HOA, upkeep and utilities.'
+      : 'All in: loan payment, property tax, insurance, mortgage insurance and HOA. Upkeep and utilities are shown separately.';
+    $('runHint').textContent = o.budgetCountsRunning ? 'On: the estimated price is the most you can buy with the payment, upkeep and utilities all inside your monthly figure.'
+      : 'Off: your monthly figure covers the payment only, the way a lender counts it. Upkeep and utilities come on top.';
+    if (r.none) {
+      $('maxPrice').textContent = r.why === 'nobudget' ? 'Add a payment' : 'Not yet';
+      $('verdict').textContent = {
+        nobudget: 'Enter the monthly payment you are comfortable with to see an estimated price.',
+        cash: 'This cash does not yet cover a minimum down payment and closing costs, after the savings you keep, on a $50,000 home.',
+        dti: 'With this income and these debts, the debt ratio leaves no room for a housing payment yet.',
+        limit: 'No price fits this loan type inside the county loan limit with this cash.',
+      }[r.why] || 'This payment does not yet cover the monthly costs of a $50,000 home.';
+      ['kpis', 'payStack', 'payRows', 'cashStack', 'cashRows', 'ideas', 'tiers', 'progTable', 'ratios'].forEach(i => $(i).innerHTML = '');
+      $('dtiText').textContent = ''; $('ltvText').textContent = ''; $('lifeCard').hidden = $('miCard').hidden = true;
+      post(null); return;
+    }
+    $('maxPrice').textContent = usd(r.price);
+    const prog = C.PROGRAMS[r.program].label;
+    const limitTxt = {cash: 'your <b>cash</b>: it covers the minimum down payment and closing costs up to about this price',
+      payment: 'your <b>monthly payment</b>: above this price the monthly cost' + (o.budgetCountsRunning ? ', with upkeep and utilities,' : '') + ' would pass ' + usd(o.budget),
+      dti: 'the <b>debt ratio</b>: above this price, housing plus debts would pass ' + C.PROGRAMS[o.program === 'auto' ? 'conventional' : o.program].maxDti + '% of your income',
+      limit: 'the <b>loan limit</b>: above this price the loan would pass the ' + R.loanLimitYear + ' county limit for this loan type'}[r.limitBy];
+    const pill = {cash: '<span class="pill warn">Cash is the limit</span>', payment: '<span class="pill info">Payment is the limit</span>', dti: '<span class="pill warn">Debt ratio is the limit</span>', limit: '<span class="pill warn">Loan limit is the limit</span>'}[r.limitBy];
+    $('verdict').innerHTML = `${pill} The limit is ${limitTxt}.`;
+    const downPct = r.down / r.price * 100;
+    $('kpis').innerHTML = [
+      ['Monthly payment', usd(r.monthly), usd(r.owning) + ' with upkeep and utilities'],
+      ['Down payment', usd(r.down), downPct.toFixed(1) + '% down'],
+      ['Loan', usd(r.loan), prog + ', 30-year fixed at ' + r.rate.toFixed(3) + '%, estimated APR ' + r.apr.toFixed(3) + '%'],
+      ['Cash left after closing', usd(o.cash - r.cash), 'Kept in savings'],
+    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
+    const pay = [{k: 'Principal and interest', v: r.pi, c: COLORS.pi}, {k: 'Property tax', v: r.tax, c: COLORS.tax},
+      {k: 'Home insurance', v: r.ins, c: COLORS.ins}, {k: 'Mortgage insurance', v: r.mi, c: COLORS.mi}, {k: 'HOA dues', v: r.hoa, c: COLORS.hoa}];
+    const run = [{k: 'Upkeep and repairs', v: r.maint, c: COLORS.maint}, {k: 'Utilities', v: r.utils, c: COLORS.utils}]
+      .concat(r.other > 0 ? [{k: 'Other regular costs', v: r.other, c: COLORS.other}] : []);
+    const row = x => `<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`;
+    $('payStack').innerHTML = pay.concat(run).filter(x => x.v > 0).map(x => `<i style="width:${x.v / r.owning * 100}%;background:${x.c}" title="${x.k}"></i>`).join('');
+    $('payRows').innerHTML = pay.map(row).join('') + `<div class="total sub"><i></i><span>Monthly payment</span><b>${usd(r.monthly)}</b></div>` +
+      run.map(row).join('') + `<div class="total"><i></i><span>Total cost of owning a month</span><b>${usd(r.owning)}</b></div>`;
+    stack('cashStack', 'cashRows', [
+      {k: 'Down payment', v: r.down, c: COLORS.down}, {k: 'Closing costs (estimate)', v: r.closing, c: COLORS.closing}]);
+    $('cashRows').lastElementChild.querySelector('span').textContent = 'Cash at closing';
+    $('cashRows').insertAdjacentHTML('beforeend', `<div class="after"><i style="background:${COLORS.reserves}"></i><span>Kept in savings, not spent</span><b>${usd(o.cash - r.cash)}</b></div>`);
+    const ideas = [];
+    const d1 = solve({cash: o.cash + 10000}).price, d2 = solve({budget: o.budget + 250}).price;
+    if (d1) ideas.push([d1 - r.price, 'with $10,000 more cash, for example a documented gift from family']);
+    if (d2) ideas.push([d2 - r.price, 'with $250 more a month in your payment']);
+    const better = P.creditBands[Math.max(0, P.creditBands.findIndex(b => b.id === o.band) - 1)];
+    if (better.id !== o.band) { const d3 = solve({band: better.id}).price; if (d3) ideas.push([d3 - r.price, 'if your credit moves up to ' + better.label.toLowerCase().replace(/ \(.*/, '')]); }
+    if (o.program !== 'fha') { const f = C.maxPrice(clean({...inputs(), program: 'fha'})); if (!f.none) ideas.push([f.price - r.price, 'with an FHA loan (3.5% down, mortgage insurance for the life of most loans)' + (window.loanSoon(['fha']) ? '. Not offered through Porchlight yet' : '')]); }
+    const lower = solve({rate: r.rate - 0.5}).price; if (lower) ideas.push([lower - r.price, 'at a rate 0.5% lower, for example by paying points. See the cost in Analyze']);
+    const gains = ideas.filter(([d]) => d > 0);
+    $('ideas').innerHTML = gains.length ? gains.map(([d, t]) => `<div class="inner"><b>+${usd(d)}</b><span>${t}</span></div>`).join('')
+      : '<p class="muted" style="margin:0">None of the usual changes raise this estimate. Open Explore to see what is setting the limit.</p>';
+
+    renderExplore(o, r); renderLife(o, r); renderKeep(o, r); renderMi(o, r);
+    post(r, o);
+  }
+
+  function renderExplore(o, r) {
+    const pc = (v, d = 1) => (v * 100).toFixed(d) + '%';
+    const front = o.income ? r.monthly / o.income : null, back = o.income ? (r.monthly + o.debts) / o.income : null;
+    const cap = C.PROGRAMS[r.program].maxDti;
+    const meter = (v, scale, marks) => `<div class="meter"><div class="fill" style="width:${v == null ? 0 : Math.min(100, v / scale * 100)}%"></div>${marks.map(m => `<div class="mark" style="left:${m / scale * 100}%" title="${Math.round(m * 1000) / 10}%"></div>`).join('')}</div>`;
+    const ratio = (label, v, scale, marks, cap1, cap2) => `<div class="inner"><span>${label}</span><strong>${v == null ? 'n/a' : pc(v)}</strong>${meter(v, scale, marks)}<small>${cap1}</small><small>${cap2}</small></div>`;
+    $('ratios').innerHTML =
+      ratio('Front-end DTI (housing ratio)', front, 0.6, [0.28, 0.31], 'Monthly payment ÷ gross income', 'Marks at 28% and 31%') +
+      ratio('Back-end DTI (total debt ratio)', back, 0.6, [0.36, 0.43, 0.5], 'Payment plus other debts ÷ gross income', 'Marks at 36%, 43% and 50%') +
+      ratio('Loan-to-value (LTV)', r.ltv, 1, [0.8, 0.95], 'Loan ÷ price', 'Marks at 80% and 95%');
+    const rule = {
+      conventional: 'Conventional loans are judged on the back-end ratio: 36% is the standard, up to 45% with strong credit and savings, and up to 50% through automated underwriting. They set no separate front-end limit, though 28% is the traditional rule of thumb.',
+      fha: 'FHA\'s standard ratios are 31% front-end and 43% back-end. A file with compensating factors, or an automated approval, can go higher.',
+      va: 'VA uses one ratio, 41% back-end, as a guideline rather than a hard limit, and also looks at the income left after your bills (residual income).',
+      jumbo: 'Jumbo lenders set their own limits, often near 43% back-end.',
+    }[r.program];
+    if (!o.income) {
+      $('dtiText').textContent = 'Add your gross monthly income to see both debt-to-income ratios. ' + rule;
+      $('tiers').innerHTML = '';
+    } else {
+      $('dtiText').innerHTML = `At ${usd(r.price)}, the ${usd(r.monthly)} payment is <b>${pc(front)}</b> of your gross income (front-end), and the payment plus ${usd(o.debts)} of other debts is <b>${pc(back)}</b> (back-end). ${rule} This calculator stops at ${cap}% back-end for this loan type. Upkeep and utilities are not counted in either ratio.`;
+      const tier = pctCap => { const t = C.maxPrice(clean({...inputs(), budget: Infinity, dtiCap: o.income * pctCap - o.debts})); return `<div class="kpi"><span>At ${Math.round(pctCap * 100)}%</span><strong>${t.none ? 'None' : usd(t.price)}</strong><small>Estimated price at this back-end ratio</small></div>`; };
+      $('tiers').innerHTML = tier(0.36) + tier(0.43) + tier(0.50); $('tiersNote').hidden = false;
+    }
+    const yrs = (r.miMonths / 12).toFixed(1);
+    $('ltvText').innerHTML = `Your ${usd(r.base)} loan is <b>${pc(r.ltv)}</b> of the price, with ${pc(1 - r.ltv)} down. ` + ({
+      conventional: r.ltv > 0.8 ? `Above 80%, a conventional loan carries mortgage insurance, here ${usd(r.mi)} a month. You can usually ask to drop it once the balance reaches 80% of the price, about ${yrs} years on the normal schedule. Conventional loans go up to 97%, or 95% on loans above ${usd(R.conformingBaseline)}.`
+        : 'At 80% or less, a conventional loan has no mortgage insurance.',
+      fha: `FHA allows up to 96.5%. With the upfront premium added to the loan, the total is ${pc(r.ltvTotal)} of the price. FHA mortgage insurance lasts ${r.miMonths >= 360 ? 'for the life of the loan above 90% LTV' : '11 years at 90% LTV or less'}.`,
+      va: `VA allows up to 100% for eligible borrowers. With the funding fee added to the loan, the total is ${pc(r.ltvTotal)} of the price. More down lowers the fee.`,
+      jumbo: 'Jumbo lenders usually want 80% or less.',
+    }[r.program]);
+    const rows = ['conventional', 'fha', 'va'].concat(r.program === 'jumbo' ? ['jumbo'] : []).map(p => {
+      const x = p === 'jumbo' ? r : C.maxPrice(clean({...inputs(), program: p}));
+      return `<tr${p === r.program ? ' class="hl"' : ''}><td>${C.PROGRAMS[p].label.replace(/ \(.*/, '')}</td>${x.none ? `<td colspan="${o.income ? 9 : 7}">No price fits this cash and payment</td>` : `<td>${usd(x.price)}</td><td>${usd(x.down)}</td><td>${pc(x.ltv)}</td>${o.income ? `<td>${pc(x.monthly / o.income)}</td><td>${pc((x.monthly + o.debts) / o.income)}</td>` : ''}<td>${x.rate.toFixed(3)}%</td><td>${x.apr.toFixed(3)}%</td><td>${usd(x.mi)}</td><td>${usd(x.monthly)}</td>`}</tr>`;
+    });
+    $('progTable').innerHTML = '<tr><th>30-year fixed</th><th>Estimated price</th><th>Down payment</th><th>LTV</th>' + (o.income ? '<th>Front DTI</th><th>Back DTI</th>' : '') + '<th>Rate</th><th>Estimated APR</th><th>Mortgage insurance</th><th>Monthly payment</th></tr>' + rows.join('');
+  }
+  const row = (k, v, c, cls) => `<div${cls ? ` class="${cls}"` : ''}><i${c ? ` style="background:${c}"` : ''}></i><span>${k}</span><b>${usd(v)}</b></div>`;
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function renderLife(o, r) {
+    $('lifeCard').hidden = false;
+    const years = +$('lifeYears').value, homePct = val('growHome') != null ? val('growHome') : G.homePct, costPct = val('growCost') != null ? val('growCost') : G.costPct;
+    const L = C.lifetime(r, {years, homePct, costPct, taxCapPct: R.taxValueCapPct, sellPct: R.sellingCostPct, maintPct: o.maintPct != null ? o.maintPct : R.maintenancePct});
+    $('lifeYearsOut').textContent = years;
+    $('lifeText').innerHTML = `Owning this ${usd(r.price)} home for ${plural(years, 'year')} costs about <b>${usd(L.out)}</b> in all, counting the loan, taxes, insurance, upkeep and utilities. If the home grows ${homePct}% a year, you could hold about <b>${usd(L.keep)}</b> after selling costs${L.bal > 0 ? ' and the remaining loan' : ''}.`;
+    $('lifeKpis').innerHTML = [['Everything you pay', usd(L.out), usd(L.today) + " in today's dollars"],
+      ['What you keep', usd(L.keep), 'Home value less loan and selling costs'],
+      [L.net >= 0 ? 'Net cost a month' : 'Net gain a month', usd(Math.abs(L.netMonthly)), 'Paid, less what you keep, per month'],
+    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
+    $('lifeOut').innerHTML = [['Down payment', L.down, COLORS.pi], ['Closing costs', L.closing, COLORS.tax], ['Mortgage interest', L.interest, COLORS.pi], ['Loan paid down', L.principal, COLORS.pi],
+      ['Mortgage insurance', L.mi, COLORS.mi], ['Property tax', L.tax, COLORS.tax], ['Home insurance', L.ins, COLORS.ins], ['HOA dues', L.hoa, COLORS.hoa],
+      ['Upkeep and repairs', L.maint, COLORS.maint], ['Utilities', L.utils, COLORS.utils], ['Other regular costs', L.other, COLORS.other]].filter(x => x[1] >= 1).map(x => row(...x)).join('') + row('Everything you pay', L.out, '', 'total');
+    $('lifeIn').innerHTML = row('Home value after ' + plural(years, 'year'), L.value, COLORS.reserves) + row('Loan still owed', -L.bal, COLORS.pi) + row('Selling costs, if you sell', -L.sell, COLORS.tax) + row('What you keep', L.keep, '', 'total') +
+      row(L.net >= 0 ? 'Net cost of owning' : 'Net gain from owning', Math.abs(L.net), '', 'total');
+    $('lifeNote').textContent = `Assumes the home grows ${homePct}% a year, other costs grow ${costPct}%, and California's cap holds growth in taxable value to ${R.taxValueCapPct}%. Before any income tax savings. Rent or buy compares this with renting and adds taxes at sale.`;
+  }
+  function renderKeep(o, r) {
+    const keep = PLGoal.get() === 'keep'; $('keepCard').hidden = !keep; if (!keep) return;
+    const years = +$('lifeYears').value, homePct = val('growHome') != null ? val('growHome') : G.homePct, costPct = val('growCost') != null ? val('growCost') : G.costPct;
+    const L = C.lifetime(r, {years, homePct, costPct, taxCapPct: R.taxValueCapPct, sellPct: 0, maintPct: o.maintPct != null ? o.maintPct : R.maintenancePct});
+    const gain = Math.max(0, L.value - r.price), over = x => Math.max(0, gain - x), X = {single: 250000, joint: 500000}; // federal home sale exclusion
+    $('keepText').innerHTML = `If the home grows ${homePct}% a year, after ${plural(years, 'year')} it could be worth about <b>${usd(L.value)}</b>${L.bal > 0 ? `, with ${usd(L.bal)} of the loan left` : ', with the loan paid off'}. ` +
+      (gain > 0 ? `That is about ${usd(gain)} of growth. When a home passes to heirs, they take it at its value on that day, so this growth is not taxed as a capital gain. This is called the step-up in basis. ` +
+        (over(X.single) > 0 ? `If you sold instead, the gain above the home sale exclusion would be taxed: about ${usd(over(X.joint))} for a married couple, or ${usd(over(X.single))} for a single owner, before adding the cost of improvements.` : 'At this size the home sale exclusion would also cover the gain if you sold.')
+        : 'With no growth there is no gain to tax either way.');
+    $('keepKpis').innerHTML = [['Could pass to your family', usd(L.value - L.bal), L.bal > 0 ? 'Home value less the loan left' : 'Home value, no loan left'],
+      ['Growth not taxed as a gain', usd(gain), 'Because of the step-up in basis'],
+      ['Loan paid off', r.loan > 0 ? 'Year 30' : 'No loan', r.loan > 0 ? 'On the normal schedule' : ''],
+    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
+    $('keepTable').innerHTML = '<tr><th>Pay the loan off in</th><th>Extra a month</th><th>Interest saved</th></tr>' + (r.loan > 0 ? [25, 20, 15].map(y => { const p = C.pmt(r.loan, r.rate, y);
+      return `<tr><td>${y} years</td><td>${usd(p - r.pi)}</td><td>${usd(r.pi * 360 - p * y * 12)}</td></tr>`; }).join('') : '<tr><td colspan="3">There is no loan in this example.</td></tr>');
+    $('keepList').innerHTML = ['<strong>A payment you can carry in retirement.</strong> Income usually drops when work stops. Property tax, insurance and upkeep never end, even after the loan does.',
+      `<strong>Property tax.</strong> California holds growth in your taxable value to ${R.taxValueCapPct}% a year while you own the home. Heirs keep that value only if a child makes the home their main home, files within a year, and stays under a limit. Otherwise it is reassessed.`,
+      '<strong>How you hold title.</strong> In California, a home held as community property can be stepped up in full when the first spouse dies. Joint tenancy may step up only half. A living trust generally keeps the step-up and can avoid probate.',
+      '<strong>Giving it away early loses the step-up.</strong> A child who receives the home as a gift while you are alive generally takes over your original basis.',
+      '<strong>A home you can grow old in.</strong> Stairs, bathrooms, and distance to family and care matter more each decade.',
+      '<strong>Borrowing against it later.</strong> A home equity line or a reverse mortgage can reach the equity without a sale, but it has to be repaid and lowers what passes on.'].map(x => `<li>${x}</li>`).join('');
+  }
+  $('keepBtn').addEventListener('click', () => { if (window.self !== window.top) parent.postMessage({go: 'rent-or-buy'}, '*'); else location.href = 'rentbuy.html#keep'; });
+  const months = m => m >= 360 ? 'Life of loan' : m < 24 ? plural(m, 'month') : (m / 12).toFixed(1) + ' years';
+  function renderMi(o, r) {
+    $('miCard').hidden = false;
+    const conv = r.program === 'conventional', P0 = r.price, dp = r.down / P0 * 100, extra = Math.max(0, val('extra') || 0), dRate = level === 'analyze' ? (val('miRate') || 0) : 0;
+    const H = +$('lifeYears').value;
+    const make = d => {
+      const base = P0 * (1 - d / 100), ltv = base / P0, rate = Math.max(0, r.rate + (ltv > 0.8 + 1e-9 ? dRate : 0));
+      const mi = ltv > 0.8 + 1e-9 ? base * C.pmiRate(ltv, o.band) / 1200 : 0, miMonths = mi ? C.monthsToTarget(base, rate, 30, P0 * 0.8, extra) : 0;
+      return {d, base, rate, mi, miMonths, down: P0 - base, paid: mi * miMonths};
+    };
+    const full = make(20), near = make(19.5);
+    const noMi = {fha: 'FHA mortgage insurance does not follow the cancel-at-80% rule. ' + (r.miMonths >= 360 ? 'With less than 10% down it lasts for the life of the loan, so the usual way out is to refinance into a conventional loan once you have 20% equity, if rates allow.' : 'With 10% or more down it ends after 11 years, or sooner if you refinance into a conventional loan.'),
+      va: 'VA loans have no monthly mortgage insurance, so there is nothing to cancel.', jumbo: 'This estimate is a jumbo loan at 80% or less of the price, so it has no mortgage insurance.'}[r.program];
+    $('miText').innerHTML = !conv ? noMi : r.mi > 0
+      ? `With ${dp.toFixed(1)}% down, this estimate carries <b>${usd(r.mi)}</b> a month of mortgage insurance. It is not permanent: you can usually ask to cancel it once the loan reaches 80% of the original value, about <b>${months(r.miMonths)}</b> on the normal schedule${level === 'simple' ? '. Explore compares putting 20%, 19.5% or less down' : ''}.`
+      : `With ${dp.toFixed(1)}% down, this estimate has no mortgage insurance. Putting less down would add it, but it can be cancelled later${level === 'simple' ? '. Explore compares the choices' : ''}.`;
+    $('miConv').hidden = !conv;
+    if (conv) {
+      const min = P0 * 0.95 > R.conformingBaseline ? 5 : 3, an = level === 'analyze', m = Math.min(H, 30) * 12;
+      const total = x => m * C.pmt(x.base, x.rate) - (x.base - C.balance(x.base, x.rate, 30, m)) + x.mi * Math.min(x.miMonths, m);
+      const list = [20, 19.5, 15, 10, 5].concat(min === 3 ? [3] : []).map(d => ({x: make(d), own: false}));
+      if (![20, 19.5, 15, 10, 5, 3].some(d => Math.abs(d - dp) < 0.05) && dp < 60) list.push({x: make(dp), own: true});
+      list.sort((a, b) => b.x.d - a.x.d);
+      $('miTable').innerHTML = '<tr><th>Down payment</th><th>Cash down</th><th>Kept, against 20%</th><th>Mortgage insurance a month</th><th>Can cancel after</th><th>Paid by then</th>' + (an ? `<th>Interest and insurance, ${plural(H, 'year')}</th><th>Yearly cost of the cash you keep</th>` : '') + '</tr>' +
+        list.map(({x, own}) => {
+          const irr = an ? C.costOfLessDown(x, full, m) : null, cheaper = an && x.d < 20 && total(x) <= total(full);
+          return `<tr${own ? ' class="hl"' : ''}><td>${+x.d.toFixed(1)}%${own ? ' (yours)' : ''}</td><td>${usd(x.down)}${x.down - r.down > 1 ? `<small>${usd(x.down - r.down)} more than you have</small>` : ''}</td><td>${usd(full.down - x.down)}</td><td>${x.mi ? usd(x.mi) : 'None'}</td><td>${x.mi ? months(x.miMonths) : 'n/a'}</td><td>${x.mi ? usd(x.paid) : 'n/a'}</td>` +
+            (an ? `<td>${usd(total(x))}</td><td>${x.d >= 20 ? 'n/a' : cheaper ? 'Costs less overall' : irr == null ? 'Over 100%' : irr.toFixed(1) + '%'}</td>` : '') + '</tr>';
+        }).join('');
+      const gap = full.down - near.down;
+      let need = 0; { const at = q => { const rate = r.rate - q, mm = C.monthsToTarget(near.base, rate, 30, P0 * 0.8, extra); return total({base: near.base, rate, mi: near.mi || near.base * C.pmiRate(0.805, o.band) / 1200, miMonths: mm}) - total({...full}); };
+        let lo = 0, hi = 2; for (let i = 0; i < 40; i++) { const q = (lo + hi) / 2; if (at(q) > 0) lo = q; else hi = q; } need = (lo + hi) / 2; }
+      $('miStory').innerHTML = `<p><strong>19.5% down, then cancel.</strong> Instead of 20% down, you keep ${usd(gap)} at closing. Mortgage insurance runs ${usd(near.mi)} a month and can end after about ${months(near.miMonths)}, ${usd(near.paid)} in all. Paying the ${usd(gap)} toward the loan later, plus a request in writing, can end it sooner.</p>` +
+        `<p>On cost alone that is a lot to pay to hold on to ${usd(gap)}. It makes sense when that cash matters at closing, or when the lender's rate is lower with mortgage insurance than at 20% down.${an ? ` Over ${plural(H, 'year')}, a rate about ${Math.max(0.01, need).toFixed(2)}% lower would make up the difference.` : ''} Ask for both quotes.</p>`;
+    }
+    const an = level === 'analyze', agi = an && val('agi') != null ? val('agi') : o.income ? o.income * 12 : null, share = agi == null ? null : C.miDeductShare(agi);
+    if (o.income) $('agi').placeholder = Math.round(o.income * 12);
+    const yr = r.mi * Math.min(12, r.miMonths);
+    const lead = 'From tax year 2026, mortgage insurance premiums count as mortgage interest on a federal return if you itemize. The deduction shrinks above $100,000 of adjusted gross income and is gone above $109,000. California does not follow this rule, so it does not lower state tax.';
+    let own = '';
+    if (r.program === 'va') own = ' The VA funding fee may count too; ask a tax professional how much applies each year.';
+    else if (!(r.mi > 0)) own = ' This estimate has no mortgage insurance, so there is nothing to deduct.';
+    else if (agi == null) own = ' Add your income to see whether it could apply to you.';
+    else if (share === 0) own = ` <b>At ${usd(agi)} a year, the deduction is zero</b>, so do not count on it.`;
+    else if (an && !$('itemize').checked) own = ` At ${usd(agi)} a year you could deduct ${Math.round(share * 100)}% of the premiums, but only by itemizing. With the standard deduction the saving is zero.`;
+    else own = ` At ${usd(agi)} a year you could deduct <b>${Math.round(share * 100)}%</b> of the premiums, about ${usd(yr * share)} in the first year` + (an ? `, which lowers federal tax by about <b>${usd(yr * share * +$('bracket').value / 100)}</b> at a ${$('bracket').value}% bracket.` : ', if you itemize.');
+    $('miTax').innerHTML = lead + own;
+  }
+
+  let touched = false;
+  document.addEventListener('input', () => { touched = true; }, true);
+  function post(r, o) {
+    if (window.self === window.top) return;
+    const band = P.creditBands.find(b => b.id === $('band').value);
+    const state = r ? {price: Math.round(r.price / 5000) * 5000, closing: Math.round(r.closing / 500) * 500, cashAvail: o.cash, reserves: o.reserves,
+      maxPay: Math.max(Math.round(r.pi + r.mi), Math.floor(o.budget - r.tax - r.ins - r.hoa - (o.budgetCountsRunning ? r.running : 0))), fico: band.fico, income: o.income || '', debts: o.debts,
+      escrow: Math.round(r.tax + r.ins + r.hoa), mode: 'cash', program: r.program} : null;
+    try { parent.postMessage({affordState: state}, '*'); parent.postMessage({save: {touched, price: r ? Math.round(r.price) : 0, pay: r ? Math.round(r.monthly) : 0}, tool: 'afford'}, '*'); } catch (e) {}
+  }
+
+  function setLevel(l) {
+    level = l; document.body.dataset.level = l;
+    document.querySelectorAll('[data-lv]').forEach(n => n.hidden = !n.dataset.lv.split(' ').includes(l));
+    document.querySelectorAll('.levels [data-level]').forEach(b => b.setAttribute('aria-selected', b.dataset.level === l));
+    const ex = l === 'explore';
+    $('nextTitle').textContent = ex ? 'Want to weigh points against cash?' : 'Ready for more detail?';
+    $('nextText').textContent = ex ? 'Analyze carries these numbers into the full calculator: points, lender credits, break-even, refinance odds, what your cash could earn instead, and mortgage insurance strategy.' : 'Add your income and debts to see DTI and LTV, pick a loan type, and adjust California and running costs.';
+    $('nextBtn').textContent = ex ? 'Go to Analyze' : 'Go to Explore';
+    render();
+  }
+  $('nextBtn').addEventListener('click', () => {
+    if (level === 'simple') { if (window.self !== window.top) parent.postMessage({goLevel: 'explore'}, '*'); else setLevel('explore'); }
+    else { if (window.self !== window.top) parent.postMessage({goLevel: 'analyze'}, '*'); else location.href = 'calculator.html'; }
+  });
+  document.querySelectorAll('.levels [data-level]').forEach(b => b.addEventListener('click', () => setLevel(b.dataset.level)));
+  document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  document.body.classList.toggle('embed', window.self !== window.top);
+  const postH = () => { try { parent.postMessage({calcHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); } catch (e) {} };
+  new ResizeObserver(postH).observe(document.body);
+  addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) { if (d.theme === 'dark' || d.theme === 'light') document.documentElement.setAttribute('data-theme', d.theme); else document.documentElement.removeAttribute('data-theme'); }
+    if (d.setAfford) { for (const k of ['income', 'debts', 'cash', 'budget']) if (d.setAfford[k] != null) $(k).value = d.setAfford[k]; if (d.setAfford.budget != null) $('countRunning').checked = false; touched = true; render(); }
+    if (d.level === 'simple' || d.level === 'explore' || d.level === 'analyze') setLevel(d.level);
+  });
+  setLevel('simple');
+})();
+</script>
+</body>
+</html>

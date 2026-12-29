@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What payment fits your life?</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>What payment fits your life?</h1><p class="muted">Start from take-home pay and what you really spend, and find a house payment that leaves room.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>Money coming in</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>What you spend in a month</legend><span class="hint" id="spendHint"></span><div id="f2" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>Room to breathe</legend><div id="f3" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">House payment that fits your life</div>
+        <div class="hero-num" id="head"></div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="stack" id="stack"></div>
+        <div class="rows" id="rows"></div>
+        <div class="btns"><button class="btn primary" type="button" id="use">Use this in the affordability calculator</button></div>
+        <p class="caption" style="margin:12px 0 0">The payment means loan, property tax, home insurance, mortgage insurance and HOA dues together. It is your own comfort level, not what a lender would approve.</p>
+      </section>
+      <section class="card">
+        <h2 class="t3">Practice the payment before you buy</h2>
+        <p id="practice" style="margin:8px 0 0"></p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Your number and a lender's number</h2>
+        <p class="muted" style="margin:8px 0 12px">A lender looks at income before tax and the debts on your credit report. It does not see groceries, child care or travel. That is why its limit can be higher than what feels right.</p>
+        <div class="scroll"><table id="lender" class="tight"></table></div>
+        <p id="lenderText" style="margin:12px 0 0"></p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Where a little more room could come from</h2>
+        <p class="muted" style="margin:8px 0 12px">What cutting each group by a tenth would add to your house payment, and what it would add to savings in a year if you put it aside.</p>
+        <div class="scroll"><table id="trim" class="tight"></table></div>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Your safety net</h2>
+        <p id="net" style="margin:8px 0 0"></p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">Plan against what you really spent</h2>
+        <p class="muted" style="margin:8px 0 12px">Add up each group from your bank and card statements for up to three months. Leave a month blank if you have not done it yet.</p>
+        <div class="scroll"><table id="track" class="tight"></table></div>
+        <p id="trackText" style="margin:12px 0 0"></p>
+        <label class="check" style="margin-top:8px"><input type="checkbox" id="useReal"> <span>Use my real averages in the results above</span></label>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">If your income dropped</h2>
+        <p class="muted" style="margin:8px 0 12px">With the house payment above, your usual spending and your upkeep fund, and no new saving.</p>
+        <div class="scroll"><table id="stress" class="tight"></table></div>
+      </section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, num, kpi} = T, C = PLCalc, usd = C.usd;
+  const G = [
+    ['food', 'Food', [['gro', 'Groceries', 750], ['eat', 'Eating out and coffee', 250], ['fo', 'Other food', 0]]],
+    ['car', 'Getting around', [['gas', 'Fuel or charging', 250], ['cins', 'Car insurance', 200], ['park', 'Repairs, parking and transit', 150]]],
+    ['debt', 'Debt payments', [['loan', 'Car loans', 300], ['stu', 'Student loans', 100], ['card', 'Cards and other loans, minimum due', 0]]],
+    ['bill', 'Utilities and phones', [['pow', 'Power, gas, water and trash', 200], ['net', 'Internet and phones', 150], ['bo', 'Other bills', 0]]],
+    ['well', 'Health and insurance', [['care', 'Care and medicine', 150], ['prem', 'Premiums not taken from your pay', 200], ['wo', 'Life, disability and other', 50]]],
+    ['fam', 'Children and family', [['kid', 'Child care and school', 0], ['sup', 'Child support or alimony you pay', 0], ['help', 'Pets and helping family', 0]]],
+    ['life', 'Everything else', [['fun', 'Fun, hobbies and subscriptions', 300], ['wear', 'Clothing and personal care', 150], ['give', 'Giving, household and other', 250]]],
+    ['goal', 'Savings you want to keep up', [['ret', 'Retirement, from take-home pay', 200], ['sav', 'Other goals', 100]]],
+  ];
+  const KEY = {food: 1, car: 2, debt: 3, bill: 4, well: 5, fam: 6, life: 7};
+  const sum = its => its.reduce((a, i) => a + i[2], 0), cap = 1e6;
+  $('f1').innerHTML = field('take', 'Take-home pay a month', 'money', {value: 9000, step: 100, max: cap, hint: 'What reaches your bank after tax and paycheck deductions. If it changes, use a slow month.'}) + field('rent', 'Rent or house payment now', 'money', {value: 2600, step: 50, max: cap})
+    + '<div data-min="explore">' + field('gross', 'Income before tax a month', 'money', {value: 12500, step: 100, max: cap}) + '</div>';
+  $('f2').innerHTML = G.map(([id, name, its]) => `<div><div class="f"><label for="g_${id}">${name}</label><div class="money"><input id="g_${id}" type="number" inputmode="decimal" min="0" max="${cap}" step="25" value="${sum(its)}"></div></div>
+    <div data-min="explore" class="yr" style="margin-top:8px">${its.map(i => `<span class="hint" id="l_${i[0]}">${i[1]}</span><div class="money"><input id="i_${i[0]}" type="number" inputmode="decimal" min="0" max="${cap}" step="10" value="${i[2]}" aria-labelledby="l_${i[0]}"></div>`).join('')}</div></div>`).join('')
+    + field('once', 'Costs that come once or twice a year, total for the year', 'money', {value: 3600, step: 100, max: cap, hint: 'Travel, gifts, car registration, yearly premiums, taxes you owe.'});
+  $('f3').innerHTML = field('cushion', 'Keep unspent, share of take-home pay', 'pct', {value: window.ASSUME.cushionPct, step: 1, max: 60, hint: 'For the month that does not go to plan. ' + window.ASSUME.cushionPct + '% is our starting point, not a rule.'}) + field('up', 'Upkeep and higher bills as an owner, a month', 'money', {value: window.ASSUME.upkeepMonthly, step: 25, max: cap, hint: 'A common guide is 1% of the price a year: $500 a month on a $600,000 home.'})
+    + '<div data-min="explore">' + field('bank', 'Savings you would have after closing', 'money', {value: 20000, step: 1000, max: 1e8}) + '</div>';
+  $('track').innerHTML = '<tr><th>Group</th><th>Plan</th><th>Month 1</th><th>Month 2</th><th>Month 3</th><th>Average</th><th>Against plan</th></tr>' + G.map(([id, name]) => `<tr><td>${name}</td><td id="p_${id}"></td>${[1, 2, 3].map(m => `<td><div class="money" style="min-width:104px"><input id="a_${id}_${m}" type="number" inputmode="decimal" min="0" max="${cap}" step="25" aria-label="${name}, month ${m}"></div></td>`).join('')}<td id="v_${id}"></td><td id="d_${id}"></td></tr>`).join('');
+  document.addEventListener('input', e => {
+    const id = e.target.id; if (!id) return;
+    for (const [g, , its] of G) {
+      if (id === 'g_' + g) { const total = num(id), rest = its.slice(0, -1).reduce((a, i) => a + num('i_' + i[0]), 0);
+        if (total >= rest) $('i_' + its[its.length - 1][0]).value = +(total - rest).toFixed(2); else its.forEach((i, k) => { $('i_' + i[0]).value = k === its.length - 1 ? total : 0; }); }
+      if (its.some(i => id === 'i_' + i[0])) $('g_' + g).value = +its.reduce((a, i) => a + num('i_' + i[0]), 0).toFixed(2);
+    }
+  }, true);
+  let touched = false, out = null, debtsNow = 0; document.addEventListener('input', () => { touched = true; }, true);
+
+  function render(level) {
+    const ex = level !== 'simple', an = level === 'analyze', take = num('take'), rent = num('rent');
+    $('spendHint').textContent = ex ? 'Fill in the parts and each total adds up by itself.' : 'Leave out rent. Leave out money you save for the down payment.';
+    const plan = {}, real = {}; let months = 0;
+    G.forEach(([id]) => { plan[id] = num('g_' + id); const v = [1, 2, 3].map(m => $(`a_${id}_${m}`).value).filter(x => x !== '').map(x => C.clamp(+x || 0, 0, cap)); real[id] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; months += v.length; });
+    const use = an && $('useReal').checked, spend = id => use && real[id] != null ? real[id] : plan[id];
+    const groups = G.map(([id, name]) => ({id, name, v: spend(id)})), living = groups.reduce((a, g) => a + g.v, 0) + num('once') / 12, cushion = take * num('cushion', 10) / 100, up = num('up');
+    const stretch = take - living - up, fit = stretch - cushion, pay = Math.max(0, Math.floor(fit / 10) * 10);
+    out = {pay, touched}; debtsNow = Math.round(spend('debt') + (ex ? num('i_sup') : 0));
+    $('head').textContent = take > 0 ? usd(pay) : 'Add your take-home pay';
+    $('use').disabled = !(pay > 0);
+    $('verdict').innerHTML = !(take > 0) ? 'Everything here starts from the money that reaches your bank.'
+      : fit <= 0 ? (stretch > 0 ? `Your spending and upkeep fit, but only by using ${usd(cushion - stretch)} of the cushion before any house payment. Something has to move before you take on a home.` : 'Your spending, savings goals and upkeep already use all of your take-home pay, before any house payment. Start with the largest group below.')
+      : `That is ${Math.round(pay / take * 100)}% of your take-home pay, ${Math.abs(pay - rent) < 25 ? 'about what you pay now' : `${usd(Math.abs(pay - rent))} a month ${pay > rent ? 'more' : 'less'} than you pay now`}. The most you could pay with nothing left over is ${usd(stretch)}. We would not plan on that.`;
+    const parts = [['House payment', pay, 1], ['Living costs', living - spend('debt') - spend('goal'), 2], ['Debt payments', spend('debt'), 3], ['Savings goals', spend('goal'), 7], ['Upkeep as an owner', up, 4], ['Cushion', C.clamp(stretch - pay, 0, take), 5]].filter(p => p[1] > 0.5), all = Math.max(take, parts.reduce((a, p) => a + p[1], 0)) || 1;
+    $('stack').innerHTML = parts.map(p => `<i style="width:${p[1] / all * 100}%;background:var(--chart-${p[2]})"></i>`).join('');
+    $('rows').innerHTML = parts.map(p => `<div><i style="background:var(--chart-${p[2]})"></i><span>${p[0]}</span><b>${usd(p[1])}</b></div>`).join('') + `<div class="total"><i></i><span>Take-home pay</span><b>${usd(take)}</b></div>` + (stretch < 0 ? `<div class="after"><i></i><span>Short each month, before a house payment</span><b>${usd(-stretch)}</b></div>` : '');
+    const more = pay + up - rent;
+    $('practice').innerHTML = pay <= 0 ? 'Once there is room for a payment, this shows how to try it out for a few months.' : more > 0 ? `Pay your rent, then move <strong>${usd(more)}</strong> to savings on the same day each month. That is the difference between what you pay now and owning, upkeep included. If three months feel fine, the payment probably fits, and you have ${usd(more * 3)} more for closing. If you dip into it, use a lower number.` : `Owning at this level would cost no more than your rent now. Keep saving what you save today, and see how three months go.`;
+
+    if (ex) {
+      const gross = num('gross'), debts = debtsNow, l36 = Math.max(0, gross * 0.36 - debts), l45 = Math.max(0, gross * 0.45 - debts);
+      $('lender').innerHTML = '<tr><th>Whose number</th><th>House payment</th><th class="l">What it is based on</th></tr>' + [['Yours', pay, 'What you spend, save and want left over'], ['A lender, conservative', l36, '36% of income before tax, less debts'], ['A lender, common upper guide', l45, '45% of income before tax, less debts. Some loans go higher']].map((r, i) => `<tr${i ? '' : ' class="hl"'}><td>${r[0]}</td><td>${usd(r[1])}</td><td class="l">${r[2]}</td></tr>`).join('');
+      $('lenderText').innerHTML = !(gross > 0) ? 'Add your income before tax to compare.' : l45 > pay + 25 ? `A lender might allow about <strong>${usd(l45 - pay)}</strong> a month more than your own number. You do not have to use it.` : pay > l45 + 25 ? `Your budget has more room than the common guide allows. Lowering debts, or <a href="income.html" data-go="income">checking what income counts</a>, may matter more than trimming spending.` : 'Your number and the common guide are about the same.';
+      $('trim').innerHTML = '<tr><th>Group</th><th>Now</th><th>A tenth less adds</th><th>Saved in a year</th></tr>' + groups.filter(g => g.id !== 'debt' && g.id !== 'goal' && g.v > 0).sort((a, b) => b.v - a.v).map(g => `<tr><td>${g.name}</td><td>${usd(g.v)}</td><td>${usd(g.v / 10)}</td><td>${usd(g.v * 1.2)}</td></tr>`).join('');
+      const core = living - spend('goal') + pay + up, mo = core > 0 ? num('bank') / core : 0;
+      $('net').innerHTML = `As an owner you would need about <strong>${usd(core)}</strong> a month to cover everything but savings goals. ${usd(num('bank'))} would last <strong>${mo < 0.1 ? 'only days' : mo > 60 ? 'more than five years' : mo.toFixed(1) + ' months'}</strong>. Three to six months is a common goal, ${usd(core * 3)} to ${usd(core * 6)} here. You do not need all of it on closing day, but have a plan to get there.`;
+    }
+    if (an) {
+      let p = 0, r = 0;
+      G.forEach(([id]) => { $('p_' + id).textContent = usd(plan[id]); const a = real[id]; $('v_' + id).textContent = a == null ? '-' : usd(a); $('d_' + id).textContent = a == null ? '-' : Math.abs(a - plan[id]) < 1 ? 'On plan' : usd(Math.abs(a - plan[id])) + (a > plan[id] ? ' over' : ' under'); if (a != null) { p += plan[id]; r += a; } });
+      $('trackText').innerHTML = !months ? 'Most people find one or two groups well above what they guessed. Those are worth knowing before you choose a payment.' : r > p + 1 ? `For the groups you filled in, you spend <strong>${usd(r - p)}</strong> a month more than planned. That much less is left for a house payment unless something changes.` : r < p - 1 ? `For the groups you filled in, you spend <strong>${usd(p - r)}</strong> a month less than planned.` : 'Your plan matches what you spend.';
+      const need = living - spend('goal') + pay + up;
+      $('stress').innerHTML = '<tr><th>Income falls by</th><th>Take-home pay</th><th>Left or short</th><th>Savings would last</th></tr>' + [10, 20, 35, 50].map(d => { const t = take * (1 - d / 100), g = t - need, m = g < 0 ? num('bank') / -g : null; return `<tr><td>${d}%</td><td>${usd(t)}</td><td>${g < -0.5 ? usd(-g) + ' short' : usd(g) + ' left'}</td><td>${m == null || -g < 0.5 ? 'Not needed' : m > 120 ? 'Over 10 years' : m < 1 ? 'Under a month' : Math.floor(m) + (m < 2 ? ' month' : ' months')}</td></tr>`; }).join('');
+    }
+    T.save(out);
+  }
+  $('use').addEventListener('click', () => { const pass = {budget: out.pay, debts: debtsNow}; if (T.level() !== 'simple' && num('gross') > 0) pass.income = Math.round(num('gross'));
+    T.save({...out, touched: true}); if (window.self !== window.top) parent.postMessage({go: 'calculator', pass}, '*'); else location.href = 'index.html#calculator'; });
+  T.start({id: 'budget', render, levels: {simple: 'Pay in, spending out', explore: 'Every line, and a lender\'s view', analyze: 'Real spending, and a bad month'},
+    notice: 'A planning tool based only on what you enter. It is not a credit decision, and a lender will use its own figures.'});
+})();
+</script>
+</body>
+</html>

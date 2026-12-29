@@ -118,6 +118,13 @@ The section is on `/tools/let-the-house-work-for-you/`. Its settings are `porchl
 2. Paste the two addresses into `mortgage` and `homebuying`. An empty one says "Coming soon."
 3. Set `on: true` to show the section on the live site. Staging always shows it.
 
+## The homebuying guide preview
+- `homebuying/` holds a finished copy of the homebuying education site from Porchlight, for showing people on staging. It opens at `staging.owolol.com/homebuying/`. No owolol page links to it.
+- The build copies the folder as it is, and only when `SITE_ENV` is not `production`, so it never reaches the live site.
+- **Never edit these files here.** They are made by the homebuying site's own build. To update them, replace the whole folder with a new copy, then build, check and push.
+- Every page has a noindex tag and a draft notice. Staging has no password, so anyone with the address can open it.
+- **To take it down:** delete the folder and its line in `eleventy.config.js`, then push. The next deploy removes it from the server.
+
 ## Share and Follow
 - **Turn on a Follow link:** paste the account's full address into `follow` in `site/_data/site.js`, then build, check and push. Staging shows "(coming)" next to an account with no address. The live site hides it.
 - **After launch, test the preview:** Facebook, X and LinkedIn can only read public pages. Once owolol.com is open, put a tool page's address into Facebook's Sharing Debugger, LinkedIn's Post Inspector and a draft post on X, and check the picture and the words.

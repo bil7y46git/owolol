@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHA and VA loan tool</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>FHA and VA loan tool</h1><p class="muted">See what an FHA or VA loan would cost, and whether it fits the rules.</p></div>
+  <div class="note" data-soon="fha va" style="margin-bottom:16px" hidden></div>
+  <div class="seg" role="group" aria-label="Loan type"><button type="button" data-tab="fha" aria-pressed="true">FHA</button><button type="button" data-tab="va" aria-pressed="false">VA</button></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>The purchase</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>You</legend><div id="f2" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>More detail</legend><div id="f3" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow" id="lab"></div>
+        <div class="hero-num" id="pay">$0</div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="kpis" id="kpis"></div>
+        <p class="caption" id="terms" style="margin:16px 0 0"></p>
+      </section>
+      <section class="card"><h2 class="t3">Does it fit the rules?</h2><div class="rows" id="tests" style="margin-top:12px"></div></section>
+      <section class="card" id="resCard" data-min="explore"><h2 class="t3">Residual income: what is left to live on</h2><p class="muted" style="margin:8px 0 12px">Only VA loans use this test. After the house, debts and taxes, enough must be left for food, gas and everything else.</p><div class="scroll"><table class="tight" id="resid"></table></div><p id="residText" style="margin:12px 0 0"></p></section>
+      <section class="card"><h2 class="t3" id="meansT"></h2><ul class="list" id="means"></ul></section>
+      <section class="card" data-min="explore"><h2 class="t3">Before you offer</h2><ul class="list" id="offerL"></ul></section>
+      <section class="card" data-min="analyze"><h2 class="t3">Side by side with a conventional loan</h2><div class="scroll" style="margin-top:12px"><table class="tight" id="vs"></table></div><p id="vsText" style="margin:12px 0 0"></p></section>
+      <section class="card" data-min="analyze"><h2 class="t3" id="feeT"></h2><div class="scroll" style="margin-top:12px"><table class="tight" id="fees"></table></div><p class="caption" id="feeN" style="margin:8px 0 0"></p></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, select, num, kpi} = T, C = PLCalc, usd = C.usd, R = window.REGION, P = window.PRICING;
+  let tab = 'fha';
+  const RES = {West: [491, 823, 990, 1117, 1158, 80], Northeast: [450, 755, 909, 1025, 1062, 80], 'Midwest or South': [441, 738, 889, 1003, 1039, 80]};
+  const YN = [['0', 'No'], ['1', 'Yes']];
+  $('f1').innerHTML = field('price', 'Home price', 'money', {value: 550000, step: 5000, min: 50000}) + field('down', 'Down payment', 'money', {value: 25000, step: 1000}) + PLPlace.county('county');
+  PLPlace.bind({county: 'county', render: () => T.render()});
+  $('f1').insertAdjacentHTML('beforeend', PLRate.field('rate'));
+  $('f2').innerHTML = field('inc', 'Income before tax, a month', 'money', {value: 10500, step: 100}) + field('debts', 'Monthly debt payments', 'money', {value: 450, step: 25}) + '<div id="fScore">' + select('score', 'Credit score', [['760', '760 and up'], ['720', '720 to 759'], ['680', '680 to 719'], ['620', '620 to 679'], ['580', '580 to 619'], ['500', '500 to 579']], '680') + '</div><div id="vaF" class="stack-col">' + select('exempt', 'Do you get VA disability pay, or qualify for it?', YN, '0', 'Also choose Yes for a surviving spouse on DIC, or an active duty Purple Heart recipient.') + select('fam', 'People in your household', [1, 2, 3, 4, 5, 6, 7].map(n => [n, n]), 3) + '</div>';
+  $('f3').innerHTML = field('hoa', 'HOA dues a month', 'money', {value: 0, step: 25}) + '<div id="vaG" class="stack-col">' + select('used', 'Have you used a VA loan before?', YN, '0') + select('region', 'Region', Object.keys(RES).map(k => [k, k === 'West' ? 'West (includes California)' : k]), 'West') + field('sqft', 'Living area (sq ft)', 'plain', {value: 1500, step: 50, hint: 'Used to estimate upkeep and utilities at ' + Math.round(window.ASSUME.vaUpkeepPerSqft * 100) + ' cents a square foot, a common lender shortcut.'}) + field('tax', 'Income and payroll tax, share of pay', 'pct', {value: window.ASSUME.payTaxPct, step: 1, max: 60}) + '</div>';
+  const vaFee = (pct, used) => pct >= 10 ? 1.25 : pct >= 5 ? 1.5 : used ? 3.3 : 2.15;
+  const pc = (x, d = 1) => isFinite(x) ? (x * 100).toFixed(d) + '%' : 'n/a', band = s => s >= 760 ? 'excellent' : s >= 720 ? 'good' : s >= 680 ? 'fair' : 'building';
+  function loan(kind) {
+    const price = num('price'), down = Math.min(num('down'), price), base = price - down, ltv = price ? base / price : 0, b = band(+$('score').value);
+    const pct = price ? down / price * 100 : 0, feePct = kind === 'fha' ? 1.75 : kind === 'va' && $('exempt').value === '0' ? vaFee(pct, $('used').value === '1') : 0;
+    const amt = base * (1 + feePct / 100), rate = PLRate.get(kind) ?? C.rateFor(kind, b), pi = C.pmt(amt, rate);
+    const mi = kind === 'fha' ? base * C.fhaAnnual(base, ltv) / 1200 : kind === 'conventional' && ltv > 0.8 ? base * C.pmiRate(ltv, b) / 1200 : 0, months = !mi ? 0 : kind === 'fha' ? (ltv > 0.9 ? 360 : 132) : C.monthsToBalance(amt, rate, 30, price * 0.8);
+    const ti = price * (R.propertyTaxPct + C.insPct(R)) / 1200 + num('hoa');
+    return {price, down, base, ltv, pct, feePct, fee: base * feePct / 100, amt, rate, pi, mi, months, ti, pay: pi + mi + ti, apr: C.apr(base, amt, rate, 30, mi, months)};
+  }
+  const spent = (d, y) => { let t = d.down; for (let m = 1; m <= y * 12; m++) t += d.pi + (m <= d.months ? d.mi : 0); return t + C.balance(d.amt, d.rate, 30, y * 12); };
+  PLRate.bind('rate', {program: () => tab, sample: () => C.rateFor(tab, band(+$('score').value)), render: () => T.render()});
+  function render(level) {
+    PLRate.use('rate');
+    const va = tab === 'va', d = loan(tab), cv = loan('conventional'), inc = num('inc'), debts = num('debts'), front = d.pay / inc, back = (d.pay + debts) / inc, lim = PLPlace.get(), sc = +$('score').value, noInc = !(inc > 0), ask = 'Add your income above to see this';
+    ['vaF', 'vaG'].forEach(x => { $(x).hidden = !va; }); $('resCard').hidden = !va;
+    $('lab').textContent = `Estimated monthly payment, ${va ? 'VA' : 'FHA'} loan`; $('pay').textContent = usd(d.pay);
+    const minPct = sc >= 580 ? 3.5 : 10, minD = va ? 0 : d.price * minPct / 100;
+    const fam = +$('fam').value, tb = RES[$('region').value], need = (tb[Math.min(fam, 5) - 1] + Math.max(0, fam - 5) * tb[5]), taxes = inc * num('tax') / 100, up = num('sqft') * window.ASSUME.vaUpkeepPerSqft, left = inc - taxes - d.pay - debts - up;
+    const over41 = va && back > 0.41, good = left >= need, extra = left >= need * 1.2;
+    const okDown = d.down >= minD - 1, okLim = va || d.base <= lim.fha;
+    $('verdict').textContent = va ? `${d.down ? pc(d.pct / 100) + ' down' : 'No down payment'}, no monthly mortgage insurance${d.feePct ? `, and a one-time fee of ${usd(d.fee)} added to the loan` : ', and no funding fee'}.` : `${pc(d.pct / 100)} down, with mortgage insurance of ${usd(d.mi)} a month ${d.months === 360 ? 'for as long as you keep the loan' : 'for 11 years'}.`;
+    $('kpis').innerHTML = kpi('Loan amount', usd(d.amt), d.feePct ? `Includes ${usd(d.fee)} upfront ${va ? 'funding fee' : 'insurance'}` : 'No upfront fee') + kpi('Housing share of income', pc(front)) + kpi('With other debts', pc(back));
+    $('terms').textContent = `30-year fixed at ${d.rate.toFixed(3)}% (estimated APR ${d.apr.toFixed(2)}%), based on ${PLRate.source(tab)}. Includes estimated property tax and insurance. Actual terms depend on you, the home and the lender.`;
+    const row = (ok, a, b) => `<div><i style="background:var(--chart-${ok === 1 ? 7 : ok === 0 ? 2 : 3})"></i><span>${a}</span><b style="white-space:normal;text-align:right">${b}</b></div>`;
+    $('tests').innerHTML = va ? row(noInc ? 2 : over41 ? (extra ? 1 : 2) : 1, 'Debt-to-income guideline, 41%', noInc ? ask : over41 ? (extra ? `${pc(back)}, offset by strong residual income` : `${pc(back)}, needs written reasons`) : `${pc(back)}, within`) + row(good ? 1 : 0, `Residual income for ${fam} in the ${$('region').value}`, good ? `${usd(left)}, needs ${usd(need)}` : `${usd(need - left)} short`) + row(d.down ? 1 : 1, 'Down payment', 'None required with full entitlement') + row(d.base <= lim.limit ? 1 : 2, 'Loan size', d.base <= lim.limit ? 'Within the conforming limit' : 'No VA limit with full entitlement, but fewer lenders')
+      : row(okDown ? 1 : 0, `Smallest down payment at this score, ${minPct}%`, okDown ? `Met, ${usd(minD)}` : `${usd(minD - d.down)} more needed`) + row(okLim ? 1 : 0, 'County loan limit', okLim ? `Within ${usd(lim.fha)}` : `${usd(d.base - lim.fha)} over`) + row(noInc ? 2 : front <= 0.31 ? 1 : front <= 0.40 ? 2 : 0, 'Housing share of income, 31%', noInc ? ask : front <= 0.31 ? `${pc(front)}, within` : `${pc(front)}, needs strengths or an automated approval`) + row(noInc ? 2 : back <= 0.43 ? 1 : back <= 0.50 ? 2 : 0, 'With debts, 43%', noInc ? ask : back <= 0.43 ? `${pc(back)}, within` : back <= 0.5 ? `${pc(back)}, needs strengths or an automated approval` : `${pc(back)}, high`);
+    $('resid').innerHTML = '<tr><th>Each month</th><th>Amount</th></tr>' + [['Income before tax', inc], ['Income and payroll tax', -taxes], ['House payment', -d.pay], ['Upkeep and utilities estimate', -up], ['Other debts', -debts]].map(r => `<tr><td>${r[0]}</td><td>${usd(r[1])}</td></tr>`).join('') + `<tr class="sum"><td>Left to live on</td><td>${usd(left)}</td></tr><tr><td>Guideline</td><td>${usd(need)}</td></tr>`;
+    $('residText').innerHTML = good ? (extra ? 'You are at least 20% above the guideline. That can help support a debt ratio above 41%.' : `You meet it. At ${usd(need * 1.2)} or more, it could also help support a debt ratio above 41%.`) : 'This is below the guideline. A lower price, a bigger down payment or less debt would raise it.';
+    $('meansT').textContent = va ? 'What a VA loan means' : 'What an FHA loan means';
+    $('means').innerHTML = (va ? ['<strong>The VA backs it, a lender makes it.</strong> You need a Certificate of Eligibility, which a lender can often pull for you.', '<strong>Zero down is allowed.</strong> A down payment of 5% or 10% still lowers the funding fee.', '<strong>No monthly mortgage insurance.</strong> The one-time funding fee takes its place, and many veterans with a service-connected disability do not pay it.', '<strong>You must live there,</strong> normally within 60 days. A 2 to 4 unit home can work if you live in one unit.', '<strong>You can use it again.</strong> Entitlement can be restored after you sell and pay off the loan.']
+      : ['<strong>The government insures it, a lender makes it.</strong> That insurance is why lenders can accept lower scores and higher debts.', '<strong>You pay for the insurance.</strong> 1.75% upfront, usually added to the loan, plus a monthly premium.', '<strong>The monthly part may never end.</strong> With under 10% down it lasts as long as the loan. Many people later refinance to a conventional loan to drop it.', '<strong>You must live there,</strong> within 60 days, for at least a year. A 2 to 4 unit home can work if you live in one unit.', '<strong>First-time status is not required.</strong>']).map(x => `<li>${x}</li>`).join('');
+    $('offerL').innerHTML = (va ? ['<strong>The appraisal protects you.</strong> With the VA escape clause you can cancel and keep your deposit if the value is below the price.', '<strong>Tidewater.</strong> If the value looks low, the appraiser gives your side about two business days to send better sales. Have your agent ready.', '<strong>Seller help.</strong> Concessions are limited to 4% of value, on top of ordinary closing costs.', '<strong>Agent fee.</strong> You may ask the seller to pay it, and the VA does not count that as a concession. If you pay it yourself, it cannot be added to the loan.', '<strong>Condition.</strong> The home must be safe, sound and sanitary. A condo project needs VA approval.', '<strong>Assumable.</strong> A later buyer with lender approval may take over your loan. Get a release of liability, and know that your entitlement may stay tied up.']
+      : ['<strong>The appraisal protects you.</strong> With the FHA amendatory clause you can cancel and keep your deposit if the value is below the price.', '<strong>Condition matters.</strong> Peeling paint in older homes, missing handrails or a failing roof may have to be fixed first.', '<strong>Seller help.</strong> Up to 6% of the price toward your costs.', '<strong>Gifts are fine.</strong> Family, an employer, a close friend or a charity can give the whole down payment, with a signed letter and a trail from their bank account. Cash they kept at home does not work. If you must pay it back, it is a loan, and the payment counts in your debts.', '<strong>Condos.</strong> The project, or your single unit, needs FHA approval.', '<strong>Assumable.</strong> A later buyer who qualifies may take over your loan and its rate.', '<strong>Fixer?</strong> The 203(k) version adds repair money to the loan.']).map(x => `<li>${x}</li>`).join('');
+    const cvOk = cv.pct >= 3 && sc >= 620, w = [['Rate', x => x.rate.toFixed(3) + '%'], ['Estimated APR', x => x.apr.toFixed(2) + '%'], ['Loan with fees', x => usd(x.amt)], ['Mortgage insurance a month', x => x.mi ? usd(x.mi) : 'None'], ['How long it lasts', x => !x.mi ? '-' : x.months === 360 ? 'Life of the loan' : (x.months / 12).toFixed(0) + ' years'], ['Payment', x => usd(x.pay)], ['Cost if you leave after 5 years', x => usd(spent(x, 5))], ['After 10 years', x => usd(spent(x, 10))]];
+    $('vs').innerHTML = `<tr><td></td><th>${va ? 'VA' : 'FHA'}</th><th>Conventional</th></tr>` + w.map(r => `<tr><td>${r[0]}</td><td>${r[1](d)}</td><td>${r[1](cv)}</td></tr>`).join('');
+    const diff = spent(cv, 10) - spent(d, 10);
+    $('vsText').innerHTML = `Over 10 years the ${diff > 0 ? (va ? 'VA' : 'FHA') : 'conventional'} loan costs about <strong>${usd(Math.abs(diff))}</strong> less in this example, counting down payment, payments and what you still owe, without taxes and insurance.${cvOk ? '' : ' A conventional loan may not be available with this down payment or score.'}`;
+    $('feeT').textContent = va ? 'VA funding fee' : 'FHA mortgage insurance';
+    $('fees').innerHTML = va ? '<tr><th>Down payment</th><th>First use</th><th>Later use</th></tr>' + [['Under 5%', 2.15, 3.3], ['5% to under 10%', 1.5, 1.5], ['10% or more', 1.25, 1.25]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}%</td><td>${r[2]}%</td></tr>`).join('') : '<tr><th>Loan-to-value</th><th>Annual rate, loan to $726,200</th><th>Annual rate, larger loan</th><th>Lasts</th></tr>' + [['90% or less', '0.50%', '0.70%', '11 years'], ['Over 90% to 95%', '0.50%', '0.70%', 'Life of the loan'], ['Over 95%', '0.55%', '0.75%', 'Life of the loan']].map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+    $('feeN').textContent = va ? 'Not charged if you receive VA disability compensation, qualify for it but take retirement or active duty pay, receive DIC as a surviving spouse, or have an active duty Purple Heart. Apply for disability before closing if you can. A later award may bring a refund.' : 'For 30-year loans. The 1.75% upfront premium is separate. FHA mortgage insurance rates can change by HUD notice.';
+    T.save({kind: tab, touched});
+  }
+  document.querySelectorAll('.seg [data-tab]').forEach(x => x.addEventListener('click', () => { tab = x.dataset.tab; document.querySelectorAll('.seg [data-tab]').forEach(y => y.setAttribute('aria-pressed', y === x)); T.render(); }));
+  let touched = false; document.addEventListener('input', () => { touched = true; }, true);
+  PLPlace.examples({price: 'price', base: 550000, scale: ['down', 'inc'], cap: c => c.fha});
+  T.start({id: 'fha-va', render, levels: {simple: 'Payment and basic rules', explore: 'Residual income, offer rules', analyze: 'Fees, and versus conventional'},
+    onShared: s => { if (s.income && s.income.used && !touched) { $('inc').value = s.income.total; T.render(); } },
+    notice: 'Porchlight is not affiliated with, endorsed by, or acting for HUD, FHA, the VA or any government agency. Only a lender can decide on your loan, and many set stricter rules.'});
+})();
+</script>
+</body>
+</html>

@@ -584,3 +584,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - A tool's own name stays, and its page now says what the name means the first time it is used (flyer, cover, edge, flub, Knievel, requirement, catalyst, security blanket).
 - Game answers that only made sense after reading the reason now stand without it. Second rounds in The Right Dose say what carried over from the first.
 - GREEAATT is on hold and was not touched.
+
+## D-102. The homebuying guide is previewed on staging (Dec 28, 2026, David: "Lets push this to staging.")
+- The homebuying education site is a separate project. Its finished pages sit in `homebuying/` and open at `staging.owolol.com/homebuying/`, only to share the draft.
+- It stays off the live owolol site, and no owolol page links to it. Its name, look and content rules are its own, so the owolol rules for copy don't apply inside that folder.
+- Its name on the pages, Homebulb, is a placeholder.

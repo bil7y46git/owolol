@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract reader</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Contract reader</h1><p class="muted">Paste a purchase agreement and see dates, protections and questions to ask.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="stack-col" role="main">
+      <section class="card">
+        <h2 class="t3">Paste your contract or offer</h2>
+        <p class="muted" style="margin:8px 0 12px">Open the PDF, select all, copy, and paste the text here. It is read on this page only. It is not sent to us, to AI, or to anyone else, and it is gone when you close the page.</p>
+        <label for="src" class="caption">Contract text</label>
+        <textarea id="src" name="secret-contract" autocomplete="off" spellcheck="false" placeholder="Paste the text of your purchase agreement, counter offer or addendum"></textarea>
+        <div class="btns"><button class="btn primary" type="button" id="sample">Try a sample</button><button class="btn outline" type="button" id="wipe">Clear</button></div>
+      </section>
+      <section class="card" id="empty"><h2 class="t3">What it looks for</h2><p class="muted" style="margin:8px 0 0">Price, deposit and dates. The protections that let you cancel. Seller credits and agent pay. Wording that can cost you money, such as a deposit that cannot be refunded. Then it gives you questions for your agent or attorney.</p></section>
+      <div id="out" class="stack-col" hidden>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Look at these first</div>
+        <div class="hero-num" id="count"></div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="options" id="flags"></div>
+      </section>
+      <section class="card"><h2 class="t3">The basics we found</h2><div class="rows" id="basics" style="margin-top:12px"></div><p class="caption" style="margin:8px 0 0">"Not found" may only mean the wording or the paste is unusual. Check the page itself.</p></section>
+      <section class="card"><h2 class="t3">Your protections</h2><div class="scroll" style="margin-top:12px"><table id="prot" class="tight"></table></div></section>
+      <section class="card"><h2 class="t3">Questions to ask before you sign</h2><ol class="list" id="ask"></ol><button class="btn outline" type="button" data-copy="ask">Copy questions</button></section>
+      <section class="card" data-min="explore"><h2 class="t3">What each part means</h2><p class="muted" style="margin:8px 0 0">With the sentence from your own document.</p><div id="topics"></div></section>
+      <section class="card" data-min="analyze"><h2 class="t3">Every amount and time limit</h2><p class="muted" style="margin:8px 0 12px">In the order they appear. Compare them with what you agreed to.</p><div class="scroll"><table id="nums" class="tight"></table></div></section>
+      </div>
+      <section class="card" data-min="explore"><h2 class="t3">Coming later: an AI reading</h2><p class="muted" style="margin:8px 0 0">A later version may offer to have AI read the whole document. It would ask your permission first, and tell you where the text goes. This version never leaves your screen.</p></section>
+      <section class="card foot" id="notice"></section>
+  </div>
+</div>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, esc} = T;
+  const TOPICS = [
+    ['liq', 'Liquidated damages', /liquidated damages/i, 'Sets what the seller keeps if you back out without a valid reason. In California it is usually limited to 3% of the price on a home you will live in, and it needs both sides to initial it.', 'If I default, exactly how much of my deposit could the seller keep?'],
+    ['loan', 'Loan contingency', /(loan|financ\w+|mortgage)[^.\n]{0,60}contingen|contingen[^.\n]{0,60}(loan|financ\w+|mortgage)/i, 'Lets you cancel if you cannot get the loan described, until you remove it in writing. It may not help if the problem is the appraisal or insurance.', 'What day does my loan contingency end, and what has to be done before I remove it?'],
+    ['appr', 'Appraisal contingency', /apprais\w*[^.\n]{0,80}contingen|contingen[^.\n]{0,80}apprais/i, 'Lets you renegotiate or cancel if the home appraises for less than the price.', 'If the appraisal is low, what are my choices and my deadline?'],
+    ['insp', 'Inspection contingency', /(inspection|investigation)s?[^.\n]{0,80}contingen|contingen[^.\n]{0,80}(inspection|investigation)/i, 'Lets you inspect the home, ask for repairs or credits, and cancel if you are not satisfied.', 'Which inspections should I order for this home, and by what day?'],
+    ['insu', 'Insurance contingency', /insur\w*[^.\n]{0,80}contingen|contingen[^.\n]{0,80}insur/i, 'Lets you cancel if you cannot get suitable homeowners insurance. In newer California forms the loan contingency does not cover this.', 'Am I protected if I cannot get insurance I can afford?'],
+    ['sale', 'Sale of the buyer\'s home', /(sale|closing) of (the )?(buyer'?s?|purchaser'?s?) (property|home|residence)/i, 'Makes your purchase depend on selling a home you own.', 'If my current home does not sell, can I cancel and get my deposit back?'],
+    ['credit', 'Seller credit', /(seller|closing cost)s?[^.\n]{0,60}(credit|concession|contribut)/i, 'Money from the seller toward your costs. Loan programs limit it, and the excess can be lost.', 'Does my lender approve this credit amount, and will I be able to use all of it?'],
+    ['comp', 'Agent compensation', /(broker|agent|commission)[^.\n]{0,80}(compensation|commission|fee|paid|pay)/i, 'Who pays your agent and how much. It should match your buyer agreement. It is negotiable.', 'If the seller pays less than my buyer agreement says, do I owe the difference?'],
+    ['poss', 'Possession and keys', /(possession|occupancy)[^.\n]{0,80}(deliver|close|record|date|day|transfer)/i, 'When you can move in, and whether the seller may stay after closing.', 'If the seller stays after closing, what rent, deposit and end date are in writing?'],
+    ['asis', 'As-is condition', /\bas[- ]is\b|present physical condition/i, 'The seller does not promise to fix anything. You can still inspect and ask.', 'I understand it is as-is. Can I still ask for repairs or a credit?'],
+    ['items', 'Items included or left out', /(items|fixtures|personal property|appliances)[^.\n]{0,60}(included|excluded|convey)/i, 'What stays with the home. If it matters to you, it should be named.', 'Are the appliances and fixtures I expect listed by name?'],
+    ['hoa', 'Homeowners association', /homeowners'? association|\bHOA\b|common interest/i, 'Rules, dues, reserves and lawsuits of the association become yours.', 'When will I get the HOA documents, and how long do I have to review them?'],
+    ['disc', 'Seller disclosures', /disclosure statement|natural hazard|seller property questionnaire/i, 'What the seller must tell you. In California, late or changed key disclosures can give you a new right to cancel for 3 or 5 days.', 'Which disclosures are still missing?'],
+    ['solar', 'Solar or leased equipment', /\bsolar\b|leased (item|equipment)|power purchase/i, 'You may be taking over a lease or a loan. Your lender may count the payment.', 'Is the solar owned, leased or financed, and what would I take over?'],
+    ['fhava', 'FHA or VA clause', /amendatory|escape clause/i, 'With an FHA or VA loan you can cancel with your deposit if the value is below the price.', 'Is the FHA or VA appraisal clause signed by everyone?'],
+    ['arb', 'Arbitration', /arbitrat/i, 'Disputes go to a private decision maker, not a judge or jury, with little right to appeal. It usually applies only if both sides initial it.', 'Do I want to give up court and a jury for a dispute?'],
+    ['term', 'Termite and repairs', /termite|wood[- ]destroying|pest (inspection|control|report)/i, 'Who pays for the report is not the same as who pays for the repairs.', 'Who pays for termite repairs if the report finds a problem?'],
+    ['lead', 'Lead paint', /lead[- ]based paint/i, 'For homes built before 1978 you get a disclosure and a chance to test.', 'Do I want a lead test before I give up that right?'],
+  ];
+  const FLAGS = [
+    ['Deposit may not be refundable', /non-?refundable|deposit[^.\n]{0,60}(not be refund|forfeit)/i, 'You could lose the deposit even if a protection would normally return it.'],
+    ['Deposit may be released early', /(release|disburs|pass)\w*[^.\n]{0,60}deposit[^.\n]{0,60}(to (the )?seller|prior|before|upon)|deposit[^.\n]{0,40}released to (the )?seller/i, 'Money that leaves escrow before closing is hard to get back.'],
+    ['A protection is waived or removed', /(waive[sd]?|waiving|remov(es|ed)|no)\b[^.\n]{0,50}(contingenc|appraisal|inspection)|contingenc\w*[^.\n]{0,40}(is|are|be)? ?(waived|removed)|not contingent (up)?on/i, 'Make sure you meant to give this up, and that you could pay the cost if something goes wrong.'],
+    ['Appraisal gap promise', /apprais\w*[^.\n]{0,80}(gap|shortfall|difference|regardless)|regardless of (the )?apprais/i, 'You may have to pay the difference in cash. Look for a dollar limit.'],
+    ['Escalation clause', /escalat/i, 'Your price can rise by itself. Check the ceiling and how the other offer is proven.'],
+    ['Wire instructions in the text', /(wire|wiring) (instruction|transfer)|routing number|account number/i, 'Never use wiring details from a document or email without calling a number you already trust.'],
+    ['Seller stays after closing', /rent[- ]?back|seller (in|to remain in|retains?) possession|leaseback/i, 'Get rent, deposit, end date and insurance in writing. Tell your lender.'],
+    ['Assignment', /assign(ment|able|s)?\b[^.\n]{0,60}(contract|agreement|rights)/i, 'Someone may be able to transfer the contract. Ask who and when.'],
+    ['Side agreement', /outside (of )?(escrow|closing)|side (agreement|letter)|not (be )?disclosed to (the )?lender/i, 'Every payment must be in the contract and shown to your lender. Hiding one can be loan fraud.'],
+    ['Blank left in the text', /_{4,}|\$\s*_{2,}/, 'Fill in or cross out every blank before you sign.'],
+  ];
+  const SAMPLE = `SAMPLE FOR PRACTICE ONLY. Not a real form.
+Purchase price is $700,000. Buyer will deliver an initial deposit of $21,000 to escrow within 3 business days after acceptance. Close of escrow is 30 days after acceptance.
+Loan contingency: this agreement is contingent on Buyer obtaining a loan of $630,000 at a rate not above 7.50%. Buyer has 17 days after acceptance to remove the loan contingency.
+Buyer waives the appraisal contingency and agrees to pay any appraisal gap in cash.
+Inspection contingency: Buyer has 10 days after acceptance to complete all inspections. The property is sold as-is.
+Seller will give Buyer a credit of $12,000 toward closing costs. Seller will pay Buyer's broker compensation as stated in the buyer agreement.
+Upon removal of contingencies the deposit is released to Seller and is non-refundable.
+Seller to remain in possession for 20 days after close of escrow under a rent-back at $____ a day.
+The refrigerator and washer are items included in the sale. Solar panels are leased.
+Liquidated damages: if Buyer defaults, Seller keeps the deposit up to 3% of the price.
+Disputes go to arbitration if both parties initial.`;
+  const money = /\$\s?\d[\d,]*(?:\.\d{2})?/;
+  function quote(t, i, len) { let a = Math.max(t.lastIndexOf('.', i - 1), t.lastIndexOf('\n', i - 1)) + 1, b = t.slice(i + len).search(/[.\n](\s|$)/); b = b < 0 ? t.length : i + len + b + 1; let q = t.slice(a, b).trim(); return q.length > 280 ? t.slice(Math.max(a, i - 80), i + 200).trim() + '...' : q; }
+  const find = (t, re) => { const m = re.exec(t); return m ? quote(t, m.index, m[0].length) : null; };
+
+  function render(level) {
+    const t = $('src').value.replace(/\r/g, '').replace(/[ \t]+/g, ' ').slice(0, 400000), has = t.trim().length > 40;
+    $('out').hidden = !has; $('empty').hidden = has; if (!has) { T.save({used: false}); return; }
+    const near = (label, val) => { const m = new RegExp(label.source + '[^.\\n]{0,90}?(' + val.source + ')', 'i').exec(t); return m ? m[m.length - 1].trim() : null; };
+    const days = /\(?\d{1,3}\)? (?:business |calendar )?days?/, dt = /\d{1,2}\/\d{1,2}\/\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w* \d{1,2},? \d{4}/i, when = new RegExp(dt.source + '|' + days.source, 'i');
+    const basics = [['Purchase price', near(/(?:purchase )?price/, money)], ['Deposit', near(/deposit/, money)], ['Loan amount', near(/loan/, money)], ['Interest rate limit', near(/(?:rate|interest)/, /\d{1,2}\.\d{1,3} ?%/)], ['Closing', near(/clos(?:e of escrow|ing)/, when)], ['Seller credit', near(/(?:credit|concession)/, money)]];
+    $('basics').innerHTML = basics.map(b => `<div><i style="background:var(--chart-${b[1] ? 7 : 3})"></i><span>${b[0]}</span><b>${b[1] ? esc(b[1]) : 'Not found'}</b></div>`).join('');
+    const F = FLAGS.map(f => [f[0], f[2], find(t, f[1])]).filter(f => f[2]);
+    const hit = {}; TOPICS.forEach(p => { const q = find(t, p[2]); if (q) hit[p[0]] = q; });
+    const PROT = [['loan', 'Loan', /loan|financ|mortgage/], ['appr', 'Appraisal', /apprais/], ['insp', 'Inspection', /inspection|investigation/], ['insu', 'Insurance', /insur/]];
+    const rows = PROT.map(([id, n, w]) => { const q = hit[id], gone = q && /waive|no \w+ contingen|not contingent|(is|are|be) removed/i.test(q) && !/to remove/i.test(q), at = q ? t.indexOf(q.slice(0, 40)) : -1, d = q && days.exec(at < 0 ? q : t.slice(at, at + q.length + 160)); return [n, !q ? 'Not found' : gone ? 'May be waived' : 'Found', q && !gone && d ? d[0] : '', q]; });
+    $('prot').innerHTML = '<tr><th>Protection</th><th class="l">In your text</th><th class="l">Time limit nearby</th></tr>' + rows.map(r => `<tr><td>${r[0]}</td><td class="l"><span class="pill ${r[1] === 'Found' ? 'good' : 'warn'}">${r[1]}</span></td><td class="l">${esc(r[2]) || '-'}</td></tr>`).join('');
+    const miss = rows.filter(r => r[1] !== 'Found').map(r => r[0].toLowerCase());
+    $('count').textContent = F.length + miss.length;
+    $('verdict').innerHTML = F.length + miss.length ? `${F.length} passage${F.length === 1 ? '' : 's'} to read closely${miss.length ? `, and ${miss.length} protection${miss.length === 1 ? '' : 's'} not clearly found: ${miss.join(', ')}` : ''}. Ask about each one.` : 'Nothing on our watch list appeared. That does not mean the contract is safe. Read it all, and ask your agent.';
+    $('flags').innerHTML = F.map(f => `<div class="option"><b>${f[0]}</b><p style="color:var(--foreground)">${f[1]}</p><p class="quote">${esc(f[2])}</p></div>`).join('');
+    const qs = [...F.map(f => ({'Deposit may not be refundable': 'When, if ever, does my deposit stop being refundable?', 'Deposit may be released early': 'Why would my deposit leave escrow before closing, and can we take that out?', 'A protection is waived or removed': 'Which protections am I giving up, and what is the most it could cost me?', 'Appraisal gap promise': 'Can we cap the appraisal gap at a dollar amount I can pay?', 'Escalation clause': 'What is the highest price this could reach?', 'Seller stays after closing': 'What rent, deposit and move-out date protect me if the seller stays?', 'Blank left in the text': 'Can we fill in every blank before I sign?', 'Side agreement': 'Has my lender seen every payment and promise in this deal?'}[f[0]])).filter(Boolean), ...miss.map(m => `Do I have ${/^[aeiou]/.test(m) ? 'an' : 'a'} ${m} contingency, and where is it written?`), ...TOPICS.filter(p => hit[p[0]]).map(p => p[4])];
+    $('ask').innerHTML = [...new Set(qs)].slice(0, level === 'simple' ? 7 : 40).map(q => `<li>${q}</li>`).join('');
+    $('topics').innerHTML = TOPICS.filter(p => hit[p[0]]).map(p => `<h3 class="t4">${p[1]}</h3><p style="margin:0">${p[3]}</p><p class="quote">${esc(hit[p[0]])}</p>`).join('') || '<p class="muted">No topics recognized.</p>';
+    if (level === 'analyze') { const re = new RegExp(`${money.source}|${days.source}|${dt.source}|\\d{1,3}(?:\\.\\d+)? ?%`, 'gi'), L = []; let m; while ((m = re.exec(t)) && L.length < 200) L.push([m[0], quote(t, m.index, m[0].length)]); $('nums').innerHTML = '<tr><th>Found</th><th class="l">Where</th></tr>' + L.map(x => `<tr><td style="white-space:nowrap">${esc(x[0])}</td><td class="l">${esc(x[1])}</td></tr>`).join(''); }
+    T.save({used: true, flags: F.length, missing: miss.length, sample: t.startsWith('SAMPLE')});   // counts only, never the text
+  }
+  $('sample').addEventListener('click', () => { $('src').value = SAMPLE; T.render(); });
+  $('wipe').addEventListener('click', () => { $('src').value = ''; T.render(); });
+  T.start({id: 'contract', render, levels: {simple: 'What to look at first', explore: 'What each part means', analyze: 'Every amount and deadline'},
+    notice: 'This reader matches words and patterns. It can miss things, misread them, or find something that does not matter. It is not a legal review, and we are not your attorney. Never sign, cancel or give up a right based on it. For advice about your contract, ask a licensed real estate agent or an attorney.'});
+})();
+</script>
+</body>
+</html>

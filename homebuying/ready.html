@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing readiness score</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Closing readiness score</h1><p class="muted">See how ready you are for a smooth closing, and what to do next.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+
+  <div class="stack-col" role="main">
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Readiness to close smoothly</div>
+        <div class="scorewrap"><div class="hero-num" id="score">0</div><div style="flex:1;min-width:220px"><div class="bar"><i id="bar"></i></div><p class="lead-line" id="verdict" style="margin:12px 0 0"></p></div></div>
+        <p class="caption" style="margin:16px 0 0">Only you see this score. It measures preparation. It does not predict approval, and no lender uses it.</p>
+      </section>
+      <section class="card"><h2 class="t3">What would help most now</h2><div class="options" id="next"></div></section>
+      <section class="card"><h2 class="t3">Your checklist</h2><p class="muted" style="margin:8px 0 0">Check what is true today. Items marked "from your tools" were filled in as you used the site, and you can change them.</p><div id="list"></div></section>
+      <section class="card" data-min="explore"><h2 class="t3">Score by area</h2><div class="scroll" style="margin-top:12px"><table id="areas" class="tight"></table></div></section>
+      <section class="card" data-min="explore"><h2 class="t3">Why automated approval raises your certainty</h2>
+        <p style="margin:8px 0 12px">Most loans are run through an automated underwriting system: Fannie Mae's Desktop Underwriter or Freddie Mac's Loan Product Advisor. A loan advisor can run it before you make an offer.</p>
+        <div class="options" style="margin-top:0"><div class="option"><b>1. Pre-qualified</b><p>Someone asked about your numbers. Nothing was checked.</p></div><div class="option"><b>2. Documents reviewed</b><p>Your pay, assets and credit were read by the loan team.</p></div><div class="option"><b>3. Automated approval</b><p>The system reviewed your file and listed what it still needs.</p></div><div class="option best"><b>4. Income validated</b><p>The system matched your income, job or assets with a trusted data source. The lender then gets relief from some later checks, if the loan closes by the date it gives.</p></div></div>
+        <p class="muted" style="margin:12px 0 0">Each step removes a surprise that could stop a closing. None is a final approval: the home, the appraisal, insurance and any change in your life still matter.</p></section>
+      <section class="card" data-min="analyze"><h2 class="t3">How the score is built</h2><p style="margin:8px 0 0">Each item has points that add up to 100. The largest go to proven income, documented cash and a reviewed approval, because those are the things a lender must confirm before closing. The weights are our judgment, not a statistical model.</p><div class="scroll" style="margin-top:12px"><table id="weights" class="tight"></table></div></section>
+      <section class="card"><h2 class="t3">Share the useful part, not the score</h2><p style="margin:8px 0 12px">Your agent can use some of this to strengthen an offer. Choose what to share, and keep the rest private.</p><a class="btn primary" href="share.html" data-go="share">Build a summary for my agent</a></section>
+      <section class="card foot" id="notice"></section>
+  </div>
+</div>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$} = T;
+  const I = [
+    ['c1', 'Credit', 5, 'I have read my credit reports and fixed any errors', 'Free every week at AnnualCreditReport.com. Errors take weeks to fix.', 'mortgage', 'Read about credit'],
+    ['c2', 'Credit', 5, 'I have paid every bill on time for the last 12 months', 'Recent late payments weigh the most.', 'mortgage', 'Read about credit'],
+    ['c3', 'Credit', 3, 'I will not open, co-sign or finance anything until I have keys', 'Lenders check for new debt right up to closing.', 'pitfalls', 'See the pitfalls'],
+    ['i1', 'Income', 8, 'I worked out my income the way a lender counts it', 'Tips, overtime, rental income and self-employment are often counted for less than people expect.', 'income', 'Open the income calculator', s => s.income && s.income.touched],
+    ['i2', 'Income', 7, 'I have two years of W-2s or tax returns and a recent pay stub ready', 'Complete files get faster answers.', 'mortgage', 'See the document list'],
+    ['i3', 'Income', 5, 'My job and pay will not change before closing', 'Your employer may be called in the last 10 business days.', 'pitfalls', 'See the pitfalls'],
+    ['m1', 'Cash', 8, 'My down payment and closing costs are in my own accounts', 'Two months of statements are normal for a purchase.', 'cash', 'Plan my cash'],
+    ['m2', 'Cash', 5, 'I can show where every large deposit and gift came from, or I have none', 'One deposit over half your monthly income needs a paper trail. A gift needs a signed letter too.', 'pitfalls', 'Handle a large deposit'],
+    ['m3', 'Cash', 6, 'I will still have at least three months of housing costs saved after closing', 'It protects you, and it helps approval.', 'cash', 'Plan my cash'],
+    ['b1', 'Budget', 4, 'I know the full monthly cost I am comfortable with', 'Include taxes, insurance, HOA and upkeep.', 'calculator', 'Estimate my price', s => s.afford && s.afford.touched],
+    ['b2', 'Budget', 5, 'I compared a bigger down payment with a lower rate or paying off debt', 'The same cash can do very different things.', 'cash', 'Open the cash optimizer', s => s.cash && s.cash.touched],
+    ['a1', 'Approval', 7, 'A lender has reviewed my documents, not just my answers', 'Pre-qualified and pre-approved are not the same.', 'get-started', 'Talk with a loan advisor'],
+    ['a2', 'Approval', 6, 'My file has an automated approval', 'Ask: has my loan been run through DU or LPA, and what did it say?', 'certainty', 'Why this matters'],
+    ['a3', 'Approval', 5, 'My income, job or assets were validated by that system', 'Ask for the close-by date.', 'certainty', 'Why this matters'],
+    ['o1', 'Offer', 3, 'I checked nearby sales for the homes I like', 'It is your best guard against a low appraisal.', 'offer', 'Check a price', s => s.offer && s.offer.touched],
+    ['o2', 'Offer', 4, 'I know what I would do if the appraisal were low', 'Decide before you offer.', 'offer', 'See the options', s => s.offer && s.offer.touched],
+    ['o3', 'Offer', 4, 'I know which contract protections I am keeping, and their dates', 'Removing one too soon puts your deposit at risk.', 'contract', 'Read a contract', s => s.contract && s.contract.used && !s.contract.sample],
+    ['t1', 'Team', 3, 'I have read and understood my agreement with my agent', 'It says what they do, what they are paid and when it ends.', 'agents', 'What an agent does'],
+    ['t2', 'Team', 3, 'I have a home insurance quote or a plan to get one in the first three days', 'Insurance can stop a California closing.', 'deal', 'See the timeline'],
+    ['t3', 'Team', 4, 'I know to call a trusted number before I wire money', 'It is the simplest way to avoid the largest loss.', 'deal', 'See the wire steps'],
+  ];
+  const AREAS = [...new Set(I.map(x => x[1]))], set = {}, own = {};
+  $('list').innerHTML = AREAS.map(a => `<h3 class="t4">${a}</h3><div class="checks" style="margin-top:0">${I.filter(x => x[1] === a).map(x => `<label><input type="checkbox" id="${x[0]}"><span>${x[3]}<small id="s_${x[0]}"></small></span></label>`).join('')}</div>`).join('');
+  I.forEach(x => $(x[0]).addEventListener('input', () => { own[x[0]] = true; }));
+  function render(level) {
+    const s = T.shared();
+    I.forEach(x => { const auto = x[7] && x[7](s); if (auto && !own[x[0]]) $(x[0]).checked = true; $('s_' + x[0]).textContent = (auto ? 'From your tools. ' : '') + (level === 'simple' ? '' : x[4]); set[x[0]] = $(x[0]).checked; });
+    const tot = I.reduce((n, x) => n + (set[x[0]] ? x[2] : 0), 0), miss = I.filter(x => !set[x[0]]).sort((a, b) => b[2] - a[2]);
+    $('score').textContent = tot; $('bar').style.width = tot + '%';
+    $('verdict').innerHTML = tot >= 85 ? '<strong>Well prepared.</strong> Few surprises should be left on your side.' : tot >= 60 ? '<strong>Getting close.</strong> A few open items could still slow you down.' : tot >= 30 ? '<strong>A good start.</strong> Work through the largest items before you make an offer.' : '<strong>Just beginning.</strong> Start with the three steps below.';
+    $('next').innerHTML = miss.slice(0, 3).map(x => `<div class="option"><span class="pill info">${x[1]}, ${x[2]} points</span><b>${x[3]}</b><p>${x[4]}</p><p style="margin-top:auto"><a href="index.html#${x[5]}" data-go="${x[5]}">${x[6]}</a></p></div>`).join('') || '<p>Everything is checked. Keep it that way until you have keys.</p>';
+    $('areas').innerHTML = '<tr><th>Area</th><th>Points</th><th class="l" style="width:50%">Done</th></tr>' + AREAS.map(a => { const L = I.filter(x => x[1] === a), m = L.reduce((n, x) => n + x[2], 0), g = L.reduce((n, x) => n + (set[x[0]] ? x[2] : 0), 0); return `<tr><td>${a}</td><td>${g} of ${m}</td><td><div class="bar"><i style="width:${g / m * 100}%"></i></div></td></tr>`; }).join('');
+    $('weights').innerHTML = '<tr><th>Item</th><th class="l">Area</th><th>Points</th></tr>' + [...I].sort((a, b) => b[2] - a[2]).map(x => `<tr${set[x[0]] ? ' class="hl"' : ''}><td>${x[3]}</td><td class="l">${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+    T.save({score: tot, items: I.filter(x => set[x[0]]).map(x => x[0])});
+  }
+  T.start({id: 'ready', render, levels: {simple: 'Your score and next steps', explore: 'Why each item matters', analyze: 'How it is scored'}, onShared: () => T.render(),
+    notice: 'This score is a personal checklist. It is not a credit score, a credit decision, a pre-approval or a promise that a loan will close. Porchlight does not receive it or use it to decide on a loan.'});
+})();
+</script>
+</body>
+</html>

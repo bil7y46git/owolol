@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is that not my rate?</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Why is that not my rate?</h1><p class="muted">Turn four dials, your credit, your down payment, the home and how you will use it, and see an estimate of how a price could differ from the rate in the news.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>You</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>The home</legend><div id="f2" class="stack-col"></div></fieldset></div>
+      <div class="card"><fieldset><legend>The loan</legend><div id="f3" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Impact to my loan cost</div>
+        <p class="lead-line" id="intro" style="margin-top:8px"></p>
+        <div class="kpis" id="kpis"></div>
+        <h2 class="t3" style="margin-top:24px">Estimated pricing receipt</h2>
+        <p class="muted" style="margin:8px 0 12px">Each line is a pricing charge from Fannie Mae's published grid, as a share of the loan amount. Lenders call them LLPAs. You pay them as points at closing or as a higher rate.</p>
+        <div class="scroll"><table class="tight" id="receipt"></table></div>
+        <p style="margin:12px 0 0"><strong>This covers one part of the cost.</strong> It leaves out lender fees, mortgage insurance and closing costs, which are outside the rate and also differ from buyer to buyer.</p>
+        <ul class="list" style="margin-top:8px"><li>Closing costs, mortgage insurance and the full monthly payment: <a href="#" data-go="calculator">how much home can I afford?</a></li><li>Transfer tax, escrow and title customs where you are buying: <a href="#" data-go="county-costs">county costs and limits</a></li><li>Points and lender fees on the same loan: "Same buyer, five lenders", below</li></ul>
+        <p class="caption" id="rnote" style="margin:12px 0 0"></p>
+        <p class="caption" style="margin:8px 0 0"><strong>A price you can rely on</strong> comes once your income, savings and credit are verified and the home is included. Tips, bonuses, rental income and self-employment often count for less than buyers expect. <a href="#" data-go="income">Check how your income may count</a>.</p>
+      </section>
+      <section class="card">
+        <h2 class="t3">Same day, same lender, four buyers</h2>
+        <p class="muted" style="margin:8px 0 12px">Four made-up buyers of the same home, priced from the same grid on the same day. Not everybody gets the same.</p>
+        <div class="plans four" id="four"></div>
+      </section>
+      <section class="card" id="fiveCard">
+        <h2 class="t3">Same buyer, five lenders</h2>
+        <p class="muted" style="margin:8px 0 12px">Your numbers set part of the price, and the lender sets the rest. Here is how five made-up companies might price your loan on the same day.</p>
+        <div style="max-width:280px" id="fiveYears"></div>
+        <div class="scroll" style="margin-top:12px"><table class="tight" id="five"></table></div>
+        <p id="fiveText" style="margin:12px 0 0"></p>
+        <p class="caption" style="margin:12px 0 0">These are examples of how prices differ across the market, not real lenders, quotes or a list of choices at Porchlight. The cost compared is points and fees, plus payments over your stay, plus what you would still owe.</p>
+      </section>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Impact to getting the loan</div>
+        <p class="muted" style="margin:8px 0 0">A separate question from price. These are the common rules for a conventional loan. They are not an approval.</p>
+        <ul class="elig" id="elig"></ul>
+      </section>
+      <section class="card" data-min="explore"><h2 class="t3">One step better</h2><p class="muted" style="margin:8px 0 12px">What moving to the next band is worth on this loan.</p><ul class="list" id="steps"></ul></section>
+      <section class="card" data-min="explore"><h2 class="t3">The whole grid, with you on it</h2><p class="muted" style="margin:8px 0 12px">Charges for buying a home with a loan longer than 15 years, before the lines for the home and its use. Darker costs more.</p>
+        <div class="scroll"><table class="tight heat" id="grid"></table></div></section>
+      <section class="card" data-min="analyze"><h2 class="t3">How this is worked out</h2><ul class="list">
+        <li>Charges come from Fannie Mae's Loan-Level Price Adjustment Matrix dated December 10, 2026, for purchase loans. Freddie Mac's grid is similar. FHA, VA and jumbo loans are priced in other ways.</li>
+        <li>We take the published rate to mean a score of 780 or more, 20% down, and a single-family house you live in. That is our assumption. Freddie Mac's weekly average is an average of ordinary home loans within the standard loan limits.</li>
+        <li>A charge is turned into a rate using the amount you set for one point. Real pricing is not a straight line, changes daily, and differs by lender.</li>
+        <li>The charges are waived for first-time buyers with income at or below the area median (120% of it in high-cost areas) and on HomeReady loans.</li>
+        <li>Debt-to-income has no charge on this grid, which is only Fannie Mae's part of the price. Lenders add their own adjustments, and lender rate sheets carry charges above 45% debt-to-income, for example on loans where the lender pays the mortgage insurance. Jumbo loans and mortgage insurance are priced for it too.</li>
+        <li>Mortgage insurance, the lender's own costs and margin, and the length of your lock are priced on top and are not shown here.</li>
+      </ul></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=7ad53aa2b5"></script>
+<script src="calc-core.js?v=7f12395cdd"></script>
+<script src="tool.js?v=a0eb6411bb"></script>
+<script src="own-rate.js?v=03591c1aa1"></script>
+<script src="place.js?v=90338b1ba7"></script>
+<script src="glossary.js?v=271439a486"></script>
+<script src="gloss.js?v=2c490cf7a5"></script>
+<script src="print.js?v=4f660c66cb"></script>
+<script src="a11y.js?v=330a5a4190"></script>
+<script>
+(() => {
+  const T = PLTool, {$, field, select, num, kpi} = T, C = PLCalc, usd = C.usd, R = window.REGION;
+  const LTV = [30, 60, 70, 75, 80, 85, 90, 95, 97], LTVL = ['30% or less', '30 to 60%', '60 to 70%', '70 to 75%', '75 to 80%', '80 to 85%', '85 to 90%', '90 to 95%', 'Over 95%'];
+  const SC = [['780', '780 or higher'], ['760', '760 to 779'], ['740', '740 to 759'], ['720', '720 to 739'], ['700', '700 to 719'], ['680', '680 to 699'], ['660', '660 to 679'], ['640', '640 to 659'], ['639', '639 or lower']];
+  const GRID = {780: [0, 0, 0, 0, .375, .375, .25, .25, .125], 760: [0, 0, 0, .25, .625, .625, .5, .5, .25], 740: [0, 0, .125, .375, .875, 1, .75, .625, .5], 720: [0, 0, .25, .75, 1.25, 1.25, 1, .875, .75],
+    700: [0, 0, .375, .875, 1.375, 1.5, 1.25, 1.125, .875], 680: [0, 0, .625, 1.125, 1.75, 1.875, 1.5, 1.375, 1.125], 660: [0, 0, .75, 1.375, 1.875, 2.125, 1.75, 1.625, 1.25], 640: [0, 0, 1.125, 1.5, 2.25, 2.5, 2, 1.875, 1.5], 639: [0, .125, 1.5, 2.125, 2.75, 2.875, 2.625, 2.25, 1.75]};
+  const HOME = {house: ['A single-family house', null], condo: ['A condo', [0, 0, .125, .125, .75, .75, .75, .75, .75]], dcondo: ['A detached condo', null], units: ['Two to four units', [0, 0, .375, .375, .625, .625, .625, .625, .625]], mh: ['A manufactured home', [.5, .5, .5, .5, .5, .5, .5, .5, .5]]};
+  const USE = {live: ['I will live in it', null], second: ['A second home', [1.125, 1.125, 1.625, 2.125, 3.375, 4.125, 4.125, 4.125, 4.125]], rent: ['A rental', [1.125, 1.125, 1.625, 2.125, 3.375, 4.125, 4.125, 4.125, 4.125]]};
+  const HIGH = [.5, .5, .75, .75, 1, 1, 1, 1, 1], HEAD = .375;
+  const MINDOWN = (h, u, high) => u === 'rent' ? (h === 'units' ? 25 : 15) : u === 'second' ? 10 : h === 'units' || h === 'mh' || high ? 5 : 3;
+  const pc3 = x => x.toFixed(3) + '%', idx = ltv => { const i = LTV.findIndex(m => ltv <= m + 1e-9); return i < 0 ? 8 : i; };
+  $('f1').innerHTML = select('score', 'Credit score', SC, '700') + select('ftb', 'First-time buyer with income at or below your area median?', [['0', 'No, or not sure'], ['1', 'Yes']], '0', 'If yes, these charges are waived.');
+  $('f2').innerHTML = field('price', 'Price of the home', 'money', {value: 600000, step: 5000, min: 50000}) + select('home', 'Kind of home', Object.entries(HOME).map(([k, v]) => [k, v[0]]), 'house', 'A townhome is priced as a house or as a condo, depending on how it is owned.')
+    + select('use', 'How you will use it', Object.entries(USE).map(([k, v]) => [k, v[0]]), 'live') + PLPlace.county('county');
+  PLPlace.bind({county: 'county', render: () => T.render()});
+  $('f3').innerHTML = field('down', 'Down payment', 'pct', {value: 10, step: 1, max: 100})
+    + `<div data-min="explore" class="stack-col">${field('inc', 'Income before tax, a month', 'money', {value: 0, step: 100, hint: 'To check debt-to-income.'})}${field('debts', 'All monthly debt payments', 'money', {value: 0, step: 25})}</div>`
+    + `<div data-min="analyze" class="stack-col">${field('perPt', 'Rate change for one point', 'pct', {value: window.ASSUME.pointPct, step: 0.05, max: 1})}</div>`;
+  function price(o) {
+    const loan = o.price * (1 - o.down / 100), ltv = 100 - o.down, i = idx(ltv), high = loan > R.conformingBaseline && loan <= o.limit, jumbo = loan > o.limit;
+    const lines = [[`Credit score ${SC.find(s => s[0] === o.score)[1].toLowerCase()}, with ${+o.down.toFixed(1)}% down`, GRID[o.score][i]]];
+    if (HOME[o.home][1]) lines.push([HOME[o.home][0], HOME[o.home][1][i]]);
+    if (USE[o.use][1]) lines.push([USE[o.use][0], USE[o.use][1][i]]);
+    if (high) lines.push(['A loan above the standard limit', HIGH[i]]);
+    const gross = lines.reduce((a, l) => a + l[1], 0), waived = o.ftb && o.use === 'live' && !jumbo;
+    return {loan, ltv, i, high, jumbo, lines, gross, waived, total: waived ? 0 : gross};
+  }
+  const read = () => { const c = PLPlace.get(); return {score: $('score').value, ftb: $('ftb').value === '1', price: num('price'), home: $('home').value, use: $('use').value, down: Math.min(100, num('down')), inc: num('inc'), debts: num('debts'), perPt: num('perPt', 0.25), limit: c.limit}; };
+  let touched = false; document.addEventListener('input', () => { touched = true; }, true);
+  const FOUR = [['Buyer A', 'The borrower behind the published rate', {score: '780', down: 20, home: 'house', use: 'live', ftb: false}, 'A 780 score, 20% down, a house to live in.'],
+    ['Buyer B', 'Good credit, small down payment', {score: '700', down: 5, home: 'house', use: 'live', ftb: false}, 'A 700 score and 5% down, on the same house.'],
+    ['Buyer C', 'The same buyer, choosing a condo', {score: '700', down: 5, home: 'condo', use: 'live', ftb: false}, 'Buyer B again. Only the kind of home changed.'],
+    ['Buyer D', 'A first-time buyer with the waiver', {score: '640', down: 5, home: 'house', use: 'live', ftb: true}, 'A 640 score and 5% down, with income at or below the area median.']];
+  const FIVE = [['Lender 1', 0, 0.5, 1200], ['Lender 2', -0.25, 1.75, 1500], ['Lender 3', 0.125, -0.25, 1000], ['Lender 4', 0, 0, 1300], ['Lender 5', 0, 1, 1900]];
+  $('fiveYears').innerHTML = select('stay', 'How long will you keep the loan?', [['3', '3 years'], ['5', '5 years'], ['7', '7 years'], ['10', '10 years'], ['15', '15 years']], '5');
+  $('four').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; const q = FOUR[+b.dataset.b][2];
+    $('score').value = q.score; $('down').value = q.down; $('home').value = q.home; $('use').value = q.use; $('ftb').value = q.ftb ? '1' : '0'; touched = true; T.render(); $('intro').scrollIntoView({block: 'center'}); });
+  const mark = (s, t) => `<li class="${s}"><span>${s === 'ok' ? 'Fits' : s === 'ask' ? 'Ask' : 'Does not fit'}</span><div>${t}</div></li>`;
+
+  function render() {
+    const o = read(), p = price(o), base = PLRate.get('conventional') ?? C.rateFor('conventional', 'good'), diff = p.total - HEAD, rateDiff = diff * o.perPt;
+    const payDiff = p.loan > 0 ? C.pmt(p.loan, Math.max(0.125, base + rateDiff)) - C.pmt(p.loan, base) : 0, cash = p.loan * p.total / 100, headCash = p.loan * HEAD / 100, sign = x => (x > 0 ? '+' : x < 0 ? '-' : '');
+    const cashLoan = p.loan < 1;
+    $('intro').innerHTML = cashLoan ? 'With no loan there is nothing to price.' : p.jumbo ? `A loan of ${usd(p.loan)} is above your county's limit, so it is a jumbo loan. Jumbo loans are priced by each lender in its own way, and this grid does not apply. The lines below show what the grid would charge on a smaller loan.`
+      : Math.abs(diff) < 0.0005 ? 'By this estimate, your loan would be priced the same as the borrower behind the published rate.'
+      : diff > 0 ? `The published rate is not your rate. By this estimate, your loan would carry <strong>${pc3(diff)}</strong> more in pricing charges than the borrower behind the published rate. On a ${usd(p.loan)} loan that is about <strong>${usd(p.loan * diff / 100)}</strong> at closing, or a rate about <strong>${rateDiff.toFixed(2)}</strong> of a percentage point higher, which is about <strong>${usd(payDiff)}</strong> more a month.`
+      : `By this estimate, your loan would carry <strong>${pc3(-diff)}</strong> less in pricing charges than the borrower behind the published rate. On a ${usd(p.loan)} loan that is <strong>${usd(-p.loan * diff / 100)}</strong> less at closing, or a rate about <strong>${(-rateDiff).toFixed(2)}</strong> of a percentage point lower.`;
+    $('kpis').innerHTML = kpi('Estimated pricing charges', pc3(p.total), usd(cash) + ' on this loan') + kpi('The published-rate borrower', pc3(HEAD), '780 or higher, 20% down, a house to live in')
+      + kpi('Paid as points', sign(diff) + usd(Math.abs(p.loan * diff / 100)), 'against the published-rate borrower') + kpi('Or paid in the rate', sign(payDiff) + usd(Math.abs(payDiff)) + ' a month', `about ${sign(rateDiff)}${Math.abs(rateDiff).toFixed(2)} on the rate`);
+    $('receipt').innerHTML = '<tr><th>Line</th><th>Share of the loan</th><th>In dollars</th></tr>' + p.lines.map(([n, v]) => `<tr><td>${n}</td><td>${pc3(v)}</td><td>${usd(p.loan * v / 100)}</td></tr>`).join('')
+      + (p.waived ? `<tr><td>Waived for first-time buyers at or below the area median income</td><td>-${pc3(p.gross)}</td><td>-${usd(p.loan * p.gross / 100)}</td></tr>` : '')
+      + `<tr class="sum"><td>Estimated pricing charges</td><td>${pc3(p.total)}</td><td>${usd(cash)}</td></tr><tr><td>The borrower behind the published rate</td><td>${pc3(HEAD)}</td><td>${usd(headCash)}</td></tr>`;
+    $('rnote').textContent = (o.down < 20 ? 'With less than 20% down you also pay mortgage insurance, which is priced separately. ' : '') + (o.ftb && !p.waived ? 'The waiver applies only to a home you will live in. ' : '') + 'No rate is quoted here. Charges are examples from a published grid, not an offer.';
+    $('four').innerHTML = FOUR.map(([n, t, q, why], k) => { const x = price({...o, ...q}); return `<div class="plan"><span class="pill ${x.total <= HEAD ? 'good' : x.total < 1.5 ? 'info' : 'warn'}">${n}</span><strong>${pc3(x.total)}</strong><span>${usd(x.loan * x.total / 100)} in pricing charges</span><p>${t}</p><ul><li>${why}</li>${x.waived ? `<li>${pc3(x.gross)} of charges waived.</li>` : ''}</ul><button type="button" class="btn outline small" data-b="${k}" style="margin-top:auto">Use these numbers</button></div>`; }).join('');
+    $('fiveCard').hidden = cashLoan;
+    if (!cashLoan) {
+      const Y = +$('stay').value, offers = FIVE.map(([n, dr, pts, fee]) => { const r = Math.max(0.125, base + dr), pay = C.pmt(p.loan, r), up = p.loan * pts / 100 + fee; return {n, dr, up, pay, total: up + pay * 12 * Y + C.balance(p.loan, r, 30, Y * 12)}; });
+      const best = offers.reduce((a, b) => b.total < a.total ? b : a), low = offers.reduce((a, b) => b.dr < a.dr ? b : a), top5 = offers.reduce((a, b) => b.total > a.total ? b : a), neg = x => (x < -0.5 ? '-' : '') + usd(Math.abs(x));
+      $('five').innerHTML = `<tr><th>Offer</th><th>Rate against Lender 1</th><th>Points and fees</th><th>Payment against Lender 1</th><th>Extra cost over ${Y} years</th></tr>` + offers.map(x => `<tr${x === best ? ' class="sum"' : ''}><td>${x.n}${x === best ? ' (lowest cost)' : ''}</td><td>${x.dr ? sign(x.dr) + Math.abs(x.dr).toFixed(3) : 'Same'}</td><td>${neg(x.up)}</td><td>${Math.abs(x.pay - offers[0].pay) < 0.5 ? 'Same' : sign(x.pay - offers[0].pay) + usd(Math.abs(x.pay - offers[0].pay))}</td><td>${x === best ? 'None' : usd(x.total - best.total)}</td></tr>`).join('');
+      $('fiveText').innerHTML = `Over ${Y} years, choosing ${top5.n} instead of ${best.n} would cost you about <strong>${usd(top5.total - best.total)}</strong> more. ` + (low === best ? `${low.n} has the lowest rate, and here you keep the loan long enough for its points to pay off. Try a shorter stay.` : `${low.n} has the lowest rate, but it is not the lowest cost for this stay. Try a longer one.`);
+    }
+    const min = p.jumbo ? 20 : MINDOWN(o.home, o.use, p.high), E = [];
+    E.push(o.score === '639' ? mark('ask', 'Many lenders look for 620 or more on a conventional loan. Below that, ask which lenders go lower, or about an FHA loan. ' + window.loanSoon(['fha'])) : mark('ok', 'Your credit score is in the range most conventional lenders accept.'));
+    E.push(cashLoan ? mark('ok', 'No loan is needed.') : o.down + 1e-9 >= min ? mark('ok', `Your ${+o.down.toFixed(1)}% down meets the ${min}% minimum for this home and use.${min === 3 ? ' At 3% down, at least one buyer must be a first-time buyer, or the loan must be a HomeReady loan.' : ''}`) : mark('no', `${p.jumbo ? 'A jumbo loan usually needs' : 'This home and use need'} at least ${min}% down${p.jumbo ? '' : ' on a conventional loan'}. You have ${+o.down.toFixed(1)}%.`));
+    E.push(p.jumbo ? mark('ask', `The loan is above your county's limit of ${usd(o.limit)}. It would be a jumbo loan, with its own rules and usually 20% down.`) : p.high ? mark('ok', `The loan is above the standard limit of ${usd(R.conformingBaseline)} and within your county's limit of ${usd(o.limit)}. It is allowed, and it costs more.`) : mark('ok', 'The loan is within the standard loan limit.'));
+    if (o.home === 'condo' || o.home === 'dcondo') E.push(mark('ask', 'The condo building has to pass the lender\'s review of its budget, reserves, insurance and lawsuits. Ask before you make an offer.'));
+    if (o.home === 'mh') E.push(mark('ask', 'A manufactured home must sit on a permanent foundation on land you own, and meet other rules. Ask your lender.'));
+    if (o.inc > 0 && !cashLoan) { const s = C.scenario({price: o.price, down: o.price * o.down / 100, program: p.jumbo ? 'jumbo' : 'conventional', band: 'good'}), dti = (s.monthly + o.debts) / o.inc * 100;
+      E.push(dti <= 45 ? mark('ok', `Your debt-to-income would be about ${dti.toFixed(0)}%, inside the usual 45% limit.`) : dti <= 50 ? mark('ask', `Your debt-to-income would be about ${dti.toFixed(0)}%. Above 45%, approval depends on the rest of your file.`) : mark('no', `Your debt-to-income would be about ${dti.toFixed(0)}%. That is above what conventional loans usually allow, whatever the price of the loan.`)); }
+    else E.push(mark('ask', 'Debt-to-income is the main test of how much you can borrow. The Fannie Mae grid has no charge for it, but lenders add their own, and a ratio above 45% can cost more. <span data-min="explore">Add your income and debts to check it.</span><span class="only-simple">Open Explore to check it.</span>'));
+    $('elig').innerHTML = E.join('');
+    const S = [], si = SC.findIndex(s => s[0] === o.score), val = q => price({...o, ...q}).total;
+    if (!p.waived && !cashLoan && !p.jumbo) {
+      if (si > 0) { const d = p.total - val({score: SC[si - 1][0]}); S.push(d > 0.0005 ? `<strong>Credit score ${SC[si - 1][1].toLowerCase()}:</strong> ${pc3(d)} less, worth ${usd(p.loan * d / 100)} on this loan.` : `<strong>Credit score ${SC[si - 1][1].toLowerCase()}:</strong> no change at this down payment.`); }
+      if (p.i > 0) { const need = 100 - LTV[p.i - 1], q = price({...o, down: need}), d = p.total - q.total, more = o.price * (need - o.down) / 100;
+        S.push(`<strong>${need}% down</strong> (${usd(more)} more cash): ${Math.abs(d) < 0.0005 ? 'no change in the charge' : d > 0 ? pc3(d) + ' less, worth ' + usd(q.loan * d / 100) : pc3(-d) + ' more. Below 20% down the grid charges a little less as the down payment gets smaller, because mortgage insurance, which is priced separately, carries more of the risk'}.`); }
+      if (o.home === 'condo' && p.i > 3) S.push(`<strong>The same price for a house:</strong> ${pc3(HOME.condo[1][p.i])} less, worth ${usd(p.loan * HOME.condo[1][p.i] / 100)}. That is the condo charge.`);
+      if (!o.ftb && o.use === 'live') S.push(`<strong>If the first-time buyer waiver applies to you:</strong> all ${pc3(p.gross)} is waived, worth ${usd(p.loan * p.gross / 100)}.`);
+    }
+    $('steps').innerHTML = S.length ? S.map(s => `<li>${s}</li>`).join('') : '<li>There is nothing to improve on this grid for this loan.</li>';
+    const top = Math.max(...Object.values(GRID).flat());
+    $('grid').innerHTML = '<tr><th>Score</th>' + LTVL.map((l, k) => `<th>${100 - LTV[k]}%${k === 0 ? '+' : ''} down</th>`).join('') + '</tr>' + SC.map(([k, l]) => `<tr><th>${l}</th>${GRID[k].map((v, j) => `<td${k === o.score && j === p.i && !cashLoan ? ' class="here"' : ''} style="--h:${(v / top).toFixed(2)}">${v.toFixed(3)}${k === o.score && j === p.i && !cashLoan ? '<small>You</small>' : ''}</td>`).join('')}</tr>`).join('');
+    T.save({total: +p.total.toFixed(3), cash: Math.round(cash), diff: +diff.toFixed(3), loan: Math.round(p.loan), jumbo: p.jumbo, touched});
+  }
+  PLPlace.examples({price: 'price', base: 600000, scale: ['inc'].filter(k => +$('inc').value > 0)});
+  T.start({id: 'my-rate', render, levels: {simple: 'Impact to cost and to getting the loan', explore: 'One step better, the grid', analyze: 'How it is worked out'},
+    onShared: s => { if (s.income && s.income.used && !(num('inc') > 0)) { $('inc').value = s.income.total || s.income.monthly; T.render(); } },
+    notice: 'This page shows pricing charges from a published Fannie Mae grid to explain why loans are priced differently. It does not quote a rate and is not an offer, a Loan Estimate or a commitment to lend. A lender prices your loan from your full file and the actual home, on the day you lock.'});
+})();
+</script>
+</body>
+</html>
