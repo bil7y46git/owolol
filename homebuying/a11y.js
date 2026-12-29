@@ -13,10 +13,10 @@
   function results() {
     const file = location.pathname.split('/').pop().replace('.html', ''), live = [...document.querySelectorAll('[aria-live]')].filter(e => !e.closest('[role=status]') && e.id !== 'covAns');
     if (!live.length || file === 'quiz') return;
-    const PICK = {calculator: '#hCards .card,#modeCash .need', rentbuy: '#verdict', afford: '.hero-num,.lead-line,.hero-num+p'}[file] || '.hero-num,.lead-line';
+    const PICK = {calculator: '#hCards .card,#modeCash .need', rentbuy: '#verdict', optimizer: '#plans .plan', afford: '.hero-num,.lead-line,.hero-num+p'}[file] || '.hero-num,.lead-line,#verdict';
     live.forEach(e => e.setAttribute('aria-live', 'off')); // kept as a marker: print.js looks for it
     const out = document.createElement('p'); out.setAttribute('role', 'status'); out.className = 'a11ysay noprint'; document.body.append(out);
-    const say = () => [...document.querySelectorAll(PICK)].filter(shows).slice(0, 2).map(text).filter(Boolean).join('. ').replace(/([.?!])\. /g, '$1 ').slice(0, 320);
+    const say = () => [...document.querySelectorAll(PICK)].filter(shows).slice(0, 3).map(e => { const c = e.previousElementSibling; return (e.matches('.hero-num') && c && c.matches('.caption,.label,.eyebrow') && shows(c) ? text(c) + ': ' : '') + (e.matches('.plan') ? [...e.children].slice(0, 3).map(text).join(', ') : text(e)); }).filter((x, i, all) => x && all.indexOf(x) === i).join('. ').replace(/([.?!])\. /g, '$1 ').slice(0, 360);
     let was = say(), t, used = false;
     const later = () => { used = true; clearTimeout(t); t = setTimeout(() => { const now = say(); if (now && now !== was) { was = now; out.textContent = now; } }, 900); };
     addEventListener('input', later); addEventListener('change', later);
