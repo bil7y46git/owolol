@@ -45,6 +45,7 @@ window.PLPages = {
   contract: ['tools/contract-reader', 'What does your contract say?', 'Find dates, money and missing protections in contract text. It is read on your own device.'],
   investor: ['tools/rental-property', 'Rental property calculator', 'Estimate cash flow, debt coverage and return for a rental with one to four units.'],
   listing: ['tools/listing-buydown', 'Price cut or buydown?', 'For agents: compare a price cut with a rate buydown and fill in a page for your seller.'],
+  'deal-savers': ['tools/deal-savers', 'Deal Savers for agents', 'For agents: pick what went wrong in a sale and see first steps, ways to fix it and words to use.'],
   figures: ['tools/figures', 'The numbers behind our tools', 'Every starting figure, where it comes from, and which ones are our own estimates.'],
   'checklist-get-ready': ['checklists/get-ready', 'Homebuying checklist: Get ready', 'One page to print: money, credit, papers and approval before you make an offer.'],
   'checklist-buy': ['checklists/buy', 'Homebuying checklist: Buy', 'One page to print: from choosing a home to signing the papers.'],

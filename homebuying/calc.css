@@ -243,3 +243,17 @@ table.heat td.here small{display:block;font-size:11px;font-weight:600}
 .plans.four .plan .btn{align-self:flex-start;margin-top:12px}
 .btn.small{min-height:36px;padding:8px 12px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:12px}
+.picks button{font:500 14px/1.35 var(--font-body);text-align:left;min-height:48px;padding:8px 16px;border-radius:var(--radius-card-inner);border:1px solid var(--border);background:var(--card-inner);color:var(--foreground);cursor:pointer}
+.picks button:hover{background:var(--muted)}
+.picks button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.fixes{display:grid;gap:12px;margin-top:16px}
+.fix{background:var(--card-inner);border:1px solid var(--border);border-radius:var(--radius-card-inner);padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.fix.best{border:2px solid var(--primary)}
+.fix label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer;min-height:28px}
+.fix label b{font-size:16px;font-weight:500}
+.fix input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--primary)}
+.fix p{margin:0;max-width:72ch}.fix p b{font-weight:500}
+.fix .pill{align-self:flex-start}
+@media(max-width:520px){.picks{grid-template-columns:1fr 1fr}.picks button{padding:8px 12px}}
+#routes .options{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}

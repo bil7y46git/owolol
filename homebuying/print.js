@@ -5,8 +5,8 @@
     ready: 'For you only. This score is not meant for your agent, a seller or a lender.'};
   PRIVATE.calculator = PRIVATE.optimizer = PRIVATE.afford;
   const ONLY = {share: 'section[aria-live]'}; // the page made for an agent carries only the points chosen for the agent
-  const PRICED = ['afford', 'budget', 'calculator', 'rentbuy', 'investor', 'cash', 'compare', 'fhava', 'income', 'listing', 'multiunit', 'neighborhood', 'offer', 'optimizer', 'rate', 'wait', 'county'];
-  const REAL = 'https://www.porchlightup.com', CLIENT = file === 'listing'; // the listing builder is for an agent, about a client
+  const PRICED = ['afford', 'budget', 'calculator', 'rentbuy', 'investor', 'cash', 'compare', 'dealsavers', 'fhava', 'income', 'listing', 'multiunit', 'neighborhood', 'offer', 'optimizer', 'rate', 'wait', 'county'];
+  const REAL = 'https://www.porchlightup.com', CLIENT = ['listing', 'dealsavers'].includes(file); // these two are for an agent, about a client
   const FROM = `This is an estimate from the numbers entered${['county', 'budget'].includes(file) ? '' : ' and sample pricing'}.`;
   const REALHEAD = CLIENT ? 'Your client can get real numbers at porchlightup.com' : 'Ready for real numbers?';
   const REALTEXT = CLIENT ? `${FROM} At porchlightup.com a buyer picks an actual home, and their income, savings and credit are verified. That is when they can rely on a price.` : `${FROM} At porchlightup.com you pick an actual home, and your income, savings and credit are verified. That is when you can rely on a price.`;

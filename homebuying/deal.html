@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offer to keys planner</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
-<link rel="stylesheet" href="calc.css?v=9d2d16c699">
+<link rel="stylesheet" href="calc.css?v=c8b1721402">
 </head>
 <body data-level="simple">
 <div class="page">
@@ -83,7 +83,7 @@
 <script src="place.js?v=90338b1ba7"></script>
 <script src="glossary.js?v=271439a486"></script>
 <script src="gloss.js?v=2c490cf7a5"></script>
-<script src="print.js?v=4f660c66cb"></script>
+<script src="print.js?v=77f19da095"></script>
 <script src="a11y.js?v=2123158839"></script>
 <script>
 (() => {
@@ -162,7 +162,7 @@
   const GATES = [['g1', 'Inspection reports read, and repairs or credits agreed in writing', 'Inspection'], ['g2', 'All seller documents received and read', 'Inspection'], ['g3', 'Appraisal back, or a gap you can pay in cash', 'Appraisal'], ['g4', 'Insurance quote a company will honor, in writing', 'Insurance'], ['g5', 'Lender says which conditions are left, and none worry you', 'Loan'], ['g6', 'Income and job confirmed by the lender or its system', 'Loan']];
   $('gates').innerHTML = GATES.map(g => `<label><input type="checkbox" id="${g[0]}"><span>${g[1]}<small>${g[2]} contingency</small></span></label>`).join('');
   const done = {};
-  $('list').addEventListener('change', e => { if (e.target.dataset.t) { done[e.target.dataset.t] = e.target.checked; touched = true; T.render(); const x = document.querySelector(`[data-t="${e.target.dataset.t}"]`); x && x.focus(); } });
+  $('list').addEventListener('input', e => { const t = e.target.dataset.t; if (!t) return; done[t] = e.target.checked; touched = true; setTimeout(() => { const x = document.querySelector(`[data-t="${t}"]`); x && x.focus(); }); });
 
   function render(level) {
     const {a, c, sign, P} = X(), simple = level === 'simple', all = P.flatMap(p => p[1]), mine = all.filter(t => /You/.test(t[2])), left = mine.filter(t => !done[t[0]]).sort((x, y) => x[3] - y[3]), nx = left[0];

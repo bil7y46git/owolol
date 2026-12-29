@@ -9,6 +9,7 @@ window.CHECKS = {
   'assistance': ['Down payment assistance terms', '2026-12-28'], 'student-loans': ['Student loan rules', '2026-12-28'], 'credit-models': ['Credit score models', '2026-12-28'],
   'life-events': ['Waiting periods, co-borrowers and residency rules', '2026-12-28'], 'home-insurance': ['California home insurance rules', '2026-12-28'],
   'property-kinds': ['Rules for wells, septic systems, short sales and repairs', '2026-12-28'],
+  'condo-review': ['Condo building review rules', '2026-12-29'],
   'offer-rules': ['Seller credit, appraisal and buyer agreement rules', '2026-12-28'], 'gift-rules': ['Gift and deposit rules', '2026-12-28'],
 };
 window.PAGE_CHECKS = {
@@ -21,6 +22,7 @@ window.PAGE_CHECKS = {
   'county-costs': ['conforming', 'fha-limits', 'property-tax', 'transfer-tax', 'median-price'], deal: ['contract', 'median-price'], contract: ['contract'],
   listing: ['rates', 'conforming', 'transfer-tax', 'property-tax', 'insurance', 'median-price'], offer: ['rates', 'conforming', 'fha-mip', 'va-fee', 'property-tax', 'insurance', 'median-price'],
   'multi-unit': ['rates', 'conforming', 'fha-limits', 'fha-mip', 'va-fee', 'property-tax', 'insurance', 'pricing-grid', 'median-price'],
+  'deal-savers': ['rates', 'conforming', 'contract', 'offer-rules', 'gift-rules', 'home-insurance', 'property-kinds', 'condo-review'],
   wait: ['rates', 'conforming', 'property-tax', 'insurance', 'median-price'], compare: ['rates', 'conforming', 'property-tax', 'insurance', 'median-price'],
 };
 window.PLFigures = (() => {
@@ -49,11 +51,11 @@ window.PLFigures = (() => {
       ...[['30-year conventional', 'conventional'], ['30-year FHA', 'fha'], ['30-year VA', 'va'], ['30-year jumbo', 'jumbo'], ['30-year rental home', 'investorConventional'], ['Rental home, qualified on rent (DSCR)', 'dscr']].map(([n, k]) => ({n, v: () => pc(P[k]), e: true, u: k === 'conventional' ? ALL : k === 'investorConventional' || k === 'dscr' ? ['investor'] : k === 'jumbo' ? ['calculator', 'compare', 'offer'] : ['fha-va', 'calculator', 'optimizer', 'offer', 'multi-unit'], s: `Our sample, set near the ${P.survey}`, url: 'https://www.freddiemac.com/pmms', k: 'rates'})),
       {n: 'Added for credit score', v: () => B.map(b => `${b.label.replace(/^.*\((.*)\)$/, '$1')}: ${pc(b.add)}`).join('<br>'), e: true, u: ALL, x: `FHA and VA samples add ${B.map(b => pc(b.fhaAdd)).join(', ')}.`},
       {n: 'Added for the kind of home', v: () => `Condo ${pc(A.condoAddPct)}<br>Two to four units ${pc(A.unitsAddPct)}<br>Manufactured home ${pc(A.manufacturedAddPct)}`, e: true, u: ['calculator', 'optimizer', 'compare', 'multi-unit'], s: "Our estimate, from Fannie Mae's pricing charges turned into a rate", url: 'https://singlefamily.fanniemae.com/media/9391/display', k: 'pricing-grid'},
-      {n: 'What one point does to the rate', v: () => pc(A.pointPct) + ' lower', e: true, u: ['cash', 'optimizer', 'my-rate', 'listing', 'offer'], x: 'Real pricing changes every day and by lender.'},
+      {n: 'What one point does to the rate', v: () => pc(A.pointPct) + ' lower', e: true, u: ['cash', 'optimizer', 'my-rate', 'listing', 'offer', 'deal-savers'], x: 'Real pricing changes every day and by lender.'},
     ]],
     ['Loan rules and mortgage insurance', [
       {n: 'Smallest down payment', v: () => 'Conventional 3%, or 5% on larger loans<br>FHA 3.5%<br>VA 0%', u: ALL, s: 'Fannie Mae Eligibility Matrix, HUD Handbook 4000.1 and VA', url: 'https://singlefamily.fanniemae.com/media/20786/display', k: 'pricing-grid', x: 'Jumbo loans use 20%, which is our estimate. Lenders set their own.'},
-      {n: 'Highest debt-to-income ratio', v: () => `Conventional ${A.dtiPct}%<br>FHA 50%<br>VA 50%<br>Jumbo 43%`, e: true, u: ['calculator', 'cash', 'optimizer', 'multi-unit'], x: 'Common limits. Software can accept more or less, and lenders set their own.'},
+      {n: 'Highest debt-to-income ratio', v: () => `Conventional ${A.dtiPct}%<br>FHA 50%<br>VA 50%<br>Jumbo 43%`, e: true, u: ['calculator', 'cash', 'optimizer', 'multi-unit', 'deal-savers'], x: 'Common limits. Software can accept more or less, and lenders set their own.'},
       {n: 'Conventional mortgage insurance', v: () => '0.28% to 0.85% of the loan a year with good credit', e: true, u: ALL, x: 'It depends on the down payment and rises to about two and a half times as much with a lower score. Below 20% down only.'},
       {n: 'Mortgage insurance in Rent or buy', v: () => pc(A.quickMiPct) + ' of the loan a year', e: true, u: ['rent-or-buy']},
       {n: 'FHA mortgage insurance', v: () => '1.75% up front<br>0.50% to 0.75% a year', u: ['fha-va', 'calculator', 'optimizer', 'offer', 'multi-unit'], s: 'HUD Handbook 4000.1, Appendix 1.0', url: 'https://www.hud.gov/hud-partners/single-family-handbook-4000-1', k: 'fha-mip'},
@@ -99,6 +101,7 @@ window.PLFigures = (() => {
       {n: 'Utilities the owner pays', v: () => usd(A.rentalUtilities) + ' a month', e: true, u: ['investor']},
     ]],
     ['Your budget and your offer', [
+      {n: 'Example deal in Deal Savers', v: () => '$450,000 price<br>$430,000 appraisal<br>$90,000 down', e: true, u: ['deal-savers'], x: 'A made-up sale, based on a mortgage insurer\'s training for agents. The income, debts and cash are ours.'},
       {n: 'Take-home pay to keep unspent', v: () => pc(A.cushionPct), e: true, u: ['budget'], x: 'Our starting point, not a rule.'},
       {n: 'Most a home could be worth to you beyond money', v: () => pc(A.rentShareForHomePct) + ' of the rent', e: true, u: ['rent-or-buy'], x: 'Only you can set this. The money-only result always shows beside it.'},
       {n: 'Deposit due', v: () => A.depositDays + ' business days', u: ['deal'], s: 'California standard purchase contract, from published summaries', k: 'contract', x: 'Your own contract controls every date in this list.'},
