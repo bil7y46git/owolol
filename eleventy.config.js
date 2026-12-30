@@ -13,6 +13,8 @@ export default function (eleventyConfig) {
   // Two things run on the server: the suggestion box (D-033) and the usage count (D-036).
   eleventyConfig.addPassthroughCopy({ "site/suggestion-box/send.php": "suggestion-box/send.php" });
   eleventyConfig.addPassthroughCopy({ "site/count/add.php": "count/add.php" });
+  // The homebuying guide preview (D-102): finished files, copied as they are, on staging only. The live site never gets them.
+  if (process.env.SITE_ENV !== "production") eleventyConfig.addPassthroughCopy({ homebuying: "homebuying" });
 
   // Address of a book drawing or a badge picture, with a short hash so browsers fetch the new file when it changes.
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;

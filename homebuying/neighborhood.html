@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighborhood fit and premium</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Neighborhood fit and premium</h1><p class="muted">Score places on what you value, and see what a great location is worth to you.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>What matters to you</legend>
+        <span class="hint">0 means it does not matter. 5 means you would pay more for it.</span>
+        <div class="f"><label for="start">Start from a priority set</label><select id="start"><option value="">Choose one, then adjust</option><option value="nature">Close to nature</option><option value="commute">Short commute</option><option value="schools">Schools I have picked</option><option value="walk">Errands on foot</option><option value="infra">Strong infrastructure</option></select></div>
+        <div class="stack-col" id="weights"></div></fieldset></div>
+      <div class="card"><fieldset><legend>What a great fit is worth</legend><div id="f1" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Best fit for your priorities</div>
+        <div class="hero-num" id="win" style="font-size:clamp(30px,4vw,40px);line-height:1.2"></div>
+        <p class="lead-line" id="verdict"></p>
+        <div class="options" id="cards"></div>
+      </section>
+      <section class="card">
+        <h2 class="t3">Rate each neighborhood</h2>
+        <p class="muted" style="margin:8px 0 12px">Give each one 1 to 5 after you visit or look it up. 3 is average for the area you are searching.</p>
+        <div class="scroll"><table id="grid" class="tight"></table></div>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Where to look things up</h2>
+        <div class="scroll"><table id="look" class="tight"></table></div>
+        <p class="caption" style="margin:8px 0 0">Live data for each address is planned. For now the ratings are yours, which also keeps the score about what you value.</p>
+      </section>
+      <section class="card" data-min="explore">
+        <h2 class="t3">Your premium against the asking price</h2>
+        <p class="muted" style="margin:8px 0 12px">Compares what each home costs with what its neighborhood is worth to you. The best value is the one with the most left over, not the highest score.</p>
+        <div class="scroll"><table id="value" class="tight"></table></div>
+        <p id="valueText" style="margin:12px 0 0"></p>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">What drives the difference</h2>
+        <p class="muted" style="margin:8px 0 12px" id="drvLead"></p>
+        <div class="rows" id="drivers"></div>
+      </section>
+      <section class="card" data-min="analyze">
+        <h2 class="t3">How sure is the winner?</h2>
+        <p id="sure" style="margin:8px 0 0"></p>
+        <div class="scroll" style="margin-top:12px"><table id="sens" class="tight"></table></div>
+      </section>
+      <section class="card">
+        <h2 class="t3">Your premium is not the market's</h2>
+        <ul class="list">
+          <li>This number is what the location is worth <strong>to you</strong>. The appraiser and the next buyer may not agree, so it does not raise the home's value.</li>
+          <li>Use it to choose between homes and to set your top price, then <a href="offer.html" data-go="offer">check that price against nearby sales</a>.</li>
+          <li>Visit at different times: a weekday morning, a weekend evening, and after rain.</li>
+        </ul>
+        <p class="caption" style="margin:8px 0 0">We never score a place by who lives there. Fair housing law protects everyone's right to live where they choose, and agents cannot describe or recommend areas by race, religion, national origin, family status, disability or other protected traits.</p>
+      </section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="calc-core.js?v=598005ed8b"></script>
+<script src="tool.js?v=30873ff0cb"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="place.js?v=a6816ba901"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>(()=>{const T=PLTool,{$,field,num,esc}=T,C=PLCalc,usd=C.usd,R=window.REGION;const F=[["nature","Parks and nature","Trails, open space, water, tree cover","State and regional park maps","https://www.parks.ca.gov"],["walk","Errands on foot","Groceries, cafes, pharmacy within a walk","Walk it yourself with a map app",""],["transit","Transit","Stops nearby, how often, how late","Your local transit agency trip planner","https://511.org"],["commute","Commute","Door-to-door time at the hour you travel","A map app set to your real departure time",""],["school","Schools you picked","Distance to the schools you chose, and whether the address is in their area","The school district, plus the state dashboard for programs and data","https://www.caschooldashboard.org"],["infra","Infrastructure","Internet speed, power reliability, roads, water and sewer","The FCC broadband map, by address","https://broadbandmap.fcc.gov"],["health","Health care","Clinic, hospital or specialist you use","Your health plan directory",""],["quiet","Quiet","Traffic, flight paths, rail, nightlife","Visit at rush hour and at night",""],["safe","Low natural hazard risk","Fire, flood and earthquake zones, which also drive insurance cost","State hazard maps by address","https://myhazards.caloes.ca.gov"],["future","Room to grow","Planned projects, zoning, and space to add on","The city planning department",""]];const START={nature:{nature:5,quiet:4,safe:3,walk:2},commute:{commute:5,transit:4,infra:3,walk:2},schools:{school:5,walk:3,nature:3,commute:2,quiet:2},walk:{walk:5,transit:4,nature:2,health:2},infra:{infra:5,commute:3,health:3,safe:3,future:2}};const W={nature:4,walk:3,transit:1,commute:4,school:0,infra:2,health:1,quiet:2,safe:3,future:0};const N=[{name:"Neighborhood A",price:69e4,r:{nature:5,walk:2,transit:2,commute:3,school:3,infra:3,health:3,quiet:4,safe:2,future:3}},{name:"Neighborhood B",price:66e4,r:{nature:3,walk:4,transit:4,commute:4,school:3,infra:4,health:4,quiet:2,safe:4,future:3}},{name:"Neighborhood C",price:625e3,r:{nature:2,walk:3,transit:3,commute:2,school:3,infra:3,health:3,quiet:3,safe:4,future:4}}];$("weights").innerHTML=F.map(f=>`<div class="rate"><label for="w_${f[0]}">${f[1]}</label><b id="wo_${f[0]}">${W[f[0]]}</b><input id="w_${f[0]}" type="range" min="0" max="5" step="1" value="${W[f[0]]}" aria-describedby="wd_${f[0]}"><span class="caption" id="wd_${f[0]}">${f[2]}</span></div>`).join("");$("f1").innerHTML=field("worth","Most you would add a month for a perfect fit","money",{value:400,step:25,hint:"Compared with an average neighborhood. Think of the restaurant, gym or gas money a great location replaces."})+PLRate.field("rate");PLRate.bind("rate",{program:()=>"conventional",sample:()=>window.PRICING.conventional,render:()=>T.render()});$("start").addEventListener("change",e=>{const s=START[e.target.value];if(!s)return;F.forEach(f=>$("w_"+f[0]).value=s[f[0]]||0);render(T.level())});$("grid").innerHTML=`<tr><th>What matters</th>${N.map((n,i)=>`<th class="l"><input id="n${i}" type="text" value="${n.name}" aria-label="Name of neighborhood ${i+1}" style="min-width:128px"></th>`).join("")}</tr>`+F.map(f=>`<tr data-f="${f[0]}"><td>${f[1]}</td>${N.map((n,i)=>`<td class="l"><select id="r${i}_${f[0]}" aria-label="${f[1]}, neighborhood ${i+1}">${[1,2,3,4,5].map(v=>`<option${v===n.r[f[0]]?" selected":""}>${v}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")+`<tr><td>Price of the home you like there</td>${N.map((n,i)=>`<td class="l"><div class="money"><input id="p${i}" type="number" step="5000" min="0" value="${n.price}" aria-label="Home price, neighborhood ${i+1}"></div></td>`).join("")}</tr>`;$("look").innerHTML='<tr><th>What matters</th><th class="l">What to check</th><th class="l">Where</th></tr>'+F.map(f=>`<tr><td>${f[1]}</td><td class="l">${f[2]}</td><td class="l">${f[4]?`<a href="${f[4]}" target="_blank" rel="noopener">${f[3]}</a>`:f[3]}</td></tr>`).join("");const score=(i,skip)=>{let a=0,b=0;for(const f of F){if(f[0]===skip)continue;const w=+$("w_"+f[0]).value;a+=w*(+$(`r${i}_${f[0]}`).value-1)/4;b+=w}return b?a/b*100:50};function render(level){F.forEach(f=>{$("wo_"+f[0]).textContent=$("w_"+f[0]).value;document.querySelector(`tr[data-f=${f[0]}]`).style.opacity=+$("w_"+f[0]).value?1:.7});const worth=num("worth"),rate=PLRate.use("rate"),perDollar=C.pmt(1,rate)+R.propertyTaxPct/1200;const list=N.map((n2,i)=>{const s=score(i),mo=worth*(s-50)/50,price=num("p"+i);return{i,name:esc($("n"+i).value||n2.name),s,mo,prem:mo/perDollar,price}});const any=F.some(f=>+$("w_"+f[0]).value),by=[...list].sort((a,b)=>b.s-a.s),top=by[0],next=by[1];$("win").textContent="";$("win").insertAdjacentHTML("afterbegin",any?top.name:"Set at least one priority");$("verdict").innerHTML=!any?"Move a slider on the left to say what matters.":`It scores <strong>${Math.round(top.s)} out of 100</strong> on your priorities, ${top.s-next.s<3?`nearly tied with ${next.name}`:`${Math.round(top.s-next.s)} points ahead of ${next.name}`}. An average place scores 50.`;$("cards").innerHTML=list.map(n2=>`<div class="option${any&&n2===top?" best":""}"><b>${n2.name}</b><div><strong>${Math.round(n2.s)}</strong> <span class="caption">fit score</span></div><div class="bar"><i style="width:${n2.s}%"></i></div><p>${Math.abs(n2.prem)<500?"Worth about the same to you as an average neighborhood.":`Worth about <span style="color:var(--foreground);font-weight:600">${usd(Math.abs(n2.prem))}</span> ${n2.prem>0?"more":"less"} to you than the same home in an average neighborhood (${usd(Math.abs(n2.mo))} a month).`}</p></div>`).join("");const val=list.map(n2=>({...n2,adj:n2.price-n2.prem})).sort((a,b)=>a.adj-b.adj);$("value").innerHTML="<tr><th>Neighborhood</th><th>Asking price</th><th>Your premium</th><th>Price after your premium</th></tr>"+val.map((n2,k)=>`<tr${k?"":' class="hl"'}><td>${n2.name}</td><td>${usd(n2.price)}</td><td>${n2.prem>=0?"+":""}${usd(n2.prem)}</td><td>${usd(n2.adj)}</td></tr>`).join("");$("valueText").innerHTML=`<strong>${val[0].name}</strong> gives you the most for the money if the homes themselves are alike. It comes out ${usd(val[1].adj-val[0].adj)} ahead of ${val[1].name}. If the homes differ, compare size and condition too.`;const tw=F.reduce((a,f)=>a+ +$("w_"+f[0]).value,0)||1;const drv=F.map(f=>[f[1],+$("w_"+f[0]).value*(+$(`r${top.i}_${f[0]}`).value-+$(`r${next.i}_${f[0]}`).value)/4/tw*100]).filter(d=>Math.abs(d[1])>=.5).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));$("drvLead").innerHTML=`Points each priority adds for ${top.name} compared with ${next.name}.`;$("drivers").innerHTML=drv.map(d=>`<div><i style="background:var(--chart-${d[1]>0?7:2})"></i><span>${d[0]}</span><b>${d[1]>0?"+":""}${d[1].toFixed(0)}</b></div>`).join("")||'<p class="muted">They rate the same on everything you care about.</p>';const flips=F.filter(f=>+$("w_"+f[0]).value).map(f=>{const s=N.map((_,i)=>[i,score(i,f[0])]).sort((a,b)=>b[1]-a[1]);return[f[1],s[0][0],s[0][1]]});const n=flips.filter(x=>x[1]!==top.i).length;$("sure").innerHTML=n?`If you dropped ${n===1?"one of your priorities":`any one of ${n} priorities`}, a different neighborhood would win. Look closely at those before you decide.`:`${top.name} still wins if you drop any single priority, so this is a steady choice.`;$("sens").innerHTML='<tr><th>Without this priority</th><th class="l">Winner</th><th>Score</th></tr>'+flips.map(x=>`<tr${x[1]!==top.i?' class="hl"':""}><td>${x[0]}</td><td class="l">${list[x[1]].name}</td><td>${Math.round(x[2])}</td></tr>`).join("");T.save({top:$("n"+top.i).value,score:Math.round(top.s),premium:Math.round(top.prem),touched})}let touched=false;document.addEventListener("input",()=>{touched=true},true);T.start({id:"neighborhood",render,levels:{simple:"Your priorities, your score",explore:"Sources and price check",analyze:"What drives it, how sure"},notice:"Scores and premiums come only from the priorities and ratings you enter. They are not a rating of any community, an appraisal, or advice about where to live. Confirm school areas, hazards and services with the official source for the exact address."})})();</script>
+</body>
+</html>

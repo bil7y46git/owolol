@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share with my agent</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Share with my agent</h1><p class="muted">Choose the points that make your offer stronger, and keep the rest private.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>About this offer</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>Numbers you choose to share</legend><span class="hint">Leave any of these empty and it stays out.</span><div id="f2" class="stack-col" style="margin-top:12px"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card"><h2 class="t3">Choose what your agent may use</h2><p class="muted" style="margin:8px 0 0">Nothing is chosen for you and nothing is shared until you copy it. Check only what is true today, and what you are happy for the seller to know.</p><div id="picks"></div></section>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow" id="strengthLab">Points ready for the offer</div>
+        <div class="hero-num" id="n">0</div>
+        <p class="lead-line" id="verdict"></p>
+        <h3 class="t4">Note to my agent</h3><div class="copybox" id="note"></div><div class="btns" style="margin-top:8px"><button class="btn primary" type="button" data-copy="note">Copy note</button><a class="btn outline" id="mail" target="_blank" rel="noopener">Open in my email</a></div>
+        <h3 class="t4">Points for the offer letter</h3><div class="copybox" id="letter"></div><button class="btn outline" type="button" data-copy="letter">Copy points</button>
+        <p id="warn" class="note" hidden style="margin-top:16px"></p>
+      </section>
+      <section class="card"><h2 class="t3">Keep these to yourself</h2><div class="scroll" style="margin-top:12px"><table class="tight" id="keep"></table></div></section>
+      <section class="card" data-min="explore"><h2 class="t3">What makes a seller feel certain</h2><ul class="list">
+        <li><strong>Proof over adjectives.</strong> "Documents reviewed by the lender, automated approval in hand" says more than "very strong buyer".</li>
+        <li><strong>A letter for the offer price.</strong> Send a version of your pre-approval letter written for this offer, never the one with your full amount. With Porchlight, you create that version at porchlightup.com and give it to your agent. With another lender, ask for one.</li>
+        <li><strong>A lender who answers the phone.</strong> Many listing agents call before they respond. Tell your loan advisor to expect it.</li>
+        <li><strong>Dates you can keep.</strong> A shorter time limit helps only if your inspections, appraisal and lender can meet it.</li></ul></section>
+      <section class="card" data-min="analyze"><h2 class="t3">What each point is worth, and what it risks</h2><div class="scroll" style="margin-top:12px"><table class="tight" id="trade"></table></div></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="calc-core.js?v=598005ed8b"></script>
+<script src="tool.js?v=30873ff0cb"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="place.js?v=a6816ba901"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>(()=>{const T=PLTool,{$,field,select,num,esc}=T,usd=PLCalc.usd;$("f1").innerHTML='<div class="f"><label for="home">Home, or a short name for it</label><input id="home" type="text" maxlength="80" placeholder="Optional"></div>'+field("price","Offer price","money",{value:"",step:5e3,ph:"Optional"})+'<button type="button" class="btn outline small" id="usePrice" hidden></button>'+select("loan","Loan type",[["","Leave out"],["Conventional","Conventional"],["FHA","FHA"],["VA","VA"],["Cash","No loan, cash"]],"")+field("days","Days I can close in","plain",{value:"",min:0,ph:"Optional"});$("f2").innerHTML=field("down","Down payment","pct",{value:"",step:1,ph:"Optional",max:100})+field("dep","Deposit I will offer","money",{value:"",step:500,ph:"Optional"})+field("gap","Most I would pay over a low appraisal","money",{value:"",step:1e3,ph:"Optional",hint:"Only if you have this much cash. It tells the seller you have it."})+field("insp","Days for inspections","plain",{value:"",ph:"Optional"})+'<div class="f"><label for="extra">Anything else for my agent</label><textarea id="extra" name="secret-note" maxlength="600" style="min-height:96px" placeholder="About the home or your timing"></textarea></div>';const P=[["doc","Financing","A lender reviewed my income, asset and credit documents","The buyer's income, assets and credit have been reviewed by the lender from documents, not only stated.","High","None if true. Ask your lender to say it in the letter."],["aus","Financing","My loan has an automated approval","The loan has an approval from an automated underwriting system, subject to its conditions, the appraisal and title.","High","It can change if your file changes."],["val","Financing","My income, job or assets were validated by that system","The lender's automated system validated the buyer's income, employment or assets with a data source.","High","It has a close-by date. Check that it fits your closing."],["pof","Financing","Proof of funds for the down payment and costs is ready","Proof of funds for the down payment and closing costs is available.","High","Show only enough to cover this offer. Hide account numbers."],["src","Financing","My funds are already in my account, with a paper trail","Funds to close are on deposit and documented.","Medium","None if true."],["call","Financing","My loan advisor will take the listing agent's call","The buyer's loan advisor is available to speak with the listing agent.","Medium","Tell your advisor what they may and may not say."],["nosale","Timing","I do not need to sell a home first","This purchase does not depend on the sale of another home.","High","None if true."],["flex","Timing","I can be flexible on the closing date","The buyer can be flexible on the closing date to suit the seller.","Medium","Watch your rate lock and lease."],["rent","Timing","I would let the seller stay a short time after closing","The buyer is open to a short written rent-back if that helps the seller.","Medium","Needs a written agreement, a deposit and lender approval. You usually must move in within 60 days."],["ins","The home","I have a homeowners insurance quote for it","The buyer has a homeowners insurance quote for this home.","High","A quote is not a policy yet."],["disc","The home","I have read the seller's disclosures","The buyer has received and read the seller's disclosures.","Medium","Read them first. You may lose the chance to object to what they show."],["fast","The home","My inspections can be booked right away","Inspections are ready to be scheduled on acceptance.","Medium","Leave time for a specialist."],["small","The home","I will not ask for small cosmetic repairs","The buyer does not plan to ask for minor cosmetic repairs, and keeps the right to inspect.","Medium","Keep your inspection contingency."]];const groups=[...new Set(P.map(p=>p[1]))];$("picks").innerHTML=groups.map(g=>`<h3 class="t4">${g}</h3><div class="checks" style="margin-top:0">${P.filter(p=>p[1]===g).map(p=>`<label><input type="checkbox" id="p_${p[0]}"><span>${p[2]}</span></label>`).join("")}</div>`).join("");$("keep").innerHTML='<tr><th>Do not share</th><th class="l">Why</th></tr>'+[["The most you could pay","It can become the price. This goes for your full pre-approval amount too. Your own agent may see it, but the other side should not."],["Your income, credit score and balances","The seller needs proof you can close, not your finances. Your lender gets those directly."],["Why you are in a hurry","A lease ending or a new job weakens your side."],["Your readiness score","It is a private planning tool."],["Family, faith, origin, health, age or photos","Personal letters can expose the seller and both agents to a fair housing claim. Many agents will not pass them on. Talk about the home, not about who you are."]].map(r=>`<tr><td>${r[0]}</td><td class="l">${r[1]}</td></tr>`).join("");$("trade").innerHTML='<tr><th>Point</th><th class="l">Helps the offer</th><th class="l">Watch for</th></tr>'+P.map(p=>`<tr><td>${p[2]}</td><td class="l">${p[4]}</td><td class="l">${p[5]}</td></tr>`).join("")+'<tr><td>Covering an appraisal gap</td><td class="l">High</td><td class="l">You owe that cash if the value is low. Name a limit.</td></tr><tr><td>A larger deposit</td><td class="l">Medium</td><td class="l">More at risk after contingencies are removed.</td></tr>';const FH=/\b(famil(y|ies)|child(ren)?|kids?|baby|pregnan\w*|husband|wife|married|single|church|christian|jewish|muslim|hindu|catholic|temple|mosque|race|black|white|asian|latino|latina|hispanic|immigrant|nationality|disab\w*|wheelchair|retire\w*|elderly|gay|lesbian|veteran)\b/i;const TELL=/\b(max(imum)?|highest|go up to|can pay|could pay|afford|desperate|must move|lease (ends|is up)|credit score|salary|income of)\b/i;function render(level){const on=P.filter(p=>$("p_"+p[0]).checked),home=$("home").value.trim()||"the home",ex=level!=="simple",price=num("price"),L=[];const loan=$("loan").value;if(price)L.push(`Offer price: ${usd(price)}.`);if(loan)L.push(loan==="Cash"?"Cash purchase, no loan.":`Financing: ${loan} loan${ex&&num("down")?` with ${num("down")}% down`:""}.`);if(num("days"))L.push(`Ready to close in ${num("days")} days.`);if(ex&&num("dep"))L.push(`Deposit: ${usd(num("dep"))}.`);if(ex&&num("insp"))L.push(`Inspections completed within ${num("insp")} days of acceptance.`);if(ex&&num("gap"))L.push(`If the appraisal is below the price, the buyer will cover up to ${usd(num("gap"))} of the difference in cash.`);const pts=[...L,...on.map(p=>p[3])];$("n").textContent=on.length+L.length;const none=!(on.length+L.length);document.querySelectorAll("[data-copy]").forEach(b=>{b.disabled=none});$("mail").hidden=none;$("verdict").textContent=on.length+L.length?"Your agent can put any of these into the offer or its cover letter.":"You are sharing nothing yet. Check the points above that are true for you and that you want to share.";$("letter").textContent=pts.map(x=>"- "+x).join("\n")||"Nothing selected yet.";const extra=ex?$("extra").value.trim():"";$("note").textContent=`Hi,
+
+Here is what you may use to strengthen our offer on ${home}:
+
+${pts.map(x=>"- "+x).join("\n")||"- (nothing selected yet)"}
+${extra?"\n"+extra+"\n":""}
+Please keep anything else about my finances or plans between us, and check with me before you add to this. Please send the offer only with the pre-approval letter written for this price, and keep my full pre-approval amount private.
+
+Thank you`;$("mail").href="mailto:?subject="+encodeURIComponent("Points for our offer")+"&body="+encodeURIComponent($("note").textContent);const w=[FH.test(extra)&&"Your note may mention something personal, such as family, faith or background. Leave that out of anything the seller could see.",TELL.test(extra)&&"Your note may give away your limit or your deadline. Your agent may need to know, but the seller should not."].filter(Boolean);$("warn").hidden=!w.length;$("warn").textContent=w.join(" ");T.save({points:on.map(p=>p[0])})}T.start({id:"share",render,levels:{simple:"Pick points, copy the note",explore:"Add numbers and a message",analyze:"What each point is worth"},onShared:s=>{const p=s.offer&&s.offer.touched&&s.offer.price,b=$("usePrice");b.hidden=!p;if(p){b.textContent=`Use my offer price, ${usd(p)}`;b.onclick=()=>{$("price").value=p;b.hidden=true;T.render()}}},notice:"Share only what is true. A false statement to a seller or lender can end the deal and may be a crime. Your agent decides what to include and must follow fair housing law. We do not send this note for you or keep a copy."})})();</script>
+</body>
+</html>

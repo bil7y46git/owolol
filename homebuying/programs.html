@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special programs finder</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
+</head>
+<body data-level="simple">
+<div class="page">
+  <div class="standalone"><h1>Special programs finder</h1><p class="muted">A few questions show which low down payment, veteran, renovation and assistance programs to ask about.</p></div>
+  <div class="levels" id="levels" role="tablist" aria-label="Detail level"></div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="card"><fieldset><legend>About your purchase</legend><div id="f1" class="stack-col"></div></fieldset></div>
+      <div class="card" data-min="explore"><fieldset><legend>More that can open doors</legend><div id="f2" class="stack-col"></div></fieldset></div>
+    </aside>
+    <main>
+      <section class="card" aria-live="polite">
+        <div class="eyebrow">Programs worth asking about</div>
+        <div class="hero-num" id="count">0</div>
+        <p class="lead-line" id="verdict"></p>
+        <div id="alerts" class="stack-col"></div>
+      </section>
+      <section class="card"><h2 class="t3">Your matches</h2><div class="options" id="yes"></div></section>
+      <section class="card" id="maybeCard"><h2 class="t3">Could fit, depending on details</h2><div class="options" id="maybe"></div></section>
+      <section class="card" data-min="analyze"><h2 class="t3">Every program side by side</h2><div class="scroll"><table id="all" class="tight"></table></div></section>
+      <section class="card"><h2 class="t3">What to ask your loan advisor</h2><ul class="list">
+        <li>Which of these do you offer, and which would I need another lender for?</li>
+        <li>What are the rate, the mortgage insurance and the total cost with this program and without it?</li>
+        <li>When must assistance be repaid, and does it add interest or a share of my home's gain?</li>
+        <li>Is money available now, and will this program change my closing date?</li></ul></section>
+      <section class="card foot" id="notice"></section>
+    </main>
+  </div>
+</div>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="programs.js?v=fa340a4c02"></script>
+<script src="tool.js?v=30873ff0cb"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>(()=>{const T=PLTool,{$,select}=T,YN=[["0","No"],["1","Yes"]];const list=window.PROGRAM_LIST.filter(p=>!p.states||p.states.includes("CA"));$("f1").innerHTML=select("live","Will you live in the home?",[["1","Yes"],["0","No, it is a rental or second home"]],"1")+select("first","Owned a home in the last three years?",[["1","No"],["0","Yes"]],"1","Most programs count you as a first-time buyer if you have not owned your main home in three years.")+select("income","Household income for your area",[["unsure","Not sure"],["low","At or below 80% of the median"],["mid","Around the median"],["high","Well above the median"]],"unsure",'<a href="https://ami-lookup-tool.fanniemae.com/" target="_blank" rel="noopener">Look up the area median income</a> by address.')+select("service","Served in the military, or a surviving spouse?",YN,"0")+select("cash","Cash for a down payment",[["low","Under 5% of the price"],["some","5% to 20%"],["plenty","20% or more"]],"low");$("f2").innerHTML=select("job","Work full time as a teacher, officer, firefighter or EMT?",YN,"0")+select("rural","Looking outside a larger city?",YN,"0")+select("work","Would you buy a home that needs work?",YN,"0")+select("firstGen","Would you be a first-generation homeowner?",YN,"0","Usually means your parents do not own a home now, or you were in foster care. The program sets the exact test.");const alertFor={homeready:"HomeReady lets the whole 3% down payment come from gifts or grants, and its mortgage insurance is lower than usual.",va:"With VA eligibility you may need no down payment and no monthly mortgage insurance. Compare it before any other loan.",myhome:"CalHFA MyHome can cover up to 3.5% of the price with no payments until you sell or refinance.",gnnd:"Your job may qualify you for half off certain HUD homes. Listings last seven days.","203k":"You can roll repairs into the purchase loan, so a home that needs work may be within reach.",usda:"USDA loans need no down payment. Check whether the address is eligible before you tour.",dfa:"Dream For All is closed now, but joining the CalHFA mailing list tells you when the next window opens."};const LOAN={fha:"fha","203k":"fha",va:"va"},soon=p=>LOAN[p.id]?window.loanSoon([LOAN[p.id]],true):p.ask&&!window.REGION.programsConfirmed?"We have not confirmed that Porchlight can work with this program. Ask us first. You may need another approved lender.":"";const card=(p,ex,tag)=>`<div class="option"><span class="pill ${p.closed?"warn":tag==="yes"?"good":"info"}">${p.closed?"Closed now":p.kind}</span><b>${p.name}</b><p>${p.by}. Down payment: ${p.down}.</p><p style="color:var(--foreground)">${p.why}</p>${soon(p)?`<p><strong style="font-size:inherit;font-weight:500">${soon(p)}</strong></p>`:""}${ex?`<ul class="list" style="margin:0">${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>`:""}<p>${p.closed?p.closed+" ":""}${ex?'<strong style="font-size:inherit;color:var(--foreground);font-weight:500">Limits:</strong> '+p.limits:""}</p><p style="margin-top:auto">${p.tool?`<a href="fhava.html" data-go="${p.tool}">Run the numbers</a> · `:""}<a href="${p.src}" target="_blank" rel="noopener">Official page</a></p></div>`;function render(level){const v=id=>$(id).value,ex=level!=="simple";const a={live:v("live")==="1",first:v("first")==="1",income:v("income"),service:v("service")==="1",cash:v("cash"),job:ex&&v("job")==="1",rural:ex&&v("rural")==="1",work:ex&&v("work")==="1",firstGen:ex&&v("firstGen")==="1"};const r=list.map(p=>[p,p.test(a)]),yes=r.filter(x=>x[1]==="yes").map(x=>x[0]),maybe=r.filter(x=>x[1]==="maybe").map(x=>x[0]);$("count").textContent=yes.length;$("verdict").textContent=yes.length?`${yes.length===1?"One program matches":"These match"} what you told us${maybe.length?`, and ${maybe.length} more could`:""}.${ex?"":" Explore has four more questions that can open others."}`:a.live?"No clear match yet. Try Explore, or ask a loan advisor.":"Most special programs are only for a home you live in.";$("alerts").innerHTML=[...yes,...maybe].filter(p=>alertFor[p.id]).slice(0,3).map(p=>`<div class="note"><strong>Heads up:</strong> ${alertFor[p.id]}${LOAN[p.id]&&soon(p)?" "+soon(p):""}</div>`).join("");$("yes").innerHTML=yes.map(p=>card(p,ex,"yes")).join("")||'<p class="muted">None yet.</p>';$("maybeCard").hidden=!maybe.length;$("maybe").innerHTML=maybe.map(p=>card(p,ex,"maybe")).join("");$("all").innerHTML='<tr><th>Program</th><th class="l">Down</th><th class="l">Main limits</th><th class="l">For you</th></tr>'+r.map(([p,t])=>`<tr${t==="yes"?' class="hl"':""}><td>${p.name}<br><span class="caption">${p.by}</span></td><td class="l">${p.down}</td><td class="l">${p.closed?p.closed+" ":""}${p.limits}</td><td class="l">${{yes:"Ask about it",maybe:"Depends",no:"Not a match"}[t]}${soon(p)?`<br><span class="caption">${soon(p)}</span>`:""}</td></tr>`).join("");T.save({matches:yes.map(p=>p.name),touched})}let touched=false;document.addEventListener("input",()=>{touched=true},true);T.start({id:"programs",render,levels:{simple:"Five questions",explore:"More questions, full features",analyze:"Every program compared"},notice:"A match means worth asking about, not that you qualify. Porchlight may not offer every program here, and some require another approved lender. We list them so you can choose freely. Program names belong to their owners, and we are not affiliated with or endorsed by any government agency. Checked December 2026."})})();</script>
+</body>
+</html>

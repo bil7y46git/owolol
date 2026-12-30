@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage structure calculator</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
+<style>
+/* Layout idea: inputs in a left rail, answer first on the right (verdict, three options, custom slider, chart, rate stack). */
+:root{--bg:#F5F4F0;--surface:#F9F8F6;--field:#FFFFFF;--ink:#141413;--ink2:#696159;--line:#DBD8D1;--axis:#C9C4B8;--accent:#5048E5;--accent-soft:#E6EBFF;--good:#166434;--good-bg:#F2FDF5;--warn-bg:#FFFBEB;--s1:#5048E5;--s2:#E76E50;--s3:#29A395;--s4:#E8C468;--font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Playfair Display",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141413;--surface:#1E1D1B;--field:#262522;--ink:#F5F4F0;--ink2:#B5AEA4;--line:#34322E;--axis:#4A4741;--accent:#9C97F2;--accent-soft:#25234A;--good:#6FD08F;--good-bg:#15291C;--warn-bg:#3A2F14;--s1:#8F89F0;--s2:#EE8A70;--s3:#3EC1B1;--s4:#E8C468}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141413;--surface:#1E1D1B;--field:#262522;--ink:#F5F4F0;--ink2:#B5AEA4;--line:#34322E;--axis:#4A4741;--accent:#9C97F2;--accent-soft:#25234A;--good:#6FD08F;--good-bg:#15291C;--warn-bg:#3A2F14;--s1:#8F89F0;--s2:#EE8A70;--s3:#3EC1B1;--s4:#E8C468}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1,.panel h2,.dial h2,.chartp h2,.stackp h2,.keep h2,.buy h2{font-family:var(--head);font-weight:500}
+.panel,.card,.modes{border-radius:16px!important}
+.btn,.modes button{border-radius:999px!important}
+.f input[type=number]{background:var(--field)!important;border-color:var(--line)!important;border-radius:10px!important;min-height:44px;font-size:16px!important}
+body.embed .page{padding:0 0 24px}
+body.embed .rail h1,body.embed .rail .sub{display:none}
+body.embed .rail .demo{margin-top:0}
+.num{font-variant-numeric:tabular-nums}
+.page{max-width:1240px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.page{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if(location.hash.includes("embed")||window.self!==window.top)document.body&&document.body.classList.add("embed");</script>
+<div class="page">
+
+<style>
+.rail{display:flex;flex-direction:column;gap:14px}
+.rail h1{font-size:24px;line-height:1.2}
+.rail .sub{color:var(--ink2);margin:6px 0 0;font-size:14px}
+.demo{display:inline-block;background:var(--warn-bg);color:var(--ink);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-top:10px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+legend{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:0;margin-bottom:8px}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:13px;font-weight:500}
+.hint{font-size:12px;color:var(--ink2)}
+.f input[type=number]{font:inherit;font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+.f input[type=range]{width:100%;accent-color:var(--accent);min-height:28px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;min-height:28px}.check input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.eff{font-size:13px;background:var(--accent-soft);border-radius:6px;padding:8px 10px}
+</style>
+<aside class="rail">
+  <div>
+    <h1>Mortgage structure calculator</h1>
+    <p class="sub">Model cash to close against payment, or see how much house your income and cash can buy.</p>
+    <span class="demo">Sample pricing set near the market average</span>
+  </div>
+  <div class="panel"><fieldset><legend>The home</legend>
+    <div class="f"><label for="price">Home price ($)</label><input id="price" type="number" min="100000" step="5000" value="850000"></div>
+    <div class="f"><label for="closing">Closing costs before points ($)</label><input id="closing" type="number" min="0" step="500" value="17000"></div>
+    <div class="f"><label for="appr">Home appreciation a year (%)</label><input id="appr" type="number" min="-5" max="15" step="0.5" value="3" data-assume="homePct"></div>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>Your cash</legend>
+    <div class="two">
+      <div class="f"><label for="cashAvail">Cash you have ($)</label><input id="cashAvail" type="number" min="0" step="5000" value="260000"></div>
+      <div class="f"><label for="reserves">Keep in reserve ($)</label><input id="reserves" type="number" min="0" step="5000" value="30000"></div>
+    </div>
+    <div class="f"><label for="maxPay">Highest monthly payment ($)</label><input id="maxPay" type="number" min="0" step="100" value="" placeholder="No limit"><span class="hint">Leave blank for no limit.</span></div>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>Your credit and income</legend>
+    <div class="f"><label for="fico">Credit score: <strong id="ficoOut" class="num">760</strong></label><input id="fico" type="range" min="620" max="850" step="5" value="760"><span class="hint" id="ficoNote"></span></div>
+    <div class="f"><label for="income">Your monthly income before tax ($)</label><input id="income" type="number" min="0" step="250" value="" placeholder="Not entered"><span class="hint">Leave blank and we show the income each option needs.</span></div>
+    <div class="two">
+      <div class="f"><label for="debts">Other monthly debts ($)</label><input id="debts" type="number" min="0" step="50" value="500"></div>
+      <div class="f"><label for="dti">Highest debt ratio (%)</label><input id="dti" type="number" min="20" max="60" step="1" value="45" data-assume="dtiPct"></div>
+    </div>
+    <div class="f"><label for="escrow">Property tax, insurance, HOA ($ a month)</label><input id="escrow" type="number" min="0" step="50" value="1050"></div>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>Your rate</legend>
+    <div class="f"><label for="ownRate">Rate you were quoted with no points (%, optional)</label><input id="ownRate" type="number" inputmode="decimal" min="0" max="20" step="0.125" aria-describedby="ownRateNote"><span class="hint" id="ownRateNote"></span></div>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>Your plans</legend>
+    <div class="f"><label for="horizon">Years you expect to keep this loan: <strong id="horizonOut" class="num">7</strong></label><input id="horizon" type="range" min="1" max="30" step="1" value="7"></div>
+    <div class="f"><label for="refi">Chance you refinance early, per year (%)</label><input id="refi" type="number" min="0" max="50" step="1" value="8" data-assume="earlyRefiPct"><span class="hint">Points you pay are lost if you refinance.</span></div>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>What your cash could earn</legend>
+    <div class="two">
+      <div class="f"><label for="ret">Return a year (%)</label><input id="ret" type="number" min="0" max="25" step="0.25" value="5" data-assume="prepayReturnPct"></div>
+      <div class="f"><label for="haircut">Risk haircut (%)</label><input id="haircut" type="number" min="0" max="25" step="0.25" value="1" data-assume="riskHaircutPct"></div>
+    </div>
+    <div class="f"><label for="invTax">Tax on those returns (%)</label><input id="invTax" type="number" min="0" max="60" step="1" value="30" data-assume="returnTaxPct"></div>
+    <div class="eff num" id="effOut"></div>
+    <span class="hint">Loan savings are certain. Investment returns are not. The haircut makes the two comparable.</span>
+  </fieldset></div>
+  <div class="panel"><fieldset><legend>Taxes</legend>
+    <div class="f"><label for="margTax">Your marginal tax rate (%)</label><input id="margTax" type="number" min="0" max="60" step="1" value="32" data-assume="fedTaxInvestorPct"></div>
+    <label class="check" for="itemize"><input id="itemize" type="checkbox" checked> I itemize deductions</label>
+    <span class="hint">Interest and points are deducted on the first $750,000 of the loan.</span>
+  </fieldset></div>
+</aside>
+
+<main style="display:flex;flex-direction:column;gap:20px;min-width:0">
+<style>
+.modes{display:inline-flex;align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.modes button{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:7px;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+.stack[hidden]{display:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1020px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .price{font-size:32px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.card .sub{font-size:13px;color:var(--ink2);margin:0}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:0}
+.rows dt{color:var(--ink2)}
+.rows dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.lc{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.lc span{font-size:12px;color:var(--ink2)}
+.lc strong{font-size:20px;font-variant-numeric:tabular-nums}
+</style>
+<div class="modes" role="group" aria-label="Calculator mode">
+  <button type="button" id="tabCash" aria-pressed="true">Cash to close</button>
+  <button type="button" id="tabHouse" aria-pressed="false">How much house can I buy</button>
+</div>
+
+<div class="stack" id="modeHouse" hidden>
+<section class="panel dial">
+  <div>
+    <h2>Set your income and your cash</h2>
+    <p class="lead">Move either one to see how much house it buys. These are the same income and cash figures used in the Cash to close calculator.</p>
+  </div>
+  <div class="levers" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="lever">
+      <label for="hIncome">Monthly income before tax</label>
+      <strong class="bigv num" id="hIncomeBig"></strong>
+      <input id="hIncome" type="range" min="3000" max="40000" step="250" value="14000">
+      <div class="ends num"><span>$3,000</span><span id="hIncomeHi">$40,000</span></div>
+    </div>
+    <div class="lever">
+      <label for="hCash">Cash you have</label>
+      <strong class="bigv num" id="hCashBig"></strong>
+      <input id="hCash" type="range" min="20000" max="600000" step="5000" value="260000">
+      <div class="ends num"><span>$20,000</span><span id="hCashHi">$600,000</span></div>
+    </div>
+  </div>
+  <p class="lead num" id="hAssume" style="margin:0"></p>
+</section>
+<section class="cards" id="hCards" aria-live="polite"></section>
+<section class="panel">
+  <p class="keepv" id="hMoves" style="margin:0"></p>
+  <p class="lead" style="margin-top:8px">The large price is the estimated price at that debt ratio, using whatever mix of down payment and points stretches furthest. The second price is the most house you can buy while still using the structure that costs you the least over your plans.</p>
+</section>
+<section class="panel chartp">
+  <h2>How much house your cash buys</h2>
+  <p class="lead">The estimated price at each debt ratio as your cash changes, at your current income. Click anywhere to set your cash.</p>
+  <div class="legend" id="hLegend"></div>
+  <div class="chartwrap">
+    <svg id="hchart" role="img" tabindex="0" style="display:block;width:100%;height:320px;cursor:pointer" aria-label="Line chart of the estimated home price against cash available, at three debt ratios. Use left and right arrow keys to read values."></svg>
+    <div class="tip" id="tip3" hidden></div>
+  </div>
+  <details><summary>Show the numbers</summary><div class="scroll"><table id="hTable"></table></div></details>
+</section>
+</div>
+
+<div class="stack" id="modeCash">
+<div class="none" id="noOptions" hidden>No option fits these limits. Raise the cash you have, lower the reserve, raise the payment limit, or check the income, debts, and debt ratio.</div>
+
+<style>
+.dial h2,.chartp h2,.stackp h2{font-size:16px;font-weight:700}
+.dial{border-top:4px solid var(--accent);display:flex;flex-direction:column;gap:16px}
+.lead{color:var(--ink2);font-size:14px;margin:4px 0 0;max-width:72ch}
+.levers{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:28px;align-items:start}
+.tco{background:var(--accent-soft);border-radius:10px;padding:12px 14px;border-left:4px solid var(--accent)}
+.tco .bigv{margin-bottom:6px}
+.tco dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0;font-size:13px}
+.tco dt{color:var(--ink2)}
+.tco dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:1100px){.levers{grid-template-columns:1fr 1fr}.tco{grid-column:1/-1}}
+@media (max-width:700px){.levers{grid-template-columns:minmax(0,1fr)}}
+.lever label{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.lever .bigv{font-size:34px;font-weight:600;line-height:1.1;display:block;margin:2px 0 8px}
+.lever input[type=range]{width:100%;accent-color:var(--accent);min-height:28px;margin:0}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink2)}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.by{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.by h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.bygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:0}
+.bygrid div{min-width:0}
+.bygrid dt{font-size:12px;color:var(--ink2)}
+.bygrid dd{margin:0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.bygrid dd small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
+.lenderbox{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+#qualBox{grid-column:span 2}
+@media (max-width:420px){#qualBox{grid-column:auto}}
+.need{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+.need .needl{font-size:13px;font-weight:600;color:var(--ink2)}
+.need strong{font-size:26px;font-weight:700;line-height:1.1}
+.need .needn{font-size:13px;color:var(--ink2)}
+.lenderbox.changed{outline:2px solid var(--accent)}
+.badge{font-size:13px;font-weight:600;border-radius:6px;padding:7px 10px;background:var(--bg);color:var(--ink);align-self:flex-start}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.flip{font-size:14px;color:var(--ink2);margin:0;max-width:72ch}
+</style>
+<section class="panel dial">
+  <div>
+    <h2>Set your cash or your payment</h2>
+    <p class="lead">Move either one and the other follows. The example uses the rate and the down payment that cost the least over the plans you entered.</p>
+  </div>
+  <div class="levers">
+    <div class="lever">
+      <label for="cashSel">Cash to close</label>
+      <strong class="bigv num" id="cashBig"></strong>
+      <input id="cashSel" type="range" min="0" max="100000" step="1000" value="50000">
+      <div class="ends num"><span id="cashLo"></span><span id="cashHi"></span></div>
+    </div>
+    <div class="lever">
+      <label for="paySel">Monthly payment</label>
+      <strong class="bigv num" id="payBig"></strong>
+      <input id="paySel" type="range" min="0" max="10000" step="10" value="5000">
+      <div class="ends num"><span id="payLo"></span><span id="payHi"></span></div>
+      <span class="hint">Excludes property tax, insurance and HOA. Your actual payment will be higher.</span>
+    </div>
+    <div class="lever tco" aria-live="polite">
+      <label id="intLabel">Interest you pay</label>
+      <strong class="bigv num" id="intBig"></strong>
+      <dl>
+        <dt id="tcoLabel">Total loan cost</dt><dd id="tcoBig"></dd>
+        <dt>Interest over the full 30 years</dt><dd id="int30"></dd>
+        <dt id="intVsLabel">Compared with the lowest-cost mix</dt><dd id="intVs"></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="need" aria-live="polite">
+    <span class="needl">Income this structure needs at that debt ratio</span>
+    <strong class="num" id="byInc"></strong>
+    <span class="needn num" id="byIncNote"></span>
+  </div>
+  <div class="presets"><span>Jump to:</span>
+    <button class="btn" type="button" data-preset="lowcash">Lowest cash</button>
+    <button class="btn" type="button" data-preset="best">Lowest total cost</button>
+    <button class="btn" type="button" data-preset="lowpay">Lowest payment</button>
+  </div>
+  <div class="by" aria-live="polite">
+    <h3>What that sets for you</h3>
+    <dl class="bygrid">
+            <div><dt>Rate</dt><dd><span id="byRate"></span><small id="byApr"></small></dd></div>
+      <div><dt>Down payment</dt><dd><span id="byDown"></span><small id="byDownPct"></small></dd></div>
+      <div><dt id="byPtsLabel">Points</dt><dd id="byPts"></dd></div>
+      <div><dt>Mortgage insurance</dt><dd><span id="byMi"></span><small id="byMiNote"></small></dd></div>
+    </dl>
+    <div class="badge" id="costBadge"></div>
+    <p class="flip" id="verdictFlip"></p>
+  </div>
+</section>
+
+<style>
+.chartwrap{position:relative}
+#curve,#chart{display:block;width:100%;height:320px}
+#curve{cursor:pointer}
+svg text{font-family:var(--font);font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+svg text.endl{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:10px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:18px;height:3px;border-radius:2px;flex:none}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.14);min-width:190px;z-index:2}
+.tip .ty{font-weight:700;margin-bottom:4px}
+.tip .tr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .tr b{font-variant-numeric:tabular-nums}
+.tip .tr span{color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+details{margin-top:10px;font-size:13px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--ink2)}
+th:first-child,td:first-child{text-align:left}
+</style>
+<style>
+.keep{display:flex;flex-direction:column;gap:14px}
+.keep h2{font-size:16px;font-weight:700}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:var(--surface)}
+.split i{display:block;min-width:2px}
+.splitkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+@media (max-width:700px){.splitkey{grid-template-columns:minmax(0,1fr)}}
+.splitkey dt{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.splitkey dt i{width:10px;height:10px;border-radius:2px;flex:none}
+.splitkey dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.splitkey dd small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.duel{grid-template-columns:minmax(0,1fr)}}
+.duel article{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.duel article.win{border-color:var(--good);box-shadow:0 0 0 1px var(--good)}
+.duel h3{font-size:14px;font-weight:700}
+.duel .gain{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.duel p{margin:0;font-size:13px;color:var(--ink2)}
+.duel .tag{font-size:12px;font-weight:700;color:var(--good);min-height:17px}
+.keepv{font-size:15px;font-weight:600;margin:0;max-width:72ch}
+</style>
+<section class="panel keep" aria-live="polite">
+  <div>
+    <h2>The cash you keep</h2>
+    <p class="lead">Every dollar you do not bring to closing stays with you. Here is what it could earn, and what the same dollars would earn inside the loan.</p>
+  </div>
+  <div class="split" id="split" role="img" aria-label="How your cash is split"></div>
+  <dl class="splitkey">
+    <div><dt><i style="background:var(--accent)"></i>Goes to closing</dt><dd><span id="kClose"></span></dd></div>
+    <div><dt><i style="background:var(--s3)"></i>You keep, free to invest</dt><dd><span id="kFree"></span><small id="kFreeNote"></small></dd></div>
+    <div><dt><i style="background:var(--axis)"></i>You keep, set aside</dt><dd><span id="kRes"></span><small id="kResNote"></small></dd></div>
+  </dl>
+  <div class="duel" id="duel">
+    <article id="dInv"><span class="tag" id="dInvTag"></span><h3>Keep it and invest it</h3><span class="gain" id="dInvGain"></span><p id="dInvNote"></p></article>
+    <article id="dLoan"><span class="tag" id="dLoanTag"></span><h3>Put it into the loan instead</h3><span class="gain" id="dLoanGain"></span><p id="dLoanNote"></p></article>
+  </div>
+  <p class="keepv" id="keepVerdict"></p>
+</section>
+
+<section class="panel keep" aria-live="polite">
+  <div>
+    <h2 id="posHead">Where you stand when you leave</h2>
+    <p class="lead" id="posLead"></p>
+  </div>
+  <dl class="splitkey" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div><dt>Home value</dt><dd><span id="posValue"></span><small id="posValueNote"></small></dd></div>
+    <div><dt>Loan balance</dt><dd><span id="posBal"></span><small id="posBalNote"></small></dd></div>
+    <div><dt>Your equity</dt><dd><span id="posEq"></span><small id="posEqNote"></small></dd></div>
+    <div><dt>Kept cash with earnings</dt><dd><span id="posCash"></span><small id="posCashNote"></small></dd></div>
+  </dl>
+  <p class="lead" id="posNote" style="margin:0"></p>
+</section>
+
+<style>
+.buy h2{font-size:16px;font-weight:700}
+.buy tr.base td{color:var(--ink2);font-style:italic}
+.buy tr.top td{background:var(--good-bg)}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;background:var(--bg);color:var(--ink2)}
+.chip.yes{background:var(--good-bg);color:var(--good)}
+.buy td:nth-child(2),.buy th:nth-child(2),.buy td:nth-child(3),.buy th:nth-child(3){text-align:left}
+.buy th,.buy td{padding:6px 8px}
+</style>
+<section class="panel buy">
+  <h2>Is buying the rate down worth it?</h2>
+  <p class="lead" id="buyLead"></p>
+  <p class="keepv" id="buyVerdict" style="margin:12px 0"></p>
+  <div class="scroll"><table id="buyTable"></table></div>
+  <p class="lead" style="font-size:12px">Break-even is points divided by the monthly saving. The comparison with investing is in today's dollars and counts your taxes, your refinance odds, and the smaller balance a lower rate leaves you with.</p>
+</section>
+
+<section class="panel chartp">
+  <h2>How your payment moves with your cash</h2>
+  <p class="lead">Each point is the lowest-cost mix at that cash amount, kept only when it lowers the payment. Click anywhere to set your cash.</p>
+  <div class="chartwrap" style="margin-top:10px">
+    <svg id="curve" role="img" tabindex="0" aria-label="Line chart of monthly payment against cash to close. Use left and right arrow keys to read values."></svg>
+    <div class="tip" id="tip1" hidden></div>
+  </div>
+  <details><summary>Show the numbers</summary><div class="scroll"><table id="curveTable"></table></div></details>
+</section>
+
+<section class="panel chartp">
+  <h2>When your pick pulls ahead</h2>
+  <p class="lead">Dollars ahead of the Lowest cash option if you leave the loan in a given year, in today's dollars. Above zero means that option has come out ahead. Each year is shown on its own, without the refinance odds.</p>
+  <div class="legend" id="legend"></div>
+  <div class="chartwrap">
+    <svg id="chart" role="img" tabindex="0" aria-label="Line chart of dollars ahead of the Lowest cash option by year you leave the loan. Use left and right arrow keys to read values."></svg>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <details><summary>Show the numbers</summary><div class="scroll"><table id="chartTable"></table></div></details>
+</section>
+
+<style>
+td.win{background:var(--accent-soft);font-weight:700;color:var(--ink)}
+tr.cur td{border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+td.used{text-align:left;font-weight:700;color:var(--accent)}
+.foot{color:var(--ink2);font-size:12px;max-width:90ch}
+.foot p{margin:0 0 6px}
+</style>
+<section class="panel stackp">
+  <h2>The illustrative rate sheet</h2>
+  <p class="lead" style="margin-bottom:12px">Each rate has a price in points as a percent of the loan: plus is a cost you pay, minus is a credit toward closing costs. <span id="sheetFrom"></span> <span id="stackTier"></span></p>
+  <div class="scroll"><table id="stackTable"></table></div>
+</section>
+
+<section class="panel dial">
+  <div>
+    <h2>Set your cash or your payment</h2>
+    <p class="lead">The same two controls as the top of the page. Move either one and everything above recalculates.</p>
+  </div>
+  <div class="levers" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="lever">
+      <label for="cashSel2">Cash to close</label>
+      <strong class="bigv num" id="cashBig2"></strong>
+      <input id="cashSel2" type="range" min="0" max="100000" step="1000" value="50000">
+      <div class="ends num"><span id="cashLo2"></span><span id="cashHi2"></span></div>
+    </div>
+    <div class="lever">
+      <label for="paySel2">Monthly payment</label>
+      <strong class="bigv num" id="payBig2"></strong>
+      <input id="paySel2" type="range" min="0" max="10000" step="10" value="5000">
+      <div class="ends num"><span id="payLo2"></span><span id="payHi2"></span></div>
+      <span class="hint">Excludes property tax, insurance and HOA. Your actual payment will be higher.</span>
+    </div>
+  </div>
+  <div class="need" aria-live="polite">
+    <span class="needl">Income this structure needs at that debt ratio</span>
+    <strong class="num" id="byInc2"></strong>
+    <span class="needn num" id="byIncNote2"></span>
+  </div>
+  <p class="lead num" id="dialSum2" style="margin:0"></p>
+</section>
+
+</div>
+
+<div class="foot">
+  <p><strong>Demo only.</strong> The How much house figures are an estimate from one debt ratio test, not an approval or a prequalification. Rates, prices, down payment adjustments, and mortgage insurance rates are illustrative, set near <span id="asOfFt">recent</span> market averages, and are not live pricing. This is not a Loan Estimate, a rate quote, or a commitment to lend. It is not tax or investment advice.</p>
+  <p>Assumes a 30-year fixed loan on a primary residence. Credit score adjustments are illustrative. Income needed is the loan payment plus property tax, insurance, HOA, and other debts, divided by the debt ratio. Actual approval depends on full underwriting. Monthly payment covers principal, interest, and mortgage insurance. Property tax and homeowners insurance are the same for every option and are left out. Mortgage insurance ends when the balance reaches 80% of the purchase price, or sooner on the appreciated value (75% after two years, 80% after five). Interest totals are plain dollars, not discounted, and assume you keep the loan for the full period. Loan limits are ignored. Lender credits cannot exceed closing costs. APR is an estimate that counts points and mortgage insurance. Total cost is the present value of cash at closing, plus after-tax payments, plus the loan balance when you leave, discounted at what your cash could earn after tax and risk.</p>
+</div>
+
+</main>
+</div>
+
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script id="model">const Model=(()=>{const PAR=window.PRICING.conventional;const RATES=Array.from({length:15},(_,i)=>PAR-.875+.125*i);const BASE=[3.1,2.55,2.05,1.6,1.15,.75,.35,0,-.4,-.75,-1.1,-1.4,-1.7,-1.95,-2.15];const LENDERS=["Lender A","Lender B","Lender C","Lender D","Lender E"].map(name=>({name}));const TIERS=[55,60,65,70,75,80,85,90,95];const tierOf=ltv=>{let t=0;while(t<TIERS.length-1&&ltv>TIERS[t])t++;return t};const quirk=(j,i,t)=>.11*Math.sin(1.9*i+2.3*j+.7)+.09*Math.sin(2.6*t+1.7*j+.4*i)+.05*Math.cos(1.3*i*(j+1)+t);const lenderPrice=(j,i,t)=>Math.round((BASE[i]+quirk(j,i,t))*1e3)/1e3;let ownRate=null,quoted=0;const stackAt=ltv=>{const t=tierOf(ltv);return RATES.map((rate,i)=>{const all=LENDERS.map((_,j)=>lenderPrice(j,i,t));let lender=0;all.forEach((p,j)=>{if(p<all[lender])lender=j});return{rate,price:all[lender]-quoted,lender,all}})};const STACKS=TIERS.map(stackAt);const STACK=STACKS[tierOf(80)];const FICO_BANDS=[780,760,740,720,700,680,660,640,620];const LTV_COLS=[60,70,75,80,85,90,95,100];const LLPA=[[0,0,0,.375,.375,.25,.25,.125],[0,0,.25,.625,.625,.5,.5,.25],[0,.125,.375,.875,1,.75,.625,.5],[0,.25,.75,1.25,1.25,1,.875,.75],[0,.375,.875,1.375,1.5,1.25,1.125,.875],[0,.625,1.125,1.75,1.875,1.5,1.375,1.125],[0,.75,1.375,1.875,2.125,1.75,1.625,1.25],[0,1.125,1.5,2.25,2.5,2,1.875,1.5],[.125,1.5,2.125,2.75,2.875,2.625,2.25,1.75]];const MI_MULT=[.9,1,1.25,1.55,1.9,2.4,3.1,3.6,4];const bandOf=fico=>{let b=0;while(b<FICO_BANDS.length-1&&fico<FICO_BANDS[b])b++;return b};const llpa=(ltv,fico=760)=>sheetLlpa(ltv,fico)-(ownRate==null?0:sheetLlpa(80,fico));const sheetLlpa=(ltv,fico)=>{let c=0;while(c<LTV_COLS.length-1&&ltv>LTV_COLS[c])c++;return LLPA[bandOf(fico)][c]};const miRate=(ltv,fico=760)=>(ltv<=80?0:ltv<=85?.19:ltv<=90?.28:ltv<=95?.38:.55)*MI_MULT[bandOf(fico)];const setOwnRate=r=>{if(r===ownRate)return;ownRate=r;quoted=0;RATES.forEach((_,i)=>{RATES[i]=Math.max(.125,(r??PAR)-.875+.125*i)});if(r!=null)quoted=stackAt(80)[7].price;TIERS.forEach((t,i)=>{STACKS[i]=stackAt(t)})};const pmt=(loan,ratePct,n=360)=>{const r=ratePct/1200;return r===0?loan/n:loan*r/(1-Math.pow(1+r,-n))};function build(p,downPct,ri){const ltv=100-downPct;const s=STACKS[tierOf(ltv)][ri];const loan=p.price*ltv/100;const pointsPct=s.price+llpa(ltv,p.fico);let points=loan*pointsPct/100;if(points<0)points=-Math.min(-points,p.closing);const cash=p.price*downPct/100+p.closing+points;const pi=pmt(loan,s.rate);const mi0=loan*miRate(ltv,p.fico)/1200;const r=s.rate/1200;const dm=Math.pow(1+p.d,1/12)-1;const ded=p.itemize?p.marg*Math.min(1,75e4/loan):0;const pointsShield=points>0?ded*points/Math.pow(1+dm,12):0;const cost=new Float64Array(31),intPaid=new Float64Array(31),miPaid=new Float64Array(31),balAt=new Float64Array(31);const agm=Math.pow(1+(p.appr||0),1/12);let value=p.price/agm;balAt[0]=loan;let bal=loan,cum=0,df=1,miEnd=0,ci=0,cm=0;cost[0]=cash+loan;for(let m=1;m<=360;m++){value*=agm;const off=bal<=.8*p.price||m>24&&bal<=.75*value||m>60&&bal<=.8*value;const mi=mi0>0&&!off?mi0:0;if(mi>0)miEnd=m;const interest=bal*r;ci+=interest;cm+=mi;bal-=pi-interest;df/=1+dm;cum+=(pi+mi-ded*interest)*df;if(m%12===0){intPaid[m/12]=ci;miPaid[m/12]=cm;balAt[m/12]=Math.max(bal,0)}if(m%12===0)cost[m/12]=cash-pointsShield+cum+Math.max(bal,0)*df}return{downPct,ri,rate:s.rate,lender:s.lender,ltv,loan,pointsPct,points,cash,pi,mi0,miEnd,payment:pi+mi0,cost,intPaid,miPaid,balAt}}function quick(p,downPct,ri){const ltv=100-downPct,s=STACKS[tierOf(ltv)][ri],loan=p.price*ltv/100;let points=loan*(s.price+llpa(ltv,p.fico))/100;if(points<0)points=-Math.min(-points,p.closing);return{downPct,ri,rate:s.rate,lender:s.lender,cash:p.price*downPct/100+p.closing+points,payment:pmt(loan,s.rate)+loan*miRate(ltv,p.fico)/1200}}function expected(o,H,q){let e=0,alive=1;for(let y=1;y<H;y++){e+=alive*q*o.cost[y];alive*=1-q}return e+alive*o.cost[H]}function enumerate(p,lim){const out=[];for(let d=5;d<=50;d++)for(let ri=0;ri<STACK.length;ri++){const o=build(p,d,ri);if(o.cash<=lim.maxCash+.5&&(!lim.maxPay||o.payment<=lim.maxPay+.5))out.push(o)}return out}function apr(o){const financed=o.loan-Math.max(o.points,0);const pv=i=>{let s=0,f=1;for(let m=1;m<=360;m++){f/=1+i;s+=(o.pi+(m<=o.miEnd?o.mi0:0))*f}return s};let lo=0,hi=.03;for(let k=0;k<40;k++){const mid=(lo+hi)/2;if(pv(mid)>financed)lo=mid;else hi=mid}return(lo+hi)/2*1200}return{setOwnRate,RATES,STACK,stackAt,TIERS,tierOf,FICO_BANDS,bandOf,LENDERS,llpa,miRate,pmt,build,quick,expected,enumerate,apr}})();if(typeof module!=="undefined")module.exports=Model;</script>
+
+<script>(()=>{const $=id=>document.getElementById(id);const usd=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");const signed=n=>Math.abs(n)<.5?"$0":(n>0?"+":"−")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");const pct=(n,d=3)=>n.toFixed(d)+"%";const val=id=>{const e=$(id),v=parseFloat(e.value),lim=(x,d)=>x===""||x==null?d:+x;return isFinite(v)?Math.min(lim(e.max,1e9),Math.max(lim(e.min,-1e9),v)):0};const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};const SVG="http://www.w3.org/2000/svg";const sv=(tag,attrs)=>{const e=document.createElementNS(SVG,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};const SERIES={cash:{label:"Lowest cash",color:"var(--s1)"},own:{label:"Your pick",color:"var(--s2)"},pay:{label:"Lowest payment",color:"var(--s3)"}};const KEYS=["cash","own","pay"];const lname=o=>Model.LENDERS[o.lender].name;let mode=location.hash==="#how-much-house"?"house":"cash";let driver={mode:"best"},state=null,hoverYear=null,hoverIdx=null,prevLender=null,lenderNote="";function params(retOverride){const ret=retOverride!=null?retOverride:val("ret");const d=Math.max(0,ret-val("haircut"))/100*(1-val("invTax")/100);return{appr:Math.min(15,Math.max(-5,val("appr")))/100,fico:Math.min(850,Math.max(620,val("fico")||760)),price:Math.max(val("price"),5e4),closing:Math.max(val("closing"),0),d,marg:val("margTax")/100,itemize:$("itemize").checked}}const minBy=(list,f)=>list.reduce((a,b)=>f(b)<f(a)?b:a);function compute(){const p=params(),H=Math.round(val("horizon")),q=Math.min(Math.max(val("refi"),0),90)/100;const q$={dti:Math.min(60,Math.max(20,val("dti")||45))/100,debts:Math.max(0,val("debts")),escrow:Math.max(0,val("escrow")),income:Math.max(0,val("income"))};q$.need=o=>(o.payment+q$.escrow+q$.debts)/q$.dti;const caps=[];if(val("maxPay")>0)caps.push(val("maxPay"));if(q$.income>0)caps.push(Math.max(1,q$.income*q$.dti-q$.debts-q$.escrow));const lim={maxCash:val("cashAvail")-val("reserves"),maxPay:caps.length?Math.min(...caps):0};const all=Model.enumerate(p,lim);if(!all.length)return{p,H,q,none:true};const qual=q$;all.forEach(o=>o.E=Model.expected(o,H,q));const E=o=>o.E;const cash=minBy(all,o=>o.cash+o.E*1e-9),pay=minBy(all,o=>o.payment+o.E*1e-9),best=minBy(all,E);const maxCash=Math.max(...all.map(o=>o.cash)),maxPay=Math.max(...all.map(o=>o.payment));const band=p.price*.01;const tol=p.price*5e-4;const pick=C=>{const c=all.filter(o=>o.cash<=C+.5&&o.cash>C-band);if(!c.length)return null;const e=minBy(c,E).E;return minBy(c.filter(o=>o.E<=e+tol),o=>o.payment)};const cLo=Math.ceil(cash.cash/1e3)*1e3,cHi=Math.max(cLo,Math.ceil(maxCash/1e3)*1e3);const path=[{C:cLo,o:cash}];for(let C=cLo+1e3;C<=cHi;C+=1e3){const o=pick(C),last=path[path.length-1].o;path.push({C,o:o&&o.payment<last.payment-.5?o:last})}if(pay.payment<path[path.length-1].o.payment-.5)path[path.length-1]={C:cHi,o:pay};const byCash=C=>path[Math.min(path.length-1,Math.max(0,Math.round((C-cLo)/1e3)))].o;const byPay=P=>(path.find(e=>e.o.payment<=P+.5)||path[path.length-1]).o;const pLo=Math.ceil(pay.payment/10)*10,pHi=Math.max(pLo,Math.ceil(maxPay/10)*10);const own=driver.mode==="cash"?byCash(driver.v):driver.mode==="pay"?byPay(Math.max(pLo,driver.v)):driver.mode==="lowcash"?cash:driver.mode==="lowpay"?path[path.length-1].o:best;return{p,H,q,qual,E,all,best,opts:{cash,own,pay},path,cLo,cHi,pLo,pHi,byCash}}function flipReturn(st){const{cash,pay}=st.opts;if(cash===pay)return null;const f=ret=>{const p=params(ret);return Model.expected(Model.build(p,cash.downPct,cash.ri),st.H,st.q)-Model.expected(Model.build(p,pay.downPct,pay.ri),st.H,st.q)};let lo=val("haircut"),hi=30;if(f(lo)<0)return{always:"cash"};if(f(hi)>0)return{always:"pay"};for(let i=0;i<30;i++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return{ret:(lo+hi)/2}}PLRate.bind("ownRate",{program:()=>"conventional",sample:()=>window.PRICING.conventional,render:()=>render()});function render(){PLRate.use("ownRate");const own=PLRate.get("conventional");Model.setOwnRate(own);document.querySelector(".demo").textContent=own!=null?"Based on the rate you entered, "+own+"%":"Sample pricing set near the market average, "+window.PRICING.asOf;$("asOfFt").textContent=window.PRICING.asOf;$("sheetFrom").textContent=own!=null?"The no-cost rate is the one you entered, "+own+"%. We read it as a quote with no points at 20% down and your credit score, and estimate the other rates from there. Ask your lender for the real ones.":"The no-cost rate is set near the "+window.PRICING.survey+". Real pricing changes daily and differs by lender, loan size and borrower. Shown before the standard adjustment for credit score and down payment size.";$("horizonOut").textContent=$("horizon").value;{const f=+$("fico").value,b2=Model.bandOf(f),lo=Model.FICO_BANDS[b2];$("ficoOut").textContent=f;$("ficoNote").textContent="Pricing band: "+(b2===0?"780 and up":lo+" to "+(Model.FICO_BANDS[b2-1]-1))+". A lower score raises points and mortgage insurance."}if(mode==="house"){$("effOut").textContent="After tax and risk, your cash earns "+(params().d*100).toFixed(2)+"% a year.";renderHouse();return}const st=state=compute();$("effOut").textContent="After tax and risk, your cash earns "+(st.p.d*100).toFixed(2)+"% a year.";$("noOptions").hidden=!st.none;document.querySelectorAll("#modeCash > section").forEach(n=>{if(!n.classList.contains("stackp"))n.hidden=!!st.none});if(st.none){stackTable(null);return}const o=st.opts.own;const pMax=Math.max(st.pLo,Math.ceil(st.opts.cash.payment/10)*10);["","2"].forEach(x=>{const c=$("cashSel"+x),q=$("paySel"+x);c.min=st.cLo;c.max=st.cHi;c.value=Math.min(st.cHi,Math.max(st.cLo,Math.ceil(o.cash/1e3)*1e3));q.min=st.pLo;q.max=pMax;q.value=Math.min(pMax,Math.max(st.pLo,Math.ceil(o.payment/10)*10));$("cashBig"+x).textContent=usd(o.cash);$("payBig"+x).textContent=usd(o.payment);$("cashLo"+x).textContent=usd(st.opts.cash.cash);$("cashHi"+x).textContent=usd(st.cHi);$("payLo"+x).textContent=usd(st.opts.pay.payment);$("payHi"+x).textContent=usd(st.opts.cash.payment)});$("dialSum2").textContent=pct(o.rate)+", "+o.downPct+"% down, "+usd(o.intPaid[st.H])+" interest over "+st.H+(st.H===1?" year.":" years.");$("intLabel").textContent="Interest you pay over "+st.H+(st.H===1?" year":" years");$("intBig").textContent=usd(o.intPaid[st.H]);$("tcoLabel").textContent="With "+(o.points<-.5?"lender credit":"points")+" and mortgage insurance";const tco=x=>x.intPaid[st.H]+x.miPaid[st.H]+x.points;$("tcoBig").textContent=usd(tco(o));$("int30").textContent=usd(o.intPaid[30]);$("intVs").textContent=o===st.best?"This is it":signed(o.intPaid[st.H]-st.best.intPaid[st.H])+" interest";{const have=val("cashAvail"),T=st.path[st.path.length-1].o,H=st.H,fvf=Math.pow(1+st.p.d,H);const kept=Math.max(0,have-o.cash),K=Math.max(0,Math.min(kept,T.cash-o.cash)),rest=kept-K;const sp=$("split");sp.textContent="";[[o.cash,"var(--accent)"],[K,"var(--s3)"],[rest,"var(--axis)"]].forEach(([v,c])=>{if(v>0){const i=el("i");i.style.flex=v+" 0 0";i.style.background=c;sp.append(i)}});$("kClose").textContent=usd(o.cash);$("kFree").textContent=usd(K);$("kRes").textContent=usd(rest);$("kFreeNote").textContent="Could go into the loan instead";$("kResNote").textContent="Your reserve"+(rest>val("reserves")+1?", plus cash the loan cannot use":"");const dPct=(st.p.d*100).toFixed(2)+"%",yrs=H+(H===1?" year":" years");const show=K>=1e3;$("duel").hidden=!show;if(show){const gInv=K*(fvf-1),gLoan=gInv+(o.cost[H]-T.cost[H])*fvf;const req=1+gLoan/K>0?Math.pow(1+gLoan/K,1/H)-1:null;$("dInvGain").textContent=signed(gInv);$("dLoanGain").textContent=signed(gLoan);$("dInvNote").textContent=usd(K)+" grows to "+usd(K+gInv)+" in "+yrs+" at "+dPct+" a year, which is your "+val("ret")+"% return after tax and the risk haircut.";$("dLoanNote").textContent="The same "+usd(K)+" buys a lower payment ("+usd(T.payment)+" a month), "+usd(o.intPaid[H]-T.intPaid[H])+" less interest, and a smaller balance when you leave."+(req!=null?" That works out to about "+(req*100).toFixed(1)+"% a year after tax.":"");const loanWins=gLoan>gInv+.5;$("dInv").classList.toggle("win",!loanWins);$("dLoan").classList.toggle("win",loanWins);$("dInvTag").textContent=loanWins?"":"✓ Better deal";$("dLoanTag").textContent=loanWins?"✓ Better deal":"";$("keepVerdict").textContent=(loanWins?"Putting the "+usd(K)+" into the loan":"Keeping the "+usd(K)+" invested")+" comes out "+usd(Math.abs(gLoan-gInv))+" ahead over "+yrs+", if you keep the loan that long. All the cash you keep ("+usd(kept)+") could earn "+usd(kept*(fvf-1))+" in that time."}else{$("keepVerdict").textContent="All the cash the loan can use is going to closing. Slide cash to close down to see what kept cash could earn. The "+usd(kept)+" you keep could earn "+usd(kept*(fvf-1))+" over "+yrs+" at "+dPct+" a year."}}{const Q=st.qual,need=Q.need(o),ratio=Q.income>0?(o.payment+Q.escrow+Q.debts)/Q.income*100:null;["","2"].forEach(x=>{$("byInc"+x).textContent=usd(need)+" a month";$("byIncNote"+x).textContent=usd(need*12)+" a year, at a "+Math.round(Q.dti*100)+"% debt ratio"+(ratio!=null?". You entered "+usd(Q.income)+" a month, a "+ratio.toFixed(1)+"% ratio, inside that debt ratio.":".")})}{const H=st.H,a=st.p.appr,value=st.p.price*Math.pow(1+a,H),eq=value-o.balAt[H],down=st.p.price*o.downPct/100;const kept=Math.max(0,val("cashAvail")-o.cash),fvf=Math.pow(1+st.p.d,H),aPct=(a*100).toFixed(1)+"%";$("posHead").textContent="Where you stand in year "+H;$("posLead").textContent="With the home appreciating "+aPct+" a year and this loan structure.";$("posValue").textContent=usd(value);$("posValueNote").textContent=signed(value-st.p.price)+" from appreciation";$("posBal").textContent=usd(o.balAt[H]);$("posBalNote").textContent=usd(o.loan-o.balAt[H])+" paid down";$("posEq").textContent=usd(eq);$("posEqNote").textContent="Started at "+usd(down);$("posCash").textContent=usd(kept*fvf);$("posCashNote").textContent=usd(kept)+" kept at closing";let note="Appreciation changes the home value the same way under every structure, so it does not change which structure costs less.";if(o.mi0>0){const flat=Model.build({...st.p,appr:0},o.downPct,o.ri);const y1=Math.ceil(o.miEnd/12),y0=Math.ceil(flat.miEnd/12);note+=y1<y0?" It does end your mortgage insurance sooner: year "+y1+" instead of year "+y0+", which makes low down payment structures cheaper.":" At this rate of appreciation your mortgage insurance still ends in year "+y1+"."}else note+=" Where it matters is mortgage insurance on low down payment structures, which ends sooner as the home gains value.";$("posNote").textContent=note}$("byRate").textContent=pct(o.rate);$("byApr").textContent="APR est. "+pct(Model.apr(o));$("byDown").textContent=usd(st.p.price*o.downPct/100);$("byDownPct").textContent=o.downPct+"% of the price";$("byPtsLabel").textContent=o.points>.5?"Points you pay":o.points<-.5?"Lender credit":"Points";$("byPts").textContent=Math.abs(o.points)>.5?usd(Math.abs(o.points)):"None";$("byMi").textContent=o.mi0>0?usd(o.mi0)+"/mo":"None";$("byMiNote").textContent=o.mi0>0?"Ends in year "+Math.ceil(o.miEnd/12):"";const diff=o.E-st.best.E,b=$("costBadge");b.classList.toggle("good",diff<1);b.textContent=diff<1?"✓ Lowest total cost for your plans":usd(diff)+" more than the lowest-cost mix over "+st.H+" years ("+usd(st.best.cash)+" cash, "+usd(st.best.payment)+" a month)";const fl=flipReturn(st);$("verdictFlip").textContent=!fl?"":fl.always==="cash"?"Keeping your cash comes out ahead at any return above your risk haircut.":fl.always==="pay"?"Putting cash into the loan comes out ahead at any return up to 30% a year.":"Less cash with a higher payment comes out ahead if your cash earns more than "+fl.ret.toFixed(1)+"% a year before tax. Below that, putting cash into the loan comes out ahead.";const lg=$("legend");lg.textContent="";KEYS.forEach(k=>{const s=el("span");const key=el("span","key");key.style.background=SERIES[k].color;s.append(key,document.createTextNode(SERIES[k].label+(k==="cash"?" (baseline)":"")));lg.append(s)});buydown(st);curve(st);curveTable(st);chart(st);chartTable(st);stackTable(st)}function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}const axisUsd=v=>(v<0?"−":"")+"$"+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toLocaleString("en-US",{maximumFractionDigits:2})+"M":Math.abs(v)>=1e3?(Math.abs(v)/1e3).toLocaleString("en-US",{maximumFractionDigits:1})+"k":Math.abs(v));function buydown(st){const D=st.opts.own.downPct,H=st.H,fvf=Math.pow(1+st.p.d,H),yrs=H+" yr";const rows=Model.RATES.map((_,i)=>{const o=Model.build(st.p,D,i);o.E=Model.expected(o,H,st.q);return o});const par=rows.reduce((a,b)=>Math.abs(b.points)<Math.abs(a.points)?b:a);$("buyLead").textContent="Holding your down payment at "+D+"%, each row moves only the rate. Buying down means paying points now for a lower rate. Going the other way means taking a lender credit for a higher rate. Everything is compared with the no-points rate of "+pct(par.rate)+".";const t=$("buyTable");t.textContent="";const hr=el("tr");["Rate","Result in this example","Points or credit","Monthly payment","Break-even","Interest over "+yrs,"Against investing the cash","Yearly return on the points"].forEach(h=>hr.append(el("th",null,h)));t.append(hr);let top=null;const info=rows.map(o=>{const dc=o.cash-par.cash,dp=par.payment-o.payment,adv=par.E-o.E,K=Math.abs(dc);let req=null;if(K>1){const g=K*(fvf-1)+(dc>0?par.cost[H]-o.cost[H]:o.cost[H]-par.cost[H])*fvf;if(1+g/K>0)req=Math.pow(1+g/K,1/H)-1}const r={o,dc,dp,adv,req};if(o!==par&&adv>.5&&(!top||adv>top.adv))top=r;return r});info.forEach(r=>{const o=r.o,isPar=o===par,tr=el("tr",isPar?"base":r===top?"top":null);const be=r.dc>1&&r.dp>.5?Math.ceil(r.dc/r.dp):null;const cells=[pct(o.rate),isPar?"None":r.dc>0?usd(r.dc)+" points":usd(-r.dc)+" credit",usd(o.payment)+(isPar?"":" ("+signed(-r.dp)+")"),isPar?"":be?be>360?"Never":be+" mo ("+(be/12).toFixed(1)+" yr)":r.dc<0?"Credit up front":"Never",isPar?usd(o.intPaid[H]):signed(o.intPaid[H]-par.intPaid[H]),isPar?"Baseline":signed(r.adv),isPar||r.req==null?"":r.dc>0?(r.req*100).toFixed(1)+"%":"Costs "+(r.req*100).toFixed(1)+"%"];const v=el("td");if(!isPar)v.append(el("span","chip"+(r.adv>.5?" yes":""),r.adv>.5?"✓ Comes out ahead over "+H+" yr":"Comes out behind over "+H+" yr"));cells.forEach((c,i)=>{tr.append(el("td",null,c));if(i===0)tr.append(v)});t.append(tr)});const dPct=(st.p.d*100).toFixed(2)+"%";$("buyVerdict").textContent=!top?"In this example, no move off the no-points rate comes out ahead of investing the cash at "+dPct+" a year after tax and risk.":top.dc>0?"In this example, buying down to "+pct(top.o.rate)+" comes out furthest ahead. It costs "+usd(top.dc)+", saves "+usd(top.dp)+" a month, and comes out "+usd(top.adv)+" ahead of investing that cash over "+H+" years.":"In this example, taking the "+usd(-top.dc)+" credit at "+pct(top.o.rate)+" comes out furthest ahead. Investing that cash comes out "+usd(top.adv)+" ahead of the lower rate over "+H+" years."}let g1=null;function curve(st){const svg=$("curve"),W=Math.max(svg.clientWidth||600,300),Ht=320,m={l:62,r:18,t:26,b:84};svg.setAttribute("viewBox","0 0 "+W+" "+Ht);svg.textContent="";const pts=st.path,span=Math.max(st.cHi-st.cLo,1);let lo=Math.min(...pts.map(p=>p.o.payment)),hi=Math.max(...pts.map(p=>p.o.payment));if(hi-lo<100)hi=lo+100;const step=niceStep((hi-lo)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;const x=C=>m.l+(C-st.cLo)/span*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(Ht-m.t-m.b);g1={x,y,W,Ht,m,pts,span,st};for(let v=lo;v<=hi+step/2;v+=step){svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1}));const t=sv("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end"});t.textContent=axisUsd(Math.round(v));svg.append(t)}const yt=sv("text",{x:m.l,y:12,"text-anchor":"start"});yt.textContent="Monthly payment";svg.append(yt);const d=pts.map((p,i)=>(i?"L":"M")+x(p.C).toFixed(1)+" "+y(p.o.payment).toFixed(1)).join(" ");svg.append(sv("path",{d,fill:"none",stroke:"var(--s1)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));const by=Ht-m.b+8,bh=24,half=span/(pts.length-1)/2;let i0=0,n=0;for(let i=1;i<=pts.length;i++){if(i===pts.length||pts[i].o.lender!==pts[i0].o.lender){const xa=Math.max(m.l,x(pts[i0].C-half)),xb=Math.min(W-m.r,x(pts[i-1].C+half));i0=i;n++}}const tickStep=niceStep(span/5);for(let c=Math.ceil(st.cLo/tickStep)*tickStep;c<=st.cHi;c+=tickStep){const t=sv("text",{x:x(c),y:by+bh+18,"text-anchor":"middle"});t.textContent=axisUsd(c);svg.append(t)}const xt=sv("text",{x:(m.l+W-m.r)/2,y:Ht-6,"text-anchor":"middle"});xt.textContent="Cash to close";svg.append(xt);const mark=(o2,color,label,above)=>{const cx=Math.min(W-m.r,Math.max(m.l,x(o2.cash))),cy=y(Math.min(hi,Math.max(lo,o2.payment)));svg.append(sv("circle",{cx,cy,r:6,fill:color,stroke:"var(--surface)","stroke-width":2}));const right=cx<W-150;const t=sv("text",{x:cx+(right?10:-10),y:cy+(above?-8:16),"text-anchor":right?"start":"end",class:"endl"});t.textContent=label;svg.append(t)};const o=st.opts.own;if(st.best!==o)mark(st.best,"var(--ink2)","Lowest total cost",Math.abs(x(st.best.cash)-x(o.cash))>90);svg.append(sv("line",{x1:Math.min(W-m.r,Math.max(m.l,x(o.cash))),x2:Math.min(W-m.r,Math.max(m.l,x(o.cash))),y1:m.t,y2:by+bh,stroke:"var(--axis)","stroke-width":1,"stroke-dasharray":"4 4"}));mark(o,"var(--s2)","Your pick",true);svg.append(sv("g",{id:"hover1"}));if(hoverIdx!=null)showHover1(hoverIdx)}function showHover1(i){if(!g1)return;i=Math.min(g1.pts.length-1,Math.max(0,i));hoverIdx=i;const{x,y,m,Ht,pts,W}=g1,p=pts[i],g=document.getElementById("hover1");g.textContent="";g.append(sv("line",{x1:x(p.C),x2:x(p.C),y1:m.t,y2:Ht-m.b+32,stroke:"var(--ink2)","stroke-width":1}));g.append(sv("circle",{cx:x(p.C),cy:y(p.o.payment),r:4.5,fill:"var(--s1)",stroke:"var(--surface)","stroke-width":2}));const tip=$("tip1");tip.textContent="";tip.hidden=false;tip.append(el("div","ty",usd(p.o.payment)+" a month"));[["Cash to close",usd(p.o.cash)],["Interest over "+g1.st.H+" yr",usd(p.o.intPaid[g1.st.H])],["Income needed",usd(g1.st.qual.need(p.o))+"/mo"],["Rate",pct(p.o.rate)],["Down payment",p.o.downPct+"%"]].forEach(([a,b])=>{const r=el("div","tr");r.append(el("b",null,b),el("span",null,a));tip.append(r)});const cw=$("curve").clientWidth,px=x(p.C)/W*cw,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(px+14+tw>cw?px-tw-14:px+14,cw-tw))+"px";tip.style.top="8px"}function hideHover1(){hoverIdx=null;const g=document.getElementById("hover1");if(g)g.textContent="";$("tip1").hidden=true}const idxAt=e=>{const r=$("curve").getBoundingClientRect(),px=(e.clientX-r.left)/r.width*g1.W;return Math.round((px-g1.m.l)/(g1.W-g1.m.l-g1.m.r)*(g1.pts.length-1))};$("curve").addEventListener("pointermove",e=>{if(g1)showHover1(idxAt(e))});$("curve").addEventListener("pointerleave",hideHover1);$("curve").addEventListener("blur",hideHover1);$("curve").addEventListener("focus",()=>showHover1(hoverIdx==null?Math.round(g1.pts.length/2):hoverIdx));$("curve").addEventListener("click",e=>{if(!g1)return;const i=Math.min(g1.pts.length-1,Math.max(0,idxAt(e)));lenderNote="";driver={mode:"cash",v:g1.pts[i].C};render()});$("curve").addEventListener("keydown",e=>{if(e.key==="Enter"&&hoverIdx!=null){lenderNote="";driver={mode:"cash",v:g1.pts[hoverIdx].C};render();return}if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();showHover1((hoverIdx==null?Math.round(g1.pts.length/2):hoverIdx)+(e.key==="ArrowRight"?1:-1))});function curveTable(st){const t=$("curveTable");t.textContent="";const hr=el("tr");["Cash to close","Monthly payment","Interest over "+st.H+" yr","Interest over 30 yr","Income needed","Rate","Down payment"].forEach(h=>hr.append(el("th",null,h)));t.append(hr);for(let k=0;k<=10;k++){const o=st.path[Math.round(k*(st.path.length-1)/10)].o,r=el("tr");[usd(o.cash),usd(o.payment),usd(o.intPaid[st.H]),usd(o.intPaid[30]),usd(st.qual.need(o))+"/mo",pct(o.rate),o.downPct+"%"].forEach(v=>r.append(el("td",null,v)));t.append(r)}}function series(st){return KEYS.map(k=>({k,v:Array.from({length:30},(_,i)=>st.opts.cash.cost[i+1]-st.opts[k].cost[i+1])}))}let geom=null;function chart(st){const svg=$("chart"),W=Math.max(svg.clientWidth||600,300),Ht=320;const wide=W>560,m={l:58,r:wide?128:14,t:22,b:38};svg.setAttribute("viewBox","0 0 "+W+" "+Ht);svg.textContent="";const ser=series(st);let lo=0,hi=0;ser.forEach(s=>s.v.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));if(hi-lo<100)hi=100;const step=niceStep((hi-lo)/5);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;const x=y=>m.l+(y-1)/29*(W-m.l-m.r),yy=v=>m.t+(hi-v)/(hi-lo)*(Ht-m.t-m.b);geom={x,yy,W,Ht,m,ser};for(let v=lo;v<=hi+step/2;v+=step){svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:yy(v),y2:yy(v),stroke:"var(--line)","stroke-width":1}));const t=sv("text",{x:m.l-8,y:yy(v)+4,"text-anchor":"end"});t.textContent=axisUsd(Math.round(v));svg.append(t)}[1,5,10,15,20,25,30].forEach(y=>{const t=sv("text",{x:x(y),y:Ht-m.b+18,"text-anchor":"middle"});t.textContent=y;svg.append(t)});const xt=sv("text",{x:(m.l+W-m.r)/2,y:Ht-4,"text-anchor":"middle"});xt.textContent="Year you leave the loan";svg.append(xt);svg.append(sv("line",{x1:x(st.H),x2:x(st.H),y1:m.t-4,y2:Ht-m.b,stroke:"var(--axis)","stroke-width":1,"stroke-dasharray":"4 4"}));const pt=sv("text",{x:x(st.H)+(st.H>24?-6:6),y:m.t-8,"text-anchor":st.H>24?"end":"start"});pt.textContent="Your plan: year "+st.H;svg.append(pt);ser.forEach(s=>{const d=s.v.map((v,i)=>(i?"L":"M")+x(i+1).toFixed(1)+" "+yy(v).toFixed(1)).join(" ");svg.append(sv("path",{d,fill:"none",stroke:SERIES[s.k].color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}))});if(wide){const labs=ser.map(s=>({k:s.k,y:yy(s.v[29])})).sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;const over=labs[labs.length-1].y-(Ht-m.b);if(over>0)labs.forEach(l=>l.y-=over);labs.forEach(l=>{const t=sv("text",{x:W-m.r+8,y:l.y+4,class:"endl"});t.textContent=SERIES[l.k].label;svg.append(t)})}svg.append(sv("g",{id:"hover"}));if(hoverYear)showHover(hoverYear)}function showHover(y){if(!geom)return;hoverYear=y;const{x,yy,m,Ht,ser,W}=geom,g=document.getElementById("hover");g.textContent="";g.append(sv("line",{x1:x(y),x2:x(y),y1:m.t,y2:Ht-m.b,stroke:"var(--ink2)","stroke-width":1}));ser.forEach(s=>g.append(sv("circle",{cx:x(y),cy:yy(s.v[y-1]),r:4.5,fill:SERIES[s.k].color,stroke:"var(--surface)","stroke-width":2})));const tip=$("tip");tip.textContent="";tip.hidden=false;tip.append(el("div","ty","Leave in year "+y));ser.slice().sort((a,b)=>b.v[y-1]-a.v[y-1]).forEach(s=>{const r=el("div","tr"),n=el("span"),k=el("span","key");k.style.background=SERIES[s.k].color;n.append(k,document.createTextNode(SERIES[s.k].label));r.append(el("b",null,s.k==="cash"?"Baseline":signed(s.v[y-1])),n);tip.append(r)});const cw=$("chart").clientWidth,px=x(y)/W*cw,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(px+14+tw>cw?px-tw-14:px+14,cw-tw))+"px";tip.style.top="8px"}function hideHover(){hoverYear=null;const g=document.getElementById("hover");if(g)g.textContent="";$("tip").hidden=true}$("chart").addEventListener("pointermove",e=>{if(!geom)return;const r=$("chart").getBoundingClientRect(),px=(e.clientX-r.left)/r.width*geom.W;showHover(Math.min(30,Math.max(1,Math.round(1+(px-geom.m.l)/(geom.W-geom.m.l-geom.m.r)*29))))});$("chart").addEventListener("pointerleave",hideHover);$("chart").addEventListener("blur",hideHover);$("chart").addEventListener("focus",()=>showHover(state&&state.H||7));$("chart").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();showHover(Math.min(30,Math.max(1,(hoverYear||1)+(e.key==="ArrowRight"?1:-1))))});function chartTable(st){const t=$("chartTable");t.textContent="";const ser=series(st),hr=el("tr");hr.append(el("th",null,"Leave in year"));ser.forEach(s=>hr.append(el("th",null,SERIES[s.k].label)));t.append(hr);[1,2,3,5,7,10,15,20,30].forEach(y=>{const r=el("tr");r.append(el("td",null,y));ser.forEach(s=>r.append(el("td",null,s.k==="cash"?"Baseline":signed(s.v[y-1]))));t.append(r)})}function stackTable(st){const t=$("stackTable");t.textContent="";const hr=el("tr");hr.append(el("th",null,"Rate"),el("th",null,"Price (points)"),el("th",null,""));t.append(hr);const f=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);const ltv=st?st.opts.own.ltv:80,ti=Model.tierOf(ltv);$("stackTier").textContent="Showing prices for loans "+(ti?"above "+Model.TIERS[ti-1]+"% and ":"")+"up to "+Model.TIERS[ti]+"% of the home price"+(st?", which is where your pick sits.":".");Model.stackAt(ltv).forEach((s,i)=>{const cur=st&&st.opts.own.ri===i,r=el("tr",cur?"cur":null);r.append(el("td",null,pct(s.rate)));r.append(el("td",cur?"win":null,f(s.price)),el("td","used",cur?"◀ Your pick":""));t.append(r)})}const TIERS3=[{k:"con",color:"var(--s1)"},{k:"com",color:"var(--s2)"},{k:"max",color:"var(--s3)"}];let hg=null,hHover=null,hState=null;function houseCtx(){const base=Math.max(val("price"),5e4),b=params();const ctx={b,H:Math.round(val("horizon")),q:Math.min(Math.max(val("refi"),0),90)/100,closeR:Math.max(val("closing"),0)/base,escR:Math.max(val("escrow"),0)/base,debts:Math.max(0,val("debts")),income:val("income")>0?val("income"):+$("hIncome").value,cash:Math.max(0,val("cashAvail")),reserves:Math.max(0,val("reserves"))};const mx=Math.min(60,Math.max(20,val("dti")||45));ctx.ratios=[Math.min(30,mx),Math.min(36,mx),mx];ctx.p=P=>({...b,price:P,closing:P*ctx.closeR});ctx.cap=(P,income,r)=>income*r/100-ctx.debts-P*ctx.escR;return ctx}function fit(ctx,P,income,r,maxCash){const p=ctx.p(P),cap=ctx.cap(P,income,r);let best=null;if(cap<=0)return null;for(let d=5;d<=50;d++)for(let ri=0;ri<Model.RATES.length;ri++){const q=Model.quick(p,d,ri);if(q.cash<=maxCash&&q.payment<=cap&&(!best||q.payment<best.payment))best=q}return best}function maxPrice(ctx,income,r,maxCash){let lo=5e4,hi=8e6;if(!fit(ctx,lo,income,r,maxCash))return null;for(let i=0;i<18;i++){const m=(lo+hi)/2;if(fit(ctx,m,income,r,maxCash))lo=m;else hi=m}let P=Math.floor(lo/1e3)*1e3,q=fit(ctx,P,income,r,maxCash);if(!q){P-=1e3;q=fit(ctx,P,income,r,maxCash)}return q?{P,q}:null}function lowCostPrice(ctx,r,maxCash,upper){const test=P2=>{const all=Model.enumerate(ctx.p(P2),{maxCash,maxPay:0});if(!all.length)return null;let best=null;for(const o2 of all){o2.E=Model.expected(o2,ctx.H,ctx.q);if(!best||o2.E<best.E)best=o2}return best.payment<=ctx.cap(P2,ctx.income,r)?best:null};let lo=5e4,hi=upper,got=test(upper);if(got)return{P:upper,o:got};if(!test(lo))return null;for(let i=0;i<11;i++){const m=(lo+hi)/2;if(test(m))lo=m;else hi=m}const P=Math.floor(lo/1e3)*1e3,o=test(P);return o?{P,o}:null}function renderHouse(){const ctx=houseCtx(),maxCash=ctx.cash-ctx.reserves;const hi=$("hIncome"),hc=$("hCash");if(ctx.income>+hi.max)hi.max=Math.ceil(ctx.income/5e3)*5e3;if(ctx.cash>+hc.max)hc.max=Math.ceil(ctx.cash/5e4)*5e4;hi.value=ctx.income;hc.value=ctx.cash;$("hIncomeHi").textContent=usd(+hi.max);$("hCashHi").textContent=usd(+hc.max);$("hIncomeBig").textContent=usd(ctx.income);$("hCashBig").textContent=usd(ctx.cash);$("hAssume").textContent="Credit score "+ctx.b.fico+". "+usd(ctx.reserves)+" held in reserve and "+usd(ctx.debts)+" a month of other debts. Closing costs scale with price at "+(ctx.closeR*100).toFixed(1)+"%, and property tax, insurance, and HOA at "+(ctx.escR*1200).toFixed(2)+"% a year.";const cards=$("hCards");cards.textContent="";const res=TIERS3.map((t,i)=>{const r=ctx.ratios[i],m=maxPrice(ctx,ctx.income,r,maxCash),card=el("article","card");const h=el("h3"),k=el("span","key");k.style.background=t.color;h.append(k,document.createTextNode("At "+r+"%"),el("span","chip","debt ratio"));card.append(h);if(!m){card.append(el("p","sub","No price fits at this ratio with this income, cash and debt."));cards.append(card);return null}const o=Model.build(ctx.p(m.P),m.q.downPct,m.q.ri),esc=m.P*ctx.escR;card.append(el("div","price",usd(m.P)));const dl=el("dl","rows"),row=(a,b)=>dl.append(el("dt",null,a),el("dd",null,b));row("Down payment",usd(m.P*o.downPct/100)+" ("+o.downPct+"%)");row("Cash to close",usd(o.cash));row("Loan payment",usd(o.payment)+"/mo");row("With tax and insurance",usd(o.payment+esc)+"/mo");row("Rate",pct(o.rate));row("APR (est.)",pct(Model.apr(o)));if(o.mi0>0)row("Mortgage insurance",usd(o.mi0)+"/mo");row("Interest over "+ctx.H+" yr",usd(o.intPaid[ctx.H]));card.append(dl);const lc=lowCostPrice(ctx,r,maxCash,m.P),box=el("div","lc");box.append(el("span",null,"With the lowest-cost structure"));if(lc){box.append(el("strong",null,usd(lc.P)),el("span",null,lc.P>=m.P-500?"Same price. At "+pct(lc.o.rate)+", "+lc.o.downPct+"% down.":usd(m.P-lc.P)+" less house. At "+pct(lc.o.rate)+", "+lc.o.downPct+"% down, "+usd(lc.o.payment)+"/mo."))}else box.append(el("span",null,"Above this debt ratio."));card.append(box);cards.append(card);return{P:m.P,o}});const top=res[2],mv=$("hMoves");if(top){const r=ctx.ratios[2],a=maxPrice(ctx,ctx.income+500,r,maxCash),c=maxPrice(ctx,ctx.income,r,maxCash+1e4);const dI=a?a.P-top.P:0,dC=c?c.P-top.P:0;mv.textContent=(dI<1e3?"Cash is what limits your maximum price. ":dC<1e3?"Income is what limits your maximum price. ":"Both income and cash limit your maximum price. ")+"Another $500 a month of income buys "+usd(dI)+" more house. Another $10,000 of cash buys "+usd(dC)+" more."}else mv.textContent="No price fits with this income, cash and debt.";const cLo=Math.max(2e4,Math.round(ctx.cash*.4/5e3)*5e3),cHi=Math.max(cLo+5e4,Math.round(ctx.cash*1.6/5e3)*5e3),N=24,pts=[];for(let i=0;i<=N;i++){const C=cLo+(cHi-cLo)*i/N,row={C,v:[],lender:null};ctx.ratios.forEach((r,j)=>{const m=maxPrice(ctx,ctx.income,r,C-ctx.reserves);row.v.push(m?m.P:null);if(j===2&&m)row.lender=m.q.lender});pts.push(row)}hState={ctx,pts,cLo,cHi,res};const lg=$("hLegend");lg.textContent="";TIERS3.forEach((t,i)=>{const s=el("span"),k=el("span","key");k.style.background=t.color;s.append(k,document.createTextNode("At "+ctx.ratios[i]+"%"));lg.append(s)});hChart();hTable()}function hChart(){if(!hState)return;const{pts,cLo,cHi,ctx}=hState,svg=$("hchart"),W=Math.max(svg.clientWidth||600,300),Ht=320,wide=W>560,m={l:62,r:wide?104:18,t:26,b:84};svg.setAttribute("viewBox","0 0 "+W+" "+Ht);svg.textContent="";const vals=pts.flatMap(p=>p.v).filter(v=>v!=null);if(!vals.length)return;let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<5e4)hi=lo+5e4;const step=niceStep((hi-lo)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;const x=C=>m.l+(C-cLo)/(cHi-cLo)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(Ht-m.t-m.b);hg={x,y,W,Ht,m};for(let v=lo;v<=hi+step/2;v+=step){svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1}));const t=sv("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end"});t.textContent=axisUsd(Math.round(v));svg.append(t)}const yt=sv("text",{x:m.l,y:12});yt.textContent="Home price";svg.append(yt);const ends=[];TIERS3.forEach((t,j)=>{let d="",pen=false,last=null;pts.forEach(p=>{if(p.v[j]==null){pen=false;return}d+=(pen?"L":"M")+x(p.C).toFixed(1)+" "+y(p.v[j]).toFixed(1)+" ";pen=true;last=p.v[j]});if(d)svg.append(sv("path",{d,fill:"none",stroke:t.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));if(last!=null&&pts[pts.length-1].v[j]!=null)ends.push({label:t.label,y:y(last)})});if(wide){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;ends.forEach(e=>{const t=sv("text",{x:W-m.r+8,y:e.y+4,class:"endl"});t.textContent=e.label;svg.append(t)})}const by=Ht-m.b+8,bh=24,half=(cHi-cLo)/(pts.length-1)/2;let i0=0,n=0;for(let i=1;i<=pts.length;i++)if(i===pts.length||pts[i].lender!==pts[i0].lender){if(pts[i0].lender!=null){const xa=Math.max(m.l,x(pts[i0].C-half)),xb=Math.min(W-m.r,x(pts[i-1].C+half));void xa;void xb}i0=i;n++}const ts=niceStep((cHi-cLo)/5);for(let c=Math.ceil(cLo/ts)*ts;c<=cHi;c+=ts){const t=sv("text",{x:x(c),y:by+bh+18,"text-anchor":"middle"});t.textContent=axisUsd(c);svg.append(t)}const xt=sv("text",{x:(m.l+W-m.r)/2,y:Ht-6,"text-anchor":"middle"});xt.textContent="Cash you have";svg.append(xt);const cx=Math.min(W-m.r,Math.max(m.l,x(ctx.cash)));svg.append(sv("line",{x1:cx,x2:cx,y1:m.t,y2:by+bh,stroke:"var(--axis)","stroke-width":1,"stroke-dasharray":"4 4"}));const ct=sv("text",{x:cx+(cx<W-m.r-90?6:-6),y:m.t+10,"text-anchor":cx<W-m.r-90?"start":"end",class:"endl"});ct.textContent="Your cash";svg.append(ct);hState.res.forEach((r,j)=>{if(r)svg.append(sv("circle",{cx,cy:y(Math.min(hi,Math.max(lo,r.P))),r:5,fill:TIERS3[j].color,stroke:"var(--surface)","stroke-width":2}))});svg.append(sv("g",{id:"hover3"}));if(hHover!=null)hShow(hHover)}function hShow(i){if(!hg||!hState)return;const{pts}=hState;i=Math.min(pts.length-1,Math.max(0,i));hHover=i;const{x,y,m,Ht,W}=hg,p=pts[i],g=document.getElementById("hover3");g.textContent="";g.append(sv("line",{x1:x(p.C),x2:x(p.C),y1:m.t,y2:Ht-m.b+32,stroke:"var(--ink2)","stroke-width":1}));p.v.forEach((v,j)=>{if(v!=null)g.append(sv("circle",{cx:x(p.C),cy:y(v),r:4.5,fill:TIERS3[j].color,stroke:"var(--surface)","stroke-width":2}))});const tip=$("tip3");tip.textContent="";tip.hidden=false;tip.append(el("div","ty",usd(p.C)+" cash"));[2,1,0].forEach(j=>{const r=el("div","tr"),n=el("span"),k=el("span","key");k.style.background=TIERS3[j].color;n.append(k,document.createTextNode("At "+hState.ctx.ratios[j]+"%"));r.append(el("b",null,p.v[j]!=null?usd(p.v[j]):"None"),n);tip.append(r)});const cw=$("hchart").clientWidth,px=x(p.C)/W*cw,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(px+14+tw>cw?px-tw-14:px+14,cw-tw))+"px";tip.style.top="8px"}function hHide(){hHover=null;const g=document.getElementById("hover3");if(g)g.textContent="";$("tip3").hidden=true}const hIdx=e=>{const r=$("hchart").getBoundingClientRect(),px=(e.clientX-r.left)/r.width*hg.W;return Math.round((px-hg.m.l)/(hg.W-hg.m.l-hg.m.r)*(hState.pts.length-1))};const hSetCash=i=>{const p=hState.pts[Math.min(hState.pts.length-1,Math.max(0,i))];$("cashAvail").value=Math.round(p.C/5e3)*5e3;render()};$("hchart").addEventListener("pointermove",e=>{if(hg)hShow(hIdx(e))});$("hchart").addEventListener("pointerleave",hHide);$("hchart").addEventListener("blur",hHide);$("hchart").addEventListener("focus",()=>hShow(hHover==null?12:hHover));$("hchart").addEventListener("click",e=>{if(hg)hSetCash(hIdx(e))});$("hchart").addEventListener("keydown",e=>{if(e.key==="Enter"&&hHover!=null)return hSetCash(hHover);if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();hShow((hHover==null?12:hHover)+(e.key==="ArrowRight"?1:-1))});function hTable(){const t=$("hTable");t.textContent="";const{pts,ctx}=hState;const hr=el("tr");["Cash you have",...ctx.ratios.map((x,i)=>"At "+ctx.ratios[i]+"%")].forEach(h=>hr.append(el("th",null,h)));t.append(hr);pts.forEach((p,i)=>{if(i%3)return;const r=el("tr");r.append(el("td",null,usd(p.C)));p.v.forEach(v=>r.append(el("td",null,v!=null?usd(v):"None")));t.append(r)})}$("hIncome").addEventListener("input",e=>{$("income").value=e.target.value;render()});$("hCash").addEventListener("input",e=>{$("cashAvail").value=e.target.value;render()});function setMode(m,push){mode=m;$("modeHouse").hidden=m!=="house";$("modeCash").hidden=m==="house";$("tabCash").setAttribute("aria-pressed",m!=="house");$("tabHouse").setAttribute("aria-pressed",m==="house");if(push){try{location.hash=m==="house"?"how-much-house":"cash-to-close"}catch(e){}}render()}$("tabCash").addEventListener("click",()=>setMode("cash",true));$("tabHouse").addEventListener("click",()=>setMode("house",true));addEventListener("hashchange",()=>{const m=location.hash==="#how-much-house"?"house":"cash";if(m!==mode)setMode(m,false)});document.querySelectorAll(".rail input").forEach(i=>i.addEventListener("input",render));["","2"].forEach(x=>{$("cashSel"+x).addEventListener("input",e=>{driver={mode:"cash",v:+e.target.value};render()});$("paySel"+x).addEventListener("input",e=>{driver={mode:"pay",v:+e.target.value};render()})});document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{lenderNote="";driver={mode:b.dataset.preset};render()}));let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(mode==="house")hChart();else if(state&&!state.none){curve(state);chart(state)}},120)});addEventListener("message",e=>{const d=e.data&&e.data.setInputs;if(!d)return;for(const[k,v]of Object.entries(d)){const n=$(k);if(!n||v==null)continue;if(n.type==="checkbox")n.checked=!!v;else n.value=v}if(d.income)$("hIncome").value=d.income;if(d.cashAvail)$("hCash").value=d.cashAvail;driver={mode:"best"};if(d.mode)setMode(d.mode,false);else render()});setMode(mode,false)})();</script>
+<script>{document.body.classList.toggle("embed",window.self!==window.top);const post=()=>{try{parent.postMessage({calcHeight:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}};new ResizeObserver(post).observe(document.body);addEventListener("load",post);addEventListener("message",e=>{const t=e.data&&e.data.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(e.data&&"theme"in e.data)document.documentElement.removeAttribute("data-theme")})}</script>
+</body>
+</html>
