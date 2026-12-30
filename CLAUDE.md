@@ -21,6 +21,7 @@ owolol is a free, community-improved wiki that turns the book Outwork, Outlearn,
 - The book is the center. Sources, in order: the book; the teacher's own books and talks; peer-reviewed research; established quote-verification sources. Podcasts and blogs are pointers, not proof.
 - No personal stories from the book appear on the wiki. Tool pages use plain, general examples.
 - Wiki voice: practical, fact-based, plain, short sentences, second person. No humor in page copy. No flowery language.
+- Tools assume the reader has not read the book. No humor and no phrases that only make sense from the book, in a tool's name, questions, answers or results (David, Dec 30, 2026).
 - Never use em dashes in any copy, code comments shown to users, or docs. Use commas, colons or restructure.
 - Math words are plain on the website: no italics (David, Dec 25, 2026). The printed book keeps its math italics, so never carry this rule back to the book. Book and chapter titles keep theirs.
 - Every quote shows its verification status: Verified, Adapted from [person] (paired with the original), or Often credited to (unverified, marked ??).
