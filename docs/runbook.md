@@ -122,6 +122,7 @@ The section is on `/tools/let-the-house-work-for-you/`. Its settings are `porchl
 - `homebuying/` holds a finished copy of the homebuying education site from Porchlight, for showing people on staging. It opens at `staging.owolol.com/homebuying/`. No owolol page links to it.
 - The build copies the folder as it is, and only when `SITE_ENV` is not `production`, so it never reaches the live site.
 - **Never edit these files here.** They are made by the homebuying site's own build. To update them, replace the whole folder with a new copy, then build, check and push.
+- Since Dec 30, 2026 the copy is the current draft as one page, with addresses such as `/homebuying/#calculator`. The site editor page, code comments and the draft's own helper scripts are taken out, and share buttons and newsletter sign-up are off.
 - Every page has a noindex tag and a draft notice. Staging has no password, so anyone with the address can open it.
 - **To take it down:** delete the folder and its line in `eleventy.config.js`, then push. The next deploy removes it from the server.
 

@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rental property calculator</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
-<link rel="stylesheet" href="calc.css?v=c8b1721402">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
 <style>
 .ebars{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .ebar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:14px}
@@ -157,234 +160,14 @@ td.neg{color:var(--destructive-surface-foreground)}
   </div>
 </div>
 
-<script src="regions.js?v=7ad53aa2b5"></script>
-<script src="calc-core.js?v=7f12395cdd"></script>
-<script src="own-rate.js?v=03591c1aa1"></script>
-<script src="place.js?v=90338b1ba7"></script>
-<script src="glossary.js?v=271439a486"></script>
-<script src="gloss.js?v=2c490cf7a5"></script>
-<script src="print.js?v=50b7045b47"></script>
-<script src="a11y.js?v=2123158839"></script>
-<script>
-(() => {
-  const C = window.PLCalc, R = window.REGION, P = window.PRICING;
-  const $ = id => document.getElementById(id);
-  const lim = (x, d) => x === '' || x == null ? d : +x, hold = (e, v) => Math.min(lim(e.max, 1e9), Math.max(lim(e.min, -1e9), v));
-  const num = id => { const e = $(id), v = parseFloat(e.value); return isNaN(v) ? 0 : hold(e, v); };
-  const opt = (id, d) => { const e = $(id), v = parseFloat(e.value); return isNaN(v) ? d : hold(e, v); };
-  const {usd} = C;
-  const pct = (x, d = 1) => isFinite(x) ? (x * 100).toFixed(d).replace(/^-(0(\.0+)?)$/, '$1') + '%' : 'n/a';
-  let level = 'simple';
-  const insDefault = price => Math.round(price * C.insPct(R) / 100 * R.landlordInsuranceMultiplier / 50) * 50;
-  $('taxPct').placeholder = R.propertyTaxPct; $('closingPct').placeholder = R.closingCostPct; $('sellPct').placeholder = R.sellingCostPct;
-  $('stateTax').placeholder = R.stateIncomeTaxPct; $('asOf').textContent = P.asOf; $('ftYear').textContent = R.loanLimitYear;
-
-  const minDown = (type, units) => type === 'conv' ? (units === 1 ? 15 : 25) : type === 'dscr' ? (units === 1 ? 20 : 25) : 100;
-  const defRate = type => type === 'dscr' ? P.dscr : P.investorConventional;
-
-  const program = () => $('loanType').value === 'dscr' ? 'dscr' : 'investor';
-  PLRate.bind('rate', {program, sample: () => defRate($('loanType').value), render: () => render()});
-
-  function model() {
-    const price = num('price'), units = +$('units').value, rent0 = num('rent'), type = $('loanType').value;
-    const downPct = type === 'cash' ? 100 : num('down');
-    const rate = type === 'cash' ? 0 : PLRate.use('rate');
-    const loan = price * (1 - downPct / 100);
-    const pi = C.pmt(loan, rate);
-    const taxPct = opt('taxPct', R.propertyTaxPct), insYear = opt('insYear', insDefault(price));
-    const closing = price * opt('closingPct', R.closingCostPct) / 100, rehab = num('rehab');
-    const pitia0 = pi + price * taxPct / 100 / 12 + insYear / 12 + num('hoa');
-    const reserves = type === 'cash' ? 0 : pitia0 * num('resMonths');
-    const down = price - loan, invested = down + closing + rehab;
-
-    const year = (y) => { // y = 1..n, monthly figures for that year
-      const g = (r) => Math.pow(1 + r / 100, y - 1);
-      const rent = rent0 * g(num('rentUp'));
-      const vac = rent * num('vacancy') / 100, eff = rent - vac;
-      const tax = price * taxPct / 100 / 12 * Math.pow(1 + Math.min(R.taxValueCapPct, Math.max(0, num('appr'))) / 100, y - 1);
-      const ins = insYear / 12 * g(num('costUp'));
-      const mgmt = rent * num('mgmt') / 100, maint = rent * num('maint') / 100, capex = rent * num('capex') / 100;
-      const other = (num('utils') + num('hoa')) * g(num('costUp'));
-      const opex = tax + ins + mgmt + maint + capex + other;
-      const noi = eff - opex;
-      return {rent, vac, eff, tax, ins, mgmt, maint, capex, other, opex, noi, cf: noi - pi};
-    };
-    const y1 = year(1);
-    const dscr = pitia0 > 0 && type !== 'cash' ? rent0 / pitia0 : Infinity;
-    const capRate = y1.noi * 12 / price;
-    const coc = invested > 0 ? y1.cf * 12 / invested : 0;
-    return {price, units, rent0, type, downPct, rate, loan, pi, taxPct, insYear, closing, rehab, reserves, down, invested, pitia0, year, y1, dscr, capRate, coc};
-  }
-
-  $('placeBox').innerHTML = PLPlace.county('county');
-  PLPlace.bind({county: 'county', render: () => render()});
-
-  function render() {
-    $('taxPct').placeholder = R.propertyTaxPct;
-    const m = model(), y1 = m.y1;
-    $('rateHint').textContent = m.type === 'cash' ? 'No loan: cash flow is the net operating income.' :
-      `30-year fixed. Leave the rate blank to use a sample ${defRate(m.type).toFixed(3)}% (estimated APR ${defRate(m.type).toFixed(3)}% before lender fees). Investment property and DSCR loans price higher than loans on a home you live in.`;
-    $('rateNote').hidden = m.type === 'cash';
-    $('rate').disabled = $('down').disabled = m.type === 'cash';
-    $('insYear').placeholder = insDefault(m.price);
-
-    $('cf').textContent = usd(y1.cf);
-    $('cf').style.color = y1.cf < 0 ? 'var(--destructive-surface-foreground)' : '';
-    const md = minDown(m.type, m.units);
-    const pill = y1.cf >= 0 ? '<span class="pill good">Positive cash flow</span>' : '<span class="pill bad">Negative cash flow</span>';
-    $('verdict').innerHTML = `${pill} After every operating cost and the loan payment, this ${m.units === 1 ? 'home' : m.units + '-unit building'} ${y1.cf >= 0 ? 'puts' : 'costs'} about <b>${usd(Math.abs(y1.cf * 12))}</b> a year ${y1.cf >= 0 ? 'in your pocket' : 'out of your pocket'}, a <b>${pct(m.coc)}</b> cash-on-cash return on the ${usd(m.invested)} you put in.` +
-      (m.type !== 'cash' && m.downPct < md ? ` <span class="pill warn">Below the usual ${md}% minimum down</span>` : '');
-    $('kpis').innerHTML = [
-      ['Cash-on-cash return', pct(m.coc), 'First-year cash flow ÷ cash invested'],
-      ['Cash invested', usd(m.invested), 'Down payment, closing, repairs'],
-      ['Loan payment', m.type === 'cash' ? '$0' : usd(m.pi), m.type === 'cash' ? 'All cash' : usd(m.loan) + ', 30-year fixed at ' + m.rate.toFixed(3) + '%, estimated APR ' + m.rate.toFixed(3) + '% before lender fees'],
-      ['Rent', usd(m.rent0), m.units > 1 ? usd(m.rent0 / m.units) + ' a unit' : 'A month'],
-    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
-
-    const items = [
-      {k: 'Vacancy', v: y1.vac, c: 'var(--chart-4)'}, {k: 'Property tax', v: y1.tax, c: 'var(--chart-3)'}, {k: 'Insurance', v: y1.ins, c: 'var(--chart-7)'},
-      {k: 'Management', v: y1.mgmt, c: 'var(--chart-5)'}, {k: 'Repairs and capital reserves', v: y1.maint + y1.capex, c: 'var(--chart-2)'},
-      {k: 'Utilities and HOA', v: y1.other, c: 'var(--muted-foreground)'}, {k: 'Loan payment', v: m.pi, c: 'var(--chart-1)'},
-      {k: 'Cash flow', v: Math.max(0, y1.cf), c: 'var(--highlight)'}];
-    const tot = Math.max(m.rent0, items.reduce((a, x) => a + x.v, 0)) || 1;
-    $('rentStack').innerHTML = items.filter(x => x.v > 0).map(x => `<i style="width:${x.v / tot * 100}%;background:${x.c}" title="${x.k}"></i>`).join('');
-    $('rentRows').innerHTML = items.filter(x => x.k !== 'Cash flow').map(x => `<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`).join('') +
-      `<div class="total"><i></i><span>Cash flow</span><b>${usd(y1.cf)}</b></div>`;
-    const cashItems = [{k: 'Down payment', v: m.down, c: 'var(--chart-1)'}, {k: 'Closing costs (estimate)', v: m.closing, c: 'var(--chart-3)'},
-      {k: 'Repairs before renting', v: m.rehab, c: 'var(--chart-2)'}, {k: 'Reserves to show the lender', v: m.reserves, c: 'var(--highlight)'}];
-    const ct = cashItems.reduce((a, x) => a + x.v, 0) || 1;
-    $('cashStack').innerHTML = cashItems.filter(x => x.v > 0).map(x => `<i style="width:${x.v / ct * 100}%;background:${x.c}"></i>`).join('');
-    $('cashRows').innerHTML = cashItems.map(x => `<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`).join('') +
-      `<div class="total"><i></i><span>Total cash needed</span><b>${usd(ct)}</b></div>`;
-
-    if (level !== 'simple') renderExplore(m);
-    if (level === 'analyze') renderAnalyze(m);
-    const next = {simple: ['Go deeper', 'See every operating cost, cap rate and whether the rent covers the loan the way lenders measure it.', 'Go to Explore'],
-      explore: ['Plan the whole hold', 'Add appreciation, depreciation, passive loss rules, taxes at sale and a 1031 exchange, with IRR and equity multiple.', 'Go to Analyze']}[level];
-    $('nextCard').hidden = !next;
-    if (next) { $('nextTitle').textContent = next[0]; $('nextText').textContent = next[1]; $('nextBtn').textContent = next[2]; }
-  }
-
-  function renderExplore(m) {
-    const y1 = m.y1;
-    $('opKpis').innerHTML = [
-      ['Net operating income', usd(y1.noi * 12), 'A year, before the loan'],
-      ['Cap rate', pct(m.capRate), 'NOI ÷ price'],
-      ['Debt coverage (DSCR)', m.type === 'cash' ? 'No loan' : (isFinite(m.dscr) ? m.dscr.toFixed(2) : 'n/a'), 'Rent ÷ full payment'],
-      ['Loan-to-value (LTV)', m.type === 'cash' ? 'No loan' : pct(m.loan / m.price), 'Loan ÷ price'],
-      ['Expense ratio', pct(y1.opex / (y1.rent || 1), 0), 'Operating costs ÷ rent'],
-    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
-    const ex = [['Property tax', y1.tax, 'var(--chart-3)'], ['Insurance', y1.ins, 'var(--chart-7)'], ['Vacancy', y1.vac, 'var(--chart-4)'], ['Management', y1.mgmt, 'var(--chart-5)'],
-      ['Repairs', y1.maint, 'var(--chart-2)'], ['Capital reserves', y1.capex, 'var(--chart-2)'], ['Utilities and HOA', y1.other, 'var(--muted-foreground)']];
-    const mx = Math.max(...ex.map(x => x[1]), 1);
-    $('ebars').innerHTML = ex.map(([k, v, c]) => `<div class="ebar"><span>${k}</span><div class="track"><div class="fill" style="width:${v / mx * 100}%;background:${c}"></div></div><b>${usd(v)}/mo</b></div>`).join('');
-
-    const md = minDown(m.type, m.units), out = [];
-    const ok = (good, text) => out.push(`<div><span class="pill ${good === true ? 'good' : good === 'warn' ? 'warn' : 'bad'}">${good === true ? 'Meets' : good === 'warn' ? 'Check' : 'Short'}</span><span>${text}</span></div>`);
-    if (m.type === 'cash') out.push('<div><span class="pill info">All cash</span><span>No loan rules apply. Cash-on-cash return equals the cap rate before repairs and closing costs.</span></div>');
-    else {
-      ok(m.downPct >= md, `Down payment of ${m.downPct}% against a typical minimum of ${md}% for ${m.units === 1 ? 'one unit' : m.units + ' units'}${m.type === 'dscr' ? ' on a DSCR loan' : ''}.`);
-      if (m.type === 'dscr') ok(m.dscr >= 1.25 ? true : m.dscr >= 1.0 ? 'warn' : false, `Rent covers the full payment ${m.dscr.toFixed(2)} times. Many DSCR lenders want 1.0 or more, and price better at 1.25.`);
-      else {
-        const counted = m.rent0 * 0.75 - m.pitia0;
-        ok(counted >= 0 ? true : 'warn', `Lenders usually count 75% of the rent, ${usd(m.rent0 * 0.75)}, against the ${usd(m.pitia0)} payment. ${counted >= 0 ? 'The rent more than covers it.' : 'The other ' + usd(-counted) + ' a month counts against your own income in the debt ratio.'}`);
-      }
-      out.push(`<div><span class="pill info">Reserves</span><span>About ${num('resMonths')} months of the full payment, ${usd(m.reserves)}, in savings after closing. Owning other financed properties usually raises this.</span></div>`);
-      if (m.type === 'conv') {
-        const here = PLPlace.get(), lim = PLPlace.limitFor(m.units), hi = PLPlace.limitFor(m.units, Math.max(...R.counties.map(c => c.limit))), base = PLPlace.limitFor(m.units, R.conformingBaseline), what = m.units === 1 ? 'one unit' : m.units + ' units';
-        if (here.id) out.push(m.loan > lim ? `<div><span class="pill bad">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} conforming limit for ${what} in ${here.name} County (${usd(lim)}). It would need jumbo or portfolio financing.</span></div>`
-          : `<div><span class="pill good">Loan size</span><span>The ${usd(m.loan)} loan is within the ${R.loanLimitYear} conforming limit for ${what} in ${here.name} County (${usd(lim)}).</span></div>`);
-        else if (m.loan > hi) out.push(`<div><span class="pill bad">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} conforming limit for ${what} even in high-cost counties (${usd(hi)}). It would need jumbo or portfolio financing.</span></div>`);
-        else if (m.loan > base) out.push(`<div><span class="pill warn">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} baseline conforming limit for ${what} (${usd(base)}). It fits only in higher-cost counties, where the limit runs up to ${usd(hi)}.</span></div>`);
-        else out.push(`<div><span class="pill good">Loan size</span><span>The ${usd(m.loan)} loan is within the ${R.loanLimitYear} conforming limit for ${what} (${usd(base)} in most counties).</span></div>`);
-      }
-    }
-    $('checks').innerHTML = out.join('');
-  }
-
-  function renderAnalyze(m) {
-    const n = num('years'); $('yearsOut').textContent = n; $('holdHead').textContent = `Over ${n} year${n > 1 ? 's' : ''}`;
-    const fed = num('fed') / 100, st = opt('stateTax', R.stateIncomeTaxPct) / 100, ordRate = fed + st;
-    const magi = num('magi');
-    const allowance = magi <= 100000 ? 25000 : Math.max(0, 25000 - (magi - 100000) / 2);
-    const building = (m.price + m.closing + m.rehab) * (1 - num('landPct') / 100);
-    const depYear = building / 27.5;
-    let carry = 0, depTotal = 0, rows = [], flows = [-(m.invested)], afterFlows = [-(m.invested)], sumCf = 0, sumTax = 0;
-    for (let y = 1; y <= n; y++) {
-      const Y = m.year(y);
-      const bal0 = m.type === 'cash' ? 0 : C.balance(m.loan, m.rate, 30, (y - 1) * 12), bal1 = m.type === 'cash' ? 0 : C.balance(m.loan, m.rate, 30, y * 12);
-      const interest = m.pi * 12 - (bal0 - bal1);
-      const dep = y === 1 ? depYear * 11.5 / 12 : depYear; // mid-month convention, bought in January
-      depTotal += dep;
-      const taxable = Y.noi * 12 - interest - dep;
-      let tax = 0;
-      if (taxable < 0) {
-        const allowed = Math.min(-taxable, allowance);
-        tax = -allowed * ordRate; carry += -taxable - allowed;
-      } else {
-        const use = Math.min(carry, taxable); carry -= use; tax = (taxable - use) * ordRate;
-      }
-      const cf = Y.cf * 12; sumCf += cf; sumTax += tax;
-      flows.push(cf); afterFlows.push(cf - tax);
-      rows.push({y, rent: Y.rent * 12, noi: Y.noi * 12, cf, interest, dep, taxable, tax, bal: bal1});
-    }
-    const value = m.price * Math.pow(1 + num('appr') / 100, n);
-    const sellCost = value * opt('sellPct', R.sellingCostPct) / 100;
-    const bal = rows[rows.length - 1].bal;
-    const basis = m.price + m.closing + m.rehab - depTotal;
-    const gain = value - sellCost - basis;
-    const recap = Math.max(0, Math.min(gain, depTotal));
-    const capGain = Math.max(0, gain - recap);
-    const capRate = num('ltcg') / 100 + ($('niit').checked ? 0.038 : 0) + (R.stateTaxesCapitalGains ? st : 0);
-    const recapRate = Math.min(0.25, fed) + ($('niit').checked ? 0.038 : 0) + st;
-    const grossTax = recap * recapRate + capGain * capRate;
-    const useRecap = Math.min(carry, recap), useGain = Math.min(carry - useRecap, capGain), useOrd = carry - useRecap - useGain;
-    const x1031 = $('x1031').checked;
-    const deferred = grossTax;
-    const saleTax = x1031 ? 0 : grossTax - useRecap * recapRate - useGain * capRate - useOrd * ordRate;
-    const netSale = value - sellCost - bal;
-    flows[n] += netSale; afterFlows[n] += netSale - saleTax;
-    const irrPre = C.irr(flows), irrPost = C.irr(afterFlows);
-    const putIn = m.invested + afterFlows.slice(1).reduce((a, b) => a + (b < 0 ? -b : 0), 0);
-    const totalBack = afterFlows.slice(1).reduce((a, b) => a + (b > 0 ? b : 0), 0);
-    const mult = putIn > 0 ? totalBack / putIn : 0;
-    $('holdKpis').innerHTML = [
-      ['IRR before tax', irrPre == null ? 'n/a' : pct(irrPre), 'Yearly return on cash in, counting the sale'],
-      ['IRR after tax', irrPost == null ? 'n/a' : pct(irrPost), x1031 ? 'With the sale tax deferred by a 1031' : 'After income tax and sale tax'],
-      ['Equity multiple', mult.toFixed(2) + '×', usd(totalBack) + ' back on ' + usd(putIn) + ' put in, after tax'],
-      ['Cash flow over the hold', usd(sumCf), 'Before income tax'],
-      ['Sale price, year ' + n, usd(value), usd(netSale) + ' after costs and loan payoff'],
-      [x1031 ? 'Tax deferred by the 1031' : 'Tax at sale', usd(x1031 ? deferred : saleTax), x1031 ? 'Carries into the next property' : 'Recapture and gains, less losses freed at sale'],
-    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
-    const sheltered = rows.filter(r => r.taxable < 0).length;
-    $('taxStory').innerHTML = `<p>Depreciation on the building, about <b>${usd(depYear)}</b> a year, ${sheltered ? `makes the rental show a tax loss in ${sheltered} of ${n} years. ` : 'lowers the taxable rental income each year. '}` +
-      (allowance > 0 ? `At your income, up to <b>${usd(allowance)}</b> of rental losses a year can offset other income if you actively manage. ` : `At your income, rental losses cannot offset your salary; they carry forward and are used against rental profit or at sale. `) +
-      `At sale, the ${usd(depTotal)} of depreciation taken is taxed at up to 25% plus state (recapture), and the rest of the gain at capital gains rates.` +
-      (carry > 0 && !x1031 ? ` The ${usd(carry)} of losses still suspended are used against that gain.` : '') +
-      (carry > 0 && x1031 ? ` The ${usd(carry)} of suspended losses stay suspended and carry into the next property.` : '') +
-      (x1031 ? ` A 1031 exchange into another rental defers the <b>${usd(deferred)}</b> sale tax as long as you follow the deadlines: name the replacement within 45 days and close within 180.` : '') + `</p>`;
-    $('yearTable').innerHTML = '<tr><th>Year</th><th>Rent</th><th>NOI</th><th>Cash flow</th><th>Interest</th><th>Depreciation</th><th>Taxable</th><th>Income tax</th><th>Loan balance</th></tr>' +
-      rows.map(r => `<tr><td>${r.y}</td><td>${usd(r.rent)}</td><td>${usd(r.noi)}</td><td${r.cf < 0 ? ' class="neg"' : ''}>${usd(r.cf)}</td><td>${usd(r.interest)}</td><td>${usd(r.dep)}</td><td${r.taxable < 0 ? ' class="neg"' : ''}>${usd(r.taxable)}</td><td>${usd(r.tax)}</td><td>${usd(r.bal)}</td></tr>`).join('') +
-      `<tr class="sum"><td>Sale</td><td colspan="2">${usd(value)}</td><td>${usd(netSale)}</td><td colspan="3">Gain ${usd(gain)}</td><td>${usd(saleTax)}</td><td>$0</td></tr>`;
-  }
-
-  function setLevel(l) {
-    level = l; document.body.dataset.level = l;
-    document.querySelectorAll('.levels [data-level]').forEach(b => b.setAttribute('aria-selected', b.dataset.level === l));
-    render();
-  }
-  $('nextBtn').addEventListener('click', () => setLevel(level === 'simple' ? 'explore' : 'analyze'));
-  document.querySelectorAll('.levels [data-level]').forEach(b => b.addEventListener('click', () => setLevel(b.dataset.level)));
-  const liftDown = () => { const md = minDown($('loanType').value, +$('units').value); if ($('loanType').value !== 'cash' && num('down') < md) $('down').value = md; };
-  document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', () => { if (i.id === 'loanType' || i.id === 'units') liftDown(); render(); }));
-
-  document.body.classList.toggle('embed', window.self !== window.top);
-  const postH = () => { try { parent.postMessage({calcHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); } catch (e) {} };
-  new ResizeObserver(postH).observe(document.body);
-  addEventListener('message', e => { const d = e.data || {}; if ('theme' in d) { if (d.theme === 'dark' || d.theme === 'light') document.documentElement.setAttribute('data-theme', d.theme); else document.documentElement.removeAttribute('data-theme'); } });
-  PLPlace.examples({price: 'price', ratio: true, rents: ['rent']});
-  setLevel('simple');
-})();
-</script>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="calc-core.js?v=598005ed8b"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="place.js?v=a6816ba901"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>(()=>{const C=window.PLCalc,R=window.REGION,P=window.PRICING;const $=id=>document.getElementById(id);const lim=(x,d)=>x===""||x==null?d:+x,hold=(e,v)=>Math.min(lim(e.max,1e9),Math.max(lim(e.min,-1e9),v));const num=id=>{const e=$(id),v=parseFloat(e.value);return isNaN(v)?0:hold(e,v)};const opt=(id,d)=>{const e=$(id),v=parseFloat(e.value);return isNaN(v)?d:hold(e,v)};const{usd}=C;const pct=(x,d=1)=>isFinite(x)?(x*100).toFixed(d).replace(/^-(0(\.0+)?)$/,"$1")+"%":"n/a";let level="simple";const insDefault=price=>Math.round(price*C.insPct(R)/100*R.landlordInsuranceMultiplier/50)*50;$("taxPct").placeholder=R.propertyTaxPct;$("closingPct").placeholder=R.closingCostPct;$("sellPct").placeholder=R.sellingCostPct;$("stateTax").placeholder=R.stateIncomeTaxPct;$("asOf").textContent=P.asOf;$("ftYear").textContent=R.loanLimitYear;const minDown=(type,units)=>type==="conv"?units===1?15:25:type==="dscr"?units===1?20:25:100;const defRate=type=>type==="dscr"?P.dscr:P.investorConventional;const program=()=>$("loanType").value==="dscr"?"dscr":"investor";PLRate.bind("rate",{program,sample:()=>defRate($("loanType").value),render:()=>render()});function model(){const price=num("price"),units=+$("units").value,rent0=num("rent"),type=$("loanType").value;const downPct=type==="cash"?100:num("down");const rate=type==="cash"?0:PLRate.use("rate");const loan=price*(1-downPct/100);const pi=C.pmt(loan,rate);const taxPct=opt("taxPct",R.propertyTaxPct),insYear=opt("insYear",insDefault(price));const closing=price*opt("closingPct",R.closingCostPct)/100,rehab=num("rehab");const pitia0=pi+price*taxPct/100/12+insYear/12+num("hoa");const reserves=type==="cash"?0:pitia0*num("resMonths");const down=price-loan,invested=down+closing+rehab;const year=y=>{const g=r=>Math.pow(1+r/100,y-1);const rent=rent0*g(num("rentUp"));const vac=rent*num("vacancy")/100,eff=rent-vac;const tax=price*taxPct/100/12*Math.pow(1+Math.min(R.taxValueCapPct,Math.max(0,num("appr")))/100,y-1);const ins=insYear/12*g(num("costUp"));const mgmt=rent*num("mgmt")/100,maint=rent*num("maint")/100,capex=rent*num("capex")/100;const other=(num("utils")+num("hoa"))*g(num("costUp"));const opex=tax+ins+mgmt+maint+capex+other;const noi=eff-opex;return{rent,vac,eff,tax,ins,mgmt,maint,capex,other,opex,noi,cf:noi-pi}};const y1=year(1);const dscr=pitia0>0&&type!=="cash"?rent0/pitia0:Infinity;const capRate=y1.noi*12/price;const coc=invested>0?y1.cf*12/invested:0;return{price,units,rent0,type,downPct,rate,loan,pi,taxPct,insYear,closing,rehab,reserves,down,invested,pitia0,year,y1,dscr,capRate,coc}}$("placeBox").innerHTML=PLPlace.county("county");PLPlace.bind({county:"county",render:()=>render()});function render(){$("taxPct").placeholder=R.propertyTaxPct;const m=model(),y1=m.y1;$("rateHint").textContent=m.type==="cash"?"No loan: cash flow is the net operating income.":`30-year fixed. Leave the rate blank to use a sample ${defRate(m.type).toFixed(3)}% (estimated APR ${defRate(m.type).toFixed(3)}% before lender fees). Investment property and DSCR loans price higher than loans on a home you live in.`;$("rateNote").hidden=m.type==="cash";$("rate").disabled=$("down").disabled=m.type==="cash";$("insYear").placeholder=insDefault(m.price);$("cf").textContent=usd(y1.cf);$("cf").style.color=y1.cf<0?"var(--destructive-surface-foreground)":"";const md=minDown(m.type,m.units);const pill=y1.cf>=0?'<span class="pill good">Positive cash flow</span>':'<span class="pill bad">Negative cash flow</span>';$("verdict").innerHTML=`${pill} After every operating cost and the loan payment, this ${m.units===1?"home":m.units+"-unit building"} ${y1.cf>=0?"puts":"costs"} about <b>${usd(Math.abs(y1.cf*12))}</b> a year ${y1.cf>=0?"in your pocket":"out of your pocket"}, a <b>${pct(m.coc)}</b> cash-on-cash return on the ${usd(m.invested)} you put in.`+(m.type!=="cash"&&m.downPct<md?` <span class="pill warn">Below the usual ${md}% minimum down</span>`:"");$("kpis").innerHTML=[["Cash-on-cash return",pct(m.coc),"First-year cash flow ÷ cash invested"],["Cash invested",usd(m.invested),"Down payment, closing, repairs"],["Loan payment",m.type==="cash"?"$0":usd(m.pi),m.type==="cash"?"All cash":usd(m.loan)+", 30-year fixed at "+m.rate.toFixed(3)+"%, estimated APR "+m.rate.toFixed(3)+"% before lender fees"],["Rent",usd(m.rent0),m.units>1?usd(m.rent0/m.units)+" a unit":"A month"]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");const items=[{k:"Vacancy",v:y1.vac,c:"var(--chart-4)"},{k:"Property tax",v:y1.tax,c:"var(--chart-3)"},{k:"Insurance",v:y1.ins,c:"var(--chart-7)"},{k:"Management",v:y1.mgmt,c:"var(--chart-5)"},{k:"Repairs and capital reserves",v:y1.maint+y1.capex,c:"var(--chart-2)"},{k:"Utilities and HOA",v:y1.other,c:"var(--muted-foreground)"},{k:"Loan payment",v:m.pi,c:"var(--chart-1)"},{k:"Cash flow",v:Math.max(0,y1.cf),c:"var(--highlight)"}];const tot=Math.max(m.rent0,items.reduce((a,x)=>a+x.v,0))||1;$("rentStack").innerHTML=items.filter(x=>x.v>0).map(x=>`<i style="width:${x.v/tot*100}%;background:${x.c}" title="${x.k}"></i>`).join("");$("rentRows").innerHTML=items.filter(x=>x.k!=="Cash flow").map(x=>`<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`).join("")+`<div class="total"><i></i><span>Cash flow</span><b>${usd(y1.cf)}</b></div>`;const cashItems=[{k:"Down payment",v:m.down,c:"var(--chart-1)"},{k:"Closing costs (estimate)",v:m.closing,c:"var(--chart-3)"},{k:"Repairs before renting",v:m.rehab,c:"var(--chart-2)"},{k:"Reserves to show the lender",v:m.reserves,c:"var(--highlight)"}];const ct=cashItems.reduce((a,x)=>a+x.v,0)||1;$("cashStack").innerHTML=cashItems.filter(x=>x.v>0).map(x=>`<i style="width:${x.v/ct*100}%;background:${x.c}"></i>`).join("");$("cashRows").innerHTML=cashItems.map(x=>`<div><i style="background:${x.c}"></i><span>${x.k}</span><b>${usd(x.v)}</b></div>`).join("")+`<div class="total"><i></i><span>Total cash needed</span><b>${usd(ct)}</b></div>`;if(level!=="simple")renderExplore(m);if(level==="analyze")renderAnalyze(m);const next={simple:["Go deeper","See every operating cost, cap rate and whether the rent covers the loan the way lenders measure it.","Go to Explore"],explore:["Plan the whole hold","Add appreciation, depreciation, passive loss rules, taxes at sale and a 1031 exchange, with IRR and equity multiple.","Go to Analyze"]}[level];$("nextCard").hidden=!next;if(next){$("nextTitle").textContent=next[0];$("nextText").textContent=next[1];$("nextBtn").textContent=next[2]}}function renderExplore(m){const y1=m.y1;$("opKpis").innerHTML=[["Net operating income",usd(y1.noi*12),"A year, before the loan"],["Cap rate",pct(m.capRate),"NOI ÷ price"],["Debt coverage (DSCR)",m.type==="cash"?"No loan":isFinite(m.dscr)?m.dscr.toFixed(2):"n/a","Rent ÷ full payment"],["Loan-to-value (LTV)",m.type==="cash"?"No loan":pct(m.loan/m.price),"Loan ÷ price"],["Expense ratio",pct(y1.opex/(y1.rent||1),0),"Operating costs ÷ rent"]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");const ex=[["Property tax",y1.tax,"var(--chart-3)"],["Insurance",y1.ins,"var(--chart-7)"],["Vacancy",y1.vac,"var(--chart-4)"],["Management",y1.mgmt,"var(--chart-5)"],["Repairs",y1.maint,"var(--chart-2)"],["Capital reserves",y1.capex,"var(--chart-2)"],["Utilities and HOA",y1.other,"var(--muted-foreground)"]];const mx=Math.max(...ex.map(x=>x[1]),1);$("ebars").innerHTML=ex.map(([k,v,c])=>`<div class="ebar"><span>${k}</span><div class="track"><div class="fill" style="width:${v/mx*100}%;background:${c}"></div></div><b>${usd(v)}/mo</b></div>`).join("");const md=minDown(m.type,m.units),out=[];const ok=(good,text)=>out.push(`<div><span class="pill ${good===true?"good":good==="warn"?"warn":"bad"}">${good===true?"Meets":good==="warn"?"Check":"Short"}</span><span>${text}</span></div>`);if(m.type==="cash")out.push('<div><span class="pill info">All cash</span><span>No loan rules apply. Cash-on-cash return equals the cap rate before repairs and closing costs.</span></div>');else{ok(m.downPct>=md,`Down payment of ${m.downPct}% against a typical minimum of ${md}% for ${m.units===1?"one unit":m.units+" units"}${m.type==="dscr"?" on a DSCR loan":""}.`);if(m.type==="dscr")ok(m.dscr>=1.25?true:m.dscr>=1?"warn":false,`Rent covers the full payment ${m.dscr.toFixed(2)} times. Many DSCR lenders want 1.0 or more, and price better at 1.25.`);else{const counted=m.rent0*.75-m.pitia0;ok(counted>=0?true:"warn",`Lenders usually count 75% of the rent, ${usd(m.rent0*.75)}, against the ${usd(m.pitia0)} payment. ${counted>=0?"The rent more than covers it.":"The other "+usd(-counted)+" a month counts against your own income in the debt ratio."}`)}out.push(`<div><span class="pill info">Reserves</span><span>About ${num("resMonths")} months of the full payment, ${usd(m.reserves)}, in savings after closing. Owning other financed properties usually raises this.</span></div>`);if(m.type==="conv"){const here=PLPlace.get(),lim2=PLPlace.limitFor(m.units),hi=PLPlace.limitFor(m.units,Math.max(...R.counties.map(c=>c.limit))),base=PLPlace.limitFor(m.units,R.conformingBaseline),what=m.units===1?"one unit":m.units+" units";if(here.id)out.push(m.loan>lim2?`<div><span class="pill bad">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} conforming limit for ${what} in ${here.name} County (${usd(lim2)}). It would need jumbo or portfolio financing.</span></div>`:`<div><span class="pill good">Loan size</span><span>The ${usd(m.loan)} loan is within the ${R.loanLimitYear} conforming limit for ${what} in ${here.name} County (${usd(lim2)}).</span></div>`);else if(m.loan>hi)out.push(`<div><span class="pill bad">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} conforming limit for ${what} even in high-cost counties (${usd(hi)}). It would need jumbo or portfolio financing.</span></div>`);else if(m.loan>base)out.push(`<div><span class="pill warn">Loan size</span><span>The ${usd(m.loan)} loan is above the ${R.loanLimitYear} baseline conforming limit for ${what} (${usd(base)}). It fits only in higher-cost counties, where the limit runs up to ${usd(hi)}.</span></div>`);else out.push(`<div><span class="pill good">Loan size</span><span>The ${usd(m.loan)} loan is within the ${R.loanLimitYear} conforming limit for ${what} (${usd(base)} in most counties).</span></div>`)}}$("checks").innerHTML=out.join("")}function renderAnalyze(m){const n=num("years");$("yearsOut").textContent=n;$("holdHead").textContent=`Over ${n} year${n>1?"s":""}`;const fed=num("fed")/100,st=opt("stateTax",R.stateIncomeTaxPct)/100,ordRate=fed+st;const magi=num("magi");const allowance=magi<=1e5?25e3:Math.max(0,25e3-(magi-1e5)/2);const building=(m.price+m.closing+m.rehab)*(1-num("landPct")/100);const depYear=building/27.5;let carry=0,depTotal=0,rows=[],flows=[-m.invested],afterFlows=[-m.invested],sumCf=0,sumTax=0;for(let y=1;y<=n;y++){const Y=m.year(y);const bal0=m.type==="cash"?0:C.balance(m.loan,m.rate,30,(y-1)*12),bal1=m.type==="cash"?0:C.balance(m.loan,m.rate,30,y*12);const interest=m.pi*12-(bal0-bal1);const dep=y===1?depYear*11.5/12:depYear;depTotal+=dep;const taxable=Y.noi*12-interest-dep;let tax=0;if(taxable<0){const allowed=Math.min(-taxable,allowance);tax=-allowed*ordRate;carry+=-taxable-allowed}else{const use=Math.min(carry,taxable);carry-=use;tax=(taxable-use)*ordRate}const cf=Y.cf*12;sumCf+=cf;sumTax+=tax;flows.push(cf);afterFlows.push(cf-tax);rows.push({y,rent:Y.rent*12,noi:Y.noi*12,cf,interest,dep,taxable,tax,bal:bal1})}const value=m.price*Math.pow(1+num("appr")/100,n);const sellCost=value*opt("sellPct",R.sellingCostPct)/100;const bal=rows[rows.length-1].bal;const basis=m.price+m.closing+m.rehab-depTotal;const gain=value-sellCost-basis;const recap=Math.max(0,Math.min(gain,depTotal));const capGain=Math.max(0,gain-recap);const capRate=num("ltcg")/100+($("niit").checked?.038:0)+(R.stateTaxesCapitalGains?st:0);const recapRate=Math.min(.25,fed)+($("niit").checked?.038:0)+st;const grossTax=recap*recapRate+capGain*capRate;const useRecap=Math.min(carry,recap),useGain=Math.min(carry-useRecap,capGain),useOrd=carry-useRecap-useGain;const x1031=$("x1031").checked;const deferred=grossTax;const saleTax=x1031?0:grossTax-useRecap*recapRate-useGain*capRate-useOrd*ordRate;const netSale=value-sellCost-bal;flows[n]+=netSale;afterFlows[n]+=netSale-saleTax;const irrPre=C.irr(flows),irrPost=C.irr(afterFlows);const putIn=m.invested+afterFlows.slice(1).reduce((a,b)=>a+(b<0?-b:0),0);const totalBack=afterFlows.slice(1).reduce((a,b)=>a+(b>0?b:0),0);const mult=putIn>0?totalBack/putIn:0;$("holdKpis").innerHTML=[["IRR before tax",irrPre==null?"n/a":pct(irrPre),"Yearly return on cash in, counting the sale"],["IRR after tax",irrPost==null?"n/a":pct(irrPost),x1031?"With the sale tax deferred by a 1031":"After income tax and sale tax"],["Equity multiple",mult.toFixed(2)+"×",usd(totalBack)+" back on "+usd(putIn)+" put in, after tax"],["Cash flow over the hold",usd(sumCf),"Before income tax"],["Sale price, year "+n,usd(value),usd(netSale)+" after costs and loan payoff"],[x1031?"Tax deferred by the 1031":"Tax at sale",usd(x1031?deferred:saleTax),x1031?"Carries into the next property":"Recapture and gains, less losses freed at sale"]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");const sheltered=rows.filter(r=>r.taxable<0).length;$("taxStory").innerHTML=`<p>Depreciation on the building, about <b>${usd(depYear)}</b> a year, ${sheltered?`makes the rental show a tax loss in ${sheltered} of ${n} years. `:"lowers the taxable rental income each year. "}`+(allowance>0?`At your income, up to <b>${usd(allowance)}</b> of rental losses a year can offset other income if you actively manage. `:`At your income, rental losses cannot offset your salary; they carry forward and are used against rental profit or at sale. `)+`At sale, the ${usd(depTotal)} of depreciation taken is taxed at up to 25% plus state (recapture), and the rest of the gain at capital gains rates.`+(carry>0&&!x1031?` The ${usd(carry)} of losses still suspended are used against that gain.`:"")+(carry>0&&x1031?` The ${usd(carry)} of suspended losses stay suspended and carry into the next property.`:"")+(x1031?` A 1031 exchange into another rental defers the <b>${usd(deferred)}</b> sale tax as long as you follow the deadlines: name the replacement within 45 days and close within 180.`:"")+`</p>`;$("yearTable").innerHTML="<tr><th>Year</th><th>Rent</th><th>NOI</th><th>Cash flow</th><th>Interest</th><th>Depreciation</th><th>Taxable</th><th>Income tax</th><th>Loan balance</th></tr>"+rows.map(r=>`<tr><td>${r.y}</td><td>${usd(r.rent)}</td><td>${usd(r.noi)}</td><td${r.cf<0?' class="neg"':""}>${usd(r.cf)}</td><td>${usd(r.interest)}</td><td>${usd(r.dep)}</td><td${r.taxable<0?' class="neg"':""}>${usd(r.taxable)}</td><td>${usd(r.tax)}</td><td>${usd(r.bal)}</td></tr>`).join("")+`<tr class="sum"><td>Sale</td><td colspan="2">${usd(value)}</td><td>${usd(netSale)}</td><td colspan="3">Gain ${usd(gain)}</td><td>${usd(saleTax)}</td><td>$0</td></tr>`}function setLevel(l){level=l;document.body.dataset.level=l;document.querySelectorAll(".levels [data-level]").forEach(b=>b.setAttribute("aria-selected",b.dataset.level===l));render()}$("nextBtn").addEventListener("click",()=>setLevel(level==="simple"?"explore":"analyze"));document.querySelectorAll(".levels [data-level]").forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));const liftDown=()=>{const md=minDown($("loanType").value,+$("units").value);if($("loanType").value!=="cash"&&num("down")<md)$("down").value=md};document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>{if(i.id==="loanType"||i.id==="units")liftDown();render()}));document.body.classList.toggle("embed",window.self!==window.top);const postH=()=>{try{parent.postMessage({calcHeight:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}};new ResizeObserver(postH).observe(document.body);addEventListener("message",e=>{const d=e.data||{};if("theme"in d){if(d.theme==="dark"||d.theme==="light")document.documentElement.setAttribute("data-theme",d.theme);else document.documentElement.removeAttribute("data-theme")}});PLPlace.examples({price:"price",ratio:true,rents:["rent"]});setLevel("simple")})();</script>
 </body>
 </html>

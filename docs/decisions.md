@@ -589,4 +589,4 @@ David: "list all the quotes and any other material you have copyright issues wit
 - The homebuying education site is a separate project. Its finished pages sit in `homebuying/` and open at `staging.owolol.com/homebuying/`, only to share the draft.
 - It stays off the live owolol site, and no owolol page links to it. Its name, look and content rules are its own, so the owolol rules for copy don't apply inside that folder.
 - Its name on the pages is Keylight (David, Dec 29, 2026: "Lets go with keylight"). It was Homebulb, a placeholder, before that.
-- David, Dec 29, 2026: hold the merge for now. The pull request stays a draft until David says to merge.
+- David, Dec 30, 2026: "I want to move homebuying to staging no password. No link goes on owolol menu." This ends the Dec 29 hold on the merge.

@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buy now or wait?</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
-<link rel="stylesheet" href="calc.css?v=c8b1721402">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
 </head>
 <body data-level="simple">
 <div class="page">
@@ -77,129 +80,16 @@
     </main>
   </div>
 </div>
-<script src="regions.js?v=7ad53aa2b5"></script>
-<script src="calc-core.js?v=7f12395cdd"></script>
-<script src="tool.js?v=a0eb6411bb"></script>
-<script src="own-rate.js?v=03591c1aa1"></script>
-<script src="place.js?v=90338b1ba7"></script>
-<script src="goal.js?v=631457485a"></script>
-<script src="glossary.js?v=271439a486"></script>
-<script src="gloss.js?v=2c490cf7a5"></script>
-<script src="print.js?v=50b7045b47"></script>
-<script src="a11y.js?v=2123158839"></script>
-<script>
-window.PLWait = (() => {
-  const C = PLCalc, R = window.REGION, mo = p => Math.pow(1 + p / 100, 1 / 12);
-  function need(price, targetPct, limit, base) {
-    let d = price * Math.max(3, targetPct) / 100;
-    if (price - d > base) d = Math.max(d, price * 0.05);
-    if (price - d > limit) d = Math.max(d, Math.min(price * 0.2, price - limit));
-    return d;
-  }
-  function run(o, target, all, months = o.years * 12) {
-    const gH = mo(o.home), gR = mo(o.rentUp), gC = mo(window.GROWTH.costPct), gT = mo(Math.min(o.home, R.taxValueCapPct)), e = mo(o.earn);
-    let acct = o.cash, own = null, bal = 0, tax = 0, housing = 0, low = Infinity; const track = [];
-    for (let m = 0; m <= months; m++) {
-      const value = o.price * Math.pow(gH, m);
-      if (!own) {
-        const f = Math.max(1, value / o.price), lim = o.limit * f, base = R.conformingBaseline * f, closing = value * R.closingCostPct / 100;
-        const spare = acct - o.keep - closing, min = need(value, target, lim, base);
-        if (spare >= min - 0.5) {
-          const down = all ? Math.min(value, Math.max(min, Math.min(spare, value * 0.2))) : min;
-          const prog = C.pickProgram('auto', value, down, lim + 1), rate = m ? o.later : o.rate;
-          const s = C.scenario({price: value, down, program: prog, band: o.band, rate, region: R, hoa: o.hoa * Math.pow(gC, m)});
-          own = {m, s, down, closing, prog}; acct -= down + closing; bal = s.loan; tax = s.tax; own.left = acct;
-          own.budget = o.rent * Math.pow(gR, m) + o.save;
-        }
-      }
-      if (m % 12 === 0) track.push({has: !!own, value, bal, acct, net: own ? value * (1 - o.sell / 100) - bal + acct : acct});
-      if (m === months) break;
-      const rent = o.rent * Math.pow(gR, m); let cost = rent;
-      if (own) {
-        const s = own.s, k = m - own.m, i = bal * s.rate / 1200, p = Math.min(bal, s.pi - i);
-        cost = i + p + (k < s.miMonths ? s.mi : 0) + tax + (s.ins + s.hoa) * Math.pow(gC, k) + value * R.maintenancePct / 1200;
-        bal = Math.max(0, bal - p); if (bal < 0.01) bal = 0; tax *= gT;
-        if (k === 0) own.cost = cost;
-      }
-      housing += cost; acct = (acct > 0 ? acct * e : acct) + rent + o.save - cost; low = Math.min(low, acct);
-    }
-    return {own, housing, low, track, ...track[track.length - 1]};
-  }
-  const when = (o, target) => { const r = run(o, target, false, 480); return r.own ? r.own.m : null; };
-  return {need, run, when};
-})();
-(() => {
-  const T = PLTool, {$, field, select, num, kpi} = T, C = PLCalc, W = PLWait, usd = C.usd, R = window.REGION, G = window.GROWTH;
-  const span = m => { if (m <= 0) return 'now'; const y = Math.floor(m / 12), k = m % 12; return [y && `${y} year${y > 1 ? 's' : ''}`, k && `${k} month${k > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
-  $('f1').innerHTML = field('cash', 'Cash you have for a home', 'money', {value: 50000, step: 1000, max: 2e7}) + field('save', 'What you save each month', 'money', {value: 2000, step: 50, max: 2e5}) + field('rent', 'Rent you pay each month', 'money', {value: 2800, step: 50, max: 2e5}) + field('keep', 'Savings to keep after closing', 'money', {value: 10000, step: 1000, max: 2e7, hint: 'Never spent on the home, on either path.'});
-  $('f2').innerHTML = PLPlace.county('county') + field('price', 'Home price today', 'money', {value: 500000, step: 5000, min: 50000, max: 2e7}) + select('target', 'Down payment you would wait for', [['20', '20%, no mortgage insurance'], ['15', '15%'], ['10', '10%'], ['5', '5%']], '20')
-    + select('band', 'Credit score range', window.PRICING.creditBands.map(b => [b.id, b.label]), 'good') + PLRate.field('rate') + PLGoal.field('goal');
-  $('f3').innerHTML = field('home', 'Home price growth a year', 'pct', {value: G.homePct, step: 0.5, min: -10, max: 15, hint: 'Enter a minus number for falling prices.'}) + field('later', 'Interest rate when you buy later', 'pct', {step: 0.125, max: 20, ph: 'Same as today'})
-    + field('rentUp', 'Rent increase a year', 'pct', {value: window.ASSUME.rentIncreasePct, step: 0.5, max: 15}) + field('earn', 'What your savings earn a year', 'pct', {value: window.ASSUME.cashReturnPct, step: 0.25, max: 15}) + field('hoa', 'HOA dues a month', 'money', {value: 0, step: 25, max: 2e4}) + field('years', 'Compare after this many years', 'plain', {value: 10, min: 3, max: 30});
-  PLPlace.bind({county: 'county', render: () => T.render()});
-  PLRate.bind('rate', {program: () => 'conventional', sample: () => C.rateFor('conventional', $('band').value), render: () => T.render()});
-  PLGoal.bind({field: 'goal', render: () => T.render()});
-  let touched = false; document.addEventListener('input', () => { touched = true; }, true);
-
-  function render(level) {
-    const ex = level !== 'simple', keep = PLGoal.get() === 'keep', rate = PLRate.use('rate'), lr = parseFloat($('later').value);
-    const o = {price: num('price'), cash: num('cash'), keep: num('keep'), save: num('save'), rent: num('rent'), band: $('band').value, rate, later: ex && lr >= 0.5 && lr <= 20 ? lr : rate,
-      home: ex ? num('home', G.homePct) : G.homePct, rentUp: ex ? num('rentUp', window.ASSUME.rentIncreasePct) : window.ASSUME.rentIncreasePct, earn: ex ? num('earn', window.ASSUME.cashReturnPct) : window.ASSUME.cashReturnPct, hoa: ex ? num('hoa') : 0, years: Math.round(ex ? num('years', 10) : 10), sell: keep ? 0 : R.sellingCostPct, limit: PLPlace.get().limit};
-    const target = +$('target').value, H = o.years, now = W.run(o, 0, true), wait = W.run(o, target, false), t = W.when(o, target), first = W.when(o, 0);
-    const nowOk = first === 0, A = now, B = wait, wName = `Wait for ${target}%`;
-    const inYears = `after ${H} years`, diff = A.net - B.net, close = Math.abs(diff) < o.price * 0.01;
-    $('eyebrow').textContent = `Time to reach ${target}% down`;
-    $('head').textContent = t === 0 ? 'You are there now' : t == null ? 'Not within 40 years at this pace' : 'About ' + span(t);
-    const sooner = first == null ? 'With these numbers, even the smallest down payment is out of reach for now. A lower price, more savings each month or a down payment program would change that.'
-      : t === 0 ? `Your cash already covers ${target}% down, closing costs and the savings you want to keep. The question is not whether to wait, but how much to put down.`
-      : `${nowOk ? `You could buy now with ${(A.own.down / o.price * 100).toFixed(1)}% down.` : `The smallest down payment is about ${span(first)} away.`} ${!B.own ? `On the waiting path you would still be renting ${inYears}.` : ''} ${close ? `The two paths end within ${usd(o.price * 0.01)} of each other ${inYears}, so let your life decide, not the math.` : `With these assumptions, ${diff > 0 ? (nowOk ? 'buying now' : 'buying as soon as you can') : 'waiting'} leaves you about <strong>${usd(Math.abs(diff))}</strong> further ahead ${inYears}.`}`;
-    $('verdict').innerHTML = sooner;
-    const later = o.price * Math.pow(1 + o.home / 100, (t || 0) / 12);
-    $('kpis').innerHTML = kpi('Price today', usd(o.price)) + (t ? kpi('Same home by then', usd(later), `At ${o.home}% a year`) + kpi('Down payment then', usd(W.need(later, target, o.limit * Math.max(1, later / o.price), R.conformingBaseline * Math.max(1, later / o.price))), `${usd(o.price * target / 100)} at today's price`) + kpi('Rent paid while waiting', usd(rentSum(o, t))) : '');
-
-    const over = A.own ? A.own.cost - A.own.budget : 0, W1 = $('warn');
-    W1.hidden = !(A.own && A.low < 0) && !(over > 0);
-    if (!W1.hidden) W1.innerHTML = A.low < 0 ? `<strong>Check this first.</strong> ${nowOk ? 'Buying now' : 'Buying that soon'} would cost about ${usd(A.own.cost)} a month with upkeep, against the ${usd(A.own.budget)} you put toward rent and savings. At that pace your savings would run out. A lower price or a larger down payment may fit better.`
-      : `Buying would cost about ${usd(A.own.cost)} a month with upkeep, ${usd(over)} more than you put toward rent and savings today. The gap comes out of your savings until rent would have caught up.`;
-    $('terms').textContent = A.own || B.own ? (() => { const s = (A.own || B.own).s; return `Payments are for a 30-year fixed ${(A.own || B.own).prog} loan at ${s.rate.toFixed(3)}%, estimated APR ${s.apr.toFixed(3)}%, from ${PLRate.source('conventional')}.`; })() : '';
-
-    const cell = (r, f) => r.own ? f(r) : '-', aName = nowOk ? 'Buy now' : 'Buy as soon as you can';
-    $('cmpLead').textContent = `Both paths spend the same each month on housing and savings together. The last line is what you would have ${inYears}${keep ? ', keeping the home' : ' if you sold'}.`;
-    const rows = [['When you buy', r => r.own ? (r.own.m ? `In ${span(r.own.m)}` : 'Now') : `Not within ${H} years`, 1], ['Home price', r => usd(r.own.s.price)], ['Down payment', r => `${usd(r.own.down)} (${(r.own.down / r.own.s.price * 100).toFixed(1)}%)`],
-      ['Loan', r => usd(r.own.s.loan)], ['Interest rate', r => r.own.s.rate.toFixed(3) + '%'], ['Loan principal and interest', r => usd(r.own.s.pi)], ['Mortgage insurance', r => r.own.s.mi ? usd(r.own.s.mi) : 'None'], ['Tax, insurance and dues', r => usd(r.own.s.tax + r.own.s.ins + r.own.s.hoa)],
-      ['Monthly payment', r => usd(r.own.s.monthly), 0, 1], ['Left in savings after closing', r => usd(r.own.left)], [`Paid for housing over ${H} years`, r => usd(r.housing), 1], ['Home value, less the loan', r => usd(r.value - r.bal)], [`Savings ${inYears}`, r => usd(r.acct), 1]];
-    $('cmp').innerHTML = `<tr><td></td><th>${aName}</th><th>${wName}</th></tr>` + rows.map(([n, f, any, hl]) => `<tr${hl ? ' class="hl"' : ''}><td>${n}</td><td>${any ? f(A) : cell(A, f)}</td><td>${any ? f(B) : cell(B, f)}</td></tr>`).join('') + `<tr class="sum"><td>What you would have${keep ? '' : ' if you sold'}</td><td>${usd(A.net)}</td><td>${usd(B.net)}</td></tr>`;
-
-    if (ex) {
-      const seen = new Set(), L = [3, 5, 10, 15, 20].map(p => ({p, r: W.run(o, p, false)})).filter(({r}) => { const k = r.own ? r.own.m + ':' + Math.round(r.own.down) : 'none'; if (seen.has(k)) return false; seen.add(k); return true; });
-      $('ladder').innerHTML = '<tr><th>Down payment</th><th>When</th><th>Price then</th><th>Cash down</th><th>Left in savings</th><th>Monthly payment</th><th>Mortgage insurance</th></tr>' + L.map(({p, r}) => r.own ? `<tr${p === target ? ' class="hl"' : ''}><td>${+(r.own.down / r.own.s.price * 100).toFixed(1)}%</td><td>${r.own.m ? span(r.own.m) : 'Now'}</td><td>${usd(r.own.s.price)}</td><td>${usd(r.own.down)}</td><td>${usd(r.own.left)}</td><td>${usd(r.own.s.monthly)}</td><td>${r.own.s.mi ? usd(r.own.s.mi) : 'None'}</td></tr>` : `<tr><td>${p}%${L.length < 5 && p < 20 ? ' or more' : ''}</td><td>Not within ${H} years</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`).join('');
-      $('ladderNote').textContent = 'Three percent down is often limited to first-time buyers or to incomes under a set level. Larger loans need at least 5%, and a price past the county loan limit needs more.';
-      const say = (d, x) => { const m = W.when(x, d); return m == null ? 'Not within 40 years' : m === 0 ? 'Now' : span(m); };
-      $('sooner').innerHTML = `<tr><th>Change</th><th class="l">Time to reach it</th></tr>` + [[`As you are, ${target}% down`, target, o], ['Save $250 more a month', target, {...o, save: o.save + 250}], ['Add a $10,000 gift or bonus', target, {...o, cash: o.cash + 10000}], ['Choose a home that costs 10% less', target, {...o, price: o.price * 0.9}], ...(target > 5 ? [[`Aim for ${target - 5}% instead of ${target}%`, target - 5, o]] : [])].map(([n, d, x], i) => `<tr${i ? '' : ' class="hl"'}><td>${n}</td><td class="l">${say(d, x)}</td></tr>`).join('');
-      $('yearsLead').textContent = keep ? 'Home value and savings, less the loan.' : 'What you would have at the end of each year if you sold then, after selling costs. Buying often starts behind, because closing and selling cost money.';
-      $('yearsT').innerHTML = `<tr><th>End of year</th><th>${aName}</th><th>${wName}</th><th>Ahead</th></tr>` + A.track.slice(1).map((a, i) => { const b = B.track[i + 1], d = a.net - b.net; return `<tr><td>${i + 1}</td><td>${usd(a.net)}</td><td>${usd(b.net)}${b.has ? '' : ' <span class="caption">renting</span>'}</td><td>${Math.abs(d) < 500 ? 'Even' : (d > 0 ? 'Now, ' : 'Waiting, ') + usd(Math.abs(d))}</td></tr>`; }).join('');
-    }
-    if (level === 'analyze') {
-      const gap = x => W.run(x, 0, true).net - W.run(x, target, false).net, hs = [-2, 0, 2, 3.5, 5], ds = [-1.5, -1, -0.5, 0, 0.5];
-      const say = d => Math.abs(d) < 500 ? 'Even' : `${d > 0 ? 'N' : 'W'} ${C.usdK(Math.abs(d))}`;
-      if (t === 0) { $('even').textContent = 'You already have this down payment, so there is nothing to wait for.'; $('grid').innerHTML = ''; }
-      else {
-        let lo = 0.5, hi = 20, txt; const f = r => gap({...o, later: r});
-        if (!B.own) txt = `Waiting never gets to a purchase within ${H} years here, so the later rate does not matter.`;
-        else if (f(lo) > 0) txt = 'Even a rate near zero later would not make waiting come out ahead with these price and rent assumptions.';
-        else if (f(hi) < 0) txt = 'Waiting comes out ahead here at any later rate we tested.';
-        else { for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } const d = lo - rate; txt = `The two paths come out even if your rate when you buy later is about <strong>${lo.toFixed(2)}%</strong>, ${Math.abs(d) < 0.05 ? 'the same as today' : `${Math.abs(d).toFixed(2)} points ${d < 0 ? 'lower' : 'higher'} than today`}. Someone who buys now could also refinance if rates fell, at a cost.`; }
-        $('even').innerHTML = txt;
-        $('grid').innerHTML = `<tr><th>Home prices a year</th>${ds.map(d => `<th>${d ? `Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}` : 'Same rate'}</th>`).join('')}</tr>` + hs.map(h => `<tr><td>${h > 0 ? '+' : ''}${h}%</td>${ds.map(d => `<td>${say(gap({...o, home: h, later: Math.max(0.5, rate + d)}))}</td>`).join('')}</tr>`).join('');
-      }
-    }
-    T.save({touched, target, months: t, first, diff: Math.round(diff), years: H, close});
-  }
-  const rentSum = (o, m) => { let a = 0; for (let i = 0; i < m; i++) a += o.rent * Math.pow(1 + o.rentUp / 100, i / 12); return a; };
-  PLPlace.examples({price: 'price', base: 500000, scale: ['cash', 'save', 'keep'], rent: 'rent'});
-  T.start({id: 'wait', render, levels: {simple: 'How long, and what it costs', explore: 'Down payment ladder, your assumptions', analyze: 'What would change the answer'},
-    notice: 'Prices, rents, rates and returns are assumptions, not forecasts. This compares money only and does not tell you whether to buy.'});
-})();
-</script>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="calc-core.js?v=598005ed8b"></script>
+<script src="tool.js?v=30873ff0cb"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="place.js?v=a6816ba901"></script>
+<script src="goal.js?v=28f6d512c4"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>window.PLWait=(()=>{const C=PLCalc,R=window.REGION,mo=p=>Math.pow(1+p/100,1/12);function need(price,targetPct,limit,base){let d=price*Math.max(3,targetPct)/100;if(price-d>base)d=Math.max(d,price*.05);if(price-d>limit)d=Math.max(d,Math.min(price*.2,price-limit));return d}function run(o,target,all,months=o.years*12){const gH=mo(o.home),gR=mo(o.rentUp),gC=mo(window.GROWTH.costPct),gT=mo(Math.min(o.home,R.taxValueCapPct)),e=mo(o.earn);let acct=o.cash,own=null,bal=0,tax=0,housing=0,low=Infinity;const track=[];for(let m=0;m<=months;m++){const value=o.price*Math.pow(gH,m);if(!own){const f=Math.max(1,value/o.price),lim=o.limit*f,base=R.conformingBaseline*f,closing=value*R.closingCostPct/100;const spare=acct-o.keep-closing,min=need(value,target,lim,base);if(spare>=min-.5){const down=all?Math.min(value,Math.max(min,Math.min(spare,value*.2))):min;const prog=C.pickProgram("auto",value,down,lim+1),rate=m?o.later:o.rate;const s=C.scenario({price:value,down,program:prog,band:o.band,rate,region:R,hoa:o.hoa*Math.pow(gC,m)});own={m,s,down,closing,prog};acct-=down+closing;bal=s.loan;tax=s.tax;own.left=acct;own.budget=o.rent*Math.pow(gR,m)+o.save}}if(m%12===0)track.push({has:!!own,value,bal,acct,net:own?value*(1-o.sell/100)-bal+acct:acct});if(m===months)break;const rent=o.rent*Math.pow(gR,m);let cost=rent;if(own){const s=own.s,k=m-own.m,i=bal*s.rate/1200,p=Math.min(bal,s.pi-i);cost=i+p+(k<s.miMonths?s.mi:0)+tax+(s.ins+s.hoa)*Math.pow(gC,k)+value*R.maintenancePct/1200;bal=Math.max(0,bal-p);if(bal<.01)bal=0;tax*=gT;if(k===0)own.cost=cost}housing+=cost;acct=(acct>0?acct*e:acct)+rent+o.save-cost;low=Math.min(low,acct)}return{own,housing,low,track,...track[track.length-1]}}const when=(o,target)=>{const r=run(o,target,false,480);return r.own?r.own.m:null};return{need,run,when}})();(()=>{const T=PLTool,{$,field,select,num,kpi}=T,C=PLCalc,W=PLWait,usd=C.usd,R=window.REGION,G=window.GROWTH;const span=m=>{if(m<=0)return"now";const y=Math.floor(m/12),k=m%12;return[y&&`${y} year${y>1?"s":""}`,k&&`${k} month${k>1?"s":""}`].filter(Boolean).join(" ")};$("f1").innerHTML=field("cash","Cash you have for a home","money",{value:5e4,step:1e3,max:2e7})+field("save","What you save each month","money",{value:2e3,step:50,max:2e5})+field("rent","Rent you pay each month","money",{value:2800,step:50,max:2e5})+field("keep","Savings to keep after closing","money",{value:1e4,step:1e3,max:2e7,hint:"Never spent on the home, on either path."});$("f2").innerHTML=PLPlace.county("county")+field("price","Home price today","money",{value:5e5,step:5e3,min:5e4,max:2e7})+select("target","Down payment you would wait for",[["20","20%, no mortgage insurance"],["15","15%"],["10","10%"],["5","5%"]],"20")+select("band","Credit score range",window.PRICING.creditBands.map(b=>[b.id,b.label]),"good")+PLRate.field("rate")+PLGoal.field("goal");$("f3").innerHTML=field("home","Home price growth a year","pct",{value:G.homePct,step:.5,min:-10,max:15,hint:"Enter a minus number for falling prices."})+field("later","Interest rate when you buy later","pct",{step:.125,max:20,ph:"Same as today"})+field("rentUp","Rent increase a year","pct",{value:window.ASSUME.rentIncreasePct,step:.5,max:15})+field("earn","What your savings earn a year","pct",{value:window.ASSUME.cashReturnPct,step:.25,max:15})+field("hoa","HOA dues a month","money",{value:0,step:25,max:2e4})+field("years","Compare after this many years","plain",{value:10,min:3,max:30});PLPlace.bind({county:"county",render:()=>T.render()});PLRate.bind("rate",{program:()=>"conventional",sample:()=>C.rateFor("conventional",$("band").value),render:()=>T.render()});PLGoal.bind({field:"goal",render:()=>T.render()});let touched=false;document.addEventListener("input",()=>{touched=true},true);function render(level){const ex=level!=="simple",keep=PLGoal.get()==="keep",rate=PLRate.use("rate"),lr=parseFloat($("later").value);const o={price:num("price"),cash:num("cash"),keep:num("keep"),save:num("save"),rent:num("rent"),band:$("band").value,rate,later:ex&&lr>=.5&&lr<=20?lr:rate,home:ex?num("home",G.homePct):G.homePct,rentUp:ex?num("rentUp",window.ASSUME.rentIncreasePct):window.ASSUME.rentIncreasePct,earn:ex?num("earn",window.ASSUME.cashReturnPct):window.ASSUME.cashReturnPct,hoa:ex?num("hoa"):0,years:Math.round(ex?num("years",10):10),sell:keep?0:R.sellingCostPct,limit:PLPlace.get().limit};const target=+$("target").value,H=o.years,now=W.run(o,0,true),wait=W.run(o,target,false),t=W.when(o,target),first=W.when(o,0);const nowOk=first===0,A=now,B=wait,wName=`Wait for ${target}%`;const inYears=`after ${H} years`,diff=A.net-B.net,close=Math.abs(diff)<o.price*.01;$("eyebrow").textContent=`Time to reach ${target}% down`;$("head").textContent=t===0?"You are there now":t==null?"Not within 40 years at this pace":"About "+span(t);const sooner=first==null?"With these numbers, even the smallest down payment is out of reach for now. A lower price, more savings each month or a down payment program would change that.":t===0?`Your cash already covers ${target}% down, closing costs and the savings you want to keep. The question is not whether to wait, but how much to put down.`:`${nowOk?`You could buy now with ${(A.own.down/o.price*100).toFixed(1)}% down.`:`The smallest down payment is about ${span(first)} away.`} ${!B.own?`On the waiting path you would still be renting ${inYears}.`:""} ${close?`The two paths end within ${usd(o.price*.01)} of each other ${inYears}, so let your life decide, not the math.`:`With these assumptions, ${diff>0?nowOk?"buying now":"buying as soon as you can":"waiting"} leaves you about <strong>${usd(Math.abs(diff))}</strong> further ahead ${inYears}.`}`;$("verdict").innerHTML=sooner;const later=o.price*Math.pow(1+o.home/100,(t||0)/12);$("kpis").innerHTML=kpi("Price today",usd(o.price))+(t?kpi("Same home by then",usd(later),`At ${o.home}% a year`)+kpi("Down payment then",usd(W.need(later,target,o.limit*Math.max(1,later/o.price),R.conformingBaseline*Math.max(1,later/o.price))),`${usd(o.price*target/100)} at today's price`)+kpi("Rent paid while waiting",usd(rentSum(o,t))):"");const over=A.own?A.own.cost-A.own.budget:0,W1=$("warn");W1.hidden=!(A.own&&A.low<0)&&!(over>0);if(!W1.hidden)W1.innerHTML=A.low<0?`<strong>Check this first.</strong> ${nowOk?"Buying now":"Buying that soon"} would cost about ${usd(A.own.cost)} a month with upkeep, against the ${usd(A.own.budget)} you put toward rent and savings. At that pace your savings would run out. A lower price or a larger down payment may fit better.`:`Buying would cost about ${usd(A.own.cost)} a month with upkeep, ${usd(over)} more than you put toward rent and savings today. The gap comes out of your savings until rent would have caught up.`;$("terms").textContent=A.own||B.own?(()=>{const s=(A.own||B.own).s;return`Payments are for a 30-year fixed ${(A.own||B.own).prog} loan at ${s.rate.toFixed(3)}%, estimated APR ${s.apr.toFixed(3)}%, from ${PLRate.source("conventional")}.`})():"";const cell=(r,f)=>r.own?f(r):"-",aName=nowOk?"Buy now":"Buy as soon as you can";$("cmpLead").textContent=`Both paths spend the same each month on housing and savings together. The last line is what you would have ${inYears}${keep?", keeping the home":" if you sold"}.`;const rows=[["When you buy",r=>r.own?r.own.m?`In ${span(r.own.m)}`:"Now":`Not within ${H} years`,1],["Home price",r=>usd(r.own.s.price)],["Down payment",r=>`${usd(r.own.down)} (${(r.own.down/r.own.s.price*100).toFixed(1)}%)`],["Loan",r=>usd(r.own.s.loan)],["Interest rate",r=>r.own.s.rate.toFixed(3)+"%"],["Loan principal and interest",r=>usd(r.own.s.pi)],["Mortgage insurance",r=>r.own.s.mi?usd(r.own.s.mi):"None"],["Tax, insurance and dues",r=>usd(r.own.s.tax+r.own.s.ins+r.own.s.hoa)],["Monthly payment",r=>usd(r.own.s.monthly),0,1],["Left in savings after closing",r=>usd(r.own.left)],[`Paid for housing over ${H} years`,r=>usd(r.housing),1],["Home value, less the loan",r=>usd(r.value-r.bal)],[`Savings ${inYears}`,r=>usd(r.acct),1]];$("cmp").innerHTML=`<tr><td></td><th>${aName}</th><th>${wName}</th></tr>`+rows.map(([n,f,any,hl])=>`<tr${hl?' class="hl"':""}><td>${n}</td><td>${any?f(A):cell(A,f)}</td><td>${any?f(B):cell(B,f)}</td></tr>`).join("")+`<tr class="sum"><td>What you would have${keep?"":" if you sold"}</td><td>${usd(A.net)}</td><td>${usd(B.net)}</td></tr>`;if(ex){const seen=new Set,L=[3,5,10,15,20].map(p=>({p,r:W.run(o,p,false)})).filter(({r})=>{const k=r.own?r.own.m+":"+Math.round(r.own.down):"none";if(seen.has(k))return false;seen.add(k);return true});$("ladder").innerHTML="<tr><th>Down payment</th><th>When</th><th>Price then</th><th>Cash down</th><th>Left in savings</th><th>Monthly payment</th><th>Mortgage insurance</th></tr>"+L.map(({p,r})=>r.own?`<tr${p===target?' class="hl"':""}><td>${+(r.own.down/r.own.s.price*100).toFixed(1)}%</td><td>${r.own.m?span(r.own.m):"Now"}</td><td>${usd(r.own.s.price)}</td><td>${usd(r.own.down)}</td><td>${usd(r.own.left)}</td><td>${usd(r.own.s.monthly)}</td><td>${r.own.s.mi?usd(r.own.s.mi):"None"}</td></tr>`:`<tr><td>${p}%${L.length<5&&p<20?" or more":""}</td><td>Not within ${H} years</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>`).join("");$("ladderNote").textContent="Three percent down is often limited to first-time buyers or to incomes under a set level. Larger loans need at least 5%, and a price past the county loan limit needs more.";const say=(d,x)=>{const m=W.when(x,d);return m==null?"Not within 40 years":m===0?"Now":span(m)};$("sooner").innerHTML=`<tr><th>Change</th><th class="l">Time to reach it</th></tr>`+[[`As you are, ${target}% down`,target,o],["Save $250 more a month",target,{...o,save:o.save+250}],["Add a $10,000 gift or bonus",target,{...o,cash:o.cash+1e4}],["Choose a home that costs 10% less",target,{...o,price:o.price*.9}],...target>5?[[`Aim for ${target-5}% instead of ${target}%`,target-5,o]]:[]].map(([n,d,x],i)=>`<tr${i?"":' class="hl"'}><td>${n}</td><td class="l">${say(d,x)}</td></tr>`).join("");$("yearsLead").textContent=keep?"Home value and savings, less the loan.":"What you would have at the end of each year if you sold then, after selling costs. Buying often starts behind, because closing and selling cost money.";$("yearsT").innerHTML=`<tr><th>End of year</th><th>${aName}</th><th>${wName}</th><th>Ahead</th></tr>`+A.track.slice(1).map((a,i)=>{const b=B.track[i+1],d=a.net-b.net;return`<tr><td>${i+1}</td><td>${usd(a.net)}</td><td>${usd(b.net)}${b.has?"":' <span class="caption">renting</span>'}</td><td>${Math.abs(d)<500?"Even":(d>0?"Now, ":"Waiting, ")+usd(Math.abs(d))}</td></tr>`}).join("")}if(level==="analyze"){const gap=x=>W.run(x,0,true).net-W.run(x,target,false).net,hs=[-2,0,2,3.5,5],ds=[-1.5,-1,-.5,0,.5];const say=d=>Math.abs(d)<500?"Even":`${d>0?"N":"W"} ${C.usdK(Math.abs(d))}`;if(t===0){$("even").textContent="You already have this down payment, so there is nothing to wait for.";$("grid").innerHTML=""}else{let lo=.5,hi=20,txt;const f=r=>gap({...o,later:r});if(!B.own)txt=`Waiting never gets to a purchase within ${H} years here, so the later rate does not matter.`;else if(f(lo)>0)txt="Even a rate near zero later would not make waiting come out ahead with these price and rent assumptions.";else if(f(hi)<0)txt="Waiting comes out ahead here at any later rate we tested.";else{for(let i=0;i<40;i++){const m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}const d=lo-rate;txt=`The two paths come out even if your rate when you buy later is about <strong>${lo.toFixed(2)}%</strong>, ${Math.abs(d)<.05?"the same as today":`${Math.abs(d).toFixed(2)} points ${d<0?"lower":"higher"} than today`}. Someone who buys now could also refinance if rates fell, at a cost.`}$("even").innerHTML=txt;$("grid").innerHTML=`<tr><th>Home prices a year</th>${ds.map(d=>`<th>${d?`Rate ${d>0?"up":"down"} ${Math.abs(d)}`:"Same rate"}</th>`).join("")}</tr>`+hs.map(h=>`<tr><td>${h>0?"+":""}${h}%</td>${ds.map(d=>`<td>${say(gap({...o,home:h,later:Math.max(.5,rate+d)}))}</td>`).join("")}</tr>`).join("")}}T.save({touched,target,months:t,first,diff:Math.round(diff),years:H,close})}const rentSum=(o,m)=>{let a=0;for(let i=0;i<m;i++)a+=o.rent*Math.pow(1+o.rentUp/100,i/12);return a};PLPlace.examples({price:"price",base:5e5,scale:["cash","save","keep"],rent:"rent"});T.start({id:"wait",render,levels:{simple:"How long, and what it costs",explore:"Down payment ladder, your assumptions",analyze:"What would change the answer"},notice:"Prices, rents, rates and returns are assumptions, not forecasts. This compares money only and does not tell you whether to buy."})})();</script>
 </body>
 </html>

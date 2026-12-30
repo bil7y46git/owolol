@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>County costs and limits</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
-<link rel="stylesheet" href="calc.css?v=c8b1721402">
+<link rel="stylesheet" href="calc.css?v=d6e6f75cd3">
 </head>
 <body data-level="simple">
 <div class="page">
@@ -48,43 +51,15 @@
     </main>
   </div>
 </div>
-<script src="regions.js?v=7ad53aa2b5"></script>
-<script src="calc-core.js?v=7f12395cdd"></script>
-<script src="tool.js?v=a0eb6411bb"></script>
-<script src="own-rate.js?v=03591c1aa1"></script>
-<script src="place.js?v=90338b1ba7"></script>
-<script src="glossary.js?v=271439a486"></script>
-<script src="gloss.js?v=2c490cf7a5"></script>
-<script src="print.js?v=50b7045b47"></script>
-<script src="a11y.js?v=2123158839"></script>
-<script>
-(() => {
-  const T = PLTool, {$, field, num, kpi} = T, usd = PLCalc.usd, R = window.REGION;
-  $('f1').innerHTML = PLPlace.county('county') + PLPlace.cityField('city') + field('price', 'Home price', 'money', {value: 750000, step: 5000}) + field('down', 'Down payment', 'money', {value: 75000, step: 5000});
-  PLPlace.bind({county: 'county', city: 'city', render: () => T.render()});
-  const WHO = {B: 'Buyer', S: 'Seller', X: 'Split between you'};
-  function render(level) {
-    const c = PLPlace.get(), price = num('price'), loan = Math.max(0, price - num('down')), year = price * c.tax / 100, t = PLPlace.transfer(price);
-    $('tax').textContent = usd(year / 12) + ' a month';
-    const inside = loan <= c.limit;
-    $('verdict').innerHTML = c.id ? (inside ? `<span class="pill good">Inside the loan limit</span> A ${usd(loan)} loan is within the ${R.loanLimitYear} conforming limit for ${c.name} County.`
-      : `<span class="pill warn">Above the loan limit</span> A ${usd(loan)} loan is ${usd(loan - c.limit)} over the ${R.loanLimitYear} conforming limit for ${c.name} County, so it would be a jumbo loan. ${usd(price - c.limit)} down would bring it inside.`)
-      : 'Pick a county to see its own tax rate and loan limits. Until then these are California averages and the lowest limits.';
-    $('kpis').innerHTML = kpi('Property tax a year', usd(year), `${c.tax.toFixed(3)}% of the price`) + kpi('Conforming limit', usd(c.limit), 'One unit') + kpi('FHA limit', usd(c.fha), loan <= c.fha ? 'Your loan fits' : 'Your loan is over');
-    $('terms').textContent = `Tax: ${c.id ? 'State Board of Equalization average rate for the county, fiscal year 2025-26' : 'a statewide estimate'}. Your exact rate depends on the tax area. Limits: FHFA and HUD for ${R.loanLimitYear}. Homes with 2 to 4 units have higher limits.`;
-    const line = (n, v, w) => `<tr><td>${n}</td><td>${usd(v)}</td><td class="l">${w}</td></tr>`, x = PLPlace.city();
-    $('transfer').innerHTML = '<tr><th>Tax</th><th>Amount</th><th class="l">Who usually pays</th></tr>' + (t.county ? line('County', t.county, 'Seller') : '') + (x ? line('City of ' + x.name, t.city, x.payer === 'X' ? 'Split between you' : 'Seller') : '') + `<tr class="hl"><td>Total</td><td>${usd(t.total)}</td><td class="l">${t.buyer ? `Your half of the city tax would be about ${usd(t.buyer)}` : 'Usually nothing for you'}</td></tr>`;
-    $('transferText').textContent = x && t.buyer ? 'Add your share to the cash you need at closing.' : 'A few cities add their own tax. Pick your city if it is listed.';
-    $('customs').innerHTML = c.who ? '<tr><th>Cost</th><th class="l">Who usually pays</th></tr>' + [['Escrow fee', WHO[c.who[0]]], ['Owner\'s title insurance', WHO[c.who[1]]], ['Lender\'s title insurance', 'Buyer'], ['County transfer tax', 'Seller']].map(r => `<tr><td>${r[0]}</td><td class="l">${r[1]}</td></tr>`).join('') + (c.id === 'yolo' ? '<tr><td>In Davis</td><td class="l">The buyer usually pays escrow and title</td></tr>' : c.id === 'stanislaus' ? '<tr><td>In Turlock</td><td class="l">Owner\'s title insurance is usually split</td></tr>' : '') : '<tr><th class="l">Pick a county above to see its customs.</th></tr>';
-    if (level === 'analyze') {
-      const by = $('sort').value, L = [...R.counties].sort((a, b) => by === 'tax' ? a.tax - b.tax : by === 'limit' ? b.limit - a.limit : 0);
-      $('all').innerHTML = '<tr><th>County</th><th>Tax rate</th><th>Tax a month</th><th>Conforming limit</th><th>FHA limit</th></tr>' + L.map(k => `<tr${k.id === c.id ? ' class="hl"' : ''}><td>${k.name}</td><td>${k.tax.toFixed(3)}%</td><td>${usd(price * k.tax / 1200)}</td><td>${usd(k.limit)}</td><td>${usd(k.fha)}</td></tr>`).join('');
-    }
-  }
-  PLPlace.examples({price: 'price', base: 750000, scale: ['down']});
-  T.start({id: 'county-costs', render, levels: {simple: 'Tax, limits, transfer tax', explore: 'Closing customs, hidden taxes', analyze: 'Compare every county'},
-    notice: 'County figures are averages and published limits. Ask the county, escrow or your lender for the exact amount on a specific home.'});
-})();
-</script>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="calc-core.js?v=598005ed8b"></script>
+<script src="tool.js?v=30873ff0cb"></script>
+<script src="own-rate.js?v=4ea039e7ec"></script>
+<script src="place.js?v=a6816ba901"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="print.js?v=416a473577"></script>
+<script src="a11y.js?v=188e26175f"></script>
+<script>(()=>{const T=PLTool,{$,field,num,kpi}=T,usd=PLCalc.usd,R=window.REGION;$("f1").innerHTML=PLPlace.county("county")+PLPlace.cityField("city")+field("price","Home price","money",{value:75e4,step:5e3})+field("down","Down payment","money",{value:75e3,step:5e3});PLPlace.bind({county:"county",city:"city",render:()=>T.render()});const WHO={B:"Buyer",S:"Seller",X:"Split between you"};function render(level){const c=PLPlace.get(),price=num("price"),loan=Math.max(0,price-num("down")),year=price*c.tax/100,t=PLPlace.transfer(price);$("tax").textContent=usd(year/12)+" a month";const inside=loan<=c.limit;$("verdict").innerHTML=c.id?inside?`<span class="pill good">Inside the loan limit</span> A ${usd(loan)} loan is within the ${R.loanLimitYear} conforming limit for ${c.name} County.`:`<span class="pill warn">Above the loan limit</span> A ${usd(loan)} loan is ${usd(loan-c.limit)} over the ${R.loanLimitYear} conforming limit for ${c.name} County, so it would be a jumbo loan. ${usd(price-c.limit)} down would bring it inside.`:"Pick a county to see its own tax rate and loan limits. Until then these are California averages and the lowest limits.";$("kpis").innerHTML=kpi("Property tax a year",usd(year),`${c.tax.toFixed(3)}% of the price`)+kpi("Conforming limit",usd(c.limit),"One unit")+kpi("FHA limit",usd(c.fha),loan<=c.fha?"Your loan fits":"Your loan is over");$("terms").textContent=`Tax: ${c.id?"State Board of Equalization average rate for the county, fiscal year 2025-26":"a statewide estimate"}. Your exact rate depends on the tax area. Limits: FHFA and HUD for ${R.loanLimitYear}. Homes with 2 to 4 units have higher limits.`;const line=(n,v,w)=>`<tr><td>${n}</td><td>${usd(v)}</td><td class="l">${w}</td></tr>`,x=PLPlace.city();$("transfer").innerHTML='<tr><th>Tax</th><th>Amount</th><th class="l">Who usually pays</th></tr>'+(t.county?line("County",t.county,"Seller"):"")+(x?line("City of "+x.name,t.city,x.payer==="X"?"Split between you":"Seller"):"")+`<tr class="hl"><td>Total</td><td>${usd(t.total)}</td><td class="l">${t.buyer?`Your half of the city tax would be about ${usd(t.buyer)}`:"Usually nothing for you"}</td></tr>`;$("transferText").textContent=x&&t.buyer?"Add your share to the cash you need at closing.":"A few cities add their own tax. Pick your city if it is listed.";$("customs").innerHTML=c.who?'<tr><th>Cost</th><th class="l">Who usually pays</th></tr>'+[["Escrow fee",WHO[c.who[0]]],["Owner's title insurance",WHO[c.who[1]]],["Lender's title insurance","Buyer"],["County transfer tax","Seller"]].map(r=>`<tr><td>${r[0]}</td><td class="l">${r[1]}</td></tr>`).join("")+(c.id==="yolo"?'<tr><td>In Davis</td><td class="l">The buyer usually pays escrow and title</td></tr>':c.id==="stanislaus"?`<tr><td>In Turlock</td><td class="l">Owner's title insurance is usually split</td></tr>`:""):'<tr><th class="l">Pick a county above to see its customs.</th></tr>';if(level==="analyze"){const by=$("sort").value,L=[...R.counties].sort((a,b)=>by==="tax"?a.tax-b.tax:by==="limit"?b.limit-a.limit:0);$("all").innerHTML="<tr><th>County</th><th>Tax rate</th><th>Tax a month</th><th>Conforming limit</th><th>FHA limit</th></tr>"+L.map(k=>`<tr${k.id===c.id?' class="hl"':""}><td>${k.name}</td><td>${k.tax.toFixed(3)}%</td><td>${usd(price*k.tax/1200)}</td><td>${usd(k.limit)}</td><td>${usd(k.fha)}</td></tr>`).join("")}}PLPlace.examples({price:"price",base:75e4,scale:["down"]});T.start({id:"county-costs",render,levels:{simple:"Tax, limits, transfer tax",explore:"Closing customs, hidden taxes",analyze:"Compare every county"},notice:"County figures are averages and published limits. Ask the county, escrow or your lender for the exact amount on a specific home."})})();</script>
 </body>
 </html>

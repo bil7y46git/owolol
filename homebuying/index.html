@@ -2,41 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="./">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keylight homebuying guide</title>
-<meta name="description" content="A free, plain-English guide to the benefits, costs and risks of owning a home, with tools that estimate the numbers.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://staging.owolol.com/homebuying/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Keylight homebuying guide">
-<meta property="og:title" content="Keylight homebuying guide">
-<meta property="og:description" content="A free, plain-English guide to the benefits, costs and risks of owning a home, with tools that estimate the numbers.">
-<meta property="og:url" content="https://staging.owolol.com/homebuying/">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free, plain-English guide to the benefits, costs and risks of owning a home, with tools that estimate the numbers.">
+<title>Keylight homebuying guide</title>
+<link rel="icon" href="img/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
 <link rel="stylesheet" href="fonts/fonts.css?v=1d66e4da6d">
-<link rel="stylesheet" href="site.css?v=743a1a482a">
+<link rel="stylesheet" href="site.css?v=9e51b37a2e">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
+
 <aside class="draft" aria-label="Draft notice"><div class="wrap"><strong>Draft for review.</strong> Content, calculators and disclosures are pending David Wells's review. Not for public release yet.</div></aside>
-<a class="skip" href="./#main">Skip to the page</a>
+
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="./" aria-label="Keylight home" data-to="home">
-      <span>keylight</span>
+    <a class="brand" href="#home" aria-label="Keylight home">
+      <img src="img/brand/logo.svg" width="36" height="37" alt=""><span>keylight</span>
     </a>
-    <button type="button" class="findbtn" data-find="" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg><span>Search</span></button>
+    <button type="button" class="findbtn" data-find aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></button>
     <nav class="main" aria-label="Main">
-      <a href="guide/are-you-ready/" data-nav="guide" data-to="ready">The guide</a>
-      <a href="strategies/" data-nav="strategies" data-to="strategies">Strategies</a>
-      <a href="tools/" data-nav="calculators" data-to="calculators">Tools</a>
-      <a href="for-agents/" data-nav="for-agents" data-to="for-agents">For agents</a>
-      <a href="my-numbers/" data-nav="account" data-to="account">My numbers</a>
-      <a class="btn primary" href="get-started/" data-nav="get-started" data-to="get-started">Get started</a>
+      <a href="#ready" data-nav="guide">The guide</a>
+      <a href="#strategies" data-nav="strategies">Strategies</a>
+      <a href="#calculators" data-nav="calculators">Tools</a>
+      <a href="#academy" data-nav="academy">Academy</a>
+      <a href="#for-agents" data-nav="for-agents">For agents</a>
+      <a href="#account" data-nav="account">My numbers</a>
+      <a class="btn primary" href="#get-started" data-nav="get-started">Get started</a>
     </nav>
   </div>
 </header>
-<main id="main">
+
+<main id="main" tabindex="-1">
+
 <section data-view="home">
   <div class="hero">
     <img class="hero-photo" src="img/sf-victorians.jpg" alt="A row of painted Victorian houses under a blue sky in San Francisco, California">
@@ -44,10 +44,10 @@
       <h1>Understand the biggest financial decision of your life.</h1>
       <p class="lead">A free, plain-English guide to the benefits, costs and risks of owning a home. No sales pitch. You decide.</p>
       <div class="btns">
-        <a class="btn primary cta" href="tools/affordability/" data-to="calculator">Estimate what you can afford</a>
-        <a class="btn on-photo cta" href="tools/rent-or-buy/" data-to="rent-or-buy">Rent or buy?</a>
+        <a class="btn primary cta" href="#calculator">Estimate what you can afford</a>
+        <a class="btn on-photo cta" href="#rent-or-buy">Rent or buy?</a>
       </div>
-      <p class="hero-note">No account needed. What you type is not sent to Porchlight. <a href="guide/mortgage/" data-to="mortgage">Start with the guide</a>, or <a href="tools/homebuyer-quiz/" data-to="quiz">take the quiz</a>.</p>
+      <p class="hero-note">No account needed. What you type is not sent to Porchlight. <a href="#mortgage">Start with the guide</a>, or <a href="#quiz">take the quiz</a>.</p>
     </div>
   </div>
   <div class="wrap">
@@ -60,11 +60,11 @@
 
   <div class="band" id="yourRate" style="margin-top:16px">
     <div class="wrap">
-      <div class="band-head"><div><p class="eyebrow">The most important thing we teach</p><h2>The rate in the news is not your rate</h2><p class="muted">Many people think everyone gets the same price on a mortgage. They don't. A real price needs the real you and the real home, and the rate is only part of it. Everything on this site is an estimate. Your actual price comes at <a href="https://www.porchlightup.com">porchlightup.com</a>, once your information is verified and the home is included.</p></div><div class="btns"><a class="btn primary" href="tools/why-is-that-not-my-rate/" data-to="my-rate">Estimate the charges</a><a class="btn outline" href="guide/mortgage/#q-how-is-a-mortgage-rate-priced" data-gq="how-is-a-mortgage-rate-priced" data-to="mortgage">Why buyers pay different prices</a></div></div>
+      <div class="band-head"><div><p class="eyebrow">The most important thing we teach</p><h2>The rate in the news is not your rate</h2><p class="muted">Many people think everyone gets the same price on a mortgage. They don't. A real price needs the real you and the real home, and the rate is only part of it. Everything on this site is an estimate. Your actual price comes at <a href="https://www.porchlightup.com">porchlightup.com</a>, once your information is verified and the home is included.</p></div><div class="btns"><a class="btn primary" href="#my-rate">Estimate the charges</a><a class="btn outline" href="#mortgage" data-gq="how-is-a-mortgage-rate-priced">Why buyers pay different prices</a></div></div>
       <div class="homekey card">
         <div><img class="cardico" src="img/icons/01-home.svg" width="44" height="45" alt=""><p class="eyebrow">It starts with the home</p><h3>No home, no real price</h3>
           <p>A rate quoted before you have an address is an estimate for a typical house, and many rate tables never ask about the home. At porchlightup.com, Porchlight starts with actual homes from the MLS, the listing service agents use, so even the first estimate is for a real home.</p>
-          <div class="btns"><a class="btn primary" href="listing-coverage/" data-to="coverage">Where our listings come from</a><a class="btn outline" href="guide/mortgage/#q-why-does-the-home-itself-change-my-price" data-gq="why-does-the-home-itself-change-my-price" data-to="mortgage">Why the home changes your price</a></div></div>
+          <div class="btns"><a class="btn primary" href="#coverage">Where our listings come from</a><a class="btn outline" href="#mortgage" data-gq="why-does-the-home-itself-change-my-price">Why the home changes your price</a></div></div>
         <dl><div><dt>Impact to getting the loan</dt><dd>A condo building has to qualify too, and the county sets the largest standard loan.</dd></div>
           <div><dt>Impact to my loan cost</dt><dd>A condo or a two to four unit home is usually priced higher than a house, for the same buyer on the same day.</dd></div>
           <div><dt>Impact to the monthly payment</dt><dd>The price, property taxes, insurance and HOA dues all belong to the home, not to you.</dd></div></dl>
@@ -93,9 +93,9 @@
       <p style="margin:0 0 12px">A dollar you earn is not always a dollar that counts. When less of your income counts, you may be able to borrow less, and your price can go up.</p>
       <p style="margin:0 0 16px"><strong>This is how a bait and switch works.</strong> A lender quotes a low rate on income nobody has checked. After your offer is accepted, your income is checked and the price goes up, when it is hard to switch lenders.</p>
       <div class="tools" id="incomePaths" style="margin-top:16px">
-        <a class="card sec" href="guide/pay-income/" data-to="pay-income"><div class="body"><img class="cardico" src="img/icons/08-income.svg" width="44" height="45" alt=""><h3>My income includes tips, bonuses or a rental property</h3><p>Pay that changes from month to month, such as tips, bonuses, overtime, commissions or a second job, and rent you collect, may not count in full. See what counts, with the catches.</p></div></a>
-        <a class="card sec" href="guide/self-employed-income/" data-to="self-employed-income"><div class="body"><img class="cardico" src="img/icons/09-selfemployed.svg" width="44" height="45" alt=""><h3>I work for myself</h3><p>How a lender reads your tax returns, your K-1 and your business, and what to do two years ahead.</p></div></a>
-        <a class="card sec" href="tools/income-calculator/" data-to="income"><div class="body"><img class="cardico" src="img/icons/10-calculator.svg" width="44" height="45" alt=""><h3>Run my numbers</h3><p>The income calculator shows what a lender may count each month, line by line.</p></div></a>
+        <a class="card sec" href="#pay-income"><div class="body"><img class="cardico" src="img/icons/08-income.svg" width="44" height="45" alt=""><h3>My income includes tips, bonuses or a rental property</h3><p>Pay that changes from month to month, such as tips, bonuses, overtime, commissions or a second job, and rent you collect, may not count in full. See what counts, with the catches.</p></div></a>
+        <a class="card sec" href="#self-employed-income"><div class="body"><img class="cardico" src="img/icons/09-selfemployed.svg" width="44" height="45" alt=""><h3>I work for myself</h3><p>How a lender reads your tax returns, your K-1 and your business, and what to do two years ahead.</p></div></a>
+        <a class="card sec" href="#income"><div class="body"><img class="cardico" src="img/icons/10-calculator.svg" width="44" height="45" alt=""><h3>Run my numbers</h3><p>The income calculator shows what a lender may count each month, line by line.</p></div></a>
       </div>
       <h3 class="youkey" style="margin:32px 0 4px">Two buyers can get the same rate and still pay different amounts</h3>
       <p class="muted" style="margin:0 0 16px">The rate is only part of what a loan costs. Here are two made-up buyers with the same home, the same lender and the same rate.</p>
@@ -107,7 +107,7 @@
         <tr><th scope="row">Mortgage insurance</th><td>None</td><td>Yes, every month</td></tr>
         <tr class="sum"><th scope="row">What the loan costs</th><td>Less</td><td>More</td></tr></tbody>
       </table></div>
-      <p style="margin:16px 0 0"><strong>So don't compare rates alone.</strong> Ask for the rate, the points, the lender's fees and the mortgage insurance together. <a href="guide/mortgage/#q-how-is-a-mortgage-rate-priced" data-gq="how-is-a-mortgage-rate-priced" data-to="mortgage">See every cost, and why it differs</a></p>
+      <p style="margin:16px 0 0"><strong>So don't compare rates alone.</strong> Ask for the rate, the points, the lender's fees and the mortgage insurance together. <a href="#mortgage" data-gq="how-is-a-mortgage-rate-priced">See every cost, and why it differs</a></p>
       <h3 id="letterCheck" style="margin:32px 0 4px">A pre-approval letter is only as good as what was checked</h3>
       <p class="muted" style="margin:0 0 16px">A fast letter and a low quoted rate often travel together, and both can change after your offer is accepted.</p>
       <div class="agenda three stages3">
@@ -115,14 +115,14 @@
         <div class="card yes"><img class="cardico" src="img/icons/12-letter.svg" width="44" height="45" alt=""><h3>A verified approval</h3><p>Your income, savings and credit are checked and run through automated underwriting before you make an offer. It takes more work up front and leaves less to find out later.</p></div>
       </div>
       <p class="muted" style="margin:16px 0">A verified approval is conditional, not final. At porchlightup.com it is called Full Pre-Approval.</p>
-      <div class="btns"><a class="btn primary" href="guide/approval-certainty/#q-why-is-a-fast-pre-approval-letter-not-enough" data-gq="why-is-a-fast-pre-approval-letter-not-enough" data-to="certainty">Why a fast letter is not enough</a></div>
+      <div class="btns"><a class="btn primary" href="#certainty" data-gq="why-is-a-fast-pre-approval-letter-not-enough">Why a fast letter is not enough</a></div>
     </div>
   </div>
 
   <div class="band alt">
     <div class="wrap">
-      <div class="band-head"><div><h2>Start with your goal</h2><p class="muted">Pick what you are trying to do. Each strategy links to the tool that runs your numbers.</p></div><a class="btn outline" href="strategies/" data-to="strategies">See every strategy</a></div>
-      <div class="tools" id="goalCards"><a class="card sec" href="strategies/#goal-payment" data-jump="goal-payment" data-to="strategies"><div class="body"><span class="no">Goal 1</span><h3>Lowest monthly payment</h3><p>For buyers whose limit is the payment, not the cash.</p><span class="count">7 strategies, 4 tools</span></div></a><a class="card sec" href="strategies/#goal-cash" data-jump="goal-cash" data-to="strategies"><div class="body"><span class="no">Goal 2</span><h3>Least cash at closing</h3><p>For buyers who can carry the payment but are short on savings.</p><span class="count">7 strategies, 4 tools</span></div></a><a class="card sec" href="strategies/#goal-power" data-jump="goal-power" data-to="strategies"><div class="body"><span class="no">Goal 3</span><h3>More buying power</h3><p>For buyers whose income alone does not reach the home they need.</p><span class="count">7 strategies, 4 tools</span></div></a><a class="card sec" href="strategies/#goal-cost" data-jump="goal-cost" data-to="strategies"><div class="body"><span class="no">Goal 4</span><h3>Lowest total cost</h3><p>For buyers who want to pay the least over the years.</p><span class="count">8 strategies, 3 tools</span></div></a><a class="card sec" href="strategies/#goal-keep" data-jump="goal-keep" data-to="strategies"><div class="body"><span class="no">Goal 5</span><h3>Keep it for life</h3><p>For buyers who plan to stay, and want the home to build wealth for their family.</p><span class="count">5 strategies, 3 tools</span></div></a><a class="card sec" href="strategies/#goal-offer" data-jump="goal-offer" data-to="strategies"><div class="body"><span class="no">Goal 6</span><h3>Win the home</h3><p>For buyers in a competitive market, or with little room for surprises.</p><span class="count">5 strategies, 5 tools</span></div></a></div>
+      <div class="band-head"><div><h2>Start with your goal</h2><p class="muted">Pick what you are trying to do. Each strategy links to the tool that runs your numbers.</p></div><a class="btn outline" href="#strategies">See every strategy</a></div>
+      <div class="tools" id="goalCards"></div>
     </div>
   </div>
 
@@ -139,7 +139,7 @@
             <li><b>Explore</b><span>Front and back DTI, LTV, loan type and California costs</span></li>
             <li><b>Analyze</b><span>Points, credits, refinance odds and investment returns</span></li>
           </ol>
-          <a class="btn primary" href="tools/affordability/" data-to="calculator">Estimate my price</a>
+          <a class="btn primary" href="#calculator">Estimate my price</a>
           <p class="caption" style="margin-top:12px">Sample pricing set near current market averages. Not a rate quote.</p>
         </div>
       </article>
@@ -156,7 +156,7 @@
           <p class="one">Count every cost against renting.</p>
           <p class="lead">Count every cost of owning against renting and investing the difference. See when owning pulls ahead, then weigh what a home is worth to you beyond the money.</p>
           <ul class="ticks"><li>Tax, insurance, HOA, upkeep, closing and selling costs</li><li>The $250,000 and $500,000 home sale exclusion</li><li>House or home: weigh what belonging is worth to you</li><li>Keeping it for life, and the step-up in basis for heirs</li></ul>
-          <a class="btn primary" href="tools/rent-or-buy/" data-to="rent-or-buy">Compare renting and buying</a>
+          <a class="btn primary" href="#rent-or-buy">Compare renting and buying</a>
         </div>
       </article>
     </div>
@@ -172,7 +172,7 @@
           <p class="one">Prepare for what stops most deals.</p>
           <p class="lead">Most deals that fall apart fail over things you can prepare for. Check your income the way a lender does, plan for a low appraisal, and see every deadline in one place.</p>
           <ul class="ticks"><li>A closing readiness score that only you see</li><li>Offer price against appraised value, with ways to cover a gap</li><li>Your contract dates, tasks and wire safety steps</li><li>A summary for your agent that leaves out private details</li></ul>
-          <div class="btns"><a class="btn primary" href="tools/closing-readiness/" data-to="ready-score">Check my readiness</a><a class="btn outline" href="tools/" data-to="calculators">See every tool</a></div>
+          <div class="btns"><a class="btn primary" href="#offer-and-negotiate">Offer and negotiate, step by step</a><a class="btn outline" href="#ready-score">Check my readiness</a></div>
         </div>
       </article>
     </div>
@@ -180,7 +180,7 @@
 
   <div class="band alt slim">
     <div class="wrap">
-      <div class="band-head"><div><h2>From first conversation to keys</h2><p class="one">Eight steps most purchases follow.</p><p class="muted">Eight steps most purchases follow. Step two is the one most buyers do too late.</p></div><a class="btn outline" href="guide/buying-process/" data-to="process">The process in detail</a></div>
+      <div class="band-head"><div><h2>From first conversation to keys</h2><p class="one">Eight steps most purchases follow.</p><p class="muted">Eight steps most purchases follow. Step two is the one most buyers do too late.</p></div><a class="btn outline" href="#process">The process in detail</a></div>
       <ol class="road">
         <li><b>Meet an agent</b><span>Sign a buyer agreement</span></li>
         <li><b>Get pre-approved</b><span>Know your real budget first</span></li>
@@ -196,15 +196,15 @@
 
   <div class="band slim">
     <div class="wrap">
-      <div class="band-head"><div><h2>The guide, in thirteen parts</h2><p class="one">Plain answers, from ready to long term.</p><p class="muted">Mortgage preparedness is the center, because your financing decides what you can buy, whether you close, and whether the payment still works five years from now.</p></div><a class="btn outline" href="guide/are-you-ready/" data-to="ready">Start at part 1</a></div>
-      <div class="stages" id="secGrid"><div class="card stage"><span class="no">Stage 1</span><h3>Get ready</h3><p>Your money, your income and your approval.</p><ul><li><a href="guide/are-you-ready/" data-to="ready"><b>1. Is buying right for you right now?</b><span>4 questions</span></a></li><li><a href="guide/mortgage/" class="core" data-to="mortgage"><b>2. Mortgage preparedness</b><span>45 questions · the core of the guide</span></a></li><li><a href="guide/pay-income/" data-to="pay-income"><b>3. Income from a job, tips, bonuses, and rental property</b><span>11 questions</span></a></li><li><a href="guide/self-employed-income/" data-to="self-employed-income"><b>4. Income when you are self-employed</b><span>8 questions</span></a></li><li><a href="guide/approval-certainty/" data-to="certainty"><b>5. Approval certainty</b><span>9 questions</span></a></li></ul><p class="caption" style="margin:12px 0 0"><a href="checklists/get-ready/" data-to="checklist-get-ready">Print the Get ready checklist</a></p></div><div class="card stage"><span class="no">Stage 2</span><h3>Buy</h3><p>From the first tour to the keys.</p><ul><li><a href="guide/buying-process/" data-to="process"><b>6. The buying process, step by step</b><span>14 questions</span></a></li><li><a href="guide/agents-and-offers/" data-to="agents"><b>7. Agents, offers, and appraisals</b><span>6 questions</span></a></li><li><a href="guide/pitfalls-before-closing/" data-to="pitfalls"><b>8. Pitfalls between offer and keys</b><span>7 questions</span></a></li></ul><p class="caption" style="margin:12px 0 0"><a href="checklists/buy/" data-to="checklist-buy">Print the Buy checklist</a></p></div><div class="card stage"><span class="no">Stage 3</span><h3>Think long term</h3><p>Timing, wealth and the risks of owning.</p><ul><li><a href="guide/timing/" data-to="timing"><b>9. Timing a purchase</b><span>7 questions</span></a></li><li><a href="guide/building-wealth/" data-to="wealth"><b>10. Building wealth through homeownership</b><span>8 questions</span></a></li><li><a href="guide/risks/" data-to="risks"><b>11. Pitfalls and risks of homeownership</b><span>12 questions</span></a></li></ul><p class="caption" style="margin:12px 0 0"><a href="checklists/think-long-term/" data-to="checklist-long-term">Print the Think long term checklist</a></p></div><div class="card stage"><span class="no">Stage 4</span><h3>Look it up</h3><p>Myths, tools and where to turn.</p><ul><li><a href="guide/myths/" data-to="myths"><b>12. Common myths</b><span>20 questions</span></a></li><li><a href="guide/where-to-turn/" data-to="tools"><b>13. Tools, worksheets, and how Porchlight helps</b><span>3 questions</span></a></li></ul></div></div>
+      <div class="band-head"><div><h2>The guide, in thirteen parts</h2><p class="one">Plain answers, from ready to long term.</p><p class="muted">Mortgage preparedness is the center, because your financing decides what you can buy, whether you close, and whether the payment still works five years from now.</p></div><a class="btn outline" href="#ready">Start at part 1</a></div>
+      <div class="stages" id="secGrid"></div>
     </div>
   </div>
 
   <div class="band alt slim">
     <div class="wrap">
-      <div class="band-head"><div><h2>You do not need 20% down</h2><p class="one">One of the twenty myths we cover.</p><p class="muted">That is one of the twenty homebuying myths we cover. Here are three that cost people time and money.</p></div><div class="btns"><a class="btn primary" href="tools/homebuyer-quiz/" data-to="quiz">Take the homebuyer quiz</a><a class="btn outline" href="guide/myths/" data-to="myths">See all twenty myths</a></div></div>
-      <div class="myths" id="mythPreview"><article class="card myth"><span class="tag">Myth</span><h2 class="t3">The rate in the news or on a lender's website is the rate I will get.</h2><span class="real">What is true</span><div class="ans"><p><strong>Reality:</strong> Not everybody gets the same rate. Freddie Mac's weekly average, the one most news stories quote, is an average of ordinary home loans within the standard loan limits. It knows nothing about your credit, your down payment or the home you want. An advertised rate may also assume points paid up front. Your own rate is priced from your credit score, your loan-to-value, the home, and the loan you choose. Your debt-to-income ratio decides whether you can get the loan, and on some loans it changes the price too. Two buyers at the same lender on the same day can be quoted different prices, and so can one buyer looking at two homes. No home, no real price. See <a href="guide/mortgage/#q-how-is-a-mortgage-rate-priced" data-gq="how-is-a-mortgage-rate-priced" data-to="mortgage">why buyers pay different prices</a>. <span class="srcs"><a class="src" href="https://www.freddiemac.com/pmms/pmms_faqs" target="_blank" rel="noopener" aria-label="Source: Freddie Mac, how the weekly average is made. Opens in a new tab.">Freddie Mac</a></span></p></div></article><article class="card myth"><span class="tag">Myth</span><h2 class="t3">The income I earn is the income a lender counts.</h2><span class="real">What is true</span><div class="ans"><p><strong>Reality:</strong> Lenders count income that is documented, stable and likely to continue, under the rules of the loan. Unreported tips do not count, rent you collect is usually cut to 75 percent, and self-employed buyers usually start from income after expenses. A price based on the income you typed in is an estimate, not a price to rely on. See <a href="guide/mortgage/#q-when-can-i-rely-on-a-price" data-gq="when-can-i-rely-on-a-price" data-to="mortgage">when you can rely on a price</a>. <span class="srcs"><a class="src" href="https://selling-guide.fanniemae.com/sel/b3-3.3-02/bonus-commission-overtime-and-tip-income" target="_blank" rel="noopener" aria-label="Source: Fannie Mae Selling Guide B3-3.3-02. Opens in a new tab.">Fannie Mae</a> <a class="src" href="https://selling-guide.fanniemae.com/sel/b3-3.8-01/general-rental-income-information" target="_blank" rel="noopener" aria-label="Source: Fannie Mae Selling Guide B3-3.8-01. Opens in a new tab.">Fannie Mae</a></span></p></div></article><article class="card myth"><span class="tag">Myth</span><h2 class="t3">All pre-approval letters are the same.</h2><span class="real">What is true</span><div class="ans"><p><strong>Reality:</strong> A letter can be issued in minutes from numbers you typed, or after your income, savings and credit have been verified and run through underwriting software. The fast kind is often paired with a rate based on the same unchecked numbers. The verified kind takes more work, and it is less likely to change after your offer is accepted. Ask any lender exactly what was verified. See <a href="guide/approval-certainty/#q-why-is-a-fast-pre-approval-letter-not-enough" data-gq="why-is-a-fast-pre-approval-letter-not-enough" data-to="certainty">why a fast letter is not enough</a>.</p></div></article></div>
+      <div class="band-head"><div><h2>You do not need 20% down</h2><p class="one">One of the twenty myths we cover.</p><p class="muted">That is one of the twenty homebuying myths we cover. Here are three that cost people time and money.</p></div><div class="btns"><a class="btn primary" href="#quiz">Take the homebuyer quiz</a><a class="btn outline" href="#myths">See all twenty myths</a></div></div>
+      <div class="myths" id="mythPreview"></div>
     </div>
   </div>
 
@@ -217,7 +217,7 @@
           <h2>Before you cut the price, run the buydown</h2>
           <p class="one">Show a seller both, side by side.</p>
           <p class="lead">Build a listing strategy that shows a seller what the same money does as a lower price and as a lower rate, with a presentation ready to use.</p>
-          <a class="btn primary" href="for-agents/" data-to="for-agents">Open the agent section</a>
+          <a class="btn primary" href="#for-agents">Open the agent section</a>
           <p class="caption" style="margin-top:12px">Open to everyone, and it works with any lender.</p>
         </div>
       </article>
@@ -234,64 +234,1262 @@
           <p class="one">One hour, on Zoom or in person.</p>
           <p class="lead">One hour, on Zoom or in person. Forty minutes of teaching, twenty of questions. No sales pitch and no rate talk.</p>
           <ul class="ticks"><li>The eight-step roadmap, start to finish</li><li>Down payment, closing costs and the full monthly cost</li><li>What lenders check, and when</li></ul>
-          <a class="btn primary" href="free-class/" data-to="free-class">Save a seat</a>
+          <a class="btn primary" href="#free-class">Save a seat</a>
         </div>
       </article>
     </div>
   </div>
+
+  <div class="band slim">
+    <div class="wrap acad">
+      <div>
+        <span class="badge">Academy</span>
+        <h2>Be the best team, you and your agent</h2>
+        <p class="one">Three levels, with a badge for each.</p>
+        <p class="lead">Take one short class, or follow the whole path. Pass a test at each level, earn a badge, and share it with your agent or a co-buyer if you like.</p>
+        <a class="btn primary cta" href="#academy">Open the Academy</a>
+        <p class="caption" style="margin-top:12px">Free, with no account. It works with any agent and any lender.</p>
+      </div>
+      <div class="acadb" aria-hidden="true"><div><img src="img/academy/buyer-1.svg" alt="" loading="lazy" width="240" height="250"><b>Foundation</b></div><div><img src="img/academy/buyer-2.svg" alt="" loading="lazy" width="240" height="250"><b>Framework</b></div><div><img src="img/academy/buyer-3.svg" alt="" loading="lazy" width="240" height="250"><b>Keystone</b></div></div>
+    </div>
+  </div>
+  <div class="band slim" id="newsBand">
+    <div class="wrap">
+      <div class="band-head"><div><p class="eyebrow">Free newsletter</p><h2>One email a month, before or after the keys</h2><p class="one">For buyers, and for owners.</p><p class="muted">Before the keys helps you buy. After the keys helps you look after what you bought.</p></div>
+      <div class="btns"><a class="btn primary" href="#newsletter" data-news="before">Before the keys</a><a class="btn outline" href="#newsletter" data-news="after">After the keys</a></div></div>
+    </div>
+  </div>
 </section>
+
+<section data-view="guide" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / The guide</div>
+      <h1 id="gTitle"></h1>
+      <div class="lead" id="gLead"></div>
+      <p class="caption" style="margin:12px 0 0"><a href="#glossary">Homebuying terms, in plain words</a></p>
+      <div id="gShare"></div>
+    </div>
+    <img class="head-photo" id="gPhoto" src="" alt="">
+  </div>
+  <div class="wrap"><button type="button" class="btn outline secpick" id="gPick" aria-expanded="false" aria-controls="gNav"></button><nav class="secnav" id="gNav" aria-label="Guide sections"></nav></div></div>
+  <div class="wrap" id="gBrief"></div>
+  <div class="wrap doc">
+    <aside class="toc" id="gToc"></aside>
+    <div class="qa" id="gBody"></div>
+  </div>
+</section>
+
+<section data-view="calculator" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Tools</a> / Affordability</div>
+      <h1>How much home can I afford?</h1>
+      <p class="lead">Start with the cash you have and the monthly payment you are comfortable with. Your numbers carry from one level to the next.</p>
+    </div>
+    <img class="head-photo" src="img/spanish-1930s.jpg" alt="A white 1930s Spanish style home with a wood balcony, a tile roof and a green lawn in Los Angeles, California">
+  </div></div>
+  <div class="wrap" style="padding-block:24px 64px">
+    <div class="levelbar" role="tablist" aria-label="Calculator level">
+      <button role="tab" id="lvSimple" data-level="simple" aria-selected="true"><b>Simple</b><span>Cash and payment</span></button>
+      <button role="tab" id="lvExplore" data-level="explore" aria-selected="false"><b>Explore</b><span>DTI, LTV, loan type, costs</span></button>
+      <button role="tab" id="lvAnalyze" data-level="analyze" aria-selected="false"><b>Analyze</b><span>Points, strategies, break-even</span></button>
+    </div>
+    <div class="note" id="analyzeNote" hidden style="margin:16px 0 0"><p><strong>Sample pricing, or your own rate.</strong> Enter a rate you were quoted under Your rate, or leave it blank to use our sample, set near the Freddie Mac weekly average. Real pricing changes daily and depends on you, the home and the loan. See <a href="#mortgage" data-gq="how-is-a-mortgage-rate-priced">why buyers pay different prices</a>. This is not a Loan Estimate, a rate quote or a commitment to lend. For your real numbers, <a href="#get-started">talk with a loan advisor</a>.</p><p id="analyzeProg" hidden>Analyze models a conventional 30-year fixed loan. Your FHA or VA choice in Explore is not carried over, so prices and payments here will differ.</p></div>
+    <iframe class="calc-frame" id="calcFrame" title="Mortgage structure calculator, Analyze level" data-src="calculator.html" hidden style="margin-top:16px"></iframe>
+    <div id="stratHead" hidden style="margin:32px 0 0"><h2>Strategies for this home</h2><p class="muted">These use the price and loan from Explore. Changes you make in the calculator above do not carry down. For every strategy by goal, see <a href="#strategies">Buying strategies</a>.</p></div>
+    <iframe class="calc-frame" id="affFrame" title="Affordability calculator: price, lifetime cost and mortgage insurance strategy" data-src="afford.html" style="margin-top:16px"></iframe>
+    <p class="caption" style="margin:16px 0 0">Education and estimates only, not advice, a loan application or a commitment to lend. <a href="#terms">Terms and disclosures</a></p>
+  </div>
+</section>
+
+<section data-view="rent-or-buy" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Tools</a> / Rent or buy</div>
+      <h1>Rent or buy?</h1>
+      <p class="lead">Every cost of owning, from property tax to selling costs, against renting and investing the difference. Start simple, then add costs, taxes and the step-up in basis when heirs inherit.</p>
+    </div>
+    <img class="head-photo" src="img/sunset-street.jpg" alt="A suburban street with palm trees at sunset in Oceanside, California">
+  </div></div>
+  <div class="wrap" style="padding-block:24px 64px">
+    <iframe class="calc-frame" id="rbFrame" title="Rent or buy calculator" data-src="rentbuy.html"></iframe>
+    <p class="caption" style="margin:16px 0 0">Education and estimates only, not advice, a loan application or a commitment to lend. <a href="#terms">Terms and disclosures</a></p>
+  </div>
+</section>
+
+<section data-view="calculators" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Tools</div>
+    <h1>Tools</h1>
+    <p class="lead">Every tool has three levels, Simple, Explore and Analyze, so it starts simple and goes as deep as you want. No account is needed. Every figure is an estimate on sample pricing, not a rate quote.</p>
+    <div class="placepick" data-place></div>
+  </div></div>
+  <div id="hub"></div>
+</section>
+
+<section data-view="strategies" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / Buying strategies</div>
+      <h1>Buying strategies</h1>
+      <p class="lead"><span id="stratCount">39</span> ways to buy a home, sorted by goal. Start with the basics and go deeper when you are ready. Each one says when it fits, what to watch for, and which tool runs your numbers.</p>
+      <p class="eyebrow" style="margin:24px 0 8px">Choose your goal</p>
+      <div class="goalpick" id="goalPick"></div>
+      <p class="asked"><span>Most asked:</span> <span id="askedPick"></span></p>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="#optimizer">Find my three best plans</a></div>
+    </div>
+    <img class="head-photo" src="img/desert-modern.jpg" alt="A low, white mid-century home with palms and mountains behind it in Palm Springs, California">
+  </div></div>
+  <div class="wrap jump" id="stratLevelWrap" tabindex="-1" style="padding-block:32px 0">
+    <p class="eyebrow" id="stratLevelLabel">How deep do you want to go?</p>
+    <div class="lvpick" id="stratLevels" role="group" aria-labelledby="stratLevelLabel"></div>
+    <p class="caption" id="stratShown" role="status" style="margin:12px 0 0"></p>
+  </div>
+  <div class="wrap" style="padding-block:24px 0">
+    <div class="note"><p><strong>Goals pull against each other.</strong> Points lower the payment and take more cash. A lender credit does the opposite. Most buyers choose one main goal and one limit they will not cross. Not sure you should buy yet? Start with <a href="#rent-or-buy">Rent or buy?</a> To see the payment, cash and price goals worked out with your own numbers, use the <a href="#optimizer">strategy optimizer</a>.</p></div>
+  </div>
+  <div id="stratBody"></div>
+
+  <div class="band jump" id="dive-cobuy" data-min="explore" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">A closer look</p><h2>Co-buying with friends or family</h2><p class="muted">Two or three incomes can reach a home that one cannot. It is a business partnership as much as a purchase.</p></div></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <p style="margin-top:0">In a January 2026 Rocket Mortgage survey, nearly six in ten renters said they would consider buying a home with friends, most of them because of cost. Co-buying uses an ordinary mortgage. What changes is who is on it.</p>
+        <h3 class="mini">How the loan works</h3>
+        <ul class="plain">
+          <li>Everyone on the loan applies together. The lender counts every income, every debt and every credit history.</li>
+          <li>Each borrower is responsible for the whole payment, not only their share.</li>
+          <li>One borrower's lower credit score can raise the rate for the group.</li>
+          <li>Some lenders limit how many people can be on one loan. Ask before you shop.</li>
+          <li>Moving out does not take you off the loan. That takes a refinance or a sale.</li>
+        </ul>
+        <h3 class="mini">How you own it</h3>
+        <ul class="plain">
+          <li><strong>Tenancy in common.</strong> Shares can be unequal, such as 60 and 40, and each owner can leave their share to anyone.</li>
+          <li><strong>Joint tenancy.</strong> Shares are equal, and when one owner dies the share passes to the other owners.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#income">Count your incomes together</a><a class="btn outline" href="#calculator">Estimate a price</a></div>
+      </div>
+      <div class="card">
+        <h3>Put it in writing before you offer</h3>
+        <p class="muted" style="margin:8px 0 0">A co-ownership agreement should answer these while everyone still agrees.</p>
+        <ul class="plain">
+          <li>What each person puts in, and what share each person owns.</li>
+          <li>Who pays what each month, and how repairs are paid for.</li>
+          <li>What happens if someone cannot pay their part.</li>
+          <li>How someone leaves: how much notice, how the home is valued, who may buy them out, and by when.</li>
+          <li>What happens if someone marries, moves a partner in, or dies.</li>
+          <li>How decisions are made, and how a disagreement is settled.</li>
+        </ul>
+        <p class="caption" style="margin:16px 0 0">Have a real estate attorney write the agreement and advise on title. A trial run as roommates in a rental shows how you handle money and chores together.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band alt jump" id="dive-units" data-min="analyze" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">A closer look</p><h2>Live in one unit, rent out the others</h2><p class="muted">A home with two, three or four units is financed as a home when you live in one of them. Five or more units takes a commercial loan.</p></div></div>
+    <div class="scroll"><table class="cmp">
+      <tr><th>Loan</th><th>Minimum down</th><th>What to know</th></tr>
+      <tr><td><strong>Conventional</strong><small>Fannie Mae rules</small></td><td>5%</td><td>For loans up to the standard limit in 2027: $1,095,250 for two units, $1,323,900 for three and $1,645,350 for four. Larger loans in high-cost counties need 15% down for two units and 25% for three or four. Lenders usually ask to see about six months of payments in savings after closing.</td></tr>
+      <tr><td><strong>FHA</strong></td><td>3.5%</td><td>A three or four unit home must pass a rent test: 75% of the rent from every unit, yours included, has to cover the full monthly payment. Loan limits are set by county, and mortgage insurance lasts for the life of most loans.</td></tr>
+      <tr><td><strong>VA</strong></td><td>0% if eligible</td><td>Eligible veterans and service members can buy up to four units and live in one. How rent is counted varies by lender.</td></tr>
+    </table></div>
+    <p class="caption" data-soon="fha va" style="margin:12px 0 0"></p>
+    <div class="split" style="align-items:start;margin-top:32px">
+      <div>
+        <h3 class="mini" style="margin-top:0">How the rent counts</h3>
+        <ul class="plain">
+          <li>A lender usually counts 75% of the rent, taken from the leases or from the appraiser's rent estimate. The other 25% allows for vacancies and repairs.</li>
+          <li>With less than a year of experience as a landlord, the rent counted is usually held to your own housing payment.</li>
+          <li>You must move in, usually within 60 days of closing, and intend to live there for at least a year.</li>
+          <li>The price can be higher than for one home, so the payment is higher too. Run the numbers with no rent for a few months.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#multi-unit">Open the two to four unit calculator</a><a class="btn outline" href="#income">Count the rent as income</a></div>
+      </div>
+      <div class="card">
+        <h3>Before you buy a building with tenants</h3>
+        <ul class="plain">
+          <li><strong>Tenants stay with the building.</strong> State and local rules limit rent increases and evictions, including when an owner wants to move in. Ask a real estate attorney before you count on an empty unit.</li>
+          <li><strong>You are the landlord.</strong> Repairs, empty months and late rent are yours. Keep a repair fund.</li>
+          <li><strong>Costs run higher.</strong> Rates and insurance usually cost a little more than for a single home.</li>
+          <li><strong>Taxes change.</strong> Rent is taxable income, and the rented part of the building is treated differently when you sell. Talk with a tax professional.</li>
+        </ul>
+        <p class="caption" style="margin:16px 0 0">Thinking of a rental you will not live in? Use the <a href="#investor">rental property calculator</a>.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band jump" id="dive-adu" data-min="analyze" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">A closer look</p><h2>A second unit on the lot (ADU)</h2><p class="muted">An accessory dwelling unit is a small second home on the same lot: a backyard cottage, a converted garage, or an apartment inside the house.</p></div></div>
+    <div class="split" style="align-items:start">
+      <div class="card">
+        <h3>Buying a home that already has one</h3>
+        <ul class="plain">
+          <li><strong>The rent can help you qualify.</strong> On a conventional loan, a lender can count about 75% of the rent from one legal ADU, up to 30% of the income you qualify on.</li>
+          <li><strong>Experience matters.</strong> With less than a year as a landlord, the rent counted is held to your own housing payment.</li>
+          <li><strong>It has to be legal.</strong> Ask for the permits and the final inspection. Rent from a unit built without permits does not count, and the unit can become a repair or insurance problem.</li>
+          <li><strong>The appraiser needs proof.</strong> The value and the rent estimate depend on nearby sales and rentals with a second unit.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#income">Count ADU rent in the income calculator</a></div>
+      </div>
+      <div class="card">
+        <h3>Building one after you buy</h3>
+        <ul class="plain">
+          <li><strong>California makes approval quick.</strong> A city must approve or deny a complete application within 60 days, without a public hearing, when the plan meets its standards. Most single-family lots can add one.</li>
+          <li><strong>Size.</strong> Cities must allow at least 850 square feet, or 1,000 with two bedrooms. A junior ADU inside the house can be up to 500.</li>
+          <li><strong>Who has to live there.</strong> Nobody, for an ADU. With a junior ADU, the owner must live in the house or the unit.</li>
+          <li><strong>Fees.</strong> Units under 750 square feet pay no impact fees. Permits, plans and utility hookups still cost money.</li>
+          <li><strong>Paying for it.</strong> Savings, a home equity loan or line, a cash-out refinance, or a renovation loan. The state's ADU grant has been closed to new applications since December 2023. Building commonly costs well into six figures, so get at least three bids.</li>
+          <li><strong>Property tax.</strong> The value of the new unit is added to your bill. The taxable value of the existing home generally stays as it was.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="caption" style="margin:24px 0 0">State rules as summarized by the Association of Bay Area Governments in July 2025. Cities add their own standards on height, setbacks, parking and short stays, and many do not allow rentals of less than 30 days. Check with your city's planning department before you count on a unit. Rent is taxable income, and tenants in an ADU have the same rights as any tenant.</p>
+  </div></div>
+
+  <div class="band alt jump" id="dive-types" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">A closer look</p><h2>Condo, townhome or single-family home?</h2><p class="muted">Two questions sort every home: is the building attached to another home, and what exactly do you own?</p></div></div>
+    <div class="defs">
+      <div class="card"><h3>Detached</h3><p>The home stands by itself. It shares no wall, floor or ceiling with another home.</p></div>
+      <div class="card"><h3>Attached</h3><p>The home shares at least one wall, floor or ceiling with a neighbor. Townhomes, row houses, duplexes and most condos are attached.</p></div>
+      <div class="card"><h3>Single-family (SFR)</h3><p>One home for one household. In a listing it usually means a detached house on its own lot. Lenders call any one-home property "one unit", which includes condos and townhomes.</p></div>
+    </div>
+    <div class="scroll" style="margin-top:24px"><table class="cmp wide4">
+      <tr><td></td><th>Single-family house</th><th>Townhome</th><th>Condo</th></tr>
+      <tr><th>The building</th><td>Detached, on its own lot.</td><td>Attached, usually two or more floors, with its own front door.</td><td>A unit in a shared building or community. Usually attached.</td></tr>
+      <tr><th>What you own</th><td>The house and the land.</td><td>It depends. In a planned development you own the home and the lot under it. Some townhomes are legally condos.</td><td>The space inside your unit, plus a share of the common areas with the other owners.</td></tr>
+      <tr><th>Outside upkeep</th><td>You, for everything.</td><td>You or the association, depending on the documents.</td><td>The association, paid for by dues.</td></tr>
+      <tr><th>Monthly dues</th><td>None, unless the home is in a planned community.</td><td>Usually.</td><td>Yes. They count in your debt-to-income ratio.</td></tr>
+      <tr><th>Insurance</th><td>One policy on the whole home.</td><td>Follows what you own: the whole home in a planned development, the inside only in a condo.</td><td>Your policy covers the inside and your things. The association insures the building.</td></tr>
+      <tr><th>The loan</th><td>The simplest to finance.</td><td>Like a house in a planned development. Like a condo if it is one.</td><td>The lender reviews the whole project: budget, reserves, insurance, lawsuits and how many units are rented. Conventional loans add a pricing charge on condos with less than 25% down, so a condo usually costs a little more to finance than a house. FHA and VA loans need the project approved. <a href="#mortgage" data-gq="why-do-condos-cost-more-to-finance-than-houses">Why condos cost more</a></td></tr>
+      <tr><th>Tends to fit</th><td>Buyers who want space, privacy and control, and will do the upkeep.</td><td>Buyers who want a house feel at a lower price, with some shared rules.</td><td>Buyers who want the lowest price and least upkeep, and accept shared decisions.</td></tr>
+    </table></div>
+    <div class="split" data-min="explore" style="align-items:start;margin-top:32px">
+      <div>
+        <h3 class="mini" style="margin-top:0">"Townhome" is a style, not a kind of ownership</h3>
+        <p>In California a townhome can be a condominium or a home in a planned development, and the listing may not say which. The preliminary title report and the association's documents do. Ask your agent before you offer, because it changes your insurance, your upkeep and your loan.</p>
+        <p>The reverse also happens: a detached condo looks like a house, but you own it as a condo.</p>
+      </div>
+      <div class="card">
+        <h3>Before you buy into an association</h3>
+        <ul class="plain">
+          <li>Read the budget and the reserve study. Thin reserves lead to special assessments.</li>
+          <li>Ask about dues increases, pending lawsuits and planned repairs.</li>
+          <li>Check the rules on renting, pets, parking and remodeling.</li>
+          <li>Ask your lender early whether the project can be financed with your loan type.</li>
+        </ul>
+        <p class="caption" style="margin:16px 0 0">Less common kinds of home, such as co-ops, tenancy-in-common shares and manufactured homes, each have their own loan rules. See <a href="#risks">what to know about HOAs</a> in the guide.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band" id="stratMore"><div class="wrap">
+    <div class="band-head" style="margin-bottom:0"><div><p class="eyebrow">There is more</p><h2 id="stratMoreHead"></h2><p class="muted" id="stratMoreText"></p></div><div class="btns" id="stratMoreBtns"></div></div>
+  </div></div>
+
+  <div class="wrap" style="padding-block:0 64px">
+    <div class="note"><p><strong>Before you rely on this.</strong> These are general strategies for education. Which ones are open to you depends on your loan, your lender, the property and your own numbers, and program rules change. Nothing here is legal, tax or financial advice, a loan approval or a commitment to lend. <a href="#terms">Terms and disclosures</a></p></div>
+  </div>
+</section>
+
+<section data-view="offer-and-negotiate" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / Offer and negotiate</div>
+      <h1>Offer and negotiate</h1>
+      <p class="lead">Know your limit, know what the seller needs, and know what you give up before you sign. Six steps, from your top price to the last repair.</p>
+      <p class="eyebrow" style="margin:24px 0 8px">Go to the step you are on</p>
+      <div class="goalpick">
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-price">1. Top price</a>
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-offer">2. The offer</a>
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-compete">3. Other offers</a>
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-counter">4. Counteroffers</a>
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-inspection">5. After the inspection</a>
+        <a class="btn outline" href="#offer-and-negotiate" data-jump="on-appraisal">6. After the appraisal</a>
+      </div>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="#offer-checklist">Print the one-page checklist</a></div>
+    </div>
+    <img class="head-photo" src="img/sunset-street.jpg" alt="A suburban street with palm trees at sunset in Oceanside, California">
+  </div></div>
+
+  <div class="band jump" id="on-price" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 1</p><h2>Set your top price</h2><p class="muted">What is the most you will pay for this home? Decide while you are calm, before you see a counteroffer.</p></div></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <ul class="plain" style="margin-top:0">
+          <li><strong>Start from the payment.</strong> Use the monthly cost you are comfortable with, not the most a lender would approve.</li>
+          <li><strong>Look at what similar homes sold for.</strong> Ask your agent for at least three recent sales nearby. The appraiser will look at them too.</li>
+          <li><strong>Plan for a low appraisal.</strong> Decide how much of a gap you could cover in cash and still keep savings.</li>
+          <li><strong>Get an insurance quote for the address.</strong> In some parts of California it can change what you can afford.</li>
+          <li><strong>Have your income verified first.</strong> If a problem turns up after your offer is accepted, you could lose the house. You may also feel stuck with a price you would have shopped around for.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#offer">Check a price against nearby sales</a><a class="btn outline" href="#budget">Find a comfortable payment</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"My top price for this home is [amount]. Please keep that between us, and remind me of it if I start to go past it."</p>
+        <p>"What did the three most similar homes sell for, and how is this one different?"</p>
+        <p class="caption" style="margin:0">Write the number down. In a 2026 survey, 34 percent of recent buyers had made an offer above their original budget. <a href="#process" data-gq="how-does-making-an-offer-work">Where that figure comes from</a></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band alt jump" id="on-offer" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 2</p><h2>Write the offer</h2><p class="muted">What goes in it besides price? Every term below is something you can give or ask for.</p></div><a class="btn outline" href="#process" data-gq="how-does-making-an-offer-work">The full answer</a></div>
+    <div class="defs">
+      <div class="card"><h3>Money</h3><p>The price, your deposit, your down payment, any credit you want from the seller, and who pays each fee, including your agent's.</p></div>
+      <div class="card"><h3>Protections</h3><p>Contingencies let you cancel for a set reason, such as the loan, the appraisal, the inspection or insurance. Each one has its own deadline.</p></div>
+      <div class="card"><h3>Dates and things</h3><p>The closing date, when the seller moves out, and what stays: appliances, fixtures, a solar loan or lease.</p></div>
+    </div>
+    <div class="split" style="align-items:start;margin-top:32px">
+      <div>
+        <h3 class="mini" style="margin-top:0">Before you sign the offer</h3>
+        <ul class="plain">
+          <li><strong>Ask for a seller credit now, not later.</strong> Your loan limits how much a seller can pay, so check the limit first.</li>
+          <li><strong>Use a letter written for this offer.</strong> A pre-approval letter that shows your full amount tells the seller how high you could go.</li>
+          <li><strong>Leave the personal letter out.</strong> It can reveal things a seller must not weigh under fair housing law. Many agents will not pass one on.</li>
+          <li><strong>Know which contract form you are signing.</strong> Parts of the Bay Area use local forms with different terms and deadlines.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#share">Choose what to share</a><a class="btn outline" href="#agents" data-gq="what-are-seller-concessions-and-why-settle-them-up-front">Seller credit limits</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"Please walk me through each contingency, its deadline, and what I lose if I miss it."</p>
+        <p>"I would like to ask for [amount] toward closing costs. Has my lender said that fits my loan?"</p>
+        <p style="margin:0">"What does this seller care about most: price, timing, or certainty?"</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band jump" id="on-compete" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 3</p><h2>Compete with other offers</h2><p class="muted">How do you stand out without taking a risk you cannot afford? A seller weighs price, certainty, timing and ease.</p></div></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <h3 class="mini" style="margin-top:0">Ways to be stronger that cost little</h3>
+        <ul class="plain">
+          <li>Have a lender review your income, savings and credit papers, and say so in the letter.</li>
+          <li>Show proof of funds for this offer only, with account numbers hidden.</li>
+          <li>Fit your closing date to the seller's plans.</li>
+          <li>Read the disclosures early, and line up inspectors before you offer.</li>
+          <li>Ask your loan advisor to take the listing agent's call.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#ready-score">Check your readiness</a><a class="btn outline" href="#share">Points for the offer</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"Is the seller asking everyone for a best offer, and when is it due?"</p>
+        <p>"What would make our offer stronger besides price?"</p>
+        <p style="margin:0">"If we do not get it, would the seller take a backup offer, and how could I cancel one?"</p>
+      </div>
+    </div>
+    <h3 class="mini" style="margin-top:40px">Moves that carry real risk</h3>
+    <p class="muted" style="margin:8px 0 16px">You may hear about these when homes draw several offers. This explains how each works. It is not a suggestion to use one. Talk with your agent and your lender first, and with an attorney if you are unsure.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Moves that carry real risk"><table class="cmp wide4">
+      <tr><td></td><th>How it works</th><th>What it can cost</th><th>Ask first</th></tr>
+      <tr><th>Escalation clause</th><td>Your price rises by a set amount above another offer, up to a maximum. Example: you offer $700,000, and agree to beat any offer by $5,000 up to $730,000. If another buyer offers $715,000, your price becomes $720,000.</td><td>It shows the seller your maximum, and they may counter at that number. The higher price can also pass what the home appraises for. Some sellers will not accept one.</td><td>How is the other offer proven? Does it compare price only, or price after credits?</td></tr>
+      <tr><th>Appraisal gap promise</th><td>You agree to cover part of a low appraisal in cash. Example: you offer $700,000 and promise up to $20,000. The home appraises at $670,000. You bring $20,000, and the last $10,000 is still open.</td><td>That cash is on top of what you need for closing. Without a dollar limit, you could owe the whole gap.</td><td>Is there a limit in dollars? What happens to the part above it?</td></tr>
+      <tr><th>Shorter deadlines</th><td>You agree to finish inspections, the appraisal or the loan in fewer days than usual.</td><td>If a report or the loan is late, you must ask for more time, cancel, or go ahead without the answer.</td><td>Can my lender, the appraiser and the inspectors meet these dates? Have they said so?</td></tr>
+      <tr><th>Waived contingency</th><td>You give up the right to cancel for one reason, such as a low appraisal, a denied loan or a bad inspection.</td><td>If that problem happens, your deposit can be at risk. You could also own a home with expensive repairs.</td><td>What is the worst case in dollars, and do I have that much after closing costs?</td></tr>
+    </table></div>
+    <div class="defs" style="margin-top:32px">
+      <div class="card"><h3>Asked for your best offer</h3><p>The seller may ask every buyer for a final number by a deadline. You can raise your offer, change other terms, leave it as it is, or step away. Use the top price you wrote down.</p></div>
+      <div class="card"><h3>Becoming the backup</h3><p>A backup offer is a signed agreement that takes effect if the first sale ends. Ask when your deposit is due, and how you cancel if you find another home.</p></div>
+      <div class="card"><h3>Your terms may be shared</h3><p>Do not assume your offer is private. A seller may tell other buyers what you offered, unless an agreement or the law prevents it.</p></div>
+      <div class="card"><h3>When to walk away</h3><p>Stop when the price passes your number, when you would have to drop a protection you need, or when you are going ahead mostly so the stress will end.</p></div>
+    </div>
+    <p style="margin:24px 0 0"><a href="#process" data-gq="what-are-contingencies-and-should-i-ever-waive-them">More on contingencies and waiving them</a></p>
+  </div></div>
+
+  <div class="band alt jump" id="on-counter" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 4</p><h2>Answer a counteroffer</h2><p class="muted">What can you trade? When price is stuck, move something else.</p></div><a class="btn outline" href="#process" data-gq="how-do-counteroffers-work-and-what-can-i-trade-besides-price">The full answer</a></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <h3 class="mini" style="margin-top:0">How a counteroffer works</h3>
+        <ul class="plain">
+          <li><strong>It replaces the last offer.</strong> Nothing is final until both sides have signed the same terms and the signed copy is delivered.</li>
+          <li><strong>It can end before you answer.</strong> Look for the expiration time. A seller can usually withdraw it before you accept.</li>
+          <li><strong>You may not be the only one.</strong> A seller can counter several buyers at once. With that kind of counter, your yes may not make a deal until the seller signs again.</li>
+          <li><strong>Small changes add up.</strong> At a sample rate of 6.5 percent over 30 years, each extra $10,000 you borrow adds about $63 a month.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#counteroffer">Compare the counter with your offer</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"Did the seller send this counter to anyone else?"</p>
+        <p>"What does the seller need most right now? Could we give them that and hold our price?"</p>
+        <p style="margin:0">"Before I sign, please confirm that every other term from my offer still stands."</p>
+      </div>
+    </div>
+    <h3 class="mini" style="margin-top:40px">Six things you can trade</h3>
+    <div class="defs" style="margin-top:16px">
+      <div class="card"><h3>Time</h3><p>A closing date that suits the seller, or a short written stay after closing.</p></div>
+      <div class="card"><h3>Certainty</h3><p>Verified income and funds, and dates you know you can meet.</p></div>
+      <div class="card"><h3>Cash</h3><p>A seller credit toward closing costs or points, within your loan's limit.</p></div>
+      <div class="card"><h3>Condition</h3><p>Fewer small repair requests, while you keep the right to inspect.</p></div>
+      <div class="card"><h3>Things</h3><p>Appliances, furniture, fixtures, or a solar loan or lease.</p></div>
+      <div class="card"><h3>Fees</h3><p>Who pays each closing cost and your agent's fee. All of it can be negotiated.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band jump" id="on-inspection" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 5</p><h2>Renegotiate after the inspection</h2><p class="muted">What is fair to ask for? The costly surprises, with proof. Every home has a list of small things.</p></div></div>
+    <div class="defs">
+      <div class="card"><h3>1. Safety and structure</h3><p>Foundation, roof, wiring, gas, sewer line, active leaks. Start here. A lender may require some of these to be fixed before closing.</p></div>
+      <div class="card"><h3>2. Big systems near the end</h3><p>Heating, cooling, water heater, plumbing. Ask how many years are left and what a new one costs.</p></div>
+      <div class="card"><h3>3. Small and cosmetic</h3><p>Paint, worn carpet, a loose handle. These are usually yours to handle. A long list of them can weaken the requests that matter.</p></div>
+    </div>
+    <h3 class="mini" style="margin-top:40px">Three ways to settle an $8,000 repair</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Three ways to settle a repair" style="margin-top:16px"><table class="cmp wide4">
+      <tr><td></td><th>The seller fixes it</th><th>The seller gives a credit</th><th>The price drops</th></tr>
+      <tr><th>Cash at closing</th><td>No change.</td><td>Up to $8,000 less, if you have that much in closing costs and the loan allows it.</td><td>$1,600 less with 20 percent down.</td></tr>
+      <tr><th>Monthly payment</th><td>No change.</td><td>No change, unless the credit buys points.</td><td>About $40 less, at a sample rate of 6.5 percent over 30 years.</td></tr>
+      <tr><th>Watch for</th><td>Who does the work, and how well. Ask for a licensed contractor, receipts and a second look before closing.</td><td>The repair is now yours to arrange and pay for. Your lender must approve the credit.</td><td>You still need $8,000 in hand to do the work.</td></tr>
+    </table></div>
+    <div class="split" style="align-items:start;margin-top:32px">
+      <div>
+        <h3 class="mini" style="margin-top:0">Before you send the request</h3>
+        <ul class="plain">
+          <li><strong>Get written estimates.</strong> A roofer, an engineer or a sewer camera turns a scary line into a number.</li>
+          <li><strong>Know the seller can say no.</strong> On the common California form, a home is sold as is, and the seller does not have to agree to repairs or even reply.</li>
+          <li><strong>Ask your lender about any credit first.</strong> The amount and the wording both matter.</li>
+          <li><strong>Watch the date.</strong> A request may not give you more time. If you need more, ask for a written extension before the deadline.</li>
+          <li><strong>Read what you sign.</strong> Agreeing to the seller's answer can end your inspection contingency, and with it your right to cancel over the home's condition.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#deal">See your deadlines</a><a class="btn outline" href="#process" data-gq="can-i-close-if-repairs-are-not-finished">Closing before repairs are done</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"These are the [number] items that matter to me, with estimates of [amount]. The rest I can live with."</p>
+        <p>"Would a credit or a lower price be easier for this seller than doing the work?"</p>
+        <p style="margin:0">"If I sign this response, which of my contingencies does it remove?"</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band alt jump" id="on-appraisal" tabindex="-1"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Step 6</p><h2>Renegotiate after a low appraisal</h2><p class="muted">The value came in under your price. Now what? The lender bases the loan on the lower number, so someone has to deal with the gap.</p></div><a class="btn outline" href="#agents" data-gq="what-happens-if-the-home-appraises-for-less-than-my-offer">The full answer</a></div>
+    <div class="defs">
+      <div class="card"><h3>Ask for a lower price</h3><p>The appraisal is evidence. The next buyer who needs a loan may face the same result.</p></div>
+      <div class="card"><h3>Ask for a second look</h3><p>Your lender can send the appraiser factual errors or better sales. You usually get one request, so make it count.</p></div>
+      <div class="card"><h3>Put less down</h3><p>Move part of your down payment to the gap and add mortgage insurance. It can save the deal without new cash.</p></div>
+      <div class="card"><h3>Pay the gap in cash</h3><p>This keeps your loan as planned. Only do it if you still have savings after closing.</p></div>
+    </div>
+    <div class="split" style="align-items:start;margin-top:32px">
+      <div>
+        <h3 class="mini" style="margin-top:0">You can combine them</h3>
+        <p>Say you agreed to $700,000 and the home appraises at $670,000. The seller comes down $15,000. You cover the other $15,000 by putting less down and adding mortgage insurance. Neither side carries the whole gap.</p>
+        <p>You may also be able to cancel and get your deposit back, if your appraisal contingency is still in place. Do not remove it until the gap is settled in writing.</p>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#offer">Compare the options in dollars</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Words for your own agent</p>
+        <p>"What is my deadline on the appraisal contingency, and can we extend it while we talk?"</p>
+        <p>"Are there better sales the appraiser missed? Could you send them to my lender?"</p>
+        <p style="margin:0">"Would the seller meet us partway if I cover the rest?"</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="wrap" style="padding-block:48px 64px">
+    <div class="card" style="margin-bottom:24px"><h2>Terms settled? Track the dates</h2><p class="muted" style="margin:8px 0 0">Once both sides have signed, every protection has a deadline. Put your acceptance date in the deal workflow to see them all.</p><div class="btns" style="margin-top:16px"><a class="btn primary" href="#deal">Open the deal workflow</a><a class="btn outline" href="#contract">Read through my contract</a><a class="btn outline" href="#offer-checklist">Print the checklist</a></div></div>
+    <div class="note"><p><strong>Before you rely on this.</strong> This is general education about buying in California. It is not legal advice, and we do not negotiate for you. Contract forms, deadlines and customs differ by area and change over time. Your signed contract decides your rights. Ask your agent about terms and strategy, and an attorney before you give up a right or cancel. <a href="#terms">Terms and disclosures</a></p></div>
+    <p class="caption" style="margin:16px 0 0">Sources: National Association of REALTORS®, <a href="https://nar.realtor/sites/default/files/2025-03/consumer-guide-navigating-multiple-offers-2025-03-26.pdf" target="_blank" rel="noopener">consumer guide to multiple offers</a>, <a href="https://www.nar.realtor/code-of-ethics-and-arbitration-manual/ethics/part-4-appendix-ix-presenting-and-negotiating-multiple-offers" target="_blank" rel="noopener">presenting multiple offers</a> and <a href="https://www.nar.realtor/fair-housing-corner/love-letters-or-liability-letters" target="_blank" rel="noopener">letters to sellers</a>. California Department of Financial Protection and Innovation, <a href="https://dfpi.ca.gov/news/insights/homebuyers-guide-to-navigating-a-sellers-market/" target="_blank" rel="noopener">buying in a seller's market</a>. California Association of REALTORS®, <a href="https://devstore.car.org/-/media/CAR/Documents/Transaction-Center/PDF/QUICK-GUIDES/Quick-Guide--Buyer-Requests-for-Repairs-REVISED-3822.pdf" target="_blank" rel="noopener">buyer requests for repairs</a>. Seb Frey, <a href="https://sebfrey.com/using-multiple-counter-offers-as-a-seller-in-silicon-valley-real-estate/" target="_blank" rel="noopener">multiple counteroffers</a>. Opened December 29, 2026.</p>
+  </div>
+</section>
+
+<section data-view="offer-checklist" hidden>
+  <div class="wrap onepage">
+    <div class="btns noprint"><button type="button" class="btn primary" data-print>Print or save as a PDF</button><a class="btn outline" href="#offer-and-negotiate">Back to Offer and negotiate</a></div>
+    <div class="sheet checks"><p class="eyebrow">Homebuying checklist</p><h1>Offer and negotiate</h1><p class="lead">Keep this page to yourself and your own agent.</p>
+      <div class="ckcols">
+        <section><h2>Set your top price</h2><ul>
+          <li><label><input type="checkbox"><span>Set the monthly cost you are comfortable with</span></label></li>
+          <li><label><input type="checkbox"><span>Look at three or more recent sales of similar homes nearby</span></label></li>
+          <li><label><input type="checkbox"><span>Get an insurance quote for the address</span></label></li>
+          <li><label><input type="checkbox"><span>Have your income, savings and credit verified</span></label></li>
+          <li><label><input type="checkbox"><span>Decide how much of a low appraisal you could cover</span></label></li>
+          <li><label><input type="checkbox"><span>Write down your top price</span></label></li></ul></section>
+        <section><h2>Write the offer</h2><ul>
+          <li><label><input type="checkbox"><span>Check your loan's limit on seller credits, then ask for the credit in the offer</span></label></li>
+          <li><label><input type="checkbox"><span>Get a pre-approval letter written for this offer</span></label></li>
+          <li><label><input type="checkbox"><span>Know each contingency, its deadline and what it protects</span></label></li>
+          <li><label><input type="checkbox"><span>List what stays with the home</span></label></li></ul></section>
+        <section><h2>If there are other offers</h2><ul>
+          <li><label><input type="checkbox"><span>Ask what the seller needs besides price</span></label></li>
+          <li><label><input type="checkbox"><span>Put a dollar limit on any promise to cover a gap</span></label></li>
+          <li><label><input type="checkbox"><span>Ask your lender before you shorten a deadline</span></label></li>
+          <li><label><input type="checkbox"><span>Know the worst case in dollars before you give up a protection</span></label></li></ul></section>
+        <section><h2>Before you accept a counter</h2><ul>
+          <li><label><input type="checkbox"><span>Check when it expires, and whether other buyers got one</span></label></li>
+          <li><label><input type="checkbox"><span>Compare the cash, the payment and the dates with your offer</span></label></li>
+          <li><label><input type="checkbox"><span>Confirm the terms you want to keep are still there</span></label></li>
+          <li><label><input type="checkbox"><span>Have your lender look at any new credit or date</span></label></li></ul></section>
+        <section><h2>After the inspection</h2><ul>
+          <li><label><input type="checkbox"><span>Put safety and structure first</span></label></li>
+          <li><label><input type="checkbox"><span>Get written estimates</span></label></li>
+          <li><label><input type="checkbox"><span>Choose a repair, a credit or a lower price</span></label></li>
+          <li><label><input type="checkbox"><span>Ask what you give up before you sign the seller's answer</span></label></li></ul></section>
+        <section><h2>If the appraisal is low</h2><ul>
+          <li><label><input type="checkbox"><span>Check the date on your appraisal contingency</span></label></li>
+          <li><label><input type="checkbox"><span>Read the appraisal for errors and missing sales</span></label></li>
+          <li><label><input type="checkbox"><span>Compare a lower price, less down and more cash</span></label></li>
+          <li><label><input type="checkbox"><span>Settle the gap in writing before you remove the contingency</span></label></li></ul></section>
+      </div>
+      <p class="caption legal">Checks stay on this page and are not saved. General education only, not legal, financial or tax advice, not a loan application, and not an approval or a commitment to lend. Your contract may ask for something different. <span id="offerLegal"></span></p></div></div>
+</section>
+
+<section data-view="investor" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Tools</a> / Rental property</div>
+      <h1>Rental property calculator</h1>
+      <p class="lead">For long-term rentals of 1 to 4 units. Start with monthly cash flow and cash-on-cash return, then go deeper into debt coverage, depreciation, taxes at sale and a 1031 exchange.</p>
+    </div>
+    <img class="head-photo" src="img/sf-skyline.jpg" alt="Victorian row houses in front of the San Francisco skyline">
+  </div></div>
+  <div class="wrap" style="padding-block:24px 64px">
+    <iframe class="calc-frame" id="invFrame" title="Rental property calculator" data-src="investor.html"></iframe>
+    <p class="caption" style="margin:16px 0 0">Education and estimates only, not advice, a loan application or a commitment to lend. <a href="#terms">Terms and disclosures</a></p>
+  </div>
+</section>
+
+<div id="toolViews"></div>
+<div id="checkViews"></div>
+
+<section data-view="news-rate" hidden>
+  <div class="wrap onepage">
+    <div class="btns noprint"><button type="button" class="btn primary" onclick="window.print()">Print or save as a PDF</button><a class="btn outline" href="#for-agents">Back to For agents</a></div>
+    <div class="sheet">
+      <p class="eyebrow">Buying a home</p>
+      <h1>The rate in the news is not your rate</h1>
+      <p class="lead">Published rates describe a model borrower and a typical house. A real price needs both the real you and the real home. Two buyers, or one buyer looking at two homes, can get different prices from the same lender on the same day.</p>
+      <p class="keyline"><strong>No home, no real price.</strong> Ask for a price on an actual listing, not on a typical house.</p>
+      <h2>Four things do most of the work</h2>
+      <table>
+        <tr><td></td><th>Impact to getting the loan</th><th>Impact to my loan cost</th></tr>
+        <tr><th>The home</th><td>A condo building has to qualify too.</td><td>A condo or a two to four unit home is priced higher than a house.</td></tr>
+        <tr><th>Credit score</th><td>Some loan types, and many lenders, set a minimum.</td><td>The biggest lever on a conventional loan.</td></tr>
+        <tr><th>Down payment</th><td>Each loan type has a minimum.</td><td>Changes the price, and mortgage insurance applies below 20% down.</td></tr>
+        <tr><th>Debt and income</th><td>The main test of how much you can borrow.</td><td>Can add cost when debts are high for your income.</td></tr>
+      </table>
+      <p><strong>The rate is only part of the cost.</strong> Points, lender fees, mortgage insurance and closing costs sit outside it, and many of them differ from buyer to buyer too.</p>
+      <h2>Same day, same $600,000 home price, four made-up buyers</h2>
+      <table>
+        <tr><th>Buyer</th><th>What is different</th><th>Pricing charge</th></tr>
+        <tr><td>A</td><td>780 score, 20% down, a house</td><td>0.375% of the loan, $1,800</td></tr>
+        <tr><td>B</td><td>700 score, 5% down, a house</td><td>1.125%, about $6,413</td></tr>
+        <tr><td>C</td><td>Buyer B, choosing a condo</td><td>1.875%, about $10,688</td></tr>
+        <tr><td>D</td><td>640 score, 5% down, first home, income at or below the area median</td><td>Waived</td></tr>
+      </table>
+      <p class="caption">Charges from Fannie Mae's published grid dated December 10, 2026, for a home to live in. They are paid as points at closing or as a higher rate. Mortgage insurance, and what each lender adds, are separate.</p>
+      <div class="cols">
+        <div><h2>When can you rely on a price?</h2>
+          <ol><li><strong>Not yet:</strong> nothing is verified. The price is an estimate.</li><li><strong>Not yet:</strong> you are verified, but no home is included.</li><li><strong>Yes:</strong> you are verified and the home is included.</li></ol><p class="caption">Rates still move every day. A lock holds yours for a set time.</p></div>
+        <div><h2>Ask any lender</h2>
+          <ol><li>Which charges apply to me, and are any waived?</li><li>Is this price for the home I want, or a typical house?</li><li>Have you verified my income, or used what I typed?</li><li>What are the rate, points and fees together?</li></ol></div>
+      </div>
+      <p class="caption legal">Education only. This is not a rate quote, a loan offer, a pre-approval or a commitment to lend. Your own price will differ. You can use any lender. <span id="oneLegal"></span></p>
+    </div>
+  </div>
+</section>
+
+<section data-view="for-agents" hidden>
+  <div class="page-head"><div class="wrap has-photo">
+    <div>
+      <div class="crumbs"><a href="#home">Home</a> / For agents</div>
+      <h1>For real estate agents</h1>
+      <p class="lead">Price a listing with a buydown, support an offer with evidence, and spot a weak approval before your client signs. Open to any real estate agent. You never have to refer a client to Porchlight to use these tools.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="#listing">Build a listing strategy</a><a class="btn outline" href="#deal-savers">Save a deal</a></div>
+    </div>
+    <img class="head-photo" src="img/craftsman-era.jpg" alt="A large two-story Craftsman-era home behind a brick and iron fence in Los Angeles, California">
+  </div></div>
+  <div class="band" id="agentWhy"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">Why Keylight exists</p><h2>A verified buyer changes your day</h2><p class="muted">The rate in the news is not your client's rate. It was never priced on your client or on the home, and the rate is only part of what a loan costs. A fast pre-approval letter is not an approval. You see this often. Your buyer may see it only a few times in their life, and can find out after the offer. This site teaches it early, so buyers can come to you with a clearer picture of their numbers.</p></div><a class="btn outline" href="#certainty" data-gq="why-is-a-fast-pre-approval-letter-not-enough">Fast letter or verified approval</a></div>
+    <div class="split" style="align-items:start">
+      <div class="card">
+        <p class="eyebrow">If you represent the buyer</p>
+        <h3>Know your client has been verified before you show a home</h3>
+        <ul class="plain">
+          <li><strong>Showings that count.</strong> A buyer whose income, savings and credit have been verified, and run through automated underwriting, shops in a price range based on verified numbers.</li>
+          <li><strong>The home is part of the answer.</strong> A condo, the dues, the taxes and the county all change what a buyer can get and what it costs. Check the home, not only the price.</li>
+          <li><strong>Fewer surprises in escrow.</strong> Problems with income or deposits are more likely to be found before the offer than in week three.</li>
+          <li><strong>A clearer offer.</strong> The pre-approval letter says what was verified. Your buyer decides what else to share with you.</li>
+          <li><strong>A letter for each offer.</strong> The full pre-approval shows your buyer's whole buying power, so keep it on your side. For each offer, your buyer creates a version at porchlightup.com that leaves the full amount out and gives it to you.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#share">What your buyer can share with you</a><a class="btn outline" href="#ready-score">The readiness score</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">If you represent the seller</p>
+        <h3>Know what stands behind the letter</h3>
+        <ul class="plain">
+          <li><strong>Letters are not equal.</strong> Many are issued in minutes from numbers the buyer typed. Ask what was verified, and whether underwriting software was run.</li>
+          <li><strong>What a Porchlight Full Pre-Approval means.</strong> Income, savings and credit were documented and run through automated underwriting before the offer. The buyer does this at porchlightup.com: completes the pre-approval, connects a bank account through Plaid, and verifies income through Truv. For a self-employed buyer, the business behind the income may be reviewed too.</li>
+          <li><strong>What is still open.</strong> The appraisal, title, and the buyer's finances staying the same. It is a conditional approval, not a final one.</li>
+          <li><strong>Why it matters to your seller.</strong> Questions about income and savings were dealt with before the offer, so fewer are left open in escrow. No letter can promise a closing.</li>
+        </ul>
+        <div class="btns" style="margin-top:24px"><a class="btn primary" href="#certainty">How approval certainty works</a><a class="btn outline" href="#offer">Check an offer price</a></div>
+      </div>
+    </div>
+    <div class="card" id="agentIncome" style="margin-top:16px">
+      <h3>Income checked late puts the sale at risk</h3>
+      <p class="muted">When a lender leaves income until after the offer, the loan can shrink and the price can go up. By then your buyer wants the house and has little time to switch lenders. That is how a bait and switch works, and it can cost your client money or the sale.</p>
+      <p class="muted">You have seen how this goes. In the second or third week of escrow, the lender asks for more documents. Your buyer gets anxious, the contingency dates get close, and you are asking the other side for an extension. Everyone spends the rest of escrow afraid of losing the deal. Much of that worry starts with income that was checked late.</p>
+      <ul class="plain">
+        <li><strong>If you represent the buyer:</strong> ask whether income has been verified, or only stated, before you write the offer. Tips, bonuses, rental income, second jobs and self-employment need the most time.</li>
+        <li><strong>If you represent the seller:</strong> ask the same about every offer. Income that was only stated is still an open question, whatever the letter says.</li>
+        <li><strong>What it does not do:</strong> verified income lowers the risk. It cannot promise a closing.</li>
+      </ul>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="#for-agents" data-jump="incomeFlags">Income flags</a><a class="btn outline" href="#for-agents" data-jump="letterDecoder">The letter decoder</a></div>
+    </div>
+    <div class="card" id="agentPrice" style="margin-top:16px">
+      <h3>When can your client rely on a price?</h3>
+      <p class="muted">When their information is verified and the price is for the actual home. They need both. Until then it is an estimate, whoever the lender is.</p>
+      <ul class="plain">
+        <li><strong>Not yet:</strong> nothing is verified</li>
+        <li><strong>Not yet:</strong> no home is included</li>
+        <li><strong>Yes:</strong> they are verified and the home is included</li>
+      </ul>
+      <div class="btns" style="margin-top:24px"><a class="btn outline" href="#mortgage" data-gq="when-can-i-rely-on-a-price">Read the full answer</a></div>
+    </div>
+  </div></div>
+  <div class="band alt" id="agentKit"><div class="wrap">
+    <div class="band-head"><div><p class="eyebrow">The agent kit</p><h2>Pages to use this week</h2><p class="muted">Plain checklists for both sides of a sale. Use them with any lender.</p></div><button type="button" class="btn outline" onclick="window.print()">Print this page</button></div>
+    <div class="card" id="agentSavers" style="margin-bottom:16px"><p class="eyebrow">For both sides</p><h3>Deal Savers: when a sale starts to slip</h3><p class="muted">Low appraisal, repairs, debt-to-income, cash to close, insurance, a condo review, title, a late closing. Pick the problem and get the first steps, the fixes and the words to use. One example: how mortgage insurance can cover a low appraisal without more cash from the buyer.</p><div class="btns" style="margin-top:16px"><a class="btn primary small" href="#deal-savers">Open Deal Savers</a></div></div>
+    <div class="card" style="margin-bottom:16px"><p class="eyebrow">For your clients</p><h3>The rate in the news is not your rate</h3><p class="muted">One page to print or send, without the rest of the site around it. It works for a buyer with any lender.</p><div class="btns" style="margin-top:16px"><a class="btn primary small" href="#news-rate">Open the one-page version</a></div></div>
+    <div class="kit">
+      <div class="card">
+        <p class="eyebrow">For listing agents</p>
+        <h3 id="letterDecoder" tabindex="-1">The letter decoder</h3>
+        <p class="muted">Eleven questions to ask about any pre-approval letter before your seller accepts an offer. The buyer must agree before a lender shares details. A letter is normally written for one offer, so its amount may not be the buyer's limit.</p>
+        <ol class="plain">
+          <li>Did a person read pay stubs, tax returns and bank statements, or was the letter based on what the buyer typed?</li>
+          <li>Was credit pulled, and when?</li>
+          <li>Was the file run through automated underwriting (DU or LPA)? What was the finding?</li>
+          <li>Are income, employment and assets validated, or only stated?</li>
+          <li>Is the rate quoted with the letter based on verified income, and on this home?</li>
+          <li>Does the letter cover this price, with this home's taxes, insurance and dues?</li>
+          <li>Does it cover this kind of home? A condo building has to qualify too.</li>
+          <li>Where is the down payment coming from? If part is a gift, is the letter signed, and is the money in a bank account with a trail? A gift that turns out to be a loan raises debt-to-income and can end the approval.</li>
+          <li>Which conditions are still open?</li>
+          <li>Is there a date the loan must close by?</li>
+          <li>Who do I call at the lender, and will they pick up on a weekend?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For buyers' agents</p>
+        <h3>Check this home</h3>
+        <p class="muted">Five things about the home that change what your buyer can get and what it costs. Check them before the showing, not after the offer.</p>
+        <ol class="plain">
+          <li><strong>Kind of home.</strong> House, condo, two to four units or manufactured. Each is priced differently.</li>
+          <li><strong>Dues.</strong> Association dues count in debt-to-income, dollar for dollar.</li>
+          <li><strong>Property tax.</strong> Use the new owner's tax, with any Mello-Roos or parcel taxes, not the seller's bill.</li>
+          <li><strong>Insurance.</strong> In fire or flood areas, get a quote early. It can change the payment and the approval.</li>
+          <li><strong>County and price.</strong> A loan above the county limit is a different loan, with different rules.</li>
+        </ol>
+        <div class="btns" style="margin-top:16px"><a class="btn primary small" href="#my-rate">Price this kind of home</a><a class="btn outline small" href="#county-costs">County numbers</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For your seller</p>
+        <h3>What a verified approval covers</h3>
+        <p class="muted">A plain explanation to walk a seller through when you compare offers.</p>
+        <ul class="plain">
+          <li><strong>Checked before the offer:</strong> the buyer's income, savings and credit were documented, and the file was run through automated underwriting.</li>
+          <li><strong>Not yet known:</strong> the appraisal, the title report, and for a condo, the building's review.</li>
+          <li><strong>Can still change:</strong> the buyer's job, debts or savings between now and closing.</li>
+          <li><strong>The amount on the letter:</strong> it is normally written for this offer. It may not show the most the buyer could pay, and buyers are right to <a href="#certainty" data-gq="should-the-seller-see-my-full-pre-approval-amount">keep that private</a>.</li>
+          <li><strong>What it means:</strong> fewer open questions about the buyer than a letter based on stated numbers. It is a conditional approval. No letter can promise a closing.</li>
+        </ul>
+        <p style="margin:16px 0 0"><a href="#certainty" data-gq="why-is-a-fast-pre-approval-letter-not-enough">Fast letter or verified approval</a></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For condo buyers</p>
+        <h3>The condo checklist</h3>
+        <p class="muted">Ask the association or the listing agent before your buyer writes an offer.</p>
+        <ol class="plain">
+          <li>What are the monthly dues, and when did they last go up?</li>
+          <li>Is there a current reserve study, and how well funded are the reserves?</li>
+          <li>Are any special assessments approved or being discussed?</li>
+          <li>Is the association in any lawsuit?</li>
+          <li>How many units are rented out, and how many owners are behind on dues?</li>
+          <li>What does the master insurance policy cover, and what is the deductible?</li>
+          <li>Are there known repairs to the structure, roof, decks or plumbing that have been put off?</li>
+          <li>Has a lender recently turned down a loan in this building?</li>
+        </ol>
+        <p style="margin:16px 0 0"><a href="#mortgage" data-gq="why-do-condos-cost-more-to-finance-than-houses">Why condos cost more to finance</a></p>
+      </div>
+    </div>
+    <h3 style="margin:40px 0 8px">Five more, for the harder conversations</h3>
+    <p class="muted" style="margin:0 0 16px">Income, counteroffers, assistance, agreements and fair housing. Use them with any lender.</p>
+    <div class="kit" id="agentKitMore">
+      <div class="card">
+        <p class="eyebrow">For buyers' agents</p>
+        <h3 id="incomeFlags" tabindex="-1">Income flags</h3>
+        <p class="muted">If a buyer brings up any of these, send them to their lender before you tour. Listen for them. You do not need to ask about income or collect documents.</p>
+        <ol class="plain">
+          <li><strong>"Most of what I make is tips."</strong> Only reported tips count.</li>
+          <li><strong>"I just started a second job."</strong> It usually needs at least 12 months.</li>
+          <li><strong>"I went out on my own this year."</strong> A new business usually needs a full year on a tax return, and often two.</li>
+          <li><strong>"We write off everything."</strong> Write-offs lower the income a lender starts from.</li>
+          <li><strong>"We'll rent out our place."</strong> Fannie Mae and Freddie Mac count that rent differently.</li>
+          <li><strong>"My student loans are paused."</strong> A paused or $0 payment can still count.</li>
+          <li><strong>"I start a new job next month."</strong> It can work with a signed offer, and some paths need extra savings.</li>
+          <li><strong>"My parents are helping."</strong> The gift letter comes before the money moves.</li>
+        </ol>
+        <p style="margin:16px 0 0"><a href="#pay-income" data-gq="does-it-matter-which-rulebook-my-loan-uses">Which rulebook a loan uses</a></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For both sides</p>
+        <h3>The counteroffer menu</h3>
+        <p class="muted">When price is stuck, move something else. Find out what the other side needs first.</p>
+        <ul class="plain">
+          <li><strong>Time:</strong> closing date, or a short stay after closing for the seller.</li>
+          <li><strong>Certainty:</strong> a verified approval, and deadlines the buyer can really meet. Shortening one moves risk to the buyer, so clear it with the lender first.</li>
+          <li><strong>Cash:</strong> a credit for closing costs or points, within the loan's limit.</li>
+          <li><strong>Condition:</strong> repairs, or a credit instead, backed by written estimates.</li>
+          <li><strong>Things:</strong> appliances, fixtures, a solar loan or lease.</li>
+          <li><strong>Fees:</strong> who pays each closing cost, and the buyer's agent. All of it is negotiable.</li>
+        </ul>
+        <p class="muted" style="margin:16px 0 0">Before you send it: is there an expiration time, does it match every earlier term you want to keep, and has the lender seen any new credit?</p>
+        <div class="btns" style="margin-top:16px"><a class="btn primary small" href="#offer">Test the numbers</a><a class="btn outline small" href="#counteroffer">Compare two sets of terms</a><a class="btn outline small" href="#offer-and-negotiate">Send your buyer the six steps</a></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For both sides</p>
+        <h3>When an offer uses assistance</h3>
+        <p class="muted">Down payment help can be solid money. It adds a second approval, so ask about it early. The buyer must agree before a lender shares details.</p>
+        <ol class="plain">
+          <li>Which program is it, and is it open and funded today?</li>
+          <li>Is the money reserved for this buyer, or only applied for?</li>
+          <li>Does this lender take part in the program?</li>
+          <li>Is it a grant or a second loan? Does it have a monthly payment?</li>
+          <li>Does this home fit the program's price, area and property rules?</li>
+          <li>Has the buyer finished the class it requires?</li>
+          <li>How many extra days does it need, and does the closing date allow for them?</li>
+        </ol>
+        <p class="muted" style="margin:16px 0 0">Compare offers on their terms. Before you advise a seller to turn one down because of assistance or a voucher, check with your broker. California law protects source of income.</p>
+        <p style="margin:16px 0 0"><a href="#mortgage" data-gq="do-i-have-to-pay-back-down-payment-assistance">Which help is repaid</a></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For buyers' agents</p>
+        <h3 id="buyerAgreement" tabindex="-1">Your buyer agreement</h3>
+        <p class="muted">What California asks for in a written agreement with a buyer. Your broker's form and your association's rules may add more.</p>
+        <ul class="plain">
+          <li><strong>When:</strong> as soon as practicable, and no later than the buyer signs an offer. If you take part in an MLS covered by the national settlement, before you tour a home.</li>
+          <li><strong>Pay:</strong> how much, and when it is due.</li>
+          <li><strong>Services:</strong> what you will do for it.</li>
+          <li><strong>How it ends,</strong> with a term of no more than three months. It cannot renew by itself. A renewal is a new signed and dated writing, also three months at most. Buyers that are companies are treated differently.</li>
+          <li><strong>First:</strong> the state's agency disclosure form, before the buyer signs.</li>
+          <li><strong>Changes in writing,</strong> signed by both of you.</li>
+        </ul>
+        <p class="muted" style="margin:16px 0 0">An agreement that breaks these rules can be void. Never call a fee "standard".</p>
+        <p style="margin:16px 0 0"><a href="https://california.public.law/codes/civil_code_section_1670.50" target="_blank" rel="noopener">Civil Code 1670.50</a></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">For every agent</p>
+        <h3>Fair housing in everyday words</h3>
+        <p class="muted">California protects more groups than federal law, including source of income, immigration status and primary language.</p>
+        <ul class="plain">
+          <li><strong>Describe the home, not who should live there.</strong> "Near a park", not "perfect for a young family".</li>
+          <li><strong>Do not rate a neighborhood by its people.</strong> Give buyers the sources for schools and safety, and let them decide.</li>
+          <li><strong>Show the same choices</strong> to buyers with the same needs and budget.</li>
+          <li><strong>Leave the personal questions out.</strong> Not plans for children, a disability, where someone was born, or child support.</li>
+          <li><strong>Read every "love letter" with care.</strong> It can reveal things a seller must not weigh. Ask your broker for its policy.</li>
+          <li><strong>If a client feels a lender or an appraisal was unfair,</strong> they can ask for reasons in writing and file a complaint for free.</li>
+        </ul>
+        <p style="margin:16px 0 0"><a href="#mortgage" data-gq="what-are-my-rights-when-i-apply-for-a-loan">A buyer's rights with a lender</a></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" id="agentTraining"><div class="wrap split" style="align-items:start">
+    <div>
+      <p class="eyebrow">Agent training</p>
+      <h2>Teach it in two 30-minute sessions</h2>
+      <p>Two sessions for an office meeting, built on this site. Run one or both. The first gives agents words for the two conversations buyers find hardest: why their rate is not the one in the news, and why a quick letter is not an approval.</p>
+      <p class="muted">Education only. No rates are quoted, no loan is promised, and nothing depends on sending business to Porchlight. A longer version is planned as part of the free class.</p>
+      <div class="btns"><a class="btn primary" href="#get-started">Ask about a session for your office</a><a class="btn outline" href="#free-class">The free class</a></div>
+      <p style="margin-top:24px"><strong>On your own time:</strong> the <a href="#academy-agents">Agent Academy</a> has eight short classes, a 30-question test, four case studies and a made-up purchase to run. It is private to you.</p>
+    </div>
+    <div style="display:grid;gap:16px">
+    <div class="card">
+      <p class="eyebrow">Session one, 30 minutes</p>
+      <h3>Price and approval</h3>
+      <ol class="plain">
+        <li><strong>The rate in the news is not your client's rate</strong> (5 minutes). Four buyers, one lender, four prices.</li>
+        <li><strong>The four dials</strong> (7 minutes). Credit score, loan-to-value, debt-to-income and the home, live in the pricing tool.</li>
+        <li><strong>More than the rate</strong> (3 minutes). Two buyers, the same rate, different costs.</li>
+        <li><strong>Impact to getting the loan, and impact to the loan cost</strong> (5 minutes). When a buyer can rely on a price: verified, with the home included.</li>
+        <li><strong>Letters are not equal</strong> (6 minutes). The letter decoder, from both sides of the sale, and why the full pre-approval amount never goes out with an offer.</li>
+        <li><strong>Check this home</strong> (4 minutes). Condos, dues, taxes and insurance before the showing.</li>
+      </ol>
+      <p style="margin:16px 0 0"><a href="#my-rate">Open the pricing tool</a></p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Session two, 30 minutes</p>
+      <h3>What counts, and what is owed later</h3>
+      <ol class="plain">
+        <li><strong>Earned is not the same as counted</strong> (8 minutes). Tips, side jobs, rental income and write-offs, live in the income calculator, and how late income checks set up a bait and switch.</li>
+        <li><strong>Two rulebooks</strong> (5 minutes). When Fannie Mae and Freddie Mac give the same buyer different answers.</li>
+        <li><strong>Student loans at $0</strong> (4 minutes). Why a paused payment can still count.</li>
+        <li><strong>Assistance is often a loan</strong> (7 minutes). Grant, forgivable, deferred or shared gain, and what to ask on either side of the offer.</li>
+        <li><strong>Fair housing in everyday words</strong> (6 minutes). What to say, what to leave out, and where a client can turn.</li>
+      </ol>
+      <p style="margin:16px 0 0"><a href="#income">Open the income calculator</a></p>
+    </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="band-head"><div><h2>The listing buydown strategy</h2><p class="muted">Buyers shop by payment. Sellers think in price. A buydown connects the two.</p></div></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <p style="margin-top:0">When a listing sits, the usual answer is a price cut. On most loans, a price cut barely moves the monthly payment. The same dollars, given as a credit toward the buyer's points, can lower the rate and move the payment about twice as much in our example.</p>
+        <p>The seller nets about the same either way. The buyer sees a home that costs less every month. The listing keeps its price, which also matters to the next comparable sale.</p>
+        <p>The usual version is a seller credit of up to about 3% of the price. The limit depends on the buyer's loan and down payment.</p>
+        <div class="btns"><a class="btn primary" href="#listing">Open the builder</a></div>
+      </div>
+      <div class="card">
+        <h3>When it is the wrong tool</h3>
+        <ul class="plain">
+          <li>The price is above every good comp. Fix the price first. A credit does not raise an appraisal.</li>
+          <li>The buyer has under 10% down on a conventional loan. Seller credits stop at 3%.</li>
+          <li>The buyer expects to sell or refinance within a few years. Points need time to pay back.</li>
+          <li>The buyer is short on cash. The credit may do more for closing costs.</li>
+          <li>The buyer is paying cash. Offer the lower price instead.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:40px 0 16px">How to run it</h3>
+    <div class="agenda three">
+      <div class="card"><h3>Start with comps</h3><p>Set a price the sales support. The strategy depends on it.</p></div>
+      <div class="card"><h3>Run both options</h3><p>Compare the price cut and the credit for that home, side by side.</p></div>
+      <div class="card"><h3>Show the seller</h3><p>The builder fills a seven-slide presentation with the listing's figures.</p></div>
+      <div class="card"><h3>Get it in writing</h3><p>The seller agrees to the most they will credit, and for how long.</p></div>
+      <div class="card"><h3>Market the credit</h3><p>Say what the seller offers. Leave rates and payments to a lender.</p></div>
+      <div class="card"><h3>Check each offer</h3><p>The buyer's own lender confirms the credit limit and the points.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="band-head"><div><h2>Your toolkit</h2><p class="muted">The same tools buyers use, and how an agent gets the most from each. Start each one on Analyze. Every figure in these tools is an estimate. A client's actual price comes at porchlightup.com, once their information is verified and the home is included.</p></div></div>
+    <div class="tools" id="agentTools"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Show your value</h2>
+      <p>Buyers now see your fee in writing before they tour. These tools give you something concrete to show for it.</p>
+      <ul class="ticks">
+        <li>Bring adjusted comps to the first pricing talk</li>
+        <li>Explain what happens if the appraisal is low, before the offer</li>
+        <li>Show how a seller-paid fee changes cash to close and the payment, both ways</li>
+        <li>Give your client a dated plan the day the offer is accepted</li>
+      </ul>
+      <p class="muted">Your fee is set by you and your client, and is always negotiable. See <a href="#agents">Agents, offers, and appraisals</a> for the buyer's version of this conversation.</p>
+    </div>
+    <div class="card">
+      <h3>Test an approval before you rely on it</h3>
+      <p class="muted">Ask the lender behind any offer, on either side. The buyer must agree before a lender shares details with you.</p>
+      <ul class="ticks" style="margin-bottom:0">
+        <li>Was the file run through DU or LPA, and what was the finding?</li>
+        <li>Were pay stubs, tax returns and statements read by a person?</li>
+        <li>Is income validated, and is there a close-by date?</li>
+        <li>Which conditions are still open?</li>
+        <li>Does the approval cover this price, with taxes, insurance and HOA dues?</li>
+      </ul>
+      <p style="margin:16px 0 0"><a href="#certainty">What the answers mean</a></p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="note">
+      <p><strong>Ground rules.</strong> Agents and their clients can use Porchlight even if the client goes with another lender. Nothing here depends on sending business to Porchlight, and Porchlight does not pay for referrals.</p>
+      <p>Advertising a rate, payment or down payment brings federal and state disclosure rules with it. Keep those out of listing remarks and flyers unless a licensed lender has approved the ad.</p>
+      <p>Seller credits must appear in the contract and be disclosed to the lender. Nothing should change hands outside of closing. Follow your broker's policies and fair housing law. <a href="#terms">Terms and disclosures</a></p>
+    </div>
+  </div></div>
+</section>
+
+<section data-view="services" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Tools</a> / Services</div>
+    <h1>Services marketplace</h1>
+    <p class="lead" id="svcLead">Coming soon: one place to find the people a move takes. No companies are listed yet. This page shows how it will work, and how anyone would be paid.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="band-head"><div><h2>Services for your purchase</h2><p class="muted">These are part of your closing. Porchlight will not accept a fee from a company for sending you to it.</p></div></div>
+    <div class="grid" id="svcClose"></div><div id="svcCloseList"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="band-head"><div><h2>Services for your move and home</h2><p class="muted">Porchlight may earn an affiliate fee from some of these. If so, the listing will say it beside the name, before you click.</p></div></div>
+    <div class="grid" id="svcHome"></div><div id="svcHomeList"></div>
+  </div></div>
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Our rules</h2>
+      <ul class="ticks">
+        <li>Companies cannot pay to be listed, or to appear higher.</li>
+        <li>Listings appear in alphabetical order.</li>
+        <li>You choose. You never have to use a listed company to get a loan or use this site.</li>
+        <li>We will say which licenses we checked, and when. A listing is not an endorsement or a guarantee of anyone's work.</li>
+        <li>If a company is related to Porchlight, or we have an ownership interest, you will get that in writing first, with an estimate of its charges.</li>
+        <li>We will not share your details with a company unless you ask us to.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Until then, how to shop</h3>
+      <ul class="ticks" style="margin-bottom:0">
+        <li>Get two or three written quotes.</li>
+        <li>Your Loan Estimate lists the services you may shop for.</li>
+        <li>Check a contractor at the <a href="https://www.cslb.ca.gov" target="_blank" rel="noopener">Contractors State License Board</a>.</li>
+        <li>Check an insurance agent or company at the <a href="https://www.insurance.ca.gov" target="_blank" rel="noopener">Department of Insurance</a>.</li>
+        <li>California does not license home inspectors. Ask about training, insurance and a sample report.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<section data-view="account" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / My numbers</div>
+    <h1>My numbers</h1>
+    <p class="lead">What the tools have worked out during this visit. You never need an account.</p>
+  </div></div>
+  <div class="wrap paths" style="padding-block:40px 64px">
+    <div class="card path">
+      <span class="badge">This visit</span>
+      <h2>Your results so far</h2>
+      <div class="placepick" data-place style="margin:0 0 16px"></div>
+      <div class="qa" id="acctBody"></div>
+      <div class="btns"><button class="btn primary" type="button" id="acctCopy">Copy my results</button><button class="btn outline" type="button" id="acctClear">Clear everything</button></div>
+      <p class="caption" id="acctNote" role="status" style="margin-top:12px">Kept only on this page. Closing it clears everything, so copy anything you want to keep.</p>
+    </div>
+    <div class="card path">
+      <span class="badge">Coming soon</span>
+      <h2>Sign in to save</h2>
+      <p class="muted">An optional account will let you pick up where you left off, on any device.</p>
+      <ul class="ticks">
+        <li>Saved: the figures you type and your results</li>
+        <li>Never saved: contract text you paste into the reader</li>
+        <li>Your readiness score stays visible only to you</li>
+        <li>Delete it all at any time</li>
+        <li>Every tool keeps working without an account</li>
+      </ul>
+      <button class="btn outline" type="button" disabled aria-describedby="signNote">Sign in</button>
+      <p class="caption" id="signNote" style="margin-top:12px">Not available yet.</p>
+    </div>
+  </div>
+</section>
+
+<section data-view="terms" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Terms and disclosures</div>
+    <h1>Terms and disclosures</h1>
+    <p class="lead">What these tools can and cannot do, who we are, how we are paid, and what happens to what you type.</p>
+  </div></div>
+  <div class="wrap qa terms" style="padding-block:40px 64px;max-width:960px;margin-inline:auto">
+    <div class="note" style="margin-bottom:32px"><p><strong>Draft.</strong> These terms have not been reviewed by an attorney and are not final.</p></div>
+    <h2>This site is education</h2>
+    <p>The guide and tools give general information and estimates. They are not legal, tax, financial, insurance or appraisal advice, and using them does not make anyone your lender, agent, attorney or advisor. For a decision about your own situation, talk with a licensed professional.</p>
+    <p>This site is for education. It does not take loan applications, verify anyone, or issue pre-approval letters. Porchlight does that at porchlightup.com. Nothing here is a loan application, a rate quote, a Loan Estimate, a pre-approval or a commitment to lend. Only a lender can decide on a loan, after reviewing a complete application. Lenders can set stricter rules than the programs described here.</p>
+    <h2>Who we are, and our interest</h2>
+    <p>Keylight is a free education site from Porchlight. Porchlight is a name used by Kupono Inc., a licensed mortgage broker and real estate broker. Porchlight is not a lender. If you take out a loan through Porchlight, or buy or sell with an agent who works with Kupono, Kupono may be paid. You should know that when you read what we say about loans, points or agents.</p>
+    <p>On a loan made through Porchlight, the lender pays Porchlight 1.5% of the loan amount. That is built into your interest rate, so it is part of what your loan costs you.</p>
+    <p>You are free to use any lender, agent, escrow, title, insurance or inspection company. You and your agent can use this site even if you choose another lender. License numbers are at the bottom of every page.</p>
+    <h2>Rates and prices shown</h2>
+    <p>You can enter your own interest rate in every tool that uses one. If you leave it blank, the tool uses a sample rate. Sample rates, points and mortgage insurance prices are set near market averages for the date shown. They are not offers, and you may not qualify for them. Where we show a rate we also show an estimated annual percentage rate (APR), which leaves out some lender and closing fees.</p>
+    <h2>Tool by tool</h2>
+    <div class="scroll"><table id="termsTools"></table></div>
+    <h2>What you type</h2>
+    <p>What you enter in a tool stays on the page while it is open. It is not sent to Porchlight, and closing the page clears it. Contract text you paste is read on your own device. Your readiness score is never shown to us, to your agent or to a lender.</p>
+    <p>If you ask for a follow-up or a class seat, we use the details you give only to respond. We do not sell them. The full privacy policy is still being prepared. <a href="#privacy-placeholder" data-placeholder>Privacy policy (link pending final policy)</a></p>
+    <h2>Fees, affiliates and referrals</h2>
+    <ul>
+      <li>Porchlight does not pay, or accept, a fee for referring you to a company that provides a service for your closing, such as title, escrow, an appraisal, an inspection, home insurance or a home warranty.</li>
+      <li>Porchlight may earn an affiliate fee from other services, such as movers or internet service. Any listing that pays us will say so beside the name.</li>
+      <li>No company can pay for its place in a list.</li>
+      <li>If we refer you to a business that shares ownership with us, we will give you a written disclosure of the relationship and its estimated charges. You will not be required to use it.</li>
+    </ul>
+    <h2>Real estate agents</h2>
+    <p>The agent tools are open to everyone and do not depend on referrals. Agent fees are not set by law and are always negotiable. Agents are responsible for their own advertising, disclosures and broker policies. Figures an agent makes with these tools are not from a lender and should not be advertised as loan terms.</p>
+    <h2>Fair housing</h2>
+    <p>We support equal housing opportunity. The neighborhood tool uses only the priorities and ratings you enter. It does not show or score the race, religion, national origin, family status or other protected traits of the people who live anywhere, and it does not suggest where you should live.</p>
+    <h2>Government programs</h2>
+    <p data-soon="fha va"></p>
+    <p>Porchlight is not affiliated with, endorsed by or acting for HUD, FHA, the VA, USDA, CalHFA, Fannie Mae, Freddie Mac or any government agency. Program rules and funding change without notice. Confirm them with the agency or a participating lender.</p>
+    <h2>Accuracy and limits</h2>
+    <p>We check rules against official sources and note the date, but mistakes happen and rules change. The tools are provided as they are, without a promise that they are complete, current or right for you. Check any figure that matters before you act on it. To the extent the law allows, Kupono is not responsible for losses from relying on an estimate here. Nothing in these terms limits rights that the law does not let you give up.</p>
+    <p>This site covers California. Rules in other states differ.</p>
+    <h2>Accessibility and corrections</h2>
+    <p>If something is hard to use, or looks wrong, tell us at <a href="mailto:hello@porchlightup.com" data-contact>hello@porchlightup.com</a>.</p>
+    <p class="caption">Draft of December 28, 2026.</p>
+  </div>
+</section>
+
+<section data-view="free-class" hidden>
+  <div class="page-head"><div class="wrap has-photo"><div>
+    <div class="crumbs"><a href="#home">Home</a> / Free class</div>
+    <h1>From renting to keys</h1>
+    <p class="lead">A free one-hour homebuying class with David Wells, licensed mortgage loan originator and real estate agent (NMLS #2528751, DRE #02229537; Kupono Inc., DRE #02341125). Forty minutes of teaching, twenty minutes of questions. On Zoom or in person.</p>
+  </div>
+  <img class="head-photo" src="img/keys.jpg" alt="A house key on a house-shaped key ring, left in a white front door lock">
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2 style="margin-bottom:24px">What we cover</h2>
+    <div class="agenda">
+      <div class="card"><h3>The roadmap</h3><p>Eight steps from first conversation to keys, and why getting pre-approved comes second, not sixth.</p></div>
+      <div class="card"><h3>The money</h3><p>Down payment, closing costs, reserves, and what a monthly cost really includes.</p></div>
+      <div class="card"><h3>Getting approved</h3><p>What lenders look at, what to gather, and pre-qualified versus pre-approved.</p></div>
+      <div class="card"><h3>Offer to closing</h3><p>Escrow, inspection, appraisal, underwriting, and what not to do until you close.</p></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap split">
+    <div>
+      <h2>How the class works</h2>
+      <ul class="ticks">
+        <li>Education, not sales. No rates, payments, or predictions about rates.</li>
+        <li>No one asks about your finances in front of the group. Personal questions get a private follow-up, only if you want one.</li>
+        <li>We only record with everyone's consent, and say so at the start.</li>
+        <li>You get the slides afterward. No sales follow-up unless you ask for one.</li>
+      </ul>
+      <p class="muted" id="classWhen">Next date to be announced. Leave your name and email and we will send the date.</p>
+      <p class="muted">You and your agent can use Porchlight even if you choose another lender.</p>
+    </div>
+    <div class="card">
+      <form id="classForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="cName">Name</label><input id="cName" aria-describedby="cNameErr" type="text" autocomplete="name" required><span class="err" id="cNameErr" role="alert"></span></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" aria-describedby="cEmailErr" type="email" autocomplete="email" required><span class="err" id="cEmailErr" role="alert"></span></div>
+          <div class="field full"><label for="cFormat">I would prefer</label><select id="cFormat"><option>Either is fine</option><option>Zoom</option><option>In person</option></select></div>
+        </div>
+        <button class="btn primary" type="submit">Save my seat</button>
+        <p class="caption">We use your details only to respond to this request. We do not sell them. By submitting, you agree that we may contact you by email, and by phone if you give us a number. Phone is optional. <a href="#privacy-placeholder" data-placeholder>Privacy policy (link pending final policy)</a></p>
+      </form>
+      <div class="done" id="classDone"></div>
+    </div>
+  </div></div>
+</section>
+
+<section data-view="newsletter" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Newsletter</div>
+    <h1>Before the keys, and after</h1>
+    <p class="lead">Two free newsletters, one email a month. Pick the one that fits today, and switch when you get your keys.</p>
+  </div></div>
+  <div class="wrap paths newspaths" style="padding-block:40px 64px">
+    <div>
+      <div class="card"><h2>Before the keys</h2>
+        <p class="muted">For anyone thinking about buying, at any stage.</p>
+        <ul class="ticks"><li>One thing to understand before you make an offer</li><li>One tool to try with your own numbers</li><li>One question to ask a lender or an agent</li></ul></div>
+      <div class="card" style="margin-top:16px"><h2>After the keys</h2>
+        <p class="muted">For anyone who owns a home in California, whoever made the loan.</p>
+        <ul class="ticks"><li>One thing to do for your home this month, with its date</li><li>Property tax, insurance and upkeep before they surprise you</li><li>When you can ask to end mortgage insurance</li></ul></div>
+      <p class="caption" style="margin-top:16px">Neither one quotes rates or predicts them. Each issue has one link to Porchlight, at the end.</p>
+    </div>
+    <div class="card path">
+      <h2>Sign up</h2>
+      <p class="note" id="newsPreview" hidden>Preview: sign-up is not open yet. Nothing you type here is sent or saved.</p>
+      <p class="muted" id="newsSoon" hidden>Sign-up opens soon.</p>
+      <form id="newsForm" novalidate>
+        <fieldset class="newspick"><legend>Which one would you like?</legend>
+          <label class="check" for="nBefore"><input type="radio" name="news" id="nBefore" value="before" checked> <span><b>Before the keys</b><br>I am thinking about buying</span></label>
+          <label class="check" for="nAfter"><input type="radio" name="news" id="nAfter" value="after"> <span><b>After the keys</b><br>I own my home</span></label>
+        </fieldset>
+        <div class="fields">
+          <div class="field full"><label for="nEmail">Email</label><input id="nEmail" aria-describedby="nEmailErr" type="email" autocomplete="email" required><span class="err" id="nEmailErr" role="alert"></span></div>
+          <div class="field full"><label for="nFirst">First name <span class="opt">(optional)</span></label><input id="nFirst" type="text" autocomplete="given-name" maxlength="60"></div>
+          <div class="field full" id="nMonthBox" hidden><label for="nMonth">When did you close? <span class="opt">(optional)</span></label><select id="nMonth"></select></div>
+        </div>
+        <button class="btn primary" type="submit" id="nGo">Sign up for Before the keys</button>
+        <span class="err" id="nSendErr" role="alert"></span>
+        <p class="caption" id="nConsent">By signing up, you agree to get one email a month from David Wells at Porchlight, plus a confirmation and a welcome email. Every email has an unsubscribe link.</p>
+        <p class="caption">We use these details only for the newsletter you choose. We do not sell them. HubSpot, the company that sends our email, stores them for us. <a href="#privacy-placeholder" data-placeholder>Privacy policy (link pending final policy)</a></p>
+      </form>
+      <div class="done" id="newsDone"></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="get-started" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Get started</div>
+    <h1>Two ways to get started</h1>
+    <p class="lead">This site is for learning. When you are ready to act, search homes and get pre-approved at porchlightup.com, or ask a licensed loan advisor to walk through your situation privately. You are always free to compare any lender. You and your agent can use Porchlight even if you choose another lender.</p>
+  </div></div>
+  <div class="wrap paths" style="padding-block:40px 64px">
+    <div class="card path">
+      <span class="badge">On your own</span>
+      <h2>Create a Porchlight account</h2>
+      <p class="muted">Search homes and financing in one place. <a href="#coverage">See which counties our listings cover</a>.</p>
+      <ul class="ticks">
+        <li>Add your numbers to see loan programs based on what you tell us. Every home then shows its estimated monthly cost, using that property's own taxes, insurance and HOA dues</li>
+        <li>Full Pre-Approval verifies income, assets, employment and credit before you make an offer</li>
+        <li>Try a different down payment, a rate buydown, or fixed versus adjustable on the home in front of you</li>
+        <li>A licensed loan advisor is there for questions and decisions</li>
+      </ul>
+      <a class="btn primary cta" href="https://www.porchlightup.com" target="_blank" rel="noopener">Go to porchlightup.com</a>
+      <p class="caption" style="margin-top:12px">Estimates are based on what you provide and are not a pre-approval. Pre-approval is conditional, not a final loan approval.</p>
+    </div>
+    <div class="card path">
+      <span class="badge">With a person</span>
+      <h2>Request a private follow-up</h2>
+      <p class="muted">Tell us a little and a licensed loan advisor will reach out. There is no cost and no obligation.</p>
+      <form id="fuForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="fName">Name</label><input id="fName" aria-describedby="fNameErr" type="text" autocomplete="name" required><span class="err" id="fNameErr" role="alert"></span></div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" aria-describedby="fEmailErr" type="email" autocomplete="email" required><span class="err" id="fEmailErr" role="alert"></span></div>
+          <div class="field"><label for="fPhone">Phone <span class="opt">(optional)</span></label><input id="fPhone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="fStage">Where are you?</label>
+            <select id="fStage"><option>Just starting to think about it</option><option>Planning to buy in the next 6 to 12 months</option><option>Ready to buy in the next 3 months</option><option>Already found a home</option></select></div>
+          <div class="field full"><label for="fTopic">What would you like to talk about?</label>
+            <select id="fTopic"><option>Getting pre-approved</option><option>How much I can afford</option><option>Down payment and closing costs</option><option>Credit questions</option><option>Points, rates and loan options</option><option>Something else</option></select></div>
+          <div class="field full"><label for="fMsg">Anything else? <span class="opt">(optional)</span></label><textarea id="fMsg" maxlength="800"></textarea></div>
+          <label class="check full" for="fOk"><input id="fOk" aria-describedby="fOkErr" type="checkbox"> I agree to be contacted about my request. I understand this is not an application or a commitment to lend.</label>
+          <span class="err full" id="fOkErr" role="alert"></span>
+        </div>
+        <button class="btn primary" type="submit">Request a follow-up</button>
+        <p class="caption">We use your details only to respond to this request. We do not sell them. By submitting, you agree that we may contact you by email, and by phone if you give us a number. Phone is optional. <a href="#privacy-placeholder" data-placeholder>Privacy policy (link pending final policy)</a></p>
+      </form>
+      <div class="done" id="fuDone"></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="coverage" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Where our home listings come from</div>
+    <h1>Where our home listings come from</h1>
+    <p class="lead" id="covLead"></p>
+  </div></div>
+  <div class="wrap covgrid" style="padding-block:40px 32px">
+    <figure class="card covmap"><div id="covMap"></div>
+      <figcaption><span class="ck full"></span>Main area of a listing service we receive<span class="ck part"></span>Homes shared by a neighboring service<span class="ck none"></span>Outside these areas</figcaption></figure>
+    <div>
+      <div class="card"><div class="field"><label for="covPick">Check a county</label><select id="covPick"></select></div><div id="covAns" aria-live="polite"></div></div>
+      <div class="card" style="margin-top:16px"><h2 class="covh">Why it matters</h2><p class="muted">The price of a loan depends on the home. A real listing brings its own type, taxes and dues, so the cost you see fits that home and not a typical one. <a href="#mortgage" data-gq="why-does-the-home-itself-change-my-price">Why the home changes your price</a></p></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:64px">
+    <h2>The listing services</h2>
+    <p class="muted" style="max-width:68ch">Agents post homes for sale in a multiple listing service, or MLS. California has several, and each covers its own part of the state.</p>
+    <div class="scroll" style="margin-top:16px"><table id="covTable"></table></div>
+    <h3 style="margin-top:32px">What a map like this cannot show</h3>
+    <ul class="ticks" style="max-width:68ch">
+      <li>County lines are a guide. An agent can post a home in a service outside its county, and some counties use more than one.</li>
+      <li>No service has every home. Some are sold without being listed.</li>
+      <li>A listing can change or sell before a site updates. Ask an agent to confirm it before you make plans.</li>
+    </ul>
+    <p class="caption">Each listing service owns its own name and listings. None of them endorses this site. County outlines come from the U.S. Census Bureau.</p>
+    <div class="btns" style="margin-top:24px"><a class="btn primary" href="#get-started">Get started</a></div>
+  </div>
+</section>
+
+<section data-view="glossary" hidden>
+  <div class="page-head"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#ready">The guide</a> / Terms</div><h1>Homebuying terms, in plain words</h1><p class="lead">What each word means, and where the guide explains it in full. On other pages, tap a word with a dotted line to see its meaning.</p>
+    <nav class="azbar" id="gloLetters" aria-label="Jump to a letter"></nav></div></div>
+  <div class="wrap" style="padding-block:24px 64px"><div class="glolist" id="gloList"></div></div>
+</section>
+
+<section data-view="figures" hidden>
+  <div class="page-head"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Tools</a> / The numbers behind our tools</div><h1>The numbers behind our tools</h1><p class="lead">Every tool starts from these figures. You can change nearly all of them in the tool itself. Where a figure is our own judgment, it says so.</p>
+    <div class="placepick" data-place style="margin-top:16px"></div></div></div>
+  <div class="wrap" style="padding-block:24px 64px"><p style="max-width:72ch">These are starting points for learning, not quotes. The example buyers in each tool, with their income, savings and debts, are made up. An actual price comes at <a href="https://www.porchlightup.com">porchlightup.com</a>, once your information is verified and the home is included.</p><div id="figBody"></div></div>
+</section>
+
+<section data-view="accessibility" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Accessibility</div>
+    <h1>Accessibility</h1>
+    <p class="lead">We want everyone to be able to use this site. Here is what we tested, what we have not tested, and what does not work well yet.</p>
+  </div></div>
+  <div class="wrap qa" style="padding-block:40px 64px">
+    <h2 style="margin-top:0">Tell us about a problem</h2>
+    <p>Email <a href="mailto:hello@porchlightup.com">hello@porchlightup.com</a>. Tell us which page you were on, what you were trying to do, and what you use to browse, such as a screen reader or a keyboard. If you need something from this site in another form, ask for that too. Please leave out account numbers and other private details.</p>
+    <h2>What we tested</h2>
+    <p>We last tested on December 29, 2026, in the Chrome browser.</p>
+    <ul>
+      <li><strong>Every page and tool with an automated checker.</strong> We ran axe-core, a free testing tool, at a computer size in light colors and at a phone size in dark colors. It looks for problems such as weak contrast, missing labels and headings out of order.</li>
+      <li><strong>The main pages with only a keyboard.</strong> We checked that you can reach each link, button and box on those pages, see where you are, and skip past the menu.</li>
+      <li><strong>Results as you type.</strong> When you change a number in a tool, the main result is sent to screen readers after a short pause. We checked this in sixteen tools.</li>
+      <li><strong>Forms.</strong> When something is missing, the message is tied to the box it is about, and you are taken to the first one.</li>
+    </ul>
+    <h2>What we have not tested</h2>
+    <p>Nobody who uses a screen reader, voice control or other assistive technology every day has tested this site for us yet, and no outside company has reviewed it. An automated checker finds only some problems. We have not tested in every browser.</p>
+    <h2>What does not work well yet</h2>
+    <ul>
+      <li>Some pages are long. With a keyboard, the pages in the guide and the deeper levels of the calculators take many presses of the Tab key. The search button in the menu is a faster way to reach an answer.</li>
+      <li>On a phone, some wide tables scroll sideways.</li>
+      <li>You can read each year on a chart with the left and right arrow keys, but a chart is still harder to use without seeing it. The tools with charts also give their main result in words.</li>
+      <li>The county map needs a mouse or a finger. The table under it has the same information.</li>
+      <li>We have not checked how files you save with "Print or save" work with a screen reader.</li>
+    </ul>
+    <p>This page is about this education site only. Other sites we link to, including porchlightup.com, are separate.</p>
+  </div>
+</section>
+
+<section data-view="sources" hidden>
+  <div class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="#home">Home</a> / Sources</div>
+    <h1>Sources</h1>
+    <p class="lead">Where the facts and figures in this guide come from. For the starting figures in the tools, see <a href="#figures">the numbers behind our tools</a>.</p>
+  </div></div>
+  <div class="wrap qa" style="padding-block:40px 64px" id="srcBody"></div>
+  <div class="wrap qa" style="padding-block:0 64px"><h2>Photo credits</h2><p class="muted">Photographs are from Wikimedia Commons. We changed them as each line says. Our versions of the Creative Commons photos may be reused under the same license as the original. The photographers do not endorse this site.</p><ul class="credits"><li><a href="https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Painted_Ladies_--_2022_--_3055.jpg" target="_blank" rel="noopener">Victorian row houses in San Francisco, California</a>, by Dietmar Rabich. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:1244_Highland_Ave,_Glendale,_Ca.jpg" target="_blank" rel="noopener">Spanish style home in Glendale, California</a>, by Kendyl Young. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:6028_Hayes_Avenue,_Los_Angeles.jpg" target="_blank" rel="noopener">Older home with a front porch in Los Angeles, California</a>, by Downtowngal. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:California_suburb_in_early_sunset.jpg" target="_blank" rel="noopener">Suburban street at sunset in Oceanside, California</a>, by aismallard. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:6606_Maryland_Drive,_Los_Angeles.jpg" target="_blank" rel="noopener">1930s Spanish style home in Los Angeles, California</a>, by Downtowngal. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We cropped and resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:Mid-century_modern_home_built_by_the_Alexander_Construction_Company,_Palm_Springs,_California_LCCN2010630222.tif" target="_blank" rel="noopener">Mid-century home in Palm Springs, California</a>, by Carol M. Highsmith. Public domain. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:Mid-century_modern_home_built_by_the_Alexander_Construction_Company,_Palm_Springs,_California_LCCN2010630223.tif" target="_blank" rel="noopener">Mid-century home with palms in Palm Springs, California</a>, by Carol M. Highsmith. Public domain. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:1591_Lexington_Avenue,_San_Mateo.jpg" target="_blank" rel="noopener">Mid-century Eichler home in San Mateo, California</a>, by Yngvadottir. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:863_Cumberland_Drive,_Sunnyvale.jpg" target="_blank" rel="noopener">1967 Eichler home in Sunnyvale, California</a>, by Yngvadottir. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:Mobile_home_park,_Orange_County.jpg" target="_blank" rel="noopener">Manufactured homes in Orange County, California</a>, by Downtowngal. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:Alamo_Square,_San_Francisco.jpg" target="_blank" rel="noopener">Row houses and skyline in San Francisco, California</a>, by Bernard Gagnon. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We resized it, and blurred a number in it.</li><li><a href="https://commons.wikimedia.org/wiki/File:1135_S._Alvarado_St.,_Los_Angeles.jpg" target="_blank" rel="noopener">Large Craftsman-era home in Los Angeles, California</a>, by Downtowngal. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:111_N_June_St_Los_Angeles.jpg" target="_blank" rel="noopener">Tudor style home in Los Angeles, California</a>, by Downtowngal. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:House_in_Cheviot_Hills,_Los_Angeles.JPG" target="_blank" rel="noopener">Tudor style home in Los Angeles, California</a>, by Jfc4me. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We resized it.</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_the_key_with_house_keychain.jpg" target="_blank" rel="noopener">Close-up of the key with house keychain</a>, by Shixart1985. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. We cropped and resized it.</li></ul></div>
+</section>
+
+
 </main>
+
 <footer>
   <div class="wrap cols">
     <div>
-      <div id="fDisclaimer"><p><em>This guide is for general education only. It is not financial, tax, legal, or investment advice, and it is not a commitment to lend. Loan programs, eligibility, and terms vary and are subject to change. Examples marked hypothetical are for illustration only and are not quotes or offers.</em></p></div>
+      <div id="fDisclaimer"></div>
       <p><strong>Keylight is a free education site from Porchlight.</strong></p>
-      <p id="fLegal">Kupono Inc. dba Porchlight, NMLS #2734514, DRE #02341125. David Wells, NMLS #2528751, DRE #02229537. nmlsconsumeraccess.org. Loans made or arranged pursuant to a California Financing Law license, License #60DBO-209937. Porchlight is a licensed mortgage broker, not a lender. Loans are made by Embed Lending dba Pylon, NMLS #2324627. This is not a commitment to lend. Equal Housing Opportunity.</p>
-      <div class="ehl"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 9h3v11h14V9h3z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M8 12h8M8 15.5h8" stroke="currentColor" stroke-width="1.6"></path></svg>Equal Housing Opportunity</div>
+      <p id="fLegal"></p>
+      <div class="ehl"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 9h3v11h14V9h3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M8 15.5h8" stroke="currentColor" stroke-width="1.6"/></svg>Equal Housing Opportunity</div>
     </div>
     <nav aria-label="Footer" class="fnav">
       <div><b>Learn</b>
-        <a href="guide/are-you-ready/" data-to="ready">The guide</a>
-        <a href="strategies/" data-to="strategies">Buying strategies</a>
-        <a href="guide/terms/" data-to="glossary">Homebuying terms</a>
-        <a href="tools/figures/" data-to="figures">The numbers behind our tools</a>
-        <a href="guide/myths/" data-to="myths">Common myths</a>
-        <a href="guide/pitfalls-before-closing/" data-to="pitfalls">Common pitfalls</a>
-        <a href="tools/homebuyer-quiz/" data-to="quiz">Homebuyer quiz</a>
-        <a href="free-class/" data-to="free-class">Free class</a>
+        <a href="#ready">The guide</a>
+        <a href="#strategies">Buying strategies</a>
+        <a href="#offer-and-negotiate">Offer and negotiate</a>
+        <a href="#glossary">Homebuying terms</a>
+        <a href="#figures">The numbers behind our tools</a>
+        <a href="#myths">Common myths</a>
+        <a href="#pitfalls">Common pitfalls</a>
+        <a href="#quiz">Homebuyer quiz</a>
+        <a href="#academy">Homebuyer Academy</a>
+        <a href="#academy-agents">Agent Academy</a>
+        <a href="#free-class">Free class</a>
+        <a href="#newsletter">Newsletter</a>
       </div>
       <div><b>Tools</b>
-        <a href="tools/" data-to="calculators">All tools</a>
-        <a href="tools/affordability/" data-to="calculator">Affordability</a>
-        <a href="tools/rent-or-buy/" data-to="rent-or-buy">Rent or buy</a>
-        <a href="tools/why-is-that-not-my-rate/" data-to="my-rate">Why is that not my rate?</a>
-        <a href="my-numbers/" data-to="account">My numbers</a>
+        <a href="#calculators">All tools</a>
+        <a href="#calculator">Affordability</a>
+        <a href="#rent-or-buy">Rent or buy</a>
+        <a href="#my-rate">Why is that not my rate?</a>
+        <a href="#account">My numbers</a>
       </div>
       <div><b>Keylight</b>
-        <a href="get-started/" data-to="get-started">Get started</a>
-        <a href="for-agents/" data-to="for-agents">For agents</a>
-        <a href="services/" data-to="services">Services marketplace</a>
-        <a href="listing-coverage/" data-to="coverage">Listing coverage</a>
-        <a href="sources/" data-to="sources">Sources</a>
-        <a href="accessibility/" data-to="accessibility">Accessibility</a>
-        <a href="terms/" data-to="terms">Terms and disclosures</a>
+        <a href="#get-started">Get started</a>
+        <a href="#for-agents">For agents</a>
+        <a href="#services">Services marketplace</a>
+        <a href="#coverage">Listing coverage</a>
+        <a href="#sources">Sources</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#terms">Terms and disclosures</a>
         <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener">NMLS Consumer Access</a>
       </div>
     </nav>
   </div>
 </footer>
-<script src="pages.js?v=f76c7c18ed"></script>
-<script src="share.js?v=448c041b29"></script>
-<script src="views.js?v=e4aa82e3ec"></script>
-<script src="launch.js?v=6747ea95b5"></script>
-<script src="content.js?v=1cef0dc82f"></script>
-<script src="figures.js?v=6616a9736a"></script>
-<script src="regions.js?v=7ad53aa2b5"></script>
-<script src="store.js?v=078e6f0361"></script>
-<script src="glossary.js?v=271439a486"></script>
-<script src="gloss.js?v=2c490cf7a5"></script>
-<script src="app.js?v=54815f3813"></script>
-<script src="search.js?v=b7f88739ce"></script>
-<script src="a11y.js?v=2123158839"></script>
+
+<script src="pages.js?v=38ce6f78ae"></script>
+<script src="share.js?v=382d1301a0"></script>
+<script src="content.js?v=319d5d8fdf"></script>
+<script src="figures.js?v=9918e57b72"></script>
+<script src="regions.js?v=e5ab5bb6de"></script>
+<script src="store.js?v=9dc79d11da"></script>
+<script src="glossary.js?v=d3117506e8"></script>
+<script src="gloss.js?v=78c164cd18"></script>
+<script src="app.js?v=a027c1f2a2"></script>
+<script src="newsletter.js?v=02c154e546"></script>
+<script src="search.js?v=40816291d2"></script>
+<script src="a11y.js?v=188e26175f"></script>
 </body>
 </html>
