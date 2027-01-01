@@ -596,6 +596,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Every tool and exercise page now has a paper sky behind the title, a wave band, then cream cards with an ink outline on a navy sea. Step numbers are red seals. Buttons carry a red underline.
 - The look is the same in light and dark mode. The styles are at the end of `site/assets/css/site.css`, and `sea: true` in `site/tool.njk` turns it on through `layouts/page.njk`.
 - The wave band is `site/assets/img/wave-band.webp`, one wave cut from the book's Decision Loop color graphic so it repeats. The swirl he asked for ("Can we add a swirl to the wave at the top") is `site/_includes/swirl.svg`, set on one crest.
+- Each tool has its own wave (David: "I wanted each tool to have slightly different wave and swirl"). The `waveStyle` filter in `eleventy.config.js` turns the tool's address into a wave height, where the crests fall, which crest carries the swirl, the swirl's size and which way the wave curls. The same tool always gets the same wave. The swirl is tied to a crest in the band's own units, which fixed it floating off the wave.
 - This is a look change only. No tool wording changed.
 
 ## D-104: Each section has its own artwork (Jan 1, 2027)

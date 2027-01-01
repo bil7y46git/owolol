@@ -20,6 +20,14 @@ export default function (eleventyConfig) {
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
   eleventyConfig.addFilter("drawing", (name) => versioned(`book/${name}.webp`));
   eleventyConfig.addFilter("numberWord", (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n));
+  // Each tool page gets its own wave: height, where the crests fall, which crest carries the swirl, its size and which way it curls (David, Jan 1, 2027).
+  eleventyConfig.addFilter("waveStyle", (slug) => {
+    let h = 2166136261;
+    for (const c of String(slug)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    const pick = (n) => { const v = h % n; h = Math.floor(h / n); return v; };
+    const hs = [0.88, 1, 1.1, 1.22][pick(4)], p = -[90, 120, 150, 180][pick(4)], ss = [0.8, 0.95, 1.1][pick(3)], k2 = pick(2), k3 = pick(3), flip = pick(2);
+    return { style: `--hs:${hs};--p:${p};--ss:${ss};--k2:${k2};--k3:${k3}`, flip };
+  });
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
   // Pages with a Share button: tools, chapters, free pieces, games and stamps.
   eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps|shape-of-a-life)\/$/.test(url || ""));

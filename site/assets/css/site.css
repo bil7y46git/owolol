@@ -787,18 +787,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    It looks the same in light and dark mode, so each zone sets its own colors. */
 .page-top.sky, .tool-sea .deep > :is(section, .more, .mark) { --bg: #FDFAF2; --surface: #FFFFFF; --text: #14284C; --muted: #4F5D78; --line: #D9CBAA; --link: #1A4F8A; --accent: #B93A22; --btn-bg: #14284C; --btn-text: #F8ECD2; --focus: #B93A22; }
 .page-top.sky { background: linear-gradient(#F7E8C9, #E0D4C3); }
-.page-top.sky .wrap { min-height: 0; padding-top: 2.4rem; padding-bottom: 1.2rem; }
+.page-top.sky .wrap { min-height: 0; padding-top: 2.4rem; padding-bottom: 3.4rem; }
 .page-top.sky h1 { max-width: 16em; }
 .page-top.sky p { max-width: 44rem; }
 .page-top.sky .idea { font: 800 clamp(1.2rem, 2.4vw, 1.5rem)/1.4 var(--head); text-wrap: pretty; }
 .page-top.sky .plain { font-size: 1.15rem; font-weight: 600; }
 .page-top.sky .credit { font-size: 0.92rem; color: var(--muted); }
-.wave-band { --h: clamp(80px, 8vw, 112px); position: relative; height: var(--h); background: #E0D4C3 url("/assets/img/wave-band.webp") left top / auto 100% repeat-x; }
-/* The swirl sits on one crest. The crests repeat every 201 units of an 80 unit high band. */
-.wave-band .swirl { --k: 0; position: absolute; left: calc((235 + 201 * var(--k)) / 80 * var(--h)); top: calc(-50 / 80 * var(--h)); width: calc(140 / 80 * var(--h)); height: calc(110 / 80 * var(--h)); pointer-events: none; }
-@media (min-width: 48rem) { .wave-band .swirl { --k: 2; } }
-@media (min-width: 80rem) { .wave-band .swirl { --k: 3; } }
-.wave-band { overflow-x: clip; }
+.wave-band { --h: calc(clamp(80px, 8vw, 112px) * var(--hs, 1)); --u: calc(var(--h) / 80); --k: 0; position: relative; height: var(--h); overflow-x: clip; background: #E0D4C3 url("/assets/img/wave-band.webp") calc(var(--p, 0) * var(--u)) top / calc(201 * var(--u)) auto repeat-x; }
+.wave-band.flip { transform: scaleX(-1); }
+/* The swirl sits on one crest. In the band's own units it is 80 high and the crests come every 201. Each tool sets --p, --ss, --k2 and --k3. */
+.wave-band .swirl { position: absolute; left: calc((235 + 201 * var(--k) + var(--p, 0)) * var(--u)); top: calc(-50 * var(--u)); width: calc(140 * var(--u)); height: calc(110 * var(--u)); transform: scale(var(--ss, 1)); transform-origin: 9% 85%; pointer-events: none; }
+@media (min-width: 48rem) { .wave-band { --k: var(--k2, 0); } }
+@media (min-width: 80rem) { .wave-band { --k: var(--k3, 0); } }
 .tool-sea { position: relative; background: #0E2A57; color: #F8ECD2; margin-top: -2px; --bg: #0E2A57; --surface: #14284C; --text: #F8ECD2; --muted: #D3DAE6; --line: #4A6496; --link: #BFE0EE; --accent: #F5A592; --btn-bg: #F8ECD2; --btn-text: #14284C; --focus: #F5A592; }
 .tool-sea .page { padding-top: 0.6rem; }
 .tool-sea .deep > :is(section, .more) { background: #FBF3DF; color: var(--text); border: 1.5px solid #14284C; border-radius: 10px; padding: 1.4rem 1.5rem 1.5rem; margin-top: 2rem; box-shadow: 4px 5px 0 rgb(10 24 52 / 0.55); }
