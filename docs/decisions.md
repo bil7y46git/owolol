@@ -590,3 +590,11 @@ David: "list all the quotes and any other material you have copyright issues wit
 - It stays off the live owolol site, and no owolol page links to it. Its name, look and content rules are its own, so the owolol rules for copy don't apply inside that folder.
 - Its name on the pages is Keylight (David, Dec 29, 2026: "Lets go with keylight"). It was Homebulb, a placeholder, before that.
 - David, Dec 30, 2026: "I want to move homebuying to staging no password. No link goes on owolol menu." This ends the Dec 29 hold on the merge.
+
+## D-103: The wave look on every tool and exercise page (Jan 1, 2027)
+- David liked a style mock-up drawn for the judgment tool and said: "Lets apply this artistic style to all the tools."
+- Every tool and exercise page now has a paper sky behind the title, a wave band, then cream cards with an ink outline on a navy sea. Step numbers are red seals. Buttons carry a red underline.
+- The look is the same in light and dark mode. The styles are at the end of `site/assets/css/site.css`, and `sea: true` in `site/tool.njk` turns it on through `layouts/page.njk`.
+- The wave band is `site/assets/img/wave-band.webp`, cut from the book's Decision Loop color graphic so it repeats. David asked for a swirl on the wave. Swap the file when that art is ready.
+- This is a look change only. No tool wording changed.
+- Learning lists, the gym and stamps each get their own artwork, his call the same day. Those wait for his reaction to the mock-ups.

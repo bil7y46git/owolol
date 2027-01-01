@@ -1,16 +1,22 @@
 ---
 layout: layouts/base.njk
 ---
-<header class="page-top">
-  <img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">
+{# Tool pages use the wave look: paper sky, a wave band, then cards in the sea (David, Jan 1, 2027). #}
+<header class="page-top{% if sea %} sky{% endif %}">
+  {% if not sea %}<img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">{% endif %}
   <div class="wrap">
     <h1>{{ title | escape | replace("20-mile", "<span class=\"nobr\">20-mile</span>") | safe }}</h1>
     {% if lead %}<p>{{ lead }}</p>{% endif %}
+    {% if sea and tool %}{% if tool.plain %}<p class="plain">{{ tool.plain }}</p>{% endif %}
+    <p class="idea">{{ tool.idea | safe }}</p>
+    {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}{% endif %}
   </div>
 </header>
+{% if sea %}<div class="wave-band"></div><div class="sea">{% endif %}
 <div class="wrap page">
 {% if sample %}<p><span class="sample-tag">SAMPLE</span></p>
 <p>This page is a placeholder. It will be built in a later phase.</p>{% endif %}
 {{ content | safe }}
 {% if page.url | canShare %}{% include "share.njk" %}{% endif %}
 </div>
+{% if sea %}</div>{% endif %}

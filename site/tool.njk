@@ -1,6 +1,7 @@
 ---js
 {
   layout: "layouts/page.njk",
+  sea: true,
   pagination: { data: "tools", size: 1, alias: "tool" },
   permalink: "/tools/{{ tool.slug }}/",
   eleventyComputed: { title: (d) => d.tool?.name, description: (d) => d.tool?.idea }
@@ -18,9 +19,6 @@
   </section>{% endif %}{% endset %}
 <div class="tool deep">
   {{ mark(marks.of[tool.slug]) }}
-  {% if tool.plain %}<p class="plain">{{ tool.plain }}</p>{% endif %}
-  <p class="idea">{{ tool.idea | safe }}</p>
-  {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}
   {% if d.top %}{{ turn | safe }}{% endif %}
   <dl class="glance">
     <div><dt>Use it when</dt><dd>{{ tool.when | safe }}</dd></div>
