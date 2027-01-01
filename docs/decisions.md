@@ -595,6 +595,12 @@ David: "list all the quotes and any other material you have copyright issues wit
 - David liked a style mock-up drawn for the judgment tool and said: "Lets apply this artistic style to all the tools."
 - Every tool and exercise page now has a paper sky behind the title, a wave band, then cream cards with an ink outline on a navy sea. Step numbers are red seals. Buttons carry a red underline.
 - The look is the same in light and dark mode. The styles are at the end of `site/assets/css/site.css`, and `sea: true` in `site/tool.njk` turns it on through `layouts/page.njk`.
-- The wave band is `site/assets/img/wave-band.webp`, cut from the book's Decision Loop color graphic so it repeats. David asked for a swirl on the wave. Swap the file when that art is ready.
+- The wave band is `site/assets/img/wave-band.webp`, one wave cut from the book's Decision Loop color graphic so it repeats. The swirl he asked for ("Can we add a swirl to the wave at the top") is `site/_includes/swirl.svg`, set on one crest.
 - This is a look change only. No tool wording changed.
-- Learning lists, the gym and stamps each get their own artwork, his call the same day. Those wait for his reaction to the mock-ups.
+
+## D-104: Each section has its own artwork (Jan 1, 2027)
+- David asked for different artwork on the learning lists, the gym and stamps, so a reader knows where they are. Shown seven looks on one sheet, he said: "I like all accept chapters is boring. Redo that one."
+- Built: Learning list (Mount Fuji on paper, blue accent, titles shown as search strings), the gym and its six games (the wing foiler on a dark ground), Stamps (a stamp book page with a red double border), Search (the fisherman casting lines) and Help (the paddler giving a hand up, on a blue ground).
+- A page turns a look on with `look:` in its front matter. `lookShort: true` gives a shorter picture, used on the game pages. Styles are at the end of `site/assets/css/site.css`. Pictures are `site/assets/img/look-*.webp`.
+- The gym and Help are dark in light and dark mode. The paper looks keep their picture in dark mode and the rest of the page follows the mode.
+- Chapters keeps the old header until he approves a new drawing. Whether exercises get a look apart from tools is his open call.

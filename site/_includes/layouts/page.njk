@@ -2,8 +2,8 @@
 layout: layouts/base.njk
 ---
 {# Tool pages use the wave look: paper sky, a wave band, then cards in the sea (David, Jan 1, 2027). #}
-<header class="page-top{% if sea %} sky{% endif %}">
-  {% if not sea %}<img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">{% endif %}
+<header class="page-top{% if sea %} sky{% endif %}{% if look %} has-look look-{{ look }}{% endif %}">
+  {% if look %}<div class="look-art{% if lookShort %} short{% endif %}">{% if look == "search" %}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 38M0 0L100 64M0 0L100 90"/></svg>{% endif %}</div>{% elif not sea %}<img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">{% endif %}
   <div class="wrap">
     <h1>{{ title | escape | replace("20-mile", "<span class=\"nobr\">20-mile</span>") | safe }}</h1>
     {% if lead %}<p>{{ lead }}</p>{% endif %}
@@ -12,11 +12,11 @@ layout: layouts/base.njk
     {% if tool.credit %}<p class="credit">Adapted from the work of {{ tool.credit }}.</p>{% endif %}{% endif %}
   </div>
 </header>
-{% if sea %}<div class="wave-band"></div><div class="sea">{% endif %}
+{% if sea %}<div class="wave-band">{% include "swirl.svg" %}</div><div class="tool-sea">{% elif look %}<div class="ground ground-{{ look }}">{% endif %}
 <div class="wrap page">
 {% if sample %}<p><span class="sample-tag">SAMPLE</span></p>
 <p>This page is a placeholder. It will be built in a later phase.</p>{% endif %}
 {{ content | safe }}
 {% if page.url | canShare %}{% include "share.njk" %}{% endif %}
 </div>
-{% if sea %}</div>{% endif %}
+{% if sea or look %}</div>{% endif %}
