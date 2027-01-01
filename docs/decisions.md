@@ -607,3 +607,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Chapters (the list and each chapter page) uses the Great Wave from the cover on paper, with red seal numbers. He picked it from a second round: "A for chapters."
 - Stamps is a wood board with a red double border, and only the inside of each stamp is white ("make the stamp backgound white," "just the area inside the stamp border," then "stamps is now done. good job"). The board is `look-wood.webp`, the approved drawing stacked with its mirror so it repeats down the page. The eleven stamp pictures in `site/assets/img/badges/` now have white insides everywhere they show. The page looks the same in light and dark mode.
 - Whether exercises get a look apart from tools is his open call.
+
+## D-105: The judgment tool is linked from the gym, on staging only (Jan 1, 2027)
+- David: "lets add a link to the new judgement tool in the gym."
+- The tool, Robots Argue, You Decide, is one page in `robots-argue/`, copied from the test version as it stood that day. It is served on staging only, like the homebuying preview, and the gym link shows on staging only. Going public needs his yes, a lawyer's read of its terms and a check of the name.
+- Nothing typed there is saved or sent. The page loads no outside scripts. On owolol the download is made by the browser itself.
+- When the tool changes, copy the new file over `robots-argue/index.html` and keep the short script at the top of its head that makes the download work.
+- The search banner lost its six numbers the same day ("Let's remove the numbers"). The picture is `look-roll.webp`.

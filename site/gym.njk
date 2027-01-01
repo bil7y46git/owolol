@@ -48,7 +48,12 @@ permalink: /gym/
     <p><a class="btn" href="/stack-the-odds/">Get in the water</a></p>
   </div>
 </div></section>
-<section class="part" id="real"><h2>Take it outside</h2>
+{% if site.env != "production" %}<section class="part" id="decide"><h2>Make a real decision</h2>
+<p>Bring a decision you're facing. AI does the homework. You make the call.</p>
+<ul class="links">
+  <li><a href="/robots-argue/">Robots Argue, You Decide</a> <span>Think through a big decision, step by step. Nothing you type is saved or sent to us.</span></li>
+</ul></section>
+{% endif %}<section class="part" id="real"><h2>Take it outside</h2>
 <p>Judgment grows when you use it. Pick something real.</p>
 <ul class="links">
   <li><a href="/stamps/">Earn a stamp</a> <span>Do the task, write down what you did, print the stamp.</span></li>

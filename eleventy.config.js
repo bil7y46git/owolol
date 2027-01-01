@@ -15,6 +15,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "site/count/add.php": "count/add.php" });
   // The homebuying guide preview (D-102): finished files, copied as they are, on staging only. The live site never gets them.
   if (process.env.SITE_ENV !== "production") eleventyConfig.addPassthroughCopy({ homebuying: "homebuying" });
+  // The judgment tool, Robots Argue, You Decide (D-105): a test copy on staging only until David says it can go public.
+  if (process.env.SITE_ENV !== "production") eleventyConfig.addPassthroughCopy({ "robots-argue": "robots-argue" });
 
   // Address of a book drawing or a badge picture, with a short hash so browsers fetch the new file when it changes.
   const versioned = (file) => `/assets/img/${file}?v=${createHash("sha1").update(readFileSync(`site/assets/img/${file}`)).digest("hex").slice(0, 10)}`;
