@@ -603,4 +603,6 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Built: Learning list (Mount Fuji on paper, blue accent, titles shown as search strings), the gym and its six games (the wing foiler on a dark ground), Stamps (a stamp book page with a red double border), Search (the fisherman casting lines) and Help (the paddler giving a hand up, on a blue ground).
 - A page turns a look on with `look:` in its front matter. `lookShort: true` gives a shorter picture, used on the game pages. Styles are at the end of `site/assets/css/site.css`. Pictures are `site/assets/img/look-*.webp`.
 - The gym and Help are dark in light and dark mode. The paper looks keep their picture in dark mode and the rest of the page follows the mode.
-- Chapters keeps the old header until he approves a new drawing. Whether exercises get a look apart from tools is his open call.
+- Chapters (the list and each chapter page) uses the Great Wave from the cover on paper, with red seal numbers. He picked it from a second round: "A for chapters."
+- Stamps is built as a white stamp book page for now. He has since asked for a wood background with white inside each stamp's border. That waits for his yes on the wood drawing.
+- Whether exercises get a look apart from tools is his open call.

@@ -1,6 +1,8 @@
 ---js
 {
   layout: "layouts/page.njk",
+  look: "chapters",
+  lookShort: true,
   pagination: { data: "chapters", size: 1, alias: "c" },
   permalink: "/chapters/{{ c.n }}/",
   eleventyComputed: { title: (d) => d.c?.title, lead: (d) => d.c?.ask, description: (d) => d.c?.ask }
