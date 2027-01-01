@@ -830,8 +830,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .look-learn .look-art { background: #EADDC6 url("/assets/img/look-fuji.webp") center bottom / max(100%, 460px) auto no-repeat; border-bottom: 6px solid #14284C; }
 .look-gym, .ground-gym { --ground: #14284C; }
 .look-gym .look-art { background: #8F8A78 url("/assets/img/look-foiler.webp") 62% 30% / cover no-repeat; }
-.look-stamps { --ground: #FDFAF2; }
-.look-stamps .look-art { height: clamp(78px, 11vw, 130px); margin: 0 auto; max-width: 72rem; background: url("/assets/img/look-stamps.webp") 1.3rem center / auto 78% no-repeat; }
 .look-search { --ground: #F7E8C9; }
 .look-search .look-art { background: url("/assets/img/look-fisher.webp") max(1.3rem, 50% - 24rem) bottom / auto 100% no-repeat; border-bottom: 1.5px solid #14284C; }
 .look-search .look-art svg { position: absolute; left: calc(max(1.3rem, 50% - 24rem) + var(--h) * 711 / 460); top: 40.5%; width: calc(100% - max(1.3rem, 50% - 24rem) - var(--h) * 711 / 460); height: 59.5%; fill: none; stroke: #14284C; stroke-width: 1; }
@@ -854,9 +852,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 :root[data-theme="light"] .ground-search { --ground: #F7E8C9; --bg: #F7E8C9; --line: #14284C; }
 /* Learning lists: each title reads as a search string. */
 .ground-learn .learning .title { display: block; font: 500 0.92rem/1.45 ui-monospace, Menlo, Consolas, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--text); border-left: 5px solid #1F5F9C; border-radius: 4px; padding: 0.45rem 0.7rem; margin-bottom: 0.35rem; }
-/* Stamps: a stamp book page. */
-.ground-stamps > .page { border: 3px double var(--accent); border-radius: 10px; margin-top: 0.4rem; margin-bottom: 2.4rem; padding-top: 1.6rem; padding-bottom: 2rem; max-width: calc(72rem - 2.6rem); width: calc(100% - 1.6rem); }
-.ground-stamps .panel .slot:not(.filled) { border: 1.5px dashed var(--accent); }
+/* Stamps: a wood board with a red double border. Only the inside of each stamp is white. The same in light and dark mode. */
+main:has(> .look-stamps) { background: #ECDAB8 url("/assets/img/look-wood.webp") center top / max(100%, 560px) auto repeat-y; }
+.page-top.look-stamps, .ground.ground-stamps { --ground: transparent; background: transparent; --bg: #F6EBD2; --surface: #FFFFFF; --text: #14284C; --muted: #3A4763; --line: #B99F73; --link: #123F73; --accent: #A5301A; --btn-bg: #14284C; --btn-text: #F8ECD2; --focus: #A5301A; color: #14284C; color-scheme: light; }
+.look-stamps .look-art { display: none; }
+.look-stamps .wrap { padding-top: 2rem; }
+.ground-stamps > .page { background: rgb(253 248 234 / 0.5); border: 3px double #B93A22; border-radius: 10px; box-shadow: 2px 3px 0 rgb(60 35 10 / 0.35); margin-top: 0.4rem; margin-bottom: 2.4rem; padding-top: 1.6rem; padding-bottom: 2rem; max-width: calc(72rem - 2.6rem); width: calc(100% - 1.6rem); }
+.ground-stamps .panel .slot:not(.filled) { border: 1.5px dashed #B93A22; color: #7A2414; }
+.ground-stamps .badge .patch { filter: drop-shadow(1px 2px 0 rgb(60 35 10 / 0.35)); }
+.ground-stamps .badge:not(.earned) .patch { opacity: 0.85; filter: saturate(0.4) drop-shadow(1px 2px 0 rgb(60 35 10 / 0.35)); }
+@media print { main:has(> .look-stamps) { background: none; } }
 /* Search: a round box, and dashed lines between what comes back. */
 .ground-search .finder input { border-radius: 999px; border-width: 2px; border-color: var(--text); padding-left: 1.1rem; }
 .ground-search #results li { border-bottom: 1px dashed var(--text); }
