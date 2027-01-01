@@ -600,7 +600,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-104: Each section has its own artwork (Jan 1, 2027)
 - David asked for different artwork on the learning lists, the gym and stamps, so a reader knows where they are. Shown seven looks on one sheet, he said: "I like all accept chapters is boring. Redo that one."
-- Built: Learning list (Mount Fuji on paper, blue accent, titles shown as search strings), the gym and its six games (the wing foiler on a dark ground), Stamps, Search (the fisherman casting lines) and Help (the paddler giving a hand up, on a blue ground).
+- Built: Learning list (Mount Fuji on paper, blue accent, titles shown as search strings), the gym and its six games (the wing foiler on a dark ground), Stamps, Search (the windsurfer from the Forward Roll drawing; David, same day: "Search needs a new one as it repeats the grahic. Lets use miyagi windsurfing," since the fisherman is already in the header) and Help (the paddler giving a hand up, on a blue ground).
 - A page turns a look on with `look:` in its front matter. `lookShort: true` gives a shorter picture, used on the game pages. Styles are at the end of `site/assets/css/site.css`. Pictures are `site/assets/img/look-*.webp`.
 - The gym and Help are dark in light and dark mode. The paper looks keep their picture in dark mode and the rest of the page follows the mode.
 - Chapters (the list and each chapter page) uses the Great Wave from the cover on paper, with red seal numbers. He picked it from a second round: "A for chapters."

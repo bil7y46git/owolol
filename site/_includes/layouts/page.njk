@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 {# Tool pages use the wave look: paper sky, a wave band, then cards in the sea (David, Jan 1, 2027). #}
 <header class="page-top{% if sea %} sky{% endif %}{% if look %} has-look look-{{ look }}{% endif %}">
-  {% if look %}<div class="look-art{% if lookShort %} short{% endif %}">{% if look == "search" %}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 38M0 0L100 64M0 0L100 90"/></svg>{% endif %}</div>{% elif not sea %}<img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">{% endif %}
+  {% if look %}<div class="look-art{% if lookShort %} short{% endif %}"></div>{% elif not sea %}<img src="/assets/img/wave-crest.webp" alt="" width="1700" height="628">{% endif %}
   <div class="wrap">
     <h1>{{ title | escape | replace("20-mile", "<span class=\"nobr\">20-mile</span>") | safe }}</h1>
     {% if lead %}<p>{{ lead }}</p>{% endif %}
