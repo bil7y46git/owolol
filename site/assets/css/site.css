@@ -831,7 +831,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .look-gym, .ground-gym { --ground: #14284C; }
 .look-gym .look-art { background: #8F8A78 url("/assets/img/look-foiler.webp") 62% 30% / cover no-repeat; }
 .look-search { --ground: #F7E8C9; }
-.look-search .look-art { --h: clamp(170px, 22vw, 270px); background: url("/assets/img/look-windsurf.webp") max(0px, 50% - 36rem) bottom / auto 100% no-repeat, url("/assets/img/look-waterline.webp") left bottom / auto calc(var(--h) * 105 / 770) repeat-x, #E8DBC5; border-bottom: 6px solid #14284C; }
+.look-search .look-art { --h: clamp(170px, 21vw, 280px); background: #E4D7C1 url("/assets/img/look-windsurf.webp") 15% bottom / auto 100% repeat-x; border-bottom: 6px solid #14284C; }
 .look-help, .ground-help { --ground: #1A365E; }
 .look-help .look-art { --h: 200px; background: #1A365E url("/assets/img/look-hand.svg") 44% bottom / auto 200px no-repeat; }
 .page-top:is(.look-gym, .look-help) { color: #FBF3DF; --text: #FBF3DF; }
