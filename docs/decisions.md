@@ -618,3 +618,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 ## D-106: The owl is the favicon.ico (Jan 1, 2027)
 - David: "lets make the owl icon my favicon.ico. Go ahead and deploy."
 - `site/favicon.ico` (16, 32 and 48 pixels) and `site/apple-touch-icon.png` (180 pixels, on sand, for phone home screens) are made from `site/assets/img/owl.svg`. Browsers that can use the SVG still do. If the owl changes, remake both.
+
+## D-107: A guide for people's AI agents (Jan 1, 2027)
+- David asked about the tools working "with peoples agents. like MUSE and Instinct and Grok" and picked "Yes, a guide for agents" on a card.
+- `/llms.txt` lists every tool and exercise with when to use it, what it gives, the time it takes and its link, plus rules for the agent. It is built from the tool data by `site/llms.njk`, so it stays current by itself. It uses only words already on the site. Each page's head points to it.
+- Readers don't see it in the menu. That keeps the Dec 8 call that readers never see AI on owolol.
+- No connector or service was built. Nothing a person tells their agent reaches owolol.
+- Test: `agent.mjs` in the project's website source folder opens every tool through the accessibility tree, fills it in and checks that it answers.

@@ -1,0 +1,44 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# owolol
+
+> owolol is the free companion to the book Outwork, Outlearn, Outlast: A User Guide for Advice, by David Wells. It has tools, exercises and judgment games for work, money, health and relationships. This page is a guide for AI agents helping someone use the site.
+
+## How to help someone with owolol
+
+1. Ask what they're dealing with. Match it to one "Use when" line below, or to a problem at {{ site.url }}/problems/.
+2. Suggest one tool, two at most. One they use beats ten they read about.
+3. Open the page. Each page has the steps, an example and when the advice stops working.
+4. A tool gives an answer, a number, a drawing or practice. An exercise gives one thing to go do away from the screen.
+5. Ask the person for the facts a tool needs. Don't guess or fill in answers for them.
+6. Share the result and where it breaks down. The decision is theirs.
+
+## Rules
+
+- Nothing here is medical, financial or legal advice. If the person needs help with health, money or the law, point them to a professional. Pass on any note shown on the page.
+- No sign-in is needed and every tool is free.
+- What someone types into a tool stays in the browser and isn't sent to owolol. If you fill in a page for someone, your own service may keep what they told you. Tell them so.
+- Don't send the suggestion box or sign up for the newsletter unless the person asks you to.
+- Stamps and games are for the person to earn and play. Don't complete them on their behalf.
+- Site text is licensed CC BY-NC-SA 4.0. Credit owolol and link to the page. Terms: {{ site.url }}/terms/
+
+## Working the pages
+
+- Every form field and button has a text label. Results appear on the same page after an answer or a button press.
+- Pages need JavaScript for the working part. The steps and the example can be read without it.
+- Tool data as JSON, for search: {{ site.url }}/search.json
+
+## Main pages
+
+- [Solve a problem]({{ site.url }}/problems/): start from what's going wrong
+- [Toolbox]({{ site.url }}/toolbox/): every tool and exercise, by chapter
+- [{{ site.gym }}]({{ site.url }}/gym/): six short games for practicing judgment
+- [Learning list]({{ site.url }}/learning-list/): books and videos by chapter
+- [Help]({{ site.url }}/help/): how the site works
+{% for kind in ["Tools", "Exercises"] %}
+## {{ kind }}
+{% for t in tools %}{% set d = deep[t.slug] %}{% if (kind == "Exercises") == (d.go and true or false) %}
+- [{{ t.name | plainText | safe }}]({{ site.url }}/tools/{{ t.slug }}/): Use when: {{ t.when | plainText | safe }} Gives: {{ d.gain | plainText | endStop | safe }} Time: {{ d.time | plainText | endStop | safe }}{% if t.note %} {{ t.note | plainText | safe }}{% endif %}{% endif %}{% endfor %}
+{% endfor %}

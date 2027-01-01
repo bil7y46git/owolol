@@ -37,6 +37,7 @@ On GitHub's free plan a private repo ignores environment secrets, so the deploy 
 
 ## Staging rules
 - Every staging page carries a noindex tag, an orange "Staging site" banner, and robots.txt blocks all crawlers. `SITE_ENV=production` removes these at launch only.
+- At launch, check that the live robots.txt lets visitors' AI agents in, then ask a real one (Muse, Instinct and Grok) to pick a tool and use it. If one is turned away, look at SiteGround's bot protection. The agents' guide is at /llms.txt (D-107).
 
 ## Not set up yet
 - PHP API, database, backups and cron jobs (Phase 3). The suggestion box and the usage count are the only PHP so far, and their files are not backed up beyond SiteGround's own backups.

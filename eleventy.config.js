@@ -32,6 +32,8 @@ export default function (eleventyConfig) {
     const hs = [0.88, 1, 1.1, 1.22][pick(4)], p = -[90, 120, 150, 180][pick(4)], ss = [0.8, 0.95, 1.1][pick(3)], k2 = pick(2), k3 = pick(3), flip = pick(2);
     return { style: `--hs:${hs};--p:${p};--ss:${ss};--k2:${k2};--k3:${k3}`, flip };
   });
+  // Plain text for the agents' guide, /llms.txt (D-107): no tags, no HTML codes, one line.
+  eleventyConfig.addFilter("plainText", (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&rsquo;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim());
   eleventyConfig.addFilter("badgePicture", (id) => versioned(`badges/${id}.webp`));
   // Pages with a Share button: tools, chapters, free pieces, games and stamps.
   eleventyConfig.addFilter("canShare", (url) => /^\/(tools\/.+|chapters\/.+|read\/.+|three-o|big-3-0|right-dose|dip-or-dead-end|collide|stack-the-odds|stamps|shape-of-a-life)\/$/.test(url || ""));
