@@ -13,6 +13,8 @@ export default function (eleventyConfig) {
   // Two things run on the server: the suggestion box (D-033) and the usage count (D-036).
   eleventyConfig.addPassthroughCopy({ "site/suggestion-box/send.php": "suggestion-box/send.php" });
   eleventyConfig.addPassthroughCopy({ "site/count/add.php": "count/add.php" });
+  eleventyConfig.addPassthroughCopy("site/favicon.ico");
+  eleventyConfig.addPassthroughCopy("site/apple-touch-icon.png");
   // The homebuying guide preview (D-102): finished files, copied as they are, on staging only. The live site never gets them.
   if (process.env.SITE_ENV !== "production") eleventyConfig.addPassthroughCopy({ homebuying: "homebuying" });
   // The judgment tool, Robots Argue, You Decide (D-105): a test copy on staging only until David says it can go public.

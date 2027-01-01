@@ -614,3 +614,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Nothing typed there is saved or sent. The page loads no outside scripts. On owolol the download is made by the browser itself.
 - When the tool changes, copy the new file over `robots-argue/index.html` and keep the short script at the top of its head that makes the download work.
 - The search banner lost its six numbers the same day ("Let's remove the numbers"). The picture is `look-roll.webp`.
+
+## D-106: The owl is the favicon.ico (Jan 1, 2027)
+- David: "lets make the owl icon my favicon.ico. Go ahead and deploy."
+- `site/favicon.ico` (16, 32 and 48 pixels) and `site/apple-touch-icon.png` (180 pixels, on sand, for phone home screens) are made from `site/assets/img/owl.svg`. Browsers that can use the SVG still do. If the owl changes, remake both.
