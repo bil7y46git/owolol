@@ -628,5 +628,5 @@ David: "list all the quotes and any other material you have copyright issues wit
 
 ## D-108: Proofread of the whole site (Jan 1, 2027)
 - David asked for "a full owolol tool check" for "typos, spelling, grammar etc. No content changes," and picked "Yes, all 24" on a card.
-- 22 fixes are in this repo. The other two are in Robots Argue, You Decide, and come in when its file is copied over again.
+- All 24 are in, including two in Robots Argue, You Decide, copied over from its own source file.
 - Spellings to keep: résumé, Frisbee, tax-deductible, real-life waves, U.S. No comma before the last "and" or "or" in a simple list.
