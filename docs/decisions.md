@@ -630,3 +630,13 @@ David: "list all the quotes and any other material you have copyright issues wit
 - David asked for "a full owolol tool check" for "typos, spelling, grammar etc. No content changes," and picked "Yes, all 24" on a card.
 - All 24 are in, including two in Robots Argue, You Decide, copied over from its own source file.
 - Spellings to keep: résumé, Frisbee, tax-deductible, real-life waves, U.S. No comma before the last "and" or "or" in a simple list.
+
+## D-109: Search says which chapter has the answer (Jan 1, 2027)
+- David wants the whole book to drive search and quizzes without the site giving the book away: "Search would only show a chapter and indicate the answer was there, but that to get it, they needed to purchase the book." And: "Be honest if the answer isn't actually in there, so that we don't, get people that are tricked into buying the book."
+- The book's text isn't on the server at all. The site holds `site/_data/topics.json`, a list of what each chapter answers, in our own words, with the searches that should find it. This replaces the earlier idea of a locked folder with the full text. Search stays in the browser, so the privacy page still holds.
+- A topic is on the list only if a whole section of the chapter is about it and gives an answer or something to do. A word in passing doesn't count.
+- Search says "The answer is in the book" only if one topic covers every word that matters in the search. If it covers most of them, search names the part it can't promise. If not, it says no chapter clearly answers this.
+- The Introduction, How to Read This Book and Chapter 1 link to the free pieces. Free tools still show under the chapter.
+- A search about suicide, self-harm or abuse shows emergency help and never the book. Claude added this.
+- Until the book is on sale the line says "The book isn't out yet." It is `bookLine` in `site/_data/site.js`. The final words are David's.
+- The six wave drawings on the Shape of a Life page now say "Real-life waves." The decision tool in the gym is now called The Decision Guide, at the same address, with David's two lines.

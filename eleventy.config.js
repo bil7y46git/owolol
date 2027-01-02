@@ -98,6 +98,13 @@ export default function (eleventyConfig) {
     ["/suggestion-box/", "Suggestion box", "Have an idea that would make owolol better? Drop it in.", "suggest feedback contact mistake fix error typo contribute improve", "Page"],
     ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
   ]);
+  // Which chapter answers which search (D-109). Topics in our own words, made by topics.py. No book text.
+  eleventyConfig.addFilter("bookTopics", (topics, chapters, buy) => {
+    const names = { 0: { name: "Introduction", free: "/read/introduction/" }, "0b": { name: "How to Read This Book", free: "/read/how-to-read-this-book/" }, 22: { name: "Chapter 22: Judgment" }, 23: { name: "Epilogue" } };
+    chapters.forEach((c) => { names[c.n] = { name: `Chapter ${c.n}: ${c.title}`, tools: `/chapters/${c.n}/`, note: c.note || undefined, free: c.n === 1 ? "/read/chapter-1/" : undefined }; });
+    topics.forEach((t) => { if (!names[t[0]]) throw new Error(`Book topics: no chapter ${t[0]}`); });
+    return { buy, chapters: names, topics };
+  });
   // Three-O gets each tool's name and address.
   eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools, titles) => ({
     nudges,

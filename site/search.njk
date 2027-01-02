@@ -10,6 +10,8 @@ permalink: /search/
   <div><input id="find" name="q" type="search" autocomplete="off"><button type="submit" class="btn">Search</button></div>
 </form>
 <p id="search-status" class="note" role="status"></p>
+<div id="in-the-book" aria-live="polite" hidden></div>
 <ul id="results" class="links"></ul>
 <noscript><p>Search needs JavaScript. You can browse every tool by chapter in the <a href="/toolbox/">Toolbox</a>.</p></noscript>
+<script src="/assets/js/book-match.js?v={{ site.assetVersion.bookmatch }}" defer></script>
 <script src="/assets/js/search.js?v={{ site.assetVersion.search }}" defer></script>

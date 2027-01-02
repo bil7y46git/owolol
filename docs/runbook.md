@@ -68,6 +68,13 @@ The text of the Introduction, How to Read This Book and Chapter 1 is in `site/_i
 - `form-key` signs the form. If it is deleted, a new one is made and any half-finished form has to be sent again. `limits.json` counts ideas to stop spam and can be deleted at any time.
 - Every deploy asks `/suggestion-box/send.php?check=1` if the box can save. To send one real test idea, run the workflow by hand and tick "Send a test idea."
 
+## Search and the book
+- `site/_data/topics.json` is made by `topics.py` from `book-topics.txt`. Both are kept with the project files, in website/source, because the text file names the book's sections. Don't edit the JSON by hand.
+- After a chapter changes: export the chapters again, turn them into text with `booktext.py`, then run `topics.py` with the chapter folder, `book-topics.txt` and the path of `topics.json`. It stops if a section is gone or too short.
+- To add a topic, read the section first. It has to answer the search, not just mention it.
+- Test with `booksearch.mjs` (searches that should and shouldn't match) and `booksearch-ui.mjs` (the page itself).
+- When the book is on sale, change `bookLine` in `site/_data/site.js` and add the link in `showBook` in `site/assets/js/search.js`.
+
 ## The back door check
 The site must never give the book away. `backdoor.py` (kept with the project files, in website/source) counts how much of each chapter this repo repeats word for word. Run it before a deploy that adds words, with this repo's path and a folder of the chapters. Never put the chapters in this repo, because it is public.
 

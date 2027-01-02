@@ -1,0 +1,5 @@
+---
+permalink: /book-topics.json
+eleventyExcludeFromCollections: true
+---
+{{ topics | bookTopics(chapters, site.bookLine) | json | safe }}
