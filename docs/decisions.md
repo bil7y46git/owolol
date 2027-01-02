@@ -650,3 +650,7 @@ David: "list all the quotes and any other material you have copyright issues wit
 - David read all 42 and said "I liked all of them, so they're okay to move to the website." They're in Three-O and the Big 3-0, which now draw on 126 questions. Three-O repeats every 42 days.
 - They come from the whole book, in our own words, for the chapters that had few questions. Chapter 22 has its first three.
 - A question can name its own chapter when its tool belongs to another one.
+
+## D-112: Contentment, not contentedness (Jan 1, 2027)
+- David changed "contentedness" to "contentment" across the book, and the site matches, including the law now called Proximity to contentment.
+- Search still finds the page for anyone who types the old word. The picture's file name and older entries in this log keep it too.

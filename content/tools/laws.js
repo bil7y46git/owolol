@@ -10,7 +10,7 @@ export const laws = {
   compare: { name: "Counterfactual thinking", line: "How you feel about a result depends on what you compare it to. In one study, bronze medalists looked happier than silver medalists.", ch: 1 },
   growth: { name: "Growth mindset", line: "The belief that abilities can be developed keeps you learning instead of standing still.", ch: 1, from: "Carol Dweck", by: ["Carol Dweck"], book: "Mindset" },
   relate: { name: "The Harvard Study of Adult Development", line: "The people most satisfied in their relationships at 50 were the healthiest at 80.", ch: 1, book: "The Good Life" },
-  near: { name: "Proximity to contentedness", line: "The closer you are to the people you serve, the easier contentedness comes.", ch: 1 },
+  near: { name: "Proximity to contentment", line: "The closer you are to the people you serve, the easier contentment comes.", ch: 1 },
   spend: { name: "Prosocial spending", line: "Spending money on others makes people happier.", ch: 1 },
   formula: { name: "Success = Opportunity meets Preparation", line: "You don't control the opportunity. You do control the preparation.", ch: 1 },
   // Chapter 2

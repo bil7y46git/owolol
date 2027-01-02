@@ -83,7 +83,7 @@ export default function (eleventyConfig) {
     ["/gym/", "Judgment Gym", "Six games to practice your judgment.", "play games train brain practice", "Page"],
     ["/learning-list/", "Learning list", "Books and videos, chapter by chapter.", learning.flatMap((c) => c.items.filter((x) => x[0] !== "Book").flatMap((x) => [x[1], x[2]])).join(" ") + " book video read", "Page"],
     ["/campsite/", "From My Campsite", "Ideas David Wells worked out, or put a name on, along the way.", "author tent symbol david wells own ideas", "Page"],
-    ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentedness luck", "Page"],
+    ["/formula/", "The formula", "Success and happiness on one page.", "math equation preparation opportunity contentment contentedness luck", "Page"],
     ["/greeaatt/", "GREEAATT", "Eight steps for selling without the push.", "sell sales selling customer greeting research educate explore ask add-ons tether thank interview", "Page"],
     ["/three-o/", "Three-O", "Three questions a day.", "game quiz play train brain", "Page"],
     ["/big-3-0/", "The Big 3-0", "Thirty questions. Get them all right and earn a stamp.", "game quiz play train brain thirty", "Page"],

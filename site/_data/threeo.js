@@ -116,7 +116,7 @@ const days = [
   ],
   [
     ["You set a goal in January. What keeps it from becoming a wish?", "Checking the number every week", "Telling everyone about it", "Setting it higher so it pushes you", "A goal you never check is a wish.", "keep-a-numbers-notebook"],
-    ["You've been comfortable at the same level for a year. What do you add?", "Something hard enough that you're a beginner again", "More of what you're good at", "Nothing, because a steady level is hard enough to hold", "Contentedness needs growth, or it turns into standing still.", "learn-one-new-thing-every-month"],
+    ["You've been comfortable at the same level for a year. What do you add?", "Something hard enough that you're a beginner again", "More of what you're good at", "Nothing, because a steady level is hard enough to hold", "Contentment needs growth, or it turns into standing still.", "learn-one-new-thing-every-month"],
     ["Something you tried failed. What do you work out first?", "Why it failed: not knowing, bad luck or too little practice", "Who to blame", "How to start again as soon as you can", "Not knowing, bad luck and lack of practice each need a different fix.", "diagnose-the-fall"],
   ],
   [
