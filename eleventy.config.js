@@ -111,7 +111,9 @@ export default function (eleventyConfig) {
     days: days.map((day) => day.map((x) => {
       const tool = tools.find((t) => t.slug === x.tool);
       if (!tool) throw new Error(`Three-O: no tool called ${x.tool}`);
-      return { o: x.o, q: x.q, answers: x.answers, right: x.right, why: x.why, tool: [tool.slug, tool.name], ch: `Chapter ${tool.ch[0]}, ${titles[tool.ch[0]]}`, note: tool.note || "" };
+      const n = x.ch || tool.ch[0], title = titles[n] || { 22: "Judgment" }[n];
+      if (!title) throw new Error(`Three-O: no Chapter ${n}`);
+      return { o: x.o, q: x.q, answers: x.answers, right: x.right, why: x.why, tool: [tool.slug, tool.name], ch: `Chapter ${n}, ${title}`, note: tool.note || "" };
     })),
   }));
   eleventyConfig.addFilter("judgmentData", (list, tools, titles) => list.map((row) => {

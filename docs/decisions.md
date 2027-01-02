@@ -645,3 +645,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - David chose "Get an email when the book is out" for the line under a chapter in search. It reads "The book isn't out yet. Get an email when it is."
 - The link opens the newsletter page with a third choice already ticked: one email when the book is on sale. It goes to its own list, so nobody gets the weekly or the monthly without picking them.
 - It needs the Brevo account. Until that's set up, staging shows the preview, and the live site would show only "The book isn't out yet." with no link.
+
+## D-111: 42 more quiz questions (Jan 1, 2027)
+- David read all 42 and said "I liked all of them, so they're okay to move to the website." They're in Three-O and the Big 3-0, which now draw on 126 questions. Three-O repeats every 42 days.
+- They come from the whole book, in our own words, for the chapters that had few questions. Chapter 22 has its first three.
+- A question can name its own chapter when its tool belongs to another one.

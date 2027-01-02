@@ -41,7 +41,7 @@ for (const file of walk(out).filter((f) => f.endsWith(".html"))) {
 // 3. Three-O asks at least one question from every chapter.
 const game = JSON.parse(readFileSync(join(out, "three-o/index.html"), "utf8").match(/id="three-o-data">(.*?)<\/script>/s)[1]);
 const asked = new Set(game.days.flat().map((x) => Number(x.ch.match(/\d+/)[0])));
-for (let n = 1; n <= 21; n++) if (!asked.has(n)) fail(`Three-O has no question from Chapter ${n}`);
+for (let n = 1; n <= 22; n++) if (!asked.has(n)) fail(`Three-O has no question from Chapter ${n}`);
 
 // 4. Every game on the gym page explains how to play.
 const cards = [...readFileSync(join(out, "gym/index.html"), "utf8").matchAll(/class="btn" href="([^"]+)"/g)];
