@@ -11,6 +11,6 @@ permalink: /dip-or-dead-end/
 <div id="judge" class="game" data-game="dip" hidden></div>
 <noscript><p>Dip or Dead End needs JavaScript. The <a href="/tools/dip-or-dead-end/">tool it's built on</a> works without it.</p></noscript>
 <details class="on-page"><summary>See the three calls</summary>
-<img class="drawing" src="{{ "dip-or-dead-end" | drawing }}" alt="Is more effort making it better? If yes, it's a dip, so push through. If it used to, the rules changed, so adapt. If no, it's a dead end, so quit smartly." loading="lazy"></details>
+<img class="drawing" src="{{ "dip-or-dead-end" | drawing }}" alt="Is more effort making it better? If yes, it's a dip, so push through. If it used to, the rules changed, so adapt. If no, it's a dead end, so quit smartly. After pushing through or adapting, ask again. Set your quit point before you start, and re-evaluate as you go." loading="lazy"></details>
 {% include "game-end.njk" %}<script type="application/json" id="judge-data">{{ judgment.dip | judgmentData(tools, book.titles) | json | safe }}</script>
 <script src="/assets/js/judge.js?v={{ site.assetVersion.judge }}" defer></script>
