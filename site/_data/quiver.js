@@ -15,7 +15,7 @@ const racks = [
     ["Factfulness", "Hans Rosling, Ola Rosling and Anna Rosling Rönnlund", "9781250123824", "There's a whole book on this, and it's a surprisingly fun read.", his],
   ]],
   ["Mindset and getting better", [
-    ["Mindset", "Carol Dweck", "9780345472328", "What changes when you add the word yet."],
+    ["Mindset", "Carol Dweck", "9780345472328", "What changes when you add the word \"yet.\""],
     ["Talent Is Overrated", "Geoff Colvin", "9781591842941", "What practice looks like when it's built to make you better."],
     ["Psycho-Cybernetics", "Maxwell Maltz", "9780399176135", "How the picture you carry of yourself shapes what you do."],
     ["The Science of Getting Rich", "Wallace Wattles", "9781939438485", "This is the one that started it all.", his],

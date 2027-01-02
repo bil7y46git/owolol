@@ -79,7 +79,7 @@ export default {
   // Chapter 15
   "research-before-you-show": {
     gain: "Questions to ask before you pitch", time: "15 minutes",
-    steps: [["Do your homework.", "The company, the person, and what's changed for them lately."], ["Open with a welcome and a real question.", "\"What brings you in today?\" beats \"Can I help you?\""], ["Ask until you can say their need back.", "Who's it for? What have they tried? What matters most?"], ["Then show one thing.", "The one that fits what they said."]],
+    steps: [["Do your homework.", "The company, the person and what's changed for them lately."], ["Open with a welcome and a real question.", "\"What brings you in today?\" beats \"Can I help you?\""], ["Ask until you can say their need back.", "Who's it for? What have they tried? What matters most?"], ["Then show one thing.", "The one that fits what they said."]],
     eg: ["A couple walks into your bike shop. You could start with the bike on sale. You ask, \"Where will you be riding?\"", "\"To the farmers market, with a toddler.\" The sale bike is a racer. You'd have lost them in a minute. You roll out the one with a rack and a seat."],
     dose: ["You pitch the second they walk in.", "A few good questions, then one thing that fits.", "So many questions that they feel like they're filling out a form."],
     law: "platinum", read: "The Retail Sales Bible",

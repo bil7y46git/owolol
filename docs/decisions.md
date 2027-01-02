@@ -625,3 +625,8 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Readers don't see it in the menu. That keeps the Dec 8 call that readers never see AI on owolol.
 - No connector or service was built. Nothing a person tells their agent reaches owolol.
 - Test: `agent.mjs` in the project's website source folder opens every tool through the accessibility tree, fills it in and checks that it answers.
+
+## D-108: Proofread of the whole site (Jan 1, 2027)
+- David asked for "a full owolol tool check" for "typos, spelling, grammar etc. No content changes," and picked "Yes, all 24" on a card.
+- 22 fixes are in this repo. The other two are in Robots Argue, You Decide, and come in when its file is copied over again.
+- Spellings to keep: résumé, Frisbee, tax-deductible, real-life waves, U.S. No comma before the last "and" or "or" in a simple list.

@@ -121,7 +121,7 @@ export default {
       ["\"All of these are good.\"", "It's too little. They came to you for help choosing."]],
     ["They ask, \"What's the difference between these two?\"",
       ["\"This one is softer. That one lasts longer.\"", "Two plain sentences they can use. Now stop."],
-      ["\"This one has a ten millimeter drop with a dual density midsole.\"", "It's correct, and it doesn't help them choose."],
+      ["\"This one has a ten-millimeter drop with a dual-density midsole.\"", "It's correct, and it doesn't help them choose."],
       ["\"They're both solid. It comes down to which brand you like.\"", "It's easygoing, and it leaves them where they started. If there's a real difference, say it."]],
     ["They ask if the shoes are safe for a bad ankle. You aren't sure.",
       ["\"I don't know. That's one for your doctor. I can hold these for you until you've asked.\"", "You told the truth and kept it easy to come back."],

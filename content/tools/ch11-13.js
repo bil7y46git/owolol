@@ -94,7 +94,7 @@ export default {
   },
   "diagnose-the-fall": {
     gain: "Which kind of failure it was, and the fix that fits", time: "10 minutes",
-    steps: [["Say what happened.", "Two sentences and no excuses."], ["Name the kind.", "You couldn't have known, you missed something you could have found, you knew and couldn't do it yet, or it was bad luck."], ["Use the matching fix.", "In the same order, that's learn it, do more homework, practice, or keep going."], ["Try again.", "With one thing changed."]],
+    steps: [["Say what happened.", "Two sentences and no excuses."], ["Name the kind.", "You couldn't have known, you missed something you could have found, you knew and couldn't do it yet, or it was bad luck."], ["Use the matching fix.", "In the same order, that's learn it, do more homework, practice or keep going."], ["Try again.", "With one thing changed."]],
     eg: ["Your first catering job runs out of food at 7:30. Did you not know how much people eat? No, you knew. Did the headcount change without warning? No.", "The host had sent an updated number, and you never opened the email. The answer was there and you missed it. The fix isn't more cooking. It's a checklist for the day before."],
     law: "fourfails", read: "Thinking, Fast and Slow",
   },
@@ -141,7 +141,7 @@ export default {
       push: { t: "It looks like a dip. Push.", p: "It's getting better and you still want it. Set a date to check again, and keep going until then." },
       enough: { t: "It isn't a dead end, but you can stop.", p: "It's getting better, and you don't want what's on the other side anymore. Finish what you promised, take what you learned and put the effort into something you do want." },
       adapt: { t: "Change something first.", p: "You can't tell yet. Change one thing about how you're doing it, give it a month and answer again." },
-      askit: { t: "Go ask them.", p: "Somebody got through. Find out what they did, try it, and set a date to decide." },
+      askit: { t: "Go ask them.", p: "Somebody got through. Find out what they did, try it and set a date to decide." },
       quit: { t: "It looks like a dead end. Quit smartly.", p: "Finish what you promised, thank people and take what you learned. Then put the effort where it can pay off." },
     }, { flips: "Fresh evidence. If the effort starts paying off, it's more likely a dip. If you change things and it stays flat, it's more likely a dead end." }),
     law: "dip", read: "The Dip",
@@ -169,7 +169,7 @@ export default {
   // Chapter 13
   "come-out-and-play": {
     gain: "One activity you'd do for fun, with a friend and a date", time: "Five minutes",
-    steps: [["Forget about exercise.", "What did you love doing as a kid?"], ["Pick something you'd do if it burned zero calories.", "Dancing, a bike ride, frisbee or a walk in the woods."], ["Ask a friend.", "The way they used to knock on your door."], ["Go this week.", "Bad weather doesn't count as an excuse unless it's dangerous."]],
+    steps: [["Forget about exercise.", "What did you love doing as a kid?"], ["Pick something you'd do if it burned zero calories.", "Dancing, a bike ride, Frisbee or a walk in the woods."], ["Ask a friend.", "The way they used to knock on your door."], ["Go this week.", "Bad weather doesn't count as an excuse unless it's dangerous."]],
     eg: ["You've quit three gyms. You used to love basketball.", "You text two friends. \"Saturday, 10 a.m., the park. We'll be terrible.\" You play for an hour and you're sore for two days, and nobody called it a workout."],
     law: "natural",
   },

@@ -78,7 +78,7 @@ export default {
   "first-things-first-and-the-end-in-mind": {
     gain: "The one thing to do first today", time: "Two minutes each morning",
     steps: [["Ask where you're going.", "Write the goal you're working toward in one line."], ["Ask what moves you there today.", "One thing, small enough to finish."], ["Do it first.", "Before email, before the news and before anyone needs you."]],
-    eg: ["You're building a business on the side. Most mornings vanish into email.", "Today you ask the two questions. Going to ten paying customers. Today's thing is to call the two people who asked for a price. It's done by 8:20, and the rest of the day can be as messy as it likes."],
+    eg: ["You're building a business on the side. Most mornings vanish into email.", "Today you ask the two questions. Where are you going? To ten paying customers. Today's thing is to call the two people who asked for a price. It's done by 8:20, and the rest of the day can be as messy as it likes."],
     law: "delay", read: "The 8th Habit",
   },
   "design-the-practice": {
@@ -152,7 +152,7 @@ export default {
   "score-the-how": {
     gain: "An honest look at the win", time: "Five minutes",
     steps: [["Enjoy it first.", "You won."], ["Ask who paid for it.", "Your team, your family, a supplier or your health?"], ["Ask if they'd do it again.", "With you. Better yet, ask them."], ["Make it right.", "Rest, thanks, credit or a different plan next time."]],
-    eg: ["You hit the deadline and the client is thrilled. Two of your people worked every weekend for a month, and one of them missed a birthday.", "It wasn't a clean win. You tell them so, give them the week off, and turn down the next deadline that would need the same thing."],
+    eg: ["You hit the deadline and the client is thrilled. Two of your people worked every weekend for a month, and one of them missed a birthday.", "It wasn't a clean win. You tell them so, give them the week off and turn down the next deadline that would need the same thing."],
     law: "respect", read: "Freakonomics",
   },
 };

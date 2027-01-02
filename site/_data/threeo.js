@@ -61,7 +61,7 @@ const days = [
   [
     ["Someone helped you. What makes the thank-you land?", "Saying what their help made possible", "Saying it more than once", "Sending it where the whole group can see it", "Naming what the help made possible shows them it mattered.", "the-specific-thank-you"],
     ["How do you find out whether you understand your own business?", "Try to draw it on one page", "Check that everyone is busy", "Read last year's report again", "If you can't draw it, you don't understand it yet. Show where the money comes in, where it goes and what the customer gets.", "draw-your-system"],
-    ["You can see a rough stretch coming. What do you do?", "Protect the basics and put off big decisions", "Fight it head on", "Make your biggest decisions before it hits", "You can't stop every wave. Hold off on big decisions, lean on your people and ride it out.", "brace"],
+    ["You can see a rough stretch coming. What do you do?", "Protect the basics and put off big decisions", "Fight it head-on", "Make your biggest decisions before it hits", "You can't stop every wave. Hold off on big decisions, lean on your people and ride it out.", "brace"],
   ],
   [
     ["How do you add a new habit without having to remember it?", "Do it right after a habit you already have", "Set five alarms", "Do it at a different time each day", "A habit you already have is a ready-made reminder.", "bundle-it"],

@@ -51,7 +51,7 @@ export default {
   // [the situation, answer, why, tool slug]. Answer: 0 push through, 1 adapt, 2 quit smartly.
   dip: [
     ["You're six weeks into learning guitar. It's frustrating, but each week you can play something you couldn't before.", 0, "Your effort is still making it better. That's a dip.", "dip-or-dead-end"],
-    ["You've sent the same resume to 40 employers and had no interviews.", 1, "The goal is fine. The resume isn't working. Change it and count again.", "get-more-at-bats"],
+    ["You've sent the same résumé to 40 employers and had no interviews.", 1, "The goal is fine. The résumé isn't working. Change it and count again.", "get-more-at-bats"],
     ["You've spent two years trying to get promoted by a boss who has told you plainly it won't happen.", 2, "No amount of effort changes this one. Put the effort somewhere it can pay off.", "dip-or-dead-end"],
     ["You're four months into training for a long race. You're tired of it, but your times keep dropping.", 0, "The work is working. Hold a pace you can sustain and keep going.", "set-your-20-mile-march"],
     ["Your shop did well for five years. Then customers started buying online, and working longer hours hasn't helped.", 1, "The rules changed. More hours won't bring the old way back. Go where the customers went.", "take-the-new-ceo-test"],

@@ -87,7 +87,7 @@ export const laws = {
   incentives: { name: "Incentives predict behavior", line: "People do what they're rewarded for.", ch: 10 },
   crowding: { name: "Crowding out", line: "A fine is a price. Pay it, and the guilt is gone. Be careful what you put a price on.", ch: 10, also: "ask-and-then-what" },
   feedback: { name: "The feedback loop", line: "Measure, adjust, measure again. Each turn makes you better.", ch: 10, idea: "feedback", also: "keep-a-numbers-notebook" },
-  science: { name: "The scientific method", line: "Treat a belief as a hypothesis, test it, and go with the results.", ch: 10 },
+  science: { name: "The scientific method", line: "Treat a belief as a hypothesis, test it and go with the results.", ch: 10 },
   // Chapter 11
   kaizen: { name: "Kaizen", line: "Small improvements, every day, with no finish line.", ch: 11, idea: "kaizen" },
   endtrap: { name: "The end trap", line: "The end is a new beginning. When you finish something, ask what it starts.", ch: 11 },

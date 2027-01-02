@@ -56,7 +56,7 @@ export default {
   },
   "check-your-comparison": {
     gain: "A fairer way to look at the result", time: "Five minutes",
-    steps: [["Say what happened, in numbers.", "Leave the feeling out for a moment."], ["Name what you're comparing it to.", "There's always something. Someone else, last year, or a perfect version in your head."], ["Try two other comparisons.", "Where you started. Or what would have happened if you hadn't tried."], ["Pick one that's honest and helps you move.", "You get to choose which one you carry."]],
+    steps: [["Say what happened, in numbers.", "Leave the feeling out for a moment."], ["Name what you're comparing it to.", "There's always something. Someone else, last year or a perfect version in your head."], ["Try two other comparisons.", "Where you started. Or what would have happened if you hadn't tried."], ["Pick one that's honest and helps you move.", "You get to choose which one you carry."]],
     eg: ["You finish second for a job you wanted. Next to the person who got it, that's a loss.", "Next to where you were a year ago, when nobody called you back, it's progress. You were one person away. That comparison sends you to the next interview."],
     dose: ["You never compare, so you never learn where you stand.", "You compare with people ahead of you to learn, and with your own past to be grateful.", "You measure every day against someone else's highlight."],
     law: "compare", read: "Stumbling on Happiness",
@@ -76,7 +76,7 @@ export default {
   },
   "invest-in-your-crew": {
     gain: "Real time on the calendar with people who matter", time: "10 minutes",
-    steps: [["Name three people.", "Go with the ones you'd call at two in the morning, or wish you could."], ["Put time on the calendar.", "Treat it like a meeting you won't cancel."], ["Join something that meets.", "A team, a choir, a class or a crew. Showing up on a schedule does the remembering for you."], ["Bring something.", "Teach what you know, help with what you can, and expect nothing back."]],
+    steps: [["Name three people.", "Go with the ones you'd call at two in the morning, or wish you could."], ["Put time on the calendar.", "Treat it like a meeting you won't cancel."], ["Join something that meets.", "A team, a choir, a class or a crew. Showing up on a schedule does the remembering for you."], ["Bring something.", "Teach what you know, help with what you can and expect nothing back."]],
     eg: ["You and an old friend keep saying \"we should get together.\" That was two years ago.", "You text, \"First Thursday of every month, tacos, 7 p.m. Are you in?\" Now it happens whether or not either of you remembers to plan it."],
     dose: ["\"We should get together\" is as far as it goes.", "A few people, on a schedule, for years.", "You say yes to everyone and nobody gets much of you."],
     turn: [calc("visits"), rows("My crew", "Person", [["Name", "text"], ["When we'll get together next", "text"], ["It's on the calendar", "tick"]], { ticked: "on the calendar" })],
@@ -145,7 +145,7 @@ export default {
   "stay-rigged": {
     gain: "A short list of what \"ready\" means for you", time: "10 minutes",
     steps: [["Name the day you're hoping for.", "The call, the opening or the perfect conditions."], ["Ask what you'd need that morning.", "Gear, savings, fitness, a finished sample or a clean résumé."], ["Get it ready now.", "You can't schedule the day. You can be ready when it comes."], ["Check it once a month.", "Ready fades if you don't look after it."]],
-    eg: ["You'd love to show your photos in a gallery, but nobody has asked. You could wait.", "Instead you pick your 15 strongest prints, frame two, and write a short bio. In May a cafe owner says a show fell through and asks if you have anything. You do."],
+    eg: ["You'd love to show your photos in a gallery, but nobody has asked. You could wait.", "Instead you pick your 15 strongest prints, frame two and write a short bio. In May a cafe owner says a show fell through and asks if you have anything. You do."],
     dose: ["The good day comes and you aren't ready.", "You're ready and close by, while you get on with your life.", "You wait years for the perfect day and never start anything."],
     law: "confluence",
   },
