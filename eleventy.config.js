@@ -94,16 +94,16 @@ export default function (eleventyConfig) {
     ["/stamps/", "Stamps", "Do it, write it down, print the stamp.", "badge patch seal certificate achievement", "Page"],
     ["/check-in/", "Life check-in", "Ten questions about where to look next.", "quarterly review", "Page"],
     ["/weekly/", "Read one, use one, teach one", "Three picks a week.", "week book", "Page"],
-    ...(!site.newsOn ? [] : [["/newsletter/", "Newsletter", "Pick the weekly, the monthly or both.", "email signup sign up subscribe weekly monthly unsubscribe mailing list", "Page"]]),
+    ...(!site.newsOn ? [] : [["/newsletter/", "Newsletter", "Pick the weekly, the monthly or one email when the book is out.", "email signup sign up subscribe weekly monthly unsubscribe mailing list", "Page"]]),
     ["/suggestion-box/", "Suggestion box", "Have an idea that would make owolol better? Drop it in.", "suggest feedback contact mistake fix error typo contribute improve", "Page"],
     ["/read/", "Read free", "Three pieces of the book.", "introduction chapter free book", "Page"],
   ]);
   // Which chapter answers which search (D-109). Topics in our own words, made by topics.py. No book text.
-  eleventyConfig.addFilter("bookTopics", (topics, chapters, buy) => {
+  eleventyConfig.addFilter("bookTopics", (topics, chapters, buy, mail) => {
     const names = { 0: { name: "Introduction", free: "/read/introduction/" }, "0b": { name: "How to Read This Book", free: "/read/how-to-read-this-book/" }, 22: { name: "Chapter 22: Judgment" }, 23: { name: "Epilogue" } };
     chapters.forEach((c) => { names[c.n] = { name: `Chapter ${c.n}: ${c.title}`, tools: `/chapters/${c.n}/`, note: c.note || undefined, free: c.n === 1 ? "/read/chapter-1/" : undefined }; });
     topics.forEach((t) => { if (!names[t[0]]) throw new Error(`Book topics: no chapter ${t[0]}`); });
-    return { buy, chapters: names, topics };
+    return { buy, mail: mail ? "/newsletter/#book" : undefined, chapters: names, topics };
   });
   // Three-O gets each tool's name and address.
   eleventyConfig.addFilter("threeoData", ({ days, nudges }, tools, titles) => ({

@@ -73,7 +73,7 @@ The text of the Introduction, How to Read This Book and Chapter 1 is in `site/_i
 - After a chapter changes: export the chapters again, turn them into text with `booktext.py`, then run `topics.py` with the chapter folder, `book-topics.txt` and the path of `topics.json`. It stops if a section is gone or too short.
 - To add a topic, read the section first. It has to answer the search, not just mention it.
 - Test with `booksearch.mjs` (searches that should and shouldn't match) and `booksearch-ui.mjs` (the page itself).
-- When the book is on sale, change `bookLine` in `site/_data/site.js` and add the link in `showBook` in `site/assets/js/search.js`.
+- When the book is on sale, change `bookLine` in `site/_data/site.js`, take out the email link and add the link to buy it in `showBook` in `site/assets/js/search.js`.
 
 ## The back door check
 The site must never give the book away. `backdoor.py` (kept with the project files, in website/source) counts how much of each chapter this repo repeats word for word. Run it before a deploy that adds words, with this repo's path and a folder of the chapters. Never put the chapters in this repo, because it is public.
@@ -114,9 +114,10 @@ The paths in `site/_data/paths.js` match the Pick Your Path page in the book. Ch
 - Twice a year, click the links. A new edition gets a new number, and an old one can show as unavailable.
 
 ## The newsletter
-- **Set up Brevo:** make two lists, Weekly and Monthly. Turn on anonymous tracking (Settings, Default settings, Tracking). Verify owolol.com as the sending domain. Make a signup form with an email field and a multi-list block with both lists shown as checkboxes, and set it to double opt-in. Make a profile update form with the same block, and link it in every issue so readers can switch.
-- **Turn it on:** open the form's Simple HTML code. Copy the form's `action`, the checkbox `name`, and the two checkbox values into `newsletter` in `site/_data/site.js`. Check that the email and hidden field names match `site/newsletter.njk`. Build, check and push. Then sign up on staging with a test address, pick both, confirm, switch and unsubscribe.
+- **Set up Brevo:** make three lists, Weekly, Monthly and Book. Turn on anonymous tracking (Settings, Default settings, Tracking). Verify owolol.com as the sending domain. Make a signup form with an email field and a multi-list block with all three lists shown as checkboxes, and set it to double opt-in. Make a profile update form with the same block, and link it in every issue so readers can switch.
+- **Turn it on:** open the form's Simple HTML code. Copy the form's `action`, the checkbox `name`, and the three checkbox values into `newsletter` in `site/_data/site.js`. Check that the email and hidden field names match `site/newsletter.njk`. Build, check and push. Then sign up on staging with a test address, pick all three, confirm, switch and unsubscribe.
 - **Send:** write the issue in Brevo, send it to one list, and schedule it. The free plan sends 300 emails a day, so a list past 300 readers needs a paid plan.
+- **The book email:** send one issue to the Book list on the day the book is on sale, with the link to buy it. Send that list nothing else. Then take the third checkbox out.
 - **Turn it off:** empty the `action`. The live site drops the page and every link to it.
 - US law (CAN-SPAM) requires a postal address in every issue. A post office box is fine.
 

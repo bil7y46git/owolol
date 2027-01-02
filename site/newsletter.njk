@@ -10,9 +10,10 @@
 <p class="sample-line"><span class="sample-tag">DRAFT</span> Wording may change before the site opens to the public.</p>
 <form class="box" id="news" method="post"{% if site.newsletter.action %} action="{{ site.newsletter.action }}"{% endif %}>
   <fieldset aria-describedby="news-problem">
-    <legend>Pick one or both</legend>
+    <legend>Pick what you want</legend>
     <label><input type="checkbox" name="{{ site.newsletter.field or "list" }}" value="{{ site.newsletter.weekly or "weekly" }}"> <span><b>The weekly.</b> Three things to do this week. One to outwork, one to outlearn and one to outlast.</span></label>
     <label><input type="checkbox" name="{{ site.newsletter.field or "list" }}" value="{{ site.newsletter.monthly or "monthly" }}"> <span><b>The monthly.</b> What's new on owolol and what changed.</span></label>
+    <label><input type="checkbox" name="{{ site.newsletter.field or "list" }}" value="{{ site.newsletter.book or "book" }}" id="news-book"> <span><b>The book.</b> One email when it's on sale.</span></label>
   </fieldset>
   <label for="news-email">Your email</label>
   <input type="email" id="news-email" name="EMAIL" required maxlength="254" autocomplete="email" aria-describedby="news-note">
@@ -26,16 +27,19 @@
 <ul class="points">
   <li><b>The weekly</b> comes once a week. Each of the three things is short, and each one links to the page on owolol where you can do it.</li>
   <li><b>The monthly</b> comes once a month. It has what we added, what we changed and why.</li>
+  <li><b>The book</b> is one email on the day you can buy it, with a link. That's the only one you get for it.</li>
 </ul>
 <h2>Your email</h2>
-<p>We use it to send the newsletter you picked and nothing else. We don't sell it or share it for ads. Every issue has a link to unsubscribe, and you can switch between weekly and monthly at any time.</p>
+<p>We use it to send what you picked and nothing else. We don't sell it or share it for ads. Every email has a link to unsubscribe, and you can change what you get at any time.</p>
 <p>You don't need the newsletter to use owolol. Every tool and game is free without it. The <a href="/privacy/#newsletter">privacy page</a> has the details.</p>
 <script>
   (function () {
     var form = document.getElementById("news"), picks = form.querySelectorAll("[type=checkbox]"), email = form.elements.EMAIL, say = document.getElementById("news-problem"), button = form.querySelector("button");
+    // Search links here with #book, for people who want to know when the book is out.
+    if (location.hash === "#book") document.getElementById("news-book").checked = true;
     function check(e) {
       say.textContent = "";
-      if (!picks[0].checked && !picks[1].checked) { if (e) e.preventDefault(); say.textContent = "Pick the weekly, the monthly or both."; picks[0].focus(); return false; }
+      if (!Array.prototype.some.call(picks, function (p) { return p.checked; })) { if (e) e.preventDefault(); say.textContent = "Pick at least one."; picks[0].focus(); return false; }
       return true;
     }
     if (button.type === "submit") form.addEventListener("submit", check);

@@ -43,7 +43,7 @@
         var c = titles[h.ch], more = document.createElement("p");
         box.append(line(c.free ? "You can read this one free." : "The answer is in the book.", "lead"), line(c.name, "chapter"), line("It covers " + h.about + "."));
         if (c.free) more.append(link("Read it free", c.free));
-        else { more.append(topics.buy + " "); if (c.tools) more.append(link("Free tools for this chapter", c.tools)); }
+        else { more.append(topics.buy + " "); if (topics.mail) more.append(link("Get an email when it is", topics.mail), ". "); if (c.tools) more.append(link("Free tools for this chapter", c.tools)); }
         box.append(more);
         if (c.note) box.append(line(c.note, "note"));
       });
@@ -80,7 +80,7 @@
     });
     // Search still works if this list doesn't load.
     return fetch("/book-topics.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (b) {
-      titles = b.chapters; topics = window.owololBook.load(b.topics); topics.buy = b.buy; show(true);
+      titles = b.chapters; topics = window.owololBook.load(b.topics); topics.buy = b.buy; topics.mail = b.mail; show(true);
     }).catch(function () {});
   }).catch(function () { status.textContent = "Search didn't load. Try again, or browse the Toolbox."; });
 })();

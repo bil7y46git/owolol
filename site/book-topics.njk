@@ -2,4 +2,4 @@
 permalink: /book-topics.json
 eleventyExcludeFromCollections: true
 ---
-{{ topics | bookTopics(chapters, site.bookLine) | json | safe }}
+{{ topics | bookTopics(chapters, site.bookLine, site.newsOn) | json | safe }}

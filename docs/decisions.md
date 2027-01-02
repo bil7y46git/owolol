@@ -638,5 +638,10 @@ David: "list all the quotes and any other material you have copyright issues wit
 - Search says "The answer is in the book" only if one topic covers every word that matters in the search. If it covers most of them, search names the part it can't promise. If not, it says no chapter clearly answers this.
 - The Introduction, How to Read This Book and Chapter 1 link to the free pieces. Free tools still show under the chapter.
 - A search about suicide, self-harm or abuse shows emergency help and never the book. Claude added this.
-- Until the book is on sale the line says "The book isn't out yet." It is `bookLine` in `site/_data/site.js`. The final words are David's.
+- Until the book is on sale the line says "The book isn't out yet." It is `bookLine` in `site/_data/site.js`. The final words are David's (see D-110).
 - The six wave drawings on the Shape of a Life page now say "Real-life waves." The decision tool in the gym is now called The Decision Guide, at the same address, with David's two lines.
+
+## D-110: An email when the book is out (Jan 1, 2027)
+- David chose "Get an email when the book is out" for the line under a chapter in search. It reads "The book isn't out yet. Get an email when it is."
+- The link opens the newsletter page with a third choice already ticked: one email when the book is on sale. It goes to its own list, so nobody gets the weekly or the monthly without picking them.
+- It needs the Brevo account. Until that's set up, staging shows the preview, and the live site would show only "The book isn't out yet." with no link.

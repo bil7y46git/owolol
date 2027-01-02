@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 // Short content hash for an asset, added to its URL so browsers and caches fetch the new file after each change.
 const hashOf = (f) => createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 10);
 
-// The newsletter (D-069). The four values come from the form's Simple HTML code in Brevo (docs/runbook.md). No action: staging shows a preview and the live site shows nothing.
-const newsletter = { action: "", field: "", weekly: "", monthly: "" };
+// The newsletter (D-069). The five values come from the form's Simple HTML code in Brevo (docs/runbook.md). No action: staging shows a preview and the live site shows nothing.
+const newsletter = { action: "", field: "", weekly: "", monthly: "", book: "" };
+if (newsletter.action && Object.values(newsletter).some((v) => !v)) throw new Error("newsletter in site.js has an empty value");
 
 // Porchlight links on Let the house work for you (D-081). Paste an address and "Coming soon" becomes a link.
 // Staging always shows the section. The live site shows it only when this is on, after the compliance check (docs/runbook.md).
@@ -31,7 +32,7 @@ export default {
     { name: "TikTok", url: "" },
     { name: "LinkedIn", url: "" },
   ],
-  // What search says under a chapter that has the answer (D-109). Change it here when the book goes on sale.
+  // What search says under a chapter that has the answer (D-109). Change it here when the book goes on sale. While the newsletter is on, a link to the book email follows it (D-110).
   bookLine: "The book isn't out yet.",
   newsletter,
   porchlight,
